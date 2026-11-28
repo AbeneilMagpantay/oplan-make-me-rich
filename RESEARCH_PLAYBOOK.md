@@ -275,6 +275,13 @@ remote before the first file was fetched). None of its three hypotheses passed; 
 the dataset is not proposed. The form is kept for any later source: a premise study before a build, its pass
 rule and its data rules (what a missing hour means, what a guard is for) written before the data are opened.
 
+Outcome of the second study (2026-11-29; generations/gen005/REPORT.md round 1, LESSONS 74 to 77): KP-030,
+one-minute bars of the same perpetuals, by `studies/kp030/` in the same form. None of its three hypotheses
+passed; the one-minute front is closed and the dataset is not proposed. Added to the form by its lesson: a
+tripwire on the share of unknown values is not enough. Before any evaluation, count from the known masks the
+weekly decisions at which each registered book would have no cross-section, and stop for a ruling above a share
+fixed in advance (10%).
+
 ## 10. The search is parked (2026-11-28)
 
 After generation 4 the coordinator starts no round. Seventy-five ideas were screened or scored and none
@@ -286,8 +293,11 @@ section 8b, with the stop list and the bar check as they stand.
 Reopened on 2026-11-29 in one direction, by the human's words "not everything we need is paid we just need to
 keep looking for it": FREE data, one candidate at a time, each tested by a premise study in the form section 9
 describes and closed by its rule, and after each the human is told what is left. KP-030 (one-minute bars of
-the same perpetuals) is the first. Nothing paid, no account, no build and no counted trial follows from it
-without his decision.
+the same perpetuals) was the first and closed on 2026-11-29 with no pass. The trade-by-trade files are not
+pursued and other exchanges' archives are not reachable; attention data (KP-031) are the last candidate on the
+list and start with a stage of facts only. When the list is empty the human is told so: no front is invented
+and no test is loosened. Nothing paid, no account, no build and no counted trial follows from any of it without
+his decision.
 
 ## Never
 

@@ -360,3 +360,99 @@ with LF. No one-minute data file has been requested, downloaded or opened by any
     human until an independent auditor has checked the study; no pass, and the front is closed and the dataset is
     not proposed. Stage 2 starts only after this plan with these rulings and studies/kp030/ are committed and on
     the remote.
+
+## Study run log (round 1), stage 2
+
+(Appended below the coordinator's rulings, so that the 31,254 bytes pre-registered as 772ce5b (sha256
+5f1f9b3a88b5e11b...) stay an unchanged prefix. Every command was run from the project root with
+`.venv\Scripts\python.exe -I`, one heavy step at a time, each started with 4.1 to 5.5 million KB of physical memory and
+15.9 to 17.5 million KB of commit free. Outputs saved as ASCII in the session scratch folder gen005_r1/: download_1.txt,
+coverage.txt, run_01_hm1.txt to run_03_hm3.txt, summary.txt; the tables below are read from studies/kp030/run_log.jsonl
+and m1_coverage.json by a script, not copied by hand.)
+
+Download (`kp030_download.py --go`, 2026-11-29 01:38 to 02:14 +08:00, about 36 minutes): 114 perpetuals, 1,911 months
+requested, 1,908 zips kept, 3 absent (a 404 on the checksum: BALUSDT 2020-08, CRVUSDT 2020-08, OMGUSDT 2020-06, the three
+stage 0 had shown to lie before their contract's first month), 0 checksum failures, 0 HTTP errors, 3,819 requests (1,911
+checksums and 1,908 zips; no retry). 2,904,900,882 bytes of zips, equal to stage 0's listing, in
+_build/kp030_study/m1/. Only data.binance.vision's one-minute USD-M futures kline files of 2019-12 .. 2022-06. Disk free
+30.06 GB before and 30.07 GB after (other activity on the disk); _build/kp030_study/ holds 3.07 GB (the zips and a
+0.17 GB piece cache).
+
+Coverage count (`kp030_run.py --coverage`, minute data only, before any evaluation; it built the piece cache from the
+verified zips; about 3 minutes):
+- In-play coin-hours of the 114 perpetuals (the kernel's top30 and next30 masks, DEV): 927,748. Minute series known:
+  925,033, of them 925,031 with all 60 minutes and 2 with missing minutes filled as zero; known with no minute row (zero
+  hourly volume): 0. Unknown: 2,715 = 0.293% of in-play coin-hours: no file 0; failing the guard on quote volume 2,715
+  (of them 2,568 with no minute row in an hour the kernel holds as traded, 147 with all 60 minutes present but a
+  quote-volume sum more than 0.1% off); failing the guard on the close 0. Minute rows dropped by the cleaning: 0.
+- Where (counts of hours and coins only): two file gaps, 2022-02-26 00:00 to 02-28 23:00 (72 hours, 21 coins: their
+  2022-02 files end at 02-25 23:59) and 2022-04-01 00:00 to 04-02 23:00 (48 hours, 22 coins: their 2022-04 files begin
+  at 04-03); and four single hours with every minute present and the sums off: 2021-01-12 06:00 (39 coins), 2021-05-15
+  00:00 (60 coins), 2022-06-18 20:00 (42), 2022-06-23 19:00 (6). Worst pairs: XRPUSDT, TRXUSDT, SUSHIUSDT, SOLUSDT,
+  LTCUSDT 123 unknown in-play hours each, then 122 and 121 (coins in both gaps).
+- TRIPWIRE (more than 0.5% of in-play coin-hours unknown, guard failures plus hours without a file): 0.293%, not set.
+  The runs went on.
+
+Evaluations (`kp030_run.py <stem>`), the registered order, every one logged in studies/kp030/run_log.jsonl. Pre-cost =
+DEV Sharpe + (DEV Sharpe - G4 DEV). Years: the number of 2020, 2021, 2022H1 with a return above 0. Costs: of equity over
+DEV, C/G = costs / avg gross. Minute known: the share of in-play decision cells with the `volume` slot known.
+
+| # | run | DEV | G4 | G2 | pre-cost | next30 | r(1), r(2), r(3) | A of 10; B | years + (SR 2020 / 2021 / 2022H1) | names held | avg gross | dir. ch. | costs (C/G) | minute known | truncation test | s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | H-M1 signed_jumps (k 7, nb 42) | -0.514 | -0.916 | -1.232 | -0.112 | -1.401 | 0.003, -0.008, -0.018 | 3; 0.255 | 1 (-2.501 / 0.332 / 0.085) | 25.707 of 28.038 | 0.813 | 1789 | 0.150 (0.184) | 0.997 | PASS, 8 cuts | 234.1 |
+| 2 | H-M2 impact_shock (k 7, n 28, nb 42) | -0.386 | -0.729 | -0.993 | -0.043 | -0.856 | -0.131, -0.067, -0.021 | 3; -0.051 | 1 (-1.378 / 0.337 / -0.567) | 22.951 of 28.038 | 0.753 | 1346 | 0.142 (0.188) | 0.997 | PASS, 8 cuts | 233.2 |
+| 3 | H-M3 buy_bunching (k 7, nb 42) | -0.603 | -1.055 | -1.411 | -0.150 | -1.521 | 0.058, 0.013, -0.024 | 4; -0.334 | 0 (-1.434 / -0.017 / -1.018) | 25.707 of 28.038 | 0.812 | 1779 | 0.162 (0.200) | 0.997 | PASS, 8 cuts | 227.4 |
+
+Every run: status ok; the kernel's stage 1 OK (25 truncation cuts, 7 start cuts, no block_overlap fault); not
+liquidated; 75 symbols ever in the unit, next30 over 100 symbols; benchmark DEV Sharpe 0.619; speed-limit rows from
+2020-07-20 14:00; paired decisions 2021-06-30 23:00 to 2022-06-30 22:00. The study's truncation test, every cut equal bit
+for bit: the six fixed cuts (2020-08-16 23:00, 2020-12-13 22:00, 2021-04-11 23:00, 2021-08-18 13:00, 2021-12-19 23:00,
+2022-05-10 07:00) and the random ones, run 1 2020-04-03 04:00 (before any known row: vacuous) and 2021-07-03 20:00, run 2
+2021-11-18 10:00 and 2022-04-23 11:00, run 3 2020-08-16 09:00 and 2022-01-29 02:00. Other numbers (PSR(0); maxDD;
+rebalances; funding paid / received): H-M1 0.211, 0.386, 602, 0.278 / 0.248; H-M2 0.271, 0.335, 580, 0.277 / 0.251; H-M3
+0.170, 0.321, 546, 0.313 / 0.273. One year row has a return and a Sharpe of opposite signs (counted by the return, as
+fixed): H-M1 2022H1 (return -0.004, Sharpe 0.085).
+
+No default passed the screen, so no control and no corner was due (kp030_run.py's order); 3 evaluations of the cap of 14,
+the reserve unused. `kp030_run.py --summary`: hypotheses passing 0 of 3. No void run, no fault, no refusal. The lock
+verifies, sealed; nothing under studies/kp029/ or in any committed study file changed.
+
+## Amendments (round 1), stage 2
+
+none: no rule, tolerance, window, sign, default, program, screen item or file of the study was changed after the first
+one-minute file existed, and the reserve was not used.
+
+## The round's reading
+
+| hypothesis | W1 | W2 (pre-cost >= 1.85) | W3 (G4 > 0) | W4 (G2 > 0) | W5 (next30 >= 0.3) | W6 (r <= 0.40) | W7 (A <= 4, B > 0) | W8 (years >= 2) | first failed |
+|---|---|---|---|---|---|---|---|---|---|
+| H-M1 signed_jumps | pass (1789; 0.813; 25.7) | FAIL (sign: -0.112) | FAIL (-0.916) | FAIL (-1.232) | FAIL (-1.401) | pass (max 0.003) | pass (3; 0.255) | FAIL (1) | W2 |
+| H-M2 impact_shock | pass (1346; 0.753; 23.0) | FAIL (sign: -0.043) | FAIL (-0.729) | FAIL (-0.993) | FAIL (-0.856) | pass (max -0.021) | FAIL (3; -0.051) | FAIL (1) | W2 |
+| H-M3 buy_bunching | pass (1779; 0.812; 25.7) | FAIL (sign: -0.150) | FAIL (-1.055) | FAIL (-1.411) | FAIL (-1.521) | pass (max 0.058) | FAIL (4; -0.334) | FAIL (0) | W2 |
+
+All three failed the screen at their defaults, at W2 first, each with a negative DEV Sharpe (the wrong sign), and each
+also failed W3, W4, W5 and W8. No control and no corner was reached. By the rule fixed in advance (KERNEL_PROPOSALS.md,
+KP-030; PLAN version 1 and the coordinator's rulings): NO hypothesis passes, so the one-minute front is closed and the
+dataset is not proposed.
+
+## DEV observations (round 1; NOT hypotheses)
+
+- The one-minute files agreed with the kernel's hourly bars in 99.71% of in-play coin-hours, all 60 minutes present in
+  every known hour but two. The disagreements were not scattered: two gaps in the archive's rewritten 2022-02 and 2022-04
+  files (21 and 22 coins, 3 and 2 days) and four single hours in which the minute sums of nearly every coin fell more
+  than 0.1% short of the hourly bar.
+- Those single hours cost the books whole weeks, by the rules as fixed (an unknown hour is unknown; a cross-section with
+  fewer than 10 known coins is flat): counted from the known masks and the kernel's top30 in-play mask alone (no return
+  read; scratch flat_weeks.py), of the 113 weekly decisions with a unit (the 17 of 2020-01 to 2020-04 have none), H-M1
+  and H-M3 were flat in 6 (2021-01-17, 01-24: 9 of 30 in play with a clean window; 2021-05-16, 05-23: 0 of 30;
+  2022-06-19, 06-26: 8 of 30) and H-M2, whose window is 42 days, in 14 (2021-01-17 to 02-21, 2021-05-16 to 06-20,
+  2022-06-19, 06-26); the May 2021 crash weeks are among them. Their controls would have been flat in the same weeks. The readings are far from the floor (best pre-cost
+  -0.043 against 1.85); the flat weeks are recorded, not offered as a reason.
+- H-M1 (short up-variance coins) lost in 2020 (-2.501) and was about flat in 2021 and 2022H1; over the last 365 days of
+  DEV its book on the common names had a median Sharpe of 0.255 with 3 of 10 stale copies as good: the only books of the
+  round to meet W7. One sub-period of one default, next30 -1.401; recorded only.
+- H-M3 (short bursty buying) lost in every DEV year, as bets against pressure have in top30 (LESSONS 56); DEV is spent
+  for its mirror. H-M2 (long rising one-minute impact) read -0.386, the sign W-04 had on daily impact.
+- Costs 0.142 to 0.162 of equity over DEV (C/G 0.184 to 0.200); G4 dropped 0.402, 0.343 and 0.452 against the
+  registered drag of 0.40; G2 0.61 to 0.81. Each run took about 230 s.
+- WEAK throughout: one DEV period, one default each, three hypotheses; nothing here is a parameter recommendation.

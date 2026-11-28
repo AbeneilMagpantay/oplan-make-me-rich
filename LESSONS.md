@@ -423,3 +423,30 @@ at G6 0.10 for core and 0.10 for top30) reproduces those rows exactly
     horizon, the thirty most liquid perpetuals and gates that credit timing skill only, the search found nothing
     and is PARKED. What would reopen it is the human's: an idea of his own (one short run), or a change of what
     is searched or of what the scorer credits. PROCESS and INSTRUMENT.
+
+## From generation 5, round 1, the one-minute premise study (generations/gen005/REPORT.md; studies/kp030/)
+
+74. A premise study of one-minute klines of the same perpetuals (finer bars than the kernel reads) registered three
+    weekly, dollar- and beta-neutral top30 books before any one-minute file existed, each with a control built from
+    the kernel's hourly bars, scored them with the kernel's own interpreter and engine outside the sandbox, and
+    found none near the screen: before costs -0.112 (short the coins whose one-minute variance came from up-moves),
+    -0.043 (long a rise of one-minute price impact, net of the move) and -0.150 (short bursty taker buying),
+    against 1.85 required; next30 -1.401, -0.856, -1.521. Generation 5 PLAN run log, round 1, runs 1 to 3; no
+    trial id. WEAK: DEV only, one default each; under the rule fixed in advance the one-minute front is closed.
+75. The archive's one-minute futures files for the coins of top30 and next30 agreed with the kernel's hourly bars
+    to 0.1% in 99.71% of in-play coin-hours on DEV (1,908 monthly files of 114 perpetuals, all present and
+    verified, every known hour but two with all 60 minutes; no hour failed on the close). The rest sat in two gaps
+    of the rewritten 2022-02 and 2022-04 files (21 and 22 coins, three and two days) and in four single hours in
+    which the minute sums of 6 to 60 coins fell short of the hourly bar. INSTRUMENT; counts, no result.
+76. Process: a guard that marks an hour unknown is cheap per coin and expensive when the failures fall together.
+    0.29% of coin-hours were unknown, under the tripwire of 0.5%, and yet the books had no cross-section at 6 to 14
+    of 113 weekly decisions: one market-wide bad hour makes every coin's window unknown for as long as the longest
+    window. A tripwire on the COUNT of failures does not see this. Before any evaluation, count the DECISIONS at
+    which a registered book would have no cross-section, and stop for a ruling above a share fixed in advance
+    (10% from KP-031 on). Here the verdict was not in doubt (every reading below zero; with 6 weeks missing no
+    return in them could have reached the floor), but a nearer result would have been unreadable. PROCESS.
+77. After three premise studies of wider inputs (generations 4 and 5): the less liquid coins, the spot market and
+    one-minute bars each closed at the first step, and the six hypotheses on new inputs of the same exchange's
+    tape read between -0.89 and 0.24 before costs against 1.85 required. More views of the same public tape have
+    not moved a weekly top30 book toward the bar. What is left in free data is of a different kind (attention)
+    and weak; after it the list is empty. WEAK as a general statement (six hypotheses, DEV only); PROCESS.

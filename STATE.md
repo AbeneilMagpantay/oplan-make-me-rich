@@ -1,4 +1,4 @@
-# STATE (2026-11-29: the search, parked on 2026-11-28 after seventy-five ideas with none passing, is REOPENED by the human's direction in one direction, free data: KP-030, a premise study of one-minute bars of the same perpetuals, is under way (generation 5, round 1, DEV only, outside the sandbox). Six counted trials in generations 0 to 2, none Tier 1; generations 3 and 4 closed without a counted trial; the less liquid coins and the spot-market data were each tested by a premise study and closed)
+# STATE (2026-11-29: the search, parked on 2026-11-28 and REOPENED by the human's direction in one direction, free data, has closed its first candidate: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed (generation 5, round 1, DEV only, outside the sandbox). Seventy-eight ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3 and 4 closed without a counted trial; the less liquid coins, the spot-market data and the one-minute bars were each tested by a premise study and closed. The last candidate on the free list is attention data, KP-031)
 
 ## Where things stand
 
@@ -434,9 +434,24 @@ klines of the same perpetuals, a gap in the desk study's list (the same archive,
 kernel's hourly bars; what happens inside the hour). The pass rule (the wide screen at 1.85 before costs, both
 corners, a control built from the kernel's hourly bars beaten by at least 0.5) and the data rules are fixed in
 the entry before any one-minute file exists here. GENERATION 5, ROUND 1, in studies/kp030/, the plan and the
-code on the remote before the first download. OUTCOME: pending. Not covered and not done without his decision:
-a paid source, an account or any detail of his sent to a service, a kernel change, a build, a counted trial.
-What is left in free data after this is listed in KP-030 and is short.
+code on the remote before the first download (commit 772ce5b).
+OUTCOME (2026-11-29; generations/gen005/REPORT.md, round 1; LESSONS 74 to 77): NO HYPOTHESIS PASSED. 1,908
+one-minute files of 114 perpetuals, 99.71% of in-play hours agreeing with the kernel's hourly bar within 0.1%;
+three evaluations of the cap of 14, each with its truncation test passed; Sharpe before costs -0.112, -0.043 and
+-0.150 against the floor of 1.85, and each idea also failed G4's and G2's readings, next30 and the years item. No
+control and no corner was reached, nothing was amended after the first one-minute file, no audit is due. The
+coordinator recounted the verdict from studies/kp030/run_log.jsonl. One blemish, the coordinator's: the unknown
+hours (0.293%, under the tripwire) fell together and left the books without a cross-section at 6 and 14 of 113
+weekly decisions; the readings leave no room for it to matter (LESSONS 76). BY THE RULE FIXED IN ADVANCE THE
+ONE-MINUTE FRONT IS CLOSED AND THE DATASET IS NOT PROPOSED (KP-030 closed). In all: seventy-eight ideas screened
+or scored (ten in unit core, sixty-eight in unit top30), six in counted trials, none Tier 1. Generation 5 stays
+open for the free-data direction (0 of 5 counted submissions, 0 of 60 sandbox runs).
+WHAT IS LEFT IN FREE DATA (told to the human on 2026-11-29): the trade-by-trade files are not pursued (worth
+their weight only if the one-minute bars had shown something); other exchanges' archives are not reachable from
+this network and are not reached around; attention data (page views, news counts) are the LAST candidate, weak,
+and are filed next as KP-031 with a stage of facts first. After that the free list is empty. Not covered and not
+done without his decision: a paid source, an account or any detail of his sent to a service, a kernel change, a
+build, a counted trial.
 New for a researcher: tf_last and tf_mean (LANGUAGE.md section 6), the DEV readings the sandbox
 prints for a top30 program (RESEARCH_PLAYBOOK 4b), and a G6 threshold of 0.05 in unit core. The counted trial
 of generation 2 keeps the id of the KP-015 kernel; a program submitted under the new kernel is a new trial.
@@ -549,3 +564,9 @@ measurement in null worlds (KP-020).
 16. THE FORWARD RECORDER (KP-015, tools/record_metrics.py) IS NOT RUNNING and never ran. It would store open
    interest and positioning ratios day by day for use in a forward period years from now; it needs a scheduled
    task on his machine. Worth starting only if he means to keep the project alive that long.
+17. THE FREE LIST IS RUNNING OUT (told to the human on 2026-11-29). Three premise studies of wider inputs have
+   closed (the less liquid coins, the spot market, one-minute bars); attention data (KP-031) are the last free
+   candidate the coordinator knows, with odds of a few in a hundred. When it closes, the search under his
+   direction of 2026-11-29 has nothing left to test, and what continues it is his: a source or an idea of his
+   own, another horizon, or the question of decision 10 (what the scorer credits), set aside on 2026-11-27 for
+   the size of his account. No front is invented and no test is loosened to keep the search busy.

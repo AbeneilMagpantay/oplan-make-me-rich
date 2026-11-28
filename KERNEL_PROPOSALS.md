@@ -1027,3 +1027,27 @@ rates, status.
   items), a different kind of information from market data but messy, with weak evidence, and for the page views
   needing the human's consent to send a contact address; (3) other exchanges' archives, which this network could
   not reach and which are not to be reached around. Nothing else that is free, long enough and clean is known.
+
+## 2026-11-29 (coordinator) Outcome of KP-030's premise study: no hypothesis passed; the one-minute front is closed, the dataset is NOT proposed
+
+- The study (generation 5, round 1; pre-registered in commit 772ce5b before any one-minute file was downloaded):
+  three hypotheses on one-minute bars of the same perpetuals (the up and down halves of one-minute variance; a
+  fast change of one-minute price impact; the bunching of taker buying inside the hour), each with a control
+  built from the kernel's hourly bars, scored by the kernel's own interpreter and engine outside the sandbox,
+  on DEV only; 1,908 monthly one-minute files of 114 perpetuals, 99.71% of in-play hours agreeing with the
+  kernel's hourly bar within 0.1%.
+- The result, recounted by the coordinator from the study's run log: Sharpe before costs -0.112, -0.043 and
+  -0.150 against the floor of 1.85; each also failed G4's and G2's readings, next30 and the years item. No
+  control and no corner was reached; 3 evaluations of the cap of 14; nothing void, nothing amended after the
+  first one-minute file.
+- One blemish, recorded and not offered as a reason: the unknown hours (0.293%, under the tripwire of 0.5%)
+  fell together, and the books had no cross-section at 6 and 14 of 113 weekly decisions. The tripwire was the
+  coordinator's and counted the wrong thing (LESSONS 76). The readings leave no room for it to matter.
+- By the rule in KP-030: the one-minute front is CLOSED and the dataset is NOT proposed for admission. KP-030 is
+  closed with this entry. No audit is due (it was owed only for a pass). No kernel file changed at any point.
+- Of the three things KP-030 listed as left in free data: the trade-by-trade files are NOT pursued (they were
+  worth their weight only if the one-minute bars showed something); other exchanges' archives stay unreachable
+  and are not reached around; attention data are the last candidate and are filed next, as KP-031.
+- Still open for the human, unchanged: the rule set's confirmation, the kernel proposals KP-020 to KP-027 and
+  the older ones, what the scorer should credit, the data terms before any step toward live trading, the
+  forward recorder (STATE.md's list).
