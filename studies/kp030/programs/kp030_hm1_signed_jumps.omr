@@ -1,0 +1,29 @@
+# KP-030 premise study (generation 5, round 1; generations/gen005/PLAN.md, PLAN version 1), H-M1. NOT a strategy of
+# the kernel and never run by omr.sandbox or omr.evaluate: a study program, scored only by studies/kp030 with the
+# MINUTE SLOT MAP (studies/kp030/kp030_features.py SLOT_MAPS): the field volume holds the hour's realized UP
+# semivariance of one-minute log returns (sum of r^2 over the hour's minutes with r > 0), taker_buy_volume its DOWN
+# semivariance (sum of r^2 over minutes with r < 0); every other field is the perpetual's own. A slot is unknown in an
+# hour without a one-minute file or failing the consistency guard (minute quote volume and last close within 0.1% of
+# the kernel's hourly bar); a missing minute in a usable hour adds a zero return.
+# x = (up - down) / (up + down) over the last k days: the relative signed jump variation of the coin's one-minute
+# returns. Sampled at the last hour of each weekly bin. Short the largest (variance from up-moves), long the smallest;
+# rank weights, dollar and beta neutral (generation 3 round 5's projection), gross 1, traded at the Monday 00:00 open.
+name = "kp030_hm1_signed_jumps"
+family = "volatility"
+kind = "portfolio"
+unit = "top30"
+hypothesis = "Signed jump variation: coins whose one-minute return variance over the last week came mostly from up-moves are bid up by lottery-seeking traders and do worse the next week; coins whose variance came from down-moves do better. Short the highest relative signed jump variation of one-minute returns, long the lowest, beta neutral, weekly. KP-030 premise study; sign never flipped."
+
+k = param(7, 5, 9)             # days of one-minute semivariances (1 week)
+nb = param(42, 33, 51)         # days in the daily beta to BTC that neutralises the book (6 weeks)
+
+up = sma(daily(volume), k)
+dn = sma(daily(taker_buy_volume), k)
+x = tf_last((up - dn) / (up + dn), weekly)
+d = daily(close)
+rd = logret(d, 1)
+rbd = logret(daily(btc(close)), 1)
+bd = cs_demean(tf_last(corr(rd, rbd, nb) * std(rd, nb) / std(rbd, nb), weekly))
+z = cs_demean(-cs_rank(x))
+w = z - cs_mean(z * bd) / cs_mean(bd * bd) * bd
+signal = cs_scale(w)

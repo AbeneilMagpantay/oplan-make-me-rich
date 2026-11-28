@@ -1,0 +1,25 @@
+# KP-030 premise study (generation 5, round 1; PLAN version 1), C-M1: the CONTROL of H-M1. Never a strategy; scored
+# only by studies/kp030 with the HOURLY SLOT MAP (kp030_features.py SLOT_MAPS): volume holds the square of the
+# hour's open-to-close log return from the KERNEL'S OWN hourly bar when it is positive (else 0), taker_buy_volume the
+# same when it is negative; served only in the hours where H-M1's one-minute slots are known (coverage matched: the
+# same coins in the same weeks). Every other field is the perpetual's own. The body is H-M1's, line for line: the
+# same book with the quantity measured from hourly bars instead of one-minute bars.
+name = "kp030_cm1_signed_jumps_hourly"
+family = "volatility"
+kind = "portfolio"
+unit = "top30"
+hypothesis = "Control of H-M1 (KP-030 premise study): the same weekly beta-neutral rank book short the highest relative signed jump variation, measured from the kernel's hourly open-to-close returns instead of one-minute returns, on the coins and weeks where H-M1's one-minute input is known. Never a strategy; read only against H-M1."
+
+k = param(7, 5, 9)             # days of hourly semivariances (1 week)
+nb = param(42, 33, 51)         # days in the daily beta to BTC that neutralises the book (6 weeks)
+
+up = sma(daily(volume), k)
+dn = sma(daily(taker_buy_volume), k)
+x = tf_last((up - dn) / (up + dn), weekly)
+d = daily(close)
+rd = logret(d, 1)
+rbd = logret(daily(btc(close)), 1)
+bd = cs_demean(tf_last(corr(rd, rbd, nb) * std(rd, nb) / std(rbd, nb), weekly))
+z = cs_demean(-cs_rank(x))
+w = z - cs_mean(z * bd) / cs_mean(bd * bd) * bd
+signal = cs_scale(w)

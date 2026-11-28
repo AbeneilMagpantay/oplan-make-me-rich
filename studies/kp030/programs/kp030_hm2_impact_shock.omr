@@ -1,0 +1,32 @@
+# KP-030 premise study (generation 5, round 1; PLAN version 1), H-M2. Never a strategy; scored only by studies/kp030
+# with the MINUTE SLOT MAP (kp030_features.py SLOT_MAPS): volume holds the hour's sum over its traded minutes (quote
+# volume > 0) of |one-minute log return| / one-minute quote volume, taker_buy_volume the number of those minutes; so
+# the ratio of their sums is the mean one-minute price impact per dollar traded (Amihud's ratio on one-minute bars).
+# Every other field is the perpetual's own. A slot is unknown in an hour without a one-minute file or failing the
+# consistency guard; a missing minute in a usable hour adds nothing to either slot.
+# y = log(mean impact over the last k days / mean impact over the n days before them): a fast CHANGE of
+# illiquidity. Ranked, made neutral to the rank of the coin's k-day log return (so the book is not a reversal book),
+# then beta neutral. Long the largest rise of impact, short the largest fall; gross 1, Monday 00:00 open.
+name = "kp030_hm2_impact_shock"
+family = "other"
+kind = "portfolio"
+unit = "top30"
+hypothesis = "Impact shock: when the one-minute price impact of a dollar traded in a coin rises against its own recent norm, liquidity providers have withdrawn, the coin is marked down for the risk and its holders are paid for it in the following weeks. Long the largest rise of one-minute Amihud impact over the last week against the four weeks before, short the largest fall, net of the week's move, beta neutral, weekly. KP-030 premise study; sign never flipped."
+
+k = param(7, 5, 9)             # days of the recent window (1 week)
+n = param(28, 22, 34)          # days of the reference window before it (4 weeks)
+nb = param(42, 33, 51)         # days in the daily beta to BTC that neutralises the book (6 weeks)
+
+a = daily(volume)
+c = daily(taker_buy_volume)
+y = tf_last(log((sma(a, k) / sma(c, k)) / (lag(sma(a, n), k) / lag(sma(c, n), k))), weekly)
+d = daily(close)
+rd = logret(d, 1)
+mv = tf_last(logret(d, k), weekly)
+rbd = logret(daily(btc(close)), 1)
+bd = cs_demean(tf_last(corr(rd, rbd, nb) * std(rd, nb) / std(rbd, nb), weekly))
+u = cs_demean(cs_rank(y))
+m = cs_demean(cs_rank(mv))
+v = u - cs_mean(u * m) / cs_mean(m * m) * m
+w = v - cs_mean(v * bd) / cs_mean(bd * bd) * bd
+signal = cs_scale(w)

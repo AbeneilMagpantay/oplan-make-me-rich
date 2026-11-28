@@ -1,0 +1,29 @@
+# KP-030 premise study (generation 5, round 1; PLAN version 1), H-M3. Never a strategy; scored only by studies/kp030
+# with the MINUTE SLOT MAP (kp030_features.py SLOT_MAPS), four slots in two pairs of one unit each:
+#   volume = sum over the hour's minutes of (taker-buy quote volume)^2, taker_buy_volume = (the hour's taker-buy quote
+#   volume)^2; quote_volume = sum over the hour's minutes of (taker-sell quote volume)^2, taker_buy_quote_volume =
+#   (the hour's taker-sell quote volume)^2. A ratio is formed only within a pair. Every other field is the
+#   perpetual's own (the perpetual's own quote volume is not available to this program). A slot is unknown in an hour
+#   without a one-minute file or failing the consistency guard; a missing minute adds nothing.
+# hb = buying's concentration in time within its hours over the last k days (1/60 if spread evenly over each hour's
+# minutes, 1 if all in one minute); hs = the same for selling; x = log(hb / hs). Short the coins whose aggressive
+# buying came most in bursts relative to their selling, long the reverse; rank weights, dollar and beta neutral.
+name = "kp030_hm3_buy_bunching"
+family = "flow"
+kind = "portfolio"
+unit = "top30"
+hypothesis = "Bunched buying: aggressive buying that arrives in bursts within the hour (forced short liquidations, stop runs, chasing) is impatient and uninformed and its price pressure fades, while buying worked evenly through the hour carries a patient parent order. Short the coins whose taker buying was most concentrated in time within its hours over the last week relative to their taker selling, long the reverse, beta neutral, weekly. KP-030 premise study; sign never flipped."
+
+k = param(7, 5, 9)             # days of flow (1 week)
+nb = param(42, 33, 51)         # days in the daily beta to BTC that neutralises the book (6 weeks)
+
+hb = sma(daily(volume), k) / sma(daily(taker_buy_volume), k)
+hs = sma(daily(quote_volume), k) / sma(daily(taker_buy_quote_volume), k)
+x = tf_last(log(hb / hs), weekly)
+d = daily(close)
+rd = logret(d, 1)
+rbd = logret(daily(btc(close)), 1)
+bd = cs_demean(tf_last(corr(rd, rbd, nb) * std(rd, nb) / std(rbd, nb), weekly))
+z = cs_demean(-cs_rank(x))
+w = z - cs_mean(z * bd) / cs_mean(bd * bd) * bd
+signal = cs_scale(w)

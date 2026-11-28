@@ -1,0 +1,29 @@
+# KP-030 premise study (generation 5, round 1; PLAN version 1), C-M2: the CONTROL of H-M2. Never a strategy; scored
+# only by studies/kp030 with the HOURLY SLOT MAP (kp030_features.py SLOT_MAPS): volume holds |the hour's
+# open-to-close log return| / the hour's quote volume from the KERNEL'S OWN hourly bar (0 when the hour has no
+# volume), taker_buy_volume 1 when the hour has volume (else 0); served only in the hours where H-M2's one-minute
+# slots are known (coverage matched). Every other field is the perpetual's own. The body is H-M2's, line for line:
+# the same book with Amihud's ratio measured on hourly bars instead of one-minute bars.
+name = "kp030_cm2_impact_shock_hourly"
+family = "other"
+kind = "portfolio"
+unit = "top30"
+hypothesis = "Control of H-M2 (KP-030 premise study): the same weekly book long the largest rise of price impact per dollar against its four-week norm, net of the week's move, beta neutral, with impact measured from the kernel's hourly bars instead of one-minute bars, on the coins and weeks where H-M2's one-minute input is known. Never a strategy; read only against H-M2."
+
+k = param(7, 5, 9)             # days of the recent window (1 week)
+n = param(28, 22, 34)          # days of the reference window before it (4 weeks)
+nb = param(42, 33, 51)         # days in the daily beta to BTC that neutralises the book (6 weeks)
+
+a = daily(volume)
+c = daily(taker_buy_volume)
+y = tf_last(log((sma(a, k) / sma(c, k)) / (lag(sma(a, n), k) / lag(sma(c, n), k))), weekly)
+d = daily(close)
+rd = logret(d, 1)
+mv = tf_last(logret(d, k), weekly)
+rbd = logret(daily(btc(close)), 1)
+bd = cs_demean(tf_last(corr(rd, rbd, nb) * std(rd, nb) / std(rbd, nb), weekly))
+u = cs_demean(cs_rank(y))
+m = cs_demean(cs_rank(mv))
+v = u - cs_mean(u * m) / cs_mean(m * m) * m
+w = v - cs_mean(v * bd) / cs_mean(bd * bd) * bd
+signal = cs_scale(w)
