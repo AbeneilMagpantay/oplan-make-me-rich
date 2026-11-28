@@ -449,9 +449,12 @@ open for the free-data direction (0 of 5 counted submissions, 0 of 60 sandbox ru
 WHAT IS LEFT IN FREE DATA (told to the human on 2026-11-29): the trade-by-trade files are not pursued (worth
 their weight only if the one-minute bars had shown something); other exchanges' archives are not reachable from
 this network and are not reached around; attention data (page views, news counts) are the LAST candidate, weak,
-and are filed next as KP-031 with a stage of facts first. After that the free list is empty. Not covered and not
-done without his decision: a paid source, an account or any detail of his sent to a service, a kernel change, a
-build, a counted trial.
+and are filed as KP-031 (KERNEL_PROPOSALS.md, 2026-11-29: the pass rule, a coverage rule and the data rules
+fixed before any attention series is opened; no contact detail of the human's is sent, and a source that
+refuses a client without one is dropped). GENERATION 5, ROUND 2 starts with a stage of facts only (terms,
+history, the map from coin to article, the coverage count; no count of any coin requested): OUTCOME pending.
+After that the free list is empty. Not covered and not done without his decision: a paid source, an account or
+any detail of his sent to a service, a kernel change, a build, a counted trial.
 New for a researcher: tf_last and tf_mean (LANGUAGE.md section 6), the DEV readings the sandbox
 prints for a top30 program (RESEARCH_PLAYBOOK 4b), and a G6 threshold of 0.05 in unit core. The counted trial
 of generation 2 keeps the id of the KP-015 kernel; a program submitted under the new kernel is a new trial.

@@ -1051,3 +1051,58 @@ rates, status.
 - Still open for the human, unchanged: the rule set's confirmation, the kernel proposals KP-020 to KP-027 and
   the older ones, what the scorer should credit, the data terms before any step toward live trading, the
   forward recorder (STATE.md's list).
+
+## 2026-11-29 (coordinator, under the human's direction of the same day) KP-031 Attention data (page views, news counts): the last candidate on the free list; a stage of facts first (OPEN)
+
+- What it is: counts of public attention to a coin, made outside the market: daily views of the coin's
+  encyclopedia article (the Wikimedia page-view service, from 2015-07) and daily counts of news items that name
+  the coin (the GDELT project's news index). The desk study of 2026-11-28 short-listed the first (SL-2) and set
+  both aside: the page views for a contact requirement, a change of definition on 2020-04-29 and a hand-made map
+  from coin to article; the news counts for the weight of the raw files (about 175 GB a year) and poor coverage
+  of small coins. A new fact for the news counts, by general knowledge and to be verified: the same index
+  answers a query with a daily time line, so the raw files would not be needed.
+- Why now: it is the last of the three things KP-030 listed, and the only one of a different kind from the
+  exchange's own tape, which three premise studies have now searched. What speaks against it: the outside
+  evidence is weak and of mixed sign (attention predicts the market's return upward over weeks in one known
+  paper; the fading of attention spikes is a stock result with one uncosted paper on cryptocurrencies); bets
+  against pressure lost in every DEV year here (LESSONS 56). The coordinator's estimate: a few chances in a
+  hundred.
+- The contact point, decided: the human's address is private and none is sent. A source is used only if it
+  serves a client that names itself generically and sends no contact detail, at a pace within the source's
+  published limits. If a source refuses such a client it is dropped, not worked around; the human can reopen it
+  by naming an address he is willing to send.
+- STAGE 0, facts only, before any plan: no count of views or of news items of any coin, for any day, is
+  requested or looked at by any route. (1) Each source's terms, limits, history, publication lag and revisions,
+  from its own pages; its mechanics tried on a subject that is not a coin, on days before 2020. (2) For the page
+  views, the map from coin to article made by identity under a written rule (the article about the coin itself
+  or about the network whose own token it is; not a company, an exchange or a list), with each article's
+  creation date and renames from the page's public logs. (3) The coverage count below.
+- The coverage rule, fixed now (LESSONS 76: a book without a cross-section measures nothing): a source is
+  usable only if, at no fewer than 90% of the weekly decisions that have a unit, at least 10 coins in play
+  have a series, in top30 AND in next30 (the screen reads the same program on next30), and at least 15 on
+  average in top30. A source that fails it is closed at stage 0 without any series opened.
+- The pass rule, fixed now, before any attention series exists here: as KP-030's. A hypothesis passes if it
+  meets the wide screen of playbook 8b with the floor before costs at 1.85, AND then holds at both corners
+  (rule S10), AND beats its control by at least 0.5 of DEV Sharpe before costs, every run with its truncation
+  test passed. The CONTROL is the same book with the attention count replaced by the kernel's own count of
+  activity in the perpetual (trades or quote volume) on the same coins and weeks: attention must add to what
+  the tape already says. At most three hypotheses, at most two of one mechanism class, each with its sign,
+  features and defaults in the plan; no mirror or close relative of a logged run. At most 14 evaluations. If at
+  least one passes: an independent audit, then the proposal to admit the dataset goes to the human. If none
+  passes, or no source survives stage 0: the front is closed and nothing is proposed.
+- The data rules, fixed now, by asking what was true at the time; the plan makes them exact before any series
+  is fetched:
+  - No count of a day after 2022-06-30 is requested or read.
+  - A day's count is known only after the source had published it, with a margin: not before the bar that
+    opens one full day after the UTC day ends, and later if the source's documentation says so.
+  - Only days on which a count means the same thing are used: a series that changes definition inside DEV
+    starts after the change. A missing day of page views is unknown; a day without a news item is a known zero.
+  - The map from coin to article or to query is made by identity, blind to every count and every return, and
+    is committed before any series is fetched. A coin without an article under the rule has no series.
+  - TRIPWIRE: before any evaluation the runner counts, from the known masks alone, the weekly decisions at
+    which each registered book would have no cross-section; above 10% for any book it stops for a ruling.
+- NO build, no kernel change, no counted trial, nothing paid, no account, no detail of the human's sent.
+  Generation 5, round 2; code in studies/kp031/, reusing the scoring path of studies/kp029/ and studies/kp030/
+  without modifying them; the plan and the code on the remote BEFORE the first series is fetched.
+- After this candidate the coordinator knows nothing else that is free, long enough and clean. The list is
+  then empty and the human is told so.
