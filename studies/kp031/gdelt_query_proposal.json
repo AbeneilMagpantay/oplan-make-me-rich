@@ -1,0 +1,1080 @@
+{
+ "_rule": "Q(coin) = \"<N>\" (cryptocurrency OR crypto OR token OR blockchain)\n  - <N> is the coin's own project name as used during DEV (never the ticker; tickers collide: SOL, LINK, DOT, ONE,\n    SAND, MANA, GALA, COMP, PEOPLE, GMT, ...); an exact phrase in quotes.\n  - Where the project changed its name INSIDE DEV, both names in one OR block: (\"<old>\" OR \"<new>\") plus the context\n    block (two OR blocks in one query: syntax NOT verified; the API documents only that OR blocks cannot be nested).\n  - The context block requires one of four fixed words anywhere in the article (the DOC API matches the full text).\n  - Names: for the perpetuals whose article (or flagged article) existed during DEV (article_map_dev.json), the\n    subject name the article used then (source \"wikipedia_title\"); for the rest the researcher's knowledge (source\n    \"researcher_knowledge\", UNVERIFIED: the projects' own pages are not on the allowed hosts).\n  Collision classes: A = a coined word with no other common meaning; B = a rare word or a name with other uses;\n  C = an ordinary word or a major other subject (the context block may not separate it).",
+ "class_C": [
+  "1000SHIBUSDT",
+  "AAVEUSDT",
+  "ALPHAUSDT",
+  "ANTUSDT",
+  "ATOMUSDT",
+  "AVAXUSDT",
+  "BALUSDT",
+  "BNBUSDT",
+  "COMPUSDT",
+  "DASHUSDT",
+  "DENTUSDT",
+  "DODOUSDT",
+  "EGLDUSDT",
+  "EOSUSDT",
+  "GALAUSDT",
+  "GRTUSDT",
+  "HNTUSDT",
+  "ICPUSDT",
+  "ICXUSDT",
+  "IOTAUSDT",
+  "KAVAUSDT",
+  "KSMUSDT",
+  "LUNAUSDT",
+  "MATICUSDT",
+  "NEOUSDT",
+  "OMGUSDT",
+  "ONEUSDT",
+  "ONTUSDT",
+  "SANDUSDT",
+  "SRMUSDT",
+  "SXPUSDT",
+  "TLMUSDT",
+  "TRXUSDT",
+  "UNFIUSDT",
+  "WAVESUSDT",
+  "XLMUSDT",
+  "ZRXUSDT"
+ ],
+ "classes": {
+  "A": 44,
+  "B": 33,
+  "C": 37
+ },
+ "perps": {
+  "1000SHIBUSDT": {
+   "collision_class": "C",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Shiba Inu"
+   ],
+   "note": "the dog breed",
+   "query": "\"Shiba Inu\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "1INCHUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "1inch"
+   ],
+   "note": "'1 inch' as a length if tokenized apart",
+   "query": "\"1inch\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "AAVEUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Aave"
+   ],
+   "note": "AAVE = African-American Vernacular English",
+   "query": "\"Aave\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ADAUSDT": {
+   "collision_class": "B",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Cardano"
+   ],
+   "note": "Gerolamo Cardano; places",
+   "query": "\"Cardano\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ALGOUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Algorand"
+   ],
+   "note": "",
+   "query": "\"Algorand\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ALICEUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "My Neighbor Alice"
+   ],
+   "note": "",
+   "query": "\"My Neighbor Alice\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ALPHAUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Alpha Finance Lab"
+   ],
+   "note": "'alpha' in finance; a later rename (date UNVERIFIED) is not used",
+   "query": "\"Alpha Finance Lab\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ANKRUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Ankr"
+   ],
+   "note": "",
+   "query": "\"Ankr\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ANTUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Aragon"
+   ],
+   "note": "the Spanish region",
+   "query": "\"Aragon\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "APEUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "ApeCoin"
+   ],
+   "note": "launched 2022-03",
+   "query": "\"ApeCoin\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ARUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Arweave"
+   ],
+   "note": "",
+   "query": "\"Arweave\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ATOMUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Cosmos"
+   ],
+   "note": "generic word; sports team; magazine",
+   "query": "\"Cosmos\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "AUDIOUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Audius"
+   ],
+   "note": "a personal name",
+   "query": "\"Audius\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "AVAXUSDT": {
+   "collision_class": "C",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Avalanche"
+   ],
+   "note": "snow avalanches; an ice-hockey team",
+   "query": "\"Avalanche\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "AXSUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Axie Infinity"
+   ],
+   "note": "",
+   "query": "\"Axie Infinity\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "BAKEUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "BakerySwap"
+   ],
+   "note": "",
+   "query": "\"BakerySwap\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "BALUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Balancer"
+   ],
+   "note": "generic word",
+   "query": "\"Balancer\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "BANDUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Band Protocol"
+   ],
+   "note": "",
+   "query": "\"Band Protocol\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "BATUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Basic Attention Token"
+   ],
+   "note": "W = section title in 'Brave (web browser)'",
+   "query": "\"Basic Attention Token\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "BCHUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Bitcoin Cash"
+   ],
+   "note": "phrase contains 'Bitcoin'",
+   "query": "\"Bitcoin Cash\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "BLZUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Bluzelle"
+   ],
+   "note": "",
+   "query": "\"Bluzelle\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "BNBUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Binance Coin",
+    "BNB"
+   ],
+   "note": "'BNB' = bed and breakfast; renamed in 2022 (date UNVERIFIED); 'BNB' is 3 letters",
+   "query": "(\"Binance Coin\" OR \"BNB\") (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "BTCUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Bitcoin"
+   ],
+   "note": "the context block is redundant",
+   "query": "\"Bitcoin\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "BTTUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "BitTorrent Token"
+   ],
+   "note": "'BitTorrent' alone = the protocol/company",
+   "query": "\"BitTorrent Token\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "BZRXUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "bZx"
+   ],
+   "note": "3 characters",
+   "query": "\"bZx\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "C98USDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Coin98"
+   ],
+   "note": "",
+   "query": "\"Coin98\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "CELOUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Celo"
+   ],
+   "note": "places and names",
+   "query": "\"Celo\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "CELRUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Celer Network"
+   ],
+   "note": "",
+   "query": "\"Celer Network\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "CHRUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Chromia"
+   ],
+   "note": "a moth genus; a fictional character",
+   "query": "\"Chromia\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "CHZUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Chiliz"
+   ],
+   "note": "",
+   "query": "\"Chiliz\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "COMPUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Compound"
+   ],
+   "note": "generic word",
+   "query": "\"Compound\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "COTIUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "COTI"
+   ],
+   "note": "a surname; places",
+   "query": "\"COTI\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "CRVUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Curve Finance"
+   ],
+   "note": "'Curve' alone is generic",
+   "query": "\"Curve Finance\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "DASHUSDT": {
+   "collision_class": "C",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Dash"
+   ],
+   "note": "generic word; DoorDash; dash cams",
+   "query": "\"Dash\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "DENTUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Dent"
+   ],
+   "note": "generic word; surname",
+   "query": "\"Dent\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "DODOUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "DODO"
+   ],
+   "note": "the bird",
+   "query": "\"DODO\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "DOGEUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Dogecoin"
+   ],
+   "note": "",
+   "query": "\"Dogecoin\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "DOTUSDT": {
+   "collision_class": "B",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Polkadot"
+   ],
+   "note": "'polka dot' pattern",
+   "query": "\"Polkadot\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "DYDXUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "dYdX"
+   ],
+   "note": "",
+   "query": "\"dYdX\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "EGLDUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Elrond"
+   ],
+   "note": "a Tolkien character",
+   "query": "\"Elrond\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ENJUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Enjin Coin"
+   ],
+   "note": "'Enjin' alone collides",
+   "query": "\"Enjin Coin\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ENSUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Ethereum Name Service"
+   ],
+   "note": "",
+   "query": "\"Ethereum Name Service\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "EOSUSDT": {
+   "collision_class": "C",
+   "name_source": "wikipedia_title",
+   "names": [
+    "EOS"
+   ],
+   "note": "Canon EOS cameras; Earth Observing System; 3 letters",
+   "query": "\"EOS\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ETCUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Ethereum Classic"
+   ],
+   "note": "",
+   "query": "\"Ethereum Classic\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ETHUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Ethereum"
+   ],
+   "note": "",
+   "query": "\"Ethereum\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "FILUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Filecoin"
+   ],
+   "note": "",
+   "query": "\"Filecoin\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "FLMUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Flamingo Finance"
+   ],
+   "note": "",
+   "query": "\"Flamingo Finance\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "FTMUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Fantom"
+   ],
+   "note": "a programming language; films; synthesizers",
+   "query": "\"Fantom\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "GALAUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Gala Games"
+   ],
+   "note": "'gala' events",
+   "query": "\"Gala Games\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "GMTUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "STEPN"
+   ],
+   "note": "the ticker GMT = Greenwich Mean Time (never used)",
+   "query": "\"STEPN\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "GRTUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "The Graph"
+   ],
+   "note": "generic phrase",
+   "query": "\"The Graph\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "GTCUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Gitcoin"
+   ],
+   "note": "",
+   "query": "\"Gitcoin\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "HBARUSDT": {
+   "collision_class": "B",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Hedera Hashgraph"
+   ],
+   "note": "'Hedera' alone = the ivy genus",
+   "query": "\"Hedera Hashgraph\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "HNTUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Helium"
+   ],
+   "note": "helium the element",
+   "query": "\"Helium\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "HOTUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Holochain"
+   ],
+   "note": "the token is Holo's; 'Holo' alone collides",
+   "query": "\"Holochain\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ICPUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Internet Computer",
+    "DFINITY"
+   ],
+   "note": "generic phrase; DFINITY is the foundation",
+   "query": "(\"Internet Computer\" OR \"DFINITY\") (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ICXUSDT": {
+   "collision_class": "C",
+   "name_source": "wikipedia_title",
+   "names": [
+    "ICON"
+   ],
+   "note": "generic word",
+   "query": "\"ICON\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "IMXUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Immutable X"
+   ],
+   "note": "",
+   "query": "\"Immutable X\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "IOSTUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "IOST"
+   ],
+   "note": "",
+   "query": "\"IOST\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "IOTAUSDT": {
+   "collision_class": "C",
+   "name_source": "wikipedia_title",
+   "names": [
+    "IOTA"
+   ],
+   "note": "the Greek letter; 'not one iota'",
+   "query": "\"IOTA\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "IOTXUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "IoTeX"
+   ],
+   "note": "",
+   "query": "\"IoTeX\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "KAVAUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Kava"
+   ],
+   "note": "the drink/plant",
+   "query": "\"Kava\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "KNCUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Kyber Network"
+   ],
+   "note": "",
+   "query": "\"Kyber Network\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "KSMUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Kusama"
+   ],
+   "note": "Yayoi Kusama (artist)",
+   "query": "\"Kusama\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "LINAUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Linear Finance"
+   ],
+   "note": "",
+   "query": "\"Linear Finance\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "LINKUSDT": {
+   "collision_class": "B",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Chainlink"
+   ],
+   "note": "chain-link fencing",
+   "query": "\"Chainlink\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "LRCUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Loopring"
+   ],
+   "note": "",
+   "query": "\"Loopring\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "LTCUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Litecoin"
+   ],
+   "note": "",
+   "query": "\"Litecoin\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "LUNAUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Terra Luna"
+   ],
+   "note": "the article is 'Terra (blockchain)'; 'Terra' and 'Luna' alone collide heavily",
+   "query": "\"Terra Luna\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "MANAUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Decentraland"
+   ],
+   "note": "",
+   "query": "\"Decentraland\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "MATICUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Matic Network",
+    "Polygon"
+   ],
+   "note": "'Polygon' = geometry, a games site; renamed 2021-02 (UNVERIFIED)",
+   "query": "(\"Matic Network\" OR \"Polygon\") (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "MKRUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "MakerDAO"
+   ],
+   "note": "",
+   "query": "\"MakerDAO\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "MTLUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Metal Pay"
+   ],
+   "note": "'Metal' alone generic",
+   "query": "\"Metal Pay\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "NEARUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "NEAR Protocol"
+   ],
+   "note": "'near' generic",
+   "query": "\"NEAR Protocol\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "NEOUSDT": {
+   "collision_class": "C",
+   "name_source": "wikipedia_title",
+   "names": [
+    "NEO"
+   ],
+   "note": "The Matrix; near-Earth objects; 3 letters",
+   "query": "\"NEO\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "OCEANUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Ocean Protocol"
+   ],
+   "note": "",
+   "query": "\"Ocean Protocol\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "OGNUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Origin Protocol"
+   ],
+   "note": "",
+   "query": "\"Origin Protocol\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "OMGUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "OmiseGO",
+    "OMG Network"
+   ],
+   "note": "'OMG' interjection; renamed 2020 (UNVERIFIED)",
+   "query": "(\"OmiseGO\" OR \"OMG Network\") (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ONEUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Harmony ONE"
+   ],
+   "note": "'Harmony' generic",
+   "query": "\"Harmony ONE\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ONTUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Ontology"
+   ],
+   "note": "philosophy; computer science",
+   "query": "\"Ontology\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "PEOPLEUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "ConstitutionDAO"
+   ],
+   "note": "",
+   "query": "\"ConstitutionDAO\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "QTUMUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Qtum"
+   ],
+   "note": "",
+   "query": "\"Qtum\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "REEFUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Reef Finance"
+   ],
+   "note": "",
+   "query": "\"Reef Finance\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "RENUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Ren Protocol"
+   ],
+   "note": "'Ren' alone a name",
+   "query": "\"Ren Protocol\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "RLCUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "iExec"
+   ],
+   "note": "",
+   "query": "\"iExec\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ROSEUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Oasis Network"
+   ],
+   "note": "a radio network",
+   "query": "\"Oasis Network\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "RSRUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Reserve Rights"
+   ],
+   "note": "",
+   "query": "\"Reserve Rights\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "RUNEUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "THORChain"
+   ],
+   "note": "",
+   "query": "\"THORChain\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "SANDUSDT": {
+   "collision_class": "C",
+   "name_source": "wikipedia_title",
+   "names": [
+    "The Sandbox"
+   ],
+   "note": "generic phrase",
+   "query": "\"The Sandbox\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "SNXUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Synthetix"
+   ],
+   "note": "",
+   "query": "\"Synthetix\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "SOLUSDT": {
+   "collision_class": "B",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Solana"
+   ],
+   "note": "Solana Beach; a surname",
+   "query": "\"Solana\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "SRMUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Serum"
+   ],
+   "note": "generic word",
+   "query": "\"Serum\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "STORJUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Storj"
+   ],
+   "note": "",
+   "query": "\"Storj\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "SUSHIUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "SushiSwap"
+   ],
+   "note": "",
+   "query": "\"SushiSwap\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "SXPUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Swipe"
+   ],
+   "note": "generic word; a later rename (date UNVERIFIED)",
+   "query": "\"Swipe\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "THETAUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Theta Network"
+   ],
+   "note": "'Theta' the Greek letter",
+   "query": "\"Theta Network\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "TLMUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Alien Worlds"
+   ],
+   "note": "TV series, books",
+   "query": "\"Alien Worlds\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "TOMOUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "TomoChain"
+   ],
+   "note": "",
+   "query": "\"TomoChain\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "TRBUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Tellor"
+   ],
+   "note": "",
+   "query": "\"Tellor\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "TRXUSDT": {
+   "collision_class": "C",
+   "name_source": "wikipedia_title",
+   "names": [
+    "TRON"
+   ],
+   "note": "the film franchise",
+   "query": "\"TRON\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "UNFIUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Unifi Protocol"
+   ],
+   "note": "UniFi (network gear); UNFI = a listed grocery distributor's ticker",
+   "query": "\"Unifi Protocol\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "UNIUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Uniswap"
+   ],
+   "note": "",
+   "query": "\"Uniswap\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "VETUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "VeChain"
+   ],
+   "note": "",
+   "query": "\"VeChain\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "WAVESUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Waves"
+   ],
+   "note": "generic word",
+   "query": "\"Waves\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "XLMUSDT": {
+   "collision_class": "C",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Stellar"
+   ],
+   "note": "generic adjective",
+   "query": "\"Stellar\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "XMRUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Monero"
+   ],
+   "note": "",
+   "query": "\"Monero\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "XRPUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "XRP"
+   ],
+   "note": "'Ripple' is the company and a generic word; 3 letters",
+   "query": "\"XRP\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "XTZUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Tezos"
+   ],
+   "note": "",
+   "query": "\"Tezos\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "YFIIUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "DFI.Money"
+   ],
+   "note": "punctuation in the name: tokenization UNVERIFIED",
+   "query": "\"DFI.Money\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "YFIUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "yearn.finance"
+   ],
+   "note": "punctuation in the name: tokenization UNVERIFIED",
+   "query": "\"yearn.finance\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ZECUSDT": {
+   "collision_class": "A",
+   "name_source": "wikipedia_title",
+   "names": [
+    "Zcash"
+   ],
+   "note": "",
+   "query": "\"Zcash\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ZENUSDT": {
+   "collision_class": "B",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Horizen"
+   ],
+   "note": "a misspelling of 'horizon'",
+   "query": "\"Horizen\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ZILUSDT": {
+   "collision_class": "A",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "Zilliqa"
+   ],
+   "note": "",
+   "query": "\"Zilliqa\" (cryptocurrency OR crypto OR token OR blockchain)"
+  },
+  "ZRXUSDT": {
+   "collision_class": "C",
+   "name_source": "researcher_knowledge",
+   "names": [
+    "0x Protocol"
+   ],
+   "note": "'0x' = hexadecimal prefix",
+   "query": "\"0x Protocol\" (cryptocurrency OR crypto OR token OR blockchain)"
+  }
+ },
+ "sent": false
+}

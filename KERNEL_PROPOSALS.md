@@ -1106,3 +1106,33 @@ rates, status.
   without modifying them; the plan and the code on the remote BEFORE the first series is fetched.
 - After this candidate the coordinator knows nothing else that is free, long enough and clean. The list is
   then empty and the human is told so.
+
+## 2026-11-29 (coordinator) Outcome of KP-031's stage of facts: no source survives; the attention front is closed, nothing is proposed, the free list is empty and the search is parked again
+
+- The stage (generation 5, round 2; rules in commit 8eed84c before any attention series existed here): 110
+  scripted requests under a generic client name with no contact detail; no count of views or of news items of
+  any coin, for any day, was requested (the coordinator checked the request log by script). The researcher's
+  report is notes/kp031_stage0_attention_2026-11-29.md; scripts and outputs are in studies/kp031/.
+- Page views: CLOSED by the coverage rule. 36 of the 114 perpetuals have an article about the coin or its
+  network (6 more are judgement calls, 72 have none; 28 existed at some time in DEV). In next30 at least 10
+  coins in play have a series at no more than 8.5% of the 82 weekly decisions (90% required), under every
+  reading of an article's start, every length of history and either way for the judgement calls; top30 alone
+  would hold 13.7 to 16.9 on average. The service answered the generic client (102 requests, none refused).
+- News counts: CLOSED under the access sentence. The index refused 5 of 8 requests of the generic client at 12
+  to 26 seconds apart (its notice asks for one every 5): three requests were answered at their one retry, the
+  fourth was refused twice. It throttles such a client rather than bans it, but it does not serve it at its
+  published pace, which is what KP-031 requires; its notice points to an e-mail address and to bulk files; no
+  contact is sent and the bulk route is not taken. Not a near miss: the day's total moves by a factor of almost
+  three, the dating of items is undocumented, restatement is unknown, and 37 of the 114 names are ordinary words
+  or other subjects.
+- By the rule in KP-031: no source survives stage 0, so the front is CLOSED and nothing is proposed. KP-031 is
+  closed with this entry. No series was opened, no plan written, no evaluation run; no kernel file changed.
+- THE FREE LIST IS EMPTY and the human is told so (as bound on 2026-11-29): one-minute bars closed, trade-by-
+  trade files not pursued, other exchanges' archives not reachable, attention data closed at the facts. The
+  coordinator knows nothing else that is free, long enough and clean. Generation 5 is closed and THE SEARCH IS
+  PARKED AGAIN: the coordinator starts no further round.
+- What would reopen something is the human's, and none of it is recommended by the evidence: for the news
+  counts, his word to retry at a slower pace (odds of one or two in a hundred); for the page views nothing short
+  of a different screen; an idea or a source of his own (one short run, or one stage of facts); another horizon;
+  what the scorer credits. Still open for him, unchanged: the rule set's confirmation, KP-020 to KP-027 and the
+  older proposals, the data terms before any step toward live trading, the forward recorder.

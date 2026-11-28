@@ -180,3 +180,65 @@ What is left in free data, as the human is told (KP-030 listed three things).
   chances in a hundred.
 After KP-031 nothing free, long enough and clean is known to the coordinator. The list is then empty, and that is
 said to the human as it is: the search does not go on by inventing a front, and no test is loosened.
+
+# Round 2 (KP-031, attention data): closed at the stage of facts; generation 5 closed; the free list is empty (written by the coordinator, 2026-11-29)
+
+Round 2 had no plan and no run. KP-031 (KERNEL_PROPOSALS.md, 2026-11-29, commit 8eed84c) fixed a pass rule, a
+coverage rule and the data rules before any attention series existed here, and ordered a stage of facts first.
+The researcher's report of that stage is saved as notes/kp031_stage0_attention_2026-11-29.md; its scripts and
+outputs are in studies/kp031/.
+
+What was done. 110 scripted requests under a generic client name with no contact detail: 8 to the page-view
+service (a subject that is not a coin, days of 2019), 94 for public page metadata of the encyclopedia (which
+article is about which coin, when it was created, how it was renamed), 8 to the news index (a subject that is
+not a coin, days before 2020). No count of views or of news items of any coin, for any day, was requested: the
+coordinator went through the request log by script (no use of the page-views property; the page-view paths name
+articles on volcanoes only; the news queries likewise).
+
+Page views: CLOSED by the coverage rule. Of the 114 perpetuals ever in top30 or next30 on DEV, 36 have an
+article about the coin or its network, 6 more are judgement calls, 72 have none; 28 of the 36 existed as articles
+at some time in DEV. Counted with the kernel's own in-play masks at the weekly decisions: in top30 at least 10
+coins in play have a series at 93 to 99% of the 113 decisions and 13.7 to 16.9 on average; in next30 never more
+than 10, and at least 10 at no more than 8.5% of its 82 decisions, against the 90% the rule requires. The verdict
+is the same for every reading of an article's start, for 7, 28 and 56 days of history, and whichever way the six
+judgement calls go; even counting every article that exists today regardless of dates, next30 reaches 26 to 59%.
+The series themselves would not have carried a fair test either: the definition of the counts changed three
+times inside DEV (2020-04-29, 2020-07-01, 2020-08-24), 2.8 to 4.3% of traffic went unrecorded from 2021-06 to
+2022-01, counts are kept per title and 8 of the 28 articles changed title inside DEV, and some articles were
+created during the very events a study would try to foresee.
+
+News counts: CLOSED under the access rule. The index answers a query with a daily time line from 2017 on (raw
+count and the day's total), so the raw files would not have been needed. But with the generic client, at 12 to 26
+seconds between requests (its own notice asks for one every 5), it refused 5 of 8 requests: three were answered
+at their one retry, the fourth was refused twice. It throttles such a client rather than bans it, but it does not
+serve it at its published pace, which is what KP-031 requires; its notice points to an e-mail address and to bulk
+files, no contact is sent, and the bulk route is the weight the desk study had already declined. The coordinator
+adds, so that this is not read as a near miss: the day's total moved by a factor of almost three within two
+years, whether an item is dated by publication or by first sight is not documented, nothing is known about
+restatement of past counts (the repeat that would have tested it was not sent), and 37 of the 114 coins' names
+are ordinary words or other subjects. The human can reopen it with a word (a retry at a slower pace); the
+coordinator's estimate for it is one or two chances in a hundred.
+
+The rule, as fixed in KP-031 before the facts: no source survives stage 0, so the attention front is closed and
+nothing is proposed. No series was opened, no hypothesis written, no evaluation run. No audit is due.
+
+The gate. git shows only studies/kp031/ as new; the lock verifies, sealed; all chains verify; the sandbox log is
+at 95 rows; tests/test_structure.py passes with the folder in place. The files built from today's page metadata
+(titles, lists and dates from after 2022-06-30) are kept out of the repository, under _build/; the map committed
+holds the DEV facts only, and the coverage count reproduces from it.
+
+Generation 5 is closed with it: 0 of 5 counted submissions, 0 of 60 sandbox runs, 3 study evaluations outside the
+sandbox (round 1), a stage of facts (round 2). The free list the human asked to be searched is EMPTY: the
+one-minute bars are closed (0 of 3), the trade-by-trade files are not pursued, other exchanges' archives are not
+reachable from this network, and neither attention source survived the facts. The coordinator knows nothing else
+that is free, long enough and clean, and does not invent a front.
+
+Where the project stands. Seventy-eight ideas screened or scored (ten in unit core, sixty-eight in unit top30),
+six in counted trials; none passed, and none came close on held-back data. Four ways to widen the search were
+each tested before any build and closed: the less liquid coins, the spot market, one-minute bars, attention
+data. THE SEARCH IS PARKED AGAIN. The kernel stays sealed and ready: a single idea or a source the human brings
+is tested in one short run or one stage of facts. Everything else (another horizon, what the scorer credits, a
+slower retry of the news index, paid data, live trading) is his decision, and none of it is recommended by the
+evidence so far. None of his money belongs in any rule tested here.
+
+The kernel's full test suite is run at this close, as the playbook asks; its result is recorded in STATE.md.

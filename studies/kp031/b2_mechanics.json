@@ -1,0 +1,148 @@
+{
+ "checks": {
+  "pct_vs_raw_over_norm_x100_first5": [
+   [
+    0.12854,
+    0.1285
+   ],
+   [
+    0.12557,
+    0.1256
+   ],
+   [
+    0.29157,
+    0.2916
+   ],
+   [
+    0.1845,
+    0.1845
+   ],
+   [
+    0.09882,
+    0.0988
+   ]
+  ]
+ },
+ "client_user_agent": "data-research-script/1.0",
+ "requests": [
+  {
+   "bytes": 44056,
+   "end": "20191231235959",
+   "error": null,
+   "first_date": "20180101T000000Z",
+   "headers": {
+    "cache-control": "public, max-age=900",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Sat, 28 Nov 2026 19:34:10 GMT",
+    "server": "GDELT Server"
+   },
+   "json": true,
+   "last_date": "20191231T000000Z",
+   "median_step_hours": 24.0,
+   "mode": "TimelineVolRaw",
+   "n_points": 730,
+   "n_series": 1,
+   "norm_first_last_month_mean": [
+    526261.3,
+    409670
+   ],
+   "norm_min_max": [
+    249511,
+    729864
+   ],
+   "point_keys": [
+    "date",
+    "norm",
+    "value"
+   ],
+   "query": "volcano",
+   "series_name": "Article Count",
+   "start": "20180101000000",
+   "status": 200,
+   "tag": "raw_2018_2019",
+   "top_keys": [
+    "query_details",
+    "timeline"
+   ],
+   "value_min_max": [
+    205,
+    12113
+   ],
+   "value_zeros": 0
+  },
+  {
+   "bytes": 35092,
+   "end": "20191231235959",
+   "error": null,
+   "first_date": "20180101T000000Z",
+   "headers": {
+    "cache-control": "public, max-age=900",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Sat, 28 Nov 2026 19:34:48 GMT",
+    "server": "GDELT Server"
+   },
+   "json": true,
+   "last_date": "20191231T000000Z",
+   "median_step_hours": 24.0,
+   "mode": "TimelineVol",
+   "n_points": 730,
+   "n_series": 1,
+   "point_keys": [
+    "date",
+    "value"
+   ],
+   "query": "volcano",
+   "series_name": "Volume Intensity",
+   "start": "20180101000000",
+   "status": 200,
+   "tag": "pct_2018_2019",
+   "top_keys": [
+    "query_details",
+    "timeline"
+   ],
+   "value_min_max": [
+    0.0601,
+    2.8837
+   ],
+   "value_zeros": 0
+  },
+  {
+   "body_head": "Invalid query start date.\n",
+   "bytes": 26,
+   "end": "20170131235959",
+   "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+   "headers": {
+    "cache-control": "public, max-age=900",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Sat, 28 Nov 2026 19:35:27 GMT",
+    "server": "GDELT Server"
+   },
+   "json": false,
+   "mode": "TimelineVolRaw",
+   "query": "volcano",
+   "start": "20161201000000",
+   "status": 200,
+   "tag": "raw_reach_2016_12"
+  },
+  {
+   "body_head": "Please limit requests to one every 5 seconds or contact <the source's contact address, not kept here> for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the-new-web-ngrams-dataset-to-find-relevant-coverage/. For trend analysis, please see our daily newsletter briefings: https://blog.gdeltproject.org/announcing-our-new-daily-todays-trends-on-capitol-hill-todays-media-trends-newsletter-briefings/.\n\n",
+   "bytes": 444,
+   "end": "20191231235959",
+   "error": null,
+   "headers": {
+    "date": "Sat, 28 Nov 2026 19:36:02 GMT",
+    "server": "GDELT Server"
+   },
+   "mode": "TimelineVolRaw",
+   "query": "\"mount etna\" eruption",
+   "start": "20180101000000",
+   "status": 429,
+   "tag": "raw_phrase_context"
+  }
+ ],
+ "requests_sent_by_host": {
+  "gdelt": 8,
+  "wikimedia": 102
+ },
+ "stopped": "stopped at raw_phrase_context: status 429"
+}

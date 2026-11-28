@@ -1,0 +1,1439 @@
+{
+ "_about": "KP-031 stage 0: coin -> English Wikipedia article by identity (rules R1-R4), DEV facts only; metadata fetched 2026-11-28 UTC; anything after 2022-06-30 is written 'after 2022-06-30' and not named. start_T: the T reading starts at start_M and restarts at each of these dates.",
+ "perps": {
+  "1000SHIBUSDT": {
+   "later_title": null,
+   "page_id": 67654959,
+   "reason": "R1: the coin itself; R4: the 1000-prefixed perpetual maps to SHIB",
+   "start_L": "2021-05-13T14:34:18Z",
+   "start_M": "2021-05-13T14:34:18Z",
+   "start_T": [
+    "2021-05-13T14:34:18Z",
+    "2021-05-26T12:03:23Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Shiba Inu coin",
+     "2021-05-13T14:34:18Z"
+    ],
+    [
+     "Shiba Inu (cryptocurrency)",
+     "2021-05-26T12:03:23Z"
+    ]
+   ]
+  },
+  "1INCHUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "AAVEUSDT": {
+   "later_title": null,
+   "page_id": "after 2022-06-30",
+   "reason": "R1: an article on the coin's protocol or network exists, created after 2022-06-30; no series in DEV",
+   "start_L": "after 2022-06-30",
+   "start_M": "after 2022-06-30",
+   "start_T": [],
+   "status": "article",
+   "titles_during_dev": []
+  },
+  "ADAUSDT": {
+   "later_title": null,
+   "page_id": 52920286,
+   "reason": "R1: the network, protocol or ledger whose own token is ADA",
+   "start_L": "2017-01-19T11:02:35Z",
+   "start_M": "2020-10-23T21:53:50Z",
+   "start_T": [
+    "2020-10-23T21:53:50Z",
+    "2021-04-28T23:35:21Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Cardano (cryptocurrency platform)",
+     "2020-10-23T21:53:50Z"
+    ],
+    [
+     "Cardano (blockchain platform)",
+     "2021-04-28T23:35:21Z"
+    ]
+   ]
+  },
+  "ALGOUSDT": {
+   "later_title": null,
+   "page_id": 67291815,
+   "reason": "R1: the network, protocol or ledger whose own token is ALGO",
+   "start_L": "2021-04-03T18:50:47Z",
+   "start_M": "2021-06-19T13:19:03Z",
+   "start_T": [
+    "2021-06-19T13:19:03Z",
+    "2021-10-09T07:58:50Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Algorand (cryptocurrency platform)",
+     "2021-06-19T13:19:03Z"
+    ],
+    [
+     "Algorand",
+     "2021-10-09T07:58:50Z"
+    ]
+   ]
+  },
+  "ALICEUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ALPHAUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ANKRUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ANTUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "APEUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no article on the coin; the related NFT collection's article is neither the coin nor its network",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ARUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "the coin's name redirects to a section of another article (R2)",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ATOMUSDT": {
+   "later_title": null,
+   "page_id": "after 2022-06-30",
+   "reason": "R1: an article on the coin's protocol or network exists, created after 2022-06-30; no series in DEV",
+   "start_L": "after 2022-06-30",
+   "start_M": "after 2022-06-30",
+   "start_T": [],
+   "status": "article",
+   "titles_during_dev": []
+  },
+  "AUDIOUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "the coin's name redirects to an unrelated subject; no article",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "AVAXUSDT": {
+   "later_title": null,
+   "page_id": 64064664,
+   "reason": "R1: the network, protocol or ledger whose own token is AVAX",
+   "start_L": "2020-05-25T16:29:18Z",
+   "start_M": "2021-05-07T13:50:14Z",
+   "start_T": [
+    "2021-05-07T13:50:14Z",
+    "2021-07-23T16:19:14Z",
+    "2021-12-19T08:47:06Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Avalanche (Consensus Protocol)",
+     "2021-05-07T13:50:14Z"
+    ],
+    [
+     "Avalanche (protocol)",
+     "2021-07-23T16:19:14Z"
+    ],
+    [
+     "Avalanche (blockchain platform)",
+     "2021-12-19T08:47:06Z"
+    ]
+   ]
+  },
+  "AXSUSDT": {
+   "later_title": null,
+   "page_id": 68186473,
+   "reason": "R1: an application (a game) whose own token is AXS",
+   "start_L": "2021-07-08T09:51:04Z",
+   "start_M": "2021-07-08T09:51:04Z",
+   "start_T": [
+    "2021-07-08T09:51:04Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Axie Infinity",
+     "2021-07-08T09:51:04Z"
+    ]
+   ]
+  },
+  "BAKEUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "BALUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "BANDUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "BATUSDT": {
+   "later_title": null,
+   "page_id": 49173931,
+   "reason": "JUDGEMENT CALL (moot after the coverage verdict): BAT redirects to a section of 'Brave (web browser)' (R2: a section does not count); whether BAT is the browser's own token under R1 was not ruled",
+   "start_L": "2016-01-21T04:03:44Z",
+   "start_M": "2016-01-21T04:03:44Z",
+   "start_T": [
+    "2016-04-13T20:26:03Z"
+   ],
+   "status": "flagged",
+   "titles_during_dev": [
+    [
+     "Brave (web browser)",
+     "2016-04-13T20:26:03Z"
+    ]
+   ]
+  },
+  "BCHUSDT": {
+   "later_title": null,
+   "page_id": 54679407,
+   "reason": "R1: the coin itself",
+   "start_L": "2017-07-28T20:38:10Z",
+   "start_M": "2017-07-28T20:38:10Z",
+   "start_T": [
+    "2017-07-28T20:38:10Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Bitcoin Cash",
+     "2017-07-28T20:38:10Z"
+    ]
+   ]
+  },
+  "BLZUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "BNBUSDT": {
+   "later_title": null,
+   "page_id": "after 2022-06-30",
+   "reason": "R1: an article on the coin's protocol or network exists, created after 2022-06-30; no series in DEV; the coin's names redirect to a section of the exchange's article (R2)",
+   "start_L": "after 2022-06-30",
+   "start_M": "after 2022-06-30",
+   "start_T": [],
+   "status": "article",
+   "titles_during_dev": []
+  },
+  "BTCUSDT": {
+   "later_title": null,
+   "page_id": 28249265,
+   "reason": "R1: the coin itself",
+   "start_L": "2009-03-08T16:41:07Z",
+   "start_M": "2010-12-14T02:08:06Z",
+   "start_T": [
+    "2010-12-14T02:08:06Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Bitcoin",
+     "2010-12-14T02:08:06Z"
+    ]
+   ]
+  },
+  "BTTUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "only a company article (R2); the BitTorrent protocol predates the token and is not its network",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "BZRXUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "C98USDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "CELOUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "the name is a disambiguation page; no article",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "CELRUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "CHRUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "the name redirects to a section of a company article (R2)",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "CHZUSDT": {
+   "later_title": null,
+   "page_id": "after 2022-06-30",
+   "r3_second_candidate_start_L": "after 2022-06-30",
+   "reason": "R1: an article on the coin's protocol or network exists, created after 2022-06-30; no series in DEV; R3: a second candidate (an application article), also created after 2022-06-30",
+   "start_L": "after 2022-06-30",
+   "start_M": "after 2022-06-30",
+   "start_T": [],
+   "status": "article",
+   "titles_during_dev": []
+  },
+  "COMPUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "the name redirects to a list (R2); no article",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "COTIUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "CRVUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "DASHUSDT": {
+   "later_title": null,
+   "page_id": 42935766,
+   "reason": "R1: the coin itself",
+   "start_L": "2014-06-01T18:28:37Z",
+   "start_M": "2014-06-01T18:28:37Z",
+   "start_T": [
+    "2015-04-13T16:28:31Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Dash (cryptocurrency)",
+     "2015-04-13T16:28:31Z"
+    ]
+   ]
+  },
+  "DENTUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "DODOUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "DOGEUSDT": {
+   "later_title": null,
+   "page_id": 41360413,
+   "reason": "R1: the coin itself",
+   "start_L": "2013-12-14T00:13:28Z",
+   "start_M": "2013-12-14T01:17:29Z",
+   "start_T": [
+    "2013-12-14T01:17:29Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Dogecoin",
+     "2013-12-14T01:17:29Z"
+    ]
+   ]
+  },
+  "DOTUSDT": {
+   "later_title": "after 2022-06-30",
+   "page_id": 56086757,
+   "reason": "R1: the network, protocol or ledger whose own token is DOT",
+   "start_L": "2017-12-19T10:38:06Z",
+   "start_M": "2017-12-19T10:38:06Z",
+   "start_T": [
+    "2017-12-19T10:57:18Z",
+    "2021-01-04T11:27:44Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Polkadot (project)",
+     "2017-12-19T10:57:18Z"
+    ],
+    [
+     "Polkadot (cryptocurrency)",
+     "2021-01-04T11:27:44Z"
+    ]
+   ]
+  },
+  "DYDXUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "EGLDUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ENJUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "the name is taken by an unrelated subject; no article",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ENSUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "EOSUSDT": {
+   "later_title": null,
+   "page_id": 55930375,
+   "reason": "R1: the network, protocol or ledger whose own token is EOS",
+   "start_L": "2017-11-30T12:22:37Z",
+   "start_M": "2017-12-26T06:54:52Z",
+   "start_T": [
+    "2018-02-09T21:33:45Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "EOS.IO",
+     "2018-02-09T21:33:45Z"
+    ]
+   ]
+  },
+  "ETCUSDT": {
+   "later_title": null,
+   "page_id": 51159152,
+   "reason": "R1: the network, protocol or ledger whose own token is ETC",
+   "start_L": "2016-07-25T11:49:23Z",
+   "start_M": "2017-04-26T14:34:02Z",
+   "start_T": [
+    "2017-04-26T14:34:02Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Ethereum Classic",
+     "2017-04-26T14:34:02Z"
+    ]
+   ]
+  },
+  "ETHUSDT": {
+   "later_title": null,
+   "page_id": 41754003,
+   "reason": "R1: the network, protocol or ledger whose own token is ETH",
+   "start_L": "2014-01-27T01:53:45Z",
+   "start_M": "2014-04-09T04:50:35Z",
+   "start_T": [
+    "2014-04-09T04:50:35Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Ethereum",
+     "2014-04-09T04:50:35Z"
+    ]
+   ]
+  },
+  "FILUSDT": {
+   "later_title": null,
+   "page_id": 54859253,
+   "reason": "R1: the network, protocol or ledger whose own token is FIL",
+   "start_L": "2017-08-11T22:40:55Z",
+   "start_M": "2017-08-11T22:40:55Z",
+   "start_T": [
+    "2017-08-11T22:40:55Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Filecoin",
+     "2017-08-11T22:40:55Z"
+    ]
+   ]
+  },
+  "FLMUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "FTMUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "GALAUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "GMTUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "GRTUSDT": {
+   "later_title": null,
+   "page_id": "after 2022-06-30",
+   "reason": "R1: an article on the coin's protocol or network exists, created after 2022-06-30; no series in DEV",
+   "start_L": "after 2022-06-30",
+   "start_M": "after 2022-06-30",
+   "start_T": [],
+   "status": "article",
+   "titles_during_dev": []
+  },
+  "GTCUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "HBARUSDT": {
+   "later_title": "after 2022-06-30",
+   "page_id": 56941030,
+   "reason": "JUDGEMENT CALL (moot): during DEV the page was titled 'Hashgraph' and its subject was the hashgraph technology, naming Hedera Hashgraph as its only ledger and HBAR as that ledger's token",
+   "start_L": "2018-03-25T20:59:27Z",
+   "start_M": "2018-03-25T20:59:27Z",
+   "start_T": [
+    "2018-03-25T20:59:27Z"
+   ],
+   "status": "flagged",
+   "titles_during_dev": [
+    [
+     "Hashgraph",
+     "2018-03-25T20:59:27Z"
+    ]
+   ]
+  },
+  "HNTUSDT": {
+   "later_title": null,
+   "page_id": 70242990,
+   "reason": "R1: an article on the coin's network exists; during DEV it was only a draft (from 2022-03-06); in the article namespace only after 2022-06-30",
+   "start_L": "2022-03-06T15:58:54Z",
+   "start_M": "after 2022-06-30",
+   "start_T": [],
+   "status": "article",
+   "titles_during_dev": []
+  },
+  "HOTUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "the name is taken by an unrelated subject; no article",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ICPUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no article found under the project's or its foundation's name",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ICXUSDT": {
+   "later_title": null,
+   "page_id": 69792725,
+   "reason": "R1: the network, protocol or ledger whose own token is ICX",
+   "start_L": "2022-01-16T08:00:19Z",
+   "start_M": "2022-01-23T19:42:16Z",
+   "start_T": [
+    "2022-01-23T19:42:16Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "ICON (blockchain platform)",
+     "2022-01-23T19:42:16Z"
+    ]
+   ]
+  },
+  "IMXUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "only a company article (R2)",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "IOSTUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "IOTAUSDT": {
+   "later_title": null,
+   "page_id": 56694947,
+   "reason": "R1: the network, protocol or ledger whose own token is IOTA",
+   "start_L": "2017-07-05T00:43:18Z",
+   "start_M": "2020-05-03T11:26:33Z",
+   "start_T": [
+    "2020-05-03T11:26:33Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "IOTA (technology)",
+     "2020-05-03T11:26:33Z"
+    ]
+   ]
+  },
+  "IOTXUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "KAVAUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "KNCUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "KSMUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "LINAUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "LINKUSDT": {
+   "later_title": "after 2022-06-30",
+   "page_id": 67444790,
+   "reason": "R1: the network, protocol or ledger whose own token is LINK",
+   "start_L": "2021-04-19T20:54:50Z",
+   "start_M": "2021-04-19T20:54:50Z",
+   "start_T": [
+    "2021-04-19T20:54:50Z",
+    "2021-07-05T10:27:07Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Chainlink (cryptocurrency)",
+     "2021-04-19T20:54:50Z"
+    ],
+    [
+     "Chainlink (blockchain)",
+     "2021-07-05T10:27:07Z"
+    ]
+   ]
+  },
+  "LRCUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "LTCUSDT": {
+   "later_title": null,
+   "page_id": 37395085,
+   "reason": "R1: the coin itself",
+   "start_L": "2012-10-20T19:25:52Z",
+   "start_M": "2013-04-18T22:00:28Z",
+   "start_T": [
+    "2013-04-18T22:00:28Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Litecoin",
+     "2013-04-18T22:00:28Z"
+    ]
+   ]
+  },
+  "LUNAUSDT": {
+   "later_title": null,
+   "page_id": 70802298,
+   "reason": "R1: the network, protocol or ledger whose own token is LUNA; created in May 2022, after the collapse (hindsight-prone)",
+   "start_L": "2022-05-16T21:47:22Z",
+   "start_M": "2022-05-17T19:43:58Z",
+   "start_T": [
+    "2022-05-17T19:43:58Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Terra (blockchain)",
+     "2022-05-17T19:43:58Z"
+    ]
+   ]
+  },
+  "MANAUSDT": {
+   "later_title": null,
+   "page_id": 58406152,
+   "reason": "R1: an application (a virtual world) whose own token is MANA",
+   "start_L": "2018-09-05T06:05:00Z",
+   "start_M": "2021-06-10T17:40:07Z",
+   "start_T": [
+    "2021-06-10T17:40:07Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Decentraland",
+     "2021-06-10T17:40:07Z"
+    ]
+   ]
+  },
+  "MATICUSDT": {
+   "later_title": null,
+   "page_id": "after 2022-06-30",
+   "reason": "R1: an article on the coin's protocol or network exists, created after 2022-06-30; no series in DEV",
+   "start_L": "after 2022-06-30",
+   "start_M": "after 2022-06-30",
+   "start_T": [],
+   "status": "article",
+   "titles_during_dev": []
+  },
+  "MKRUSDT": {
+   "later_title": null,
+   "page_id": 65842451,
+   "reason": "JUDGEMENT CALL (moot; likely not R1): no MKR or Maker-protocol article; 'Dai (cryptocurrency)' is the article of a different coin of the same protocol, titled 'MakerDAO' from 2020-11-14 to 2020-12-24",
+   "start_L": "2020-11-14T21:57:50Z",
+   "start_M": "2020-11-14T21:57:50Z",
+   "start_T": [
+    "2020-11-14T21:57:50Z",
+    "2020-12-24T07:28:51Z"
+   ],
+   "status": "flagged",
+   "titles_during_dev": [
+    [
+     "MakerDAO",
+     "2020-11-14T21:57:50Z"
+    ],
+    [
+     "Dai (cryptocurrency)",
+     "2020-12-24T07:28:51Z"
+    ]
+   ]
+  },
+  "MTLUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "NEARUSDT": {
+   "later_title": null,
+   "page_id": "after 2022-06-30",
+   "reason": "R1: an article on the coin's protocol or network exists, created after 2022-06-30; no series in DEV",
+   "start_L": "after 2022-06-30",
+   "start_M": "after 2022-06-30",
+   "start_T": [],
+   "status": "article",
+   "titles_during_dev": []
+  },
+  "NEOUSDT": {
+   "later_title": "after 2022-06-30",
+   "page_id": 56146044,
+   "reason": "R1: the network, protocol or ledger whose own token is NEO",
+   "start_L": "2017-12-27T14:10:20Z",
+   "start_M": "2017-12-27T14:10:20Z",
+   "start_T": [
+    "2017-12-27T14:10:20Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "NEO (cryptocurrency)",
+     "2017-12-27T14:10:20Z"
+    ]
+   ]
+  },
+  "OCEANUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "OGNUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "OMGUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ONEUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ONTUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "PEOPLEUSDT": {
+   "later_title": null,
+   "page_id": 69324622,
+   "reason": "JUDGEMENT CALL (moot): the article is about a DAO (an organization, R2-like) that issued PEOPLE to its contributors",
+   "start_L": "2021-11-21T08:28:11Z",
+   "start_M": "2021-11-21T08:28:11Z",
+   "start_T": [
+    "2021-11-21T08:28:11Z"
+   ],
+   "status": "flagged",
+   "titles_during_dev": [
+    [
+     "ConstitutionDAO",
+     "2021-11-21T08:28:11Z"
+    ]
+   ]
+  },
+  "QTUMUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "REEFUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "RENUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "RLCUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ROSEUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "the name is taken by an unrelated subject; no article",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "RSRUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "RUNEUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "SANDUSDT": {
+   "later_title": null,
+   "page_id": 43997175,
+   "reason": "JUDGEMENT CALL (moot; likely not R1): the article is about the 2012 mobile game; the SAND token belongs to the later blockchain game of the same brand, which had no article",
+   "start_L": "2014-10-01T13:33:40Z",
+   "start_M": "2014-10-01T13:33:40Z",
+   "start_T": [
+    "2014-10-01T13:33:40Z",
+    "2022-06-27T18:47:00Z"
+   ],
+   "status": "flagged",
+   "titles_during_dev": [
+    [
+     "The Sandbox (video game)",
+     "2014-10-01T13:33:40Z"
+    ],
+    [
+     "The Sandbox (2012 video game)",
+     "2022-06-27T18:47:00Z"
+    ]
+   ]
+  },
+  "SNXUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "SOLUSDT": {
+   "later_title": null,
+   "page_id": 68695418,
+   "reason": "R1: the network, protocol or ledger whose own token is SOL",
+   "start_L": "2021-09-10T22:14:47Z",
+   "start_M": "2021-09-10T22:14:47Z",
+   "start_T": [
+    "2021-09-10T22:14:47Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Solana (blockchain platform)",
+     "2021-09-10T22:14:47Z"
+    ]
+   ]
+  },
+  "SRMUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "STORJUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "SUSHIUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "SXPUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "THETAUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "TLMUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "TOMOUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "TRBUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "TRXUSDT": {
+   "later_title": "after 2022-06-30",
+   "page_id": 61565140,
+   "reason": "R1: the network, protocol or ledger whose own token is TRX",
+   "start_L": "2019-08-20T15:42:38Z",
+   "start_M": "2020-01-05T03:03:33Z",
+   "start_T": [
+    "2020-01-05T03:03:33Z",
+    "2021-06-19T23:28:08Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "TRON (cryptocurrency)",
+     "2020-01-05T03:03:33Z"
+    ],
+    [
+     "Tron (cryptocurrency)",
+     "2021-06-19T23:28:08Z"
+    ]
+   ]
+  },
+  "UNFIUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "UNIUSDT": {
+   "later_title": null,
+   "page_id": 65962534,
+   "reason": "JUDGEMENT CALL (moot): a protocol whose own token is UNI (R1), described as a decentralized exchange (R2 excludes an exchange)",
+   "start_L": "2020-11-28T21:39:02Z",
+   "start_M": "2020-11-28T21:39:02Z",
+   "start_T": [
+    "2020-11-28T21:39:02Z"
+   ],
+   "status": "flagged",
+   "titles_during_dev": [
+    [
+     "Uniswap",
+     "2020-11-28T21:39:02Z"
+    ]
+   ]
+  },
+  "VETUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "WAVESUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "XLMUSDT": {
+   "later_title": null,
+   "page_id": 43737395,
+   "reason": "R1: the network, protocol or ledger whose own token is XLM",
+   "start_L": "2014-09-04T06:13:32Z",
+   "start_M": "2014-09-04T06:13:32Z",
+   "start_T": [
+    "2014-10-04T14:48:25Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Stellar (payment network)",
+     "2014-10-04T14:48:25Z"
+    ]
+   ]
+  },
+  "XMRUSDT": {
+   "later_title": null,
+   "page_id": 45714713,
+   "reason": "R1: the coin itself",
+   "start_L": "2015-03-19T10:34:39Z",
+   "start_M": "2015-03-19T10:34:39Z",
+   "start_T": [
+    "2015-03-19T10:34:39Z",
+    "2020-12-16T00:57:16Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Monero (cryptocurrency)",
+     "2015-03-19T10:34:39Z"
+    ],
+    [
+     "Monero",
+     "2020-12-16T00:57:16Z"
+    ]
+   ]
+  },
+  "XRPUSDT": {
+   "later_title": "after 2022-06-30",
+   "page_id": 37194754,
+   "reason": "R1: the network, protocol or ledger whose own token is XRP",
+   "start_L": "2005-08-06T15:12:02Z",
+   "start_M": "2005-08-06T15:12:02Z",
+   "start_T": [
+    "2018-08-12T23:42:54Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Ripple (payment protocol)",
+     "2018-08-12T23:42:54Z"
+    ]
+   ]
+  },
+  "XTZUSDT": {
+   "later_title": null,
+   "page_id": 61225478,
+   "reason": "R1: the network, protocol or ledger whose own token is XTZ",
+   "start_L": "2019-07-06T21:24:22Z",
+   "start_M": "2019-07-06T21:24:22Z",
+   "start_T": [
+    "2019-07-06T21:24:22Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Tezos",
+     "2019-07-06T21:24:22Z"
+    ]
+   ]
+  },
+  "YFIIUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "YFIUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ZECUSDT": {
+   "later_title": null,
+   "page_id": 51849458,
+   "reason": "R1: the coin itself",
+   "start_L": "2016-10-03T15:23:31Z",
+   "start_M": "2016-10-03T15:23:31Z",
+   "start_T": [
+    "2016-11-10T23:40:27Z"
+   ],
+   "status": "article",
+   "titles_during_dev": [
+    [
+     "Zcash",
+     "2016-11-10T23:40:27Z"
+    ]
+   ]
+  },
+  "ZENUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "the name is taken by an unrelated subject; no article",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ZILUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  },
+  "ZRXUSDT": {
+   "later_title": null,
+   "page_id": null,
+   "reason": "no English Wikipedia article found by the stage-0 title checks and searches",
+   "start_L": null,
+   "start_M": null,
+   "start_T": [],
+   "status": "none",
+   "titles_during_dev": []
+  }
+ }
+}

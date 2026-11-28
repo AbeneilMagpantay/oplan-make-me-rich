@@ -282,6 +282,14 @@ tripwire on the share of unknown values is not enough. Before any evaluation, co
 weekly decisions at which each registered book would have no cross-section, and stop for a ruling above a share
 fixed in advance (10%).
 
+Outcome of the third (2026-11-29; generations/gen005/REPORT.md round 2, LESSONS 78 to 81): KP-031, attention
+data, was closed at a stage of facts before any plan: page views by a coverage rule written in advance (the
+screen reads every program on next30 too, so a per-coin source must cover about sixty coins), the news index
+under the access rule (no contact detail is sent; a source that does not serve a generic client at its published
+pace is dropped). Added to the form: a stage of facts first whenever coverage or access can close a source
+without its data; and nothing built from a source's metadata of today is committed if it carries names or dates
+from after 2022-06-30.
+
 ## 10. The search is parked (2026-11-28)
 
 After generation 4 the coordinator starts no round. Seventy-five ideas were screened or scored and none
@@ -298,6 +306,10 @@ pursued and other exchanges' archives are not reachable; attention data (KP-031)
 list and start with a stage of facts only. When the list is empty the human is told so: no front is invented
 and no test is loosened. Nothing paid, no account, no build and no counted trial follows from any of it without
 his decision.
+
+The free list is empty (2026-11-29): KP-031 closed at its stage of facts, generation 5 is closed, and the search
+is parked again on the terms of this section's first paragraph. A source the human brings is first put through a
+stage of facts against section 9; an idea of his is one short run against the wide screen.
 
 ## Never
 

@@ -1,0 +1,250 @@
+{
+ "checks": {
+  "allagents_minus_user_minus_spider_min_max": [
+   0,
+   0
+  ],
+  "redirect_series_differs_from_target": true,
+  "redirect_to_target_ratio_jan2019": 0.01089,
+  "repeat_identical": true
+ },
+ "client_user_agent": "data-research-script/1.0",
+ "requests": [
+  {
+   "bytes": 4475,
+   "first_ts": "2019010100",
+   "headers": {
+    "age": "0",
+    "cache-control": "s-maxage=14400, max-age=14400",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Sat, 28 Nov 2026 19:06:19 GMT",
+    "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+    "server": "main-tls",
+    "x-cache": "cp5019 miss, cp5019 miss",
+    "x-cache-status": "miss",
+    "x-request-id": "c540bb7a-bfc7-4bec-bdff-fcebf180a6b8"
+   },
+   "item_keys": [
+    "access",
+    "agent",
+    "article",
+    "granularity",
+    "project",
+    "timestamp",
+    "views"
+   ],
+   "last_ts": "2019013100",
+   "n_items": 31,
+   "status": 200,
+   "tag": "user_jan",
+   "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Volcano/daily/20190101/20190131"
+  },
+  {
+   "bytes": 4043,
+   "first_ts": "2019020100",
+   "headers": {
+    "age": "0",
+    "cache-control": "s-maxage=14400, max-age=14400",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Sat, 28 Nov 2026 19:06:25 GMT",
+    "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+    "server": "main-tls",
+    "x-cache": "cp5019 miss, cp5019 miss",
+    "x-cache-status": "miss",
+    "x-request-id": "b7a5bc99-eb89-46b7-8c48-7829f331bc26"
+   },
+   "item_keys": [
+    "access",
+    "agent",
+    "article",
+    "granularity",
+    "project",
+    "timestamp",
+    "views"
+   ],
+   "last_ts": "2019022800",
+   "n_items": 28,
+   "status": 200,
+   "tag": "user_feb",
+   "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Volcano/daily/20190201/20190228"
+  },
+  {
+   "bytes": 4475,
+   "first_ts": "2019030100",
+   "headers": {
+    "age": "1",
+    "cache-control": "s-maxage=14400, max-age=14400",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Sat, 28 Nov 2026 19:06:32 GMT",
+    "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+    "server": "main-tls",
+    "x-cache": "cp5019 miss, cp5019 miss",
+    "x-cache-status": "miss",
+    "x-request-id": "d6338fa9-e5bc-4bcf-90f8-a18a30b72e9c"
+   },
+   "item_keys": [
+    "access",
+    "agent",
+    "article",
+    "granularity",
+    "project",
+    "timestamp",
+    "views"
+   ],
+   "last_ts": "2019033100",
+   "n_items": 31,
+   "status": 200,
+   "tag": "user_mar",
+   "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Volcano/daily/20190301/20190331"
+  },
+  {
+   "bytes": 4661,
+   "first_ts": "2019010100",
+   "headers": {
+    "age": "0",
+    "cache-control": "s-maxage=14400, max-age=14400",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Sat, 28 Nov 2026 19:06:38 GMT",
+    "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+    "server": "main-tls",
+    "x-cache": "cp5019 miss, cp5019 miss",
+    "x-cache-status": "miss",
+    "x-request-id": "24362a7f-8545-48af-8f94-bf8834158589"
+   },
+   "item_keys": [
+    "access",
+    "agent",
+    "article",
+    "granularity",
+    "project",
+    "timestamp",
+    "views"
+   ],
+   "last_ts": "2019013100",
+   "n_items": 31,
+   "status": 200,
+   "tag": "allagents_jan",
+   "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/all-agents/Volcano/daily/20190101/20190131"
+  },
+  {
+   "bytes": 4506,
+   "first_ts": "2019010100",
+   "headers": {
+    "age": "0",
+    "cache-control": "s-maxage=14400, max-age=14400",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Sat, 28 Nov 2026 19:06:44 GMT",
+    "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+    "server": "main-tls",
+    "x-cache": "cp5019 miss, cp5019 miss",
+    "x-cache-status": "miss",
+    "x-request-id": "a3c978f0-1676-4f4a-ab91-26fc9a164dc6"
+   },
+   "item_keys": [
+    "access",
+    "agent",
+    "article",
+    "granularity",
+    "project",
+    "timestamp",
+    "views"
+   ],
+   "last_ts": "2019013100",
+   "n_items": 31,
+   "status": 200,
+   "tag": "spider_jan",
+   "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/spider/Volcano/daily/20190101/20190131"
+  },
+  {
+   "bytes": 4537,
+   "first_ts": "2019010100",
+   "headers": {
+    "age": "0",
+    "cache-control": "s-maxage=14400, max-age=14400",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Sat, 28 Nov 2026 19:06:50 GMT",
+    "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+    "server": "main-tls",
+    "x-cache": "cp5019 miss, cp5019 miss",
+    "x-cache-status": "miss",
+    "x-request-id": "d1929d4a-6104-4307-a7c6-e99641c60e5b"
+   },
+   "item_keys": [
+    "access",
+    "agent",
+    "article",
+    "granularity",
+    "project",
+    "timestamp",
+    "views"
+   ],
+   "last_ts": "2019013100",
+   "n_items": 31,
+   "status": 200,
+   "tag": "automated_jan",
+   "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/automated/Volcano/daily/20190101/20190131"
+  },
+  {
+   "bytes": 4475,
+   "first_ts": "2019010100",
+   "headers": {
+    "age": "1",
+    "cache-control": "s-maxage=14400, max-age=14400",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Sat, 28 Nov 2026 19:06:57 GMT",
+    "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+    "server": "main-tls",
+    "x-cache": "cp5019 miss, cp5019 miss",
+    "x-cache-status": "miss",
+    "x-request-id": "20d4eea6-d704-45bb-bbef-a1d7e9024499"
+   },
+   "item_keys": [
+    "access",
+    "agent",
+    "article",
+    "granularity",
+    "project",
+    "timestamp",
+    "views"
+   ],
+   "last_ts": "2019013100",
+   "n_items": 31,
+   "status": 200,
+   "tag": "redirect_volcanoes_jan",
+   "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Volcanoes/daily/20190101/20190131"
+  },
+  {
+   "bytes": 4475,
+   "first_ts": "2019010100",
+   "headers": {
+    "age": "43",
+    "cache-control": "s-maxage=14400, max-age=14400",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Sat, 28 Nov 2026 19:06:19 GMT",
+    "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+    "server": "main-tls",
+    "x-cache": "cp5019 miss, cp5019 hit/1",
+    "x-cache-status": "hit-front",
+    "x-request-id": "b56a07ce-cfb5-4066-a8d5-f2493f04e27e"
+   },
+   "item_keys": [
+    "access",
+    "agent",
+    "article",
+    "granularity",
+    "project",
+    "timestamp",
+    "views"
+   ],
+   "last_ts": "2019013100",
+   "n_items": 31,
+   "status": 200,
+   "tag": "user_jan_repeat",
+   "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Volcano/daily/20190101/20190131"
+  }
+ ],
+ "requests_sent_by_host": {
+  "gdelt": 0,
+  "wikimedia": 8
+ }
+}

@@ -450,3 +450,30 @@ at G6 0.10 for core and 0.10 for top30) reproduces those rows exactly
     tape read between -0.89 and 0.24 before costs against 1.85 required. More views of the same public tape have
     not moved a weekly top30 book toward the bar. What is left in free data is of a different kind (attention)
     and weak; after it the list is empty. WEAK as a general statement (six hypotheses, DEV only); PROCESS.
+
+## From generation 5, round 2, the stage of facts on attention data, and from the generation as a whole (notes/kp031_stage0_attention_2026-11-29.md; studies/kp031/)
+
+78. Encyclopedia page views cannot carry a per-coin book under this screen. Of the 114 perpetuals ever in top30
+    or next30 on DEV, 36 have an article about the coin or its network and 28 had one at some time in DEV; in
+    next30 at most 10 coins in play had a series at any weekly decision (at least 10 at no more than 8.5% of 82
+    decisions; 90% required), and top30 alone held 13.7 to 16.9 on average. The counts changed definition three
+    times inside DEV, lost 2.8 to 4.3% of traffic for eight months, and are kept per title while 8 of the 28
+    articles changed title. INSTRUMENT; counts of coverage, no series opened, no result.
+79. The free news index answers a query with a daily time line from 2017 on (raw count and the day's total), but
+    refused 5 of 8 requests of a generic client at 12 to 26 seconds apart (three answered at the one retry, one
+    refused twice): it throttles below its published pace. The day's total moved by a factor of almost three in
+    two years, the dating of an item is undocumented, and 37 of the 114 coins' names are ordinary words or other
+    subjects. Closed under the access rule fixed in advance; not a near miss. INSTRUMENT.
+80. Process: the screen reads every program on next30 as well, so a new per-coin dataset must cover about sixty
+    coins, not thirty. Outside the exchange's own files nothing free does (articles for 36 of 114 coins; the desk
+    study found network data for 45 of 152). A coverage rule written before the facts, and a stage of facts
+    before any plan, closed in under an hour and 110 requests what a full study would have closed in a day.
+    Today's metadata of a source carry names and dates from after 2022-06-30: keep the working files out of the
+    repository and commit the DEV facts only. PROCESS.
+81. Generation 5 as a whole, and the free list. The human's direction of 2026-11-29 (keep looking, in free data)
+    was followed to the end of the list: one-minute bars (0 of 3 passed), trade-by-trade files (not pursued:
+    their weight was conditional on the one-minute bars), other exchanges' archives (not reachable, not reached
+    around), attention data (no source survived the facts). With the earlier premise studies that makes four
+    ways of widening the search, each closed before any build, with no kernel change and no counted trial.
+    Seventy-eight ideas screened or scored, six counted; none passed. The search is PARKED again; what would
+    reopen it is the human's. PROCESS and INSTRUMENT.

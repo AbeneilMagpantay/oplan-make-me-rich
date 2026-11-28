@@ -1,4 +1,4 @@
-# STATE (2026-11-29: the search, parked on 2026-11-28 and REOPENED by the human's direction in one direction, free data, has closed its first candidate: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed (generation 5, round 1, DEV only, outside the sandbox). Seventy-eight ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3 and 4 closed without a counted trial; the less liquid coins, the spot-market data and the one-minute bars were each tested by a premise study and closed. The last candidate on the free list is attention data, KP-031)
+# STATE (2026-11-29: THE SEARCH IS PARKED AGAIN. Reopened by the human's direction in one direction, free data, it went to the end of the free list: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed; KP-031, attention data, no source survived a stage of facts. Generation 5 is closed. Seventy-eight ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3, 4 and 5 closed without a counted trial; the less liquid coins, the spot market, one-minute bars and attention data were each tested before any build and closed)
 
 ## Where things stand
 
@@ -451,10 +451,26 @@ their weight only if the one-minute bars had shown something); other exchanges' 
 this network and are not reached around; attention data (page views, news counts) are the LAST candidate, weak,
 and are filed as KP-031 (KERNEL_PROPOSALS.md, 2026-11-29: the pass rule, a coverage rule and the data rules
 fixed before any attention series is opened; no contact detail of the human's is sent, and a source that
-refuses a client without one is dropped). GENERATION 5, ROUND 2 starts with a stage of facts only (terms,
-history, the map from coin to article, the coverage count; no count of any coin requested): OUTCOME pending.
-After that the free list is empty. Not covered and not done without his decision: a paid source, an account or
-any detail of his sent to a service, a kernel change, a build, a counted trial.
+refuses a client without one is dropped). GENERATION 5, ROUND 2 was a stage of facts only (terms, history, the
+map from coin to article, the coverage count; no count of any coin requested).
+OUTCOME (2026-11-29; generations/gen005/REPORT.md, round 2; notes/kp031_stage0_attention_2026-11-29.md; LESSONS
+78 to 81): NO SOURCE SURVIVES. Page views are closed by the coverage rule: 36 of the 114 perpetuals have an
+article, and in next30 at least 10 coins in play have a series at no more than 8.5% of the weekly decisions (90%
+required). News counts are closed under the access rule: the index refused 5 of 8 requests of a client without a
+contact at 12 to 26 seconds apart (a throttle below its published pace), and would have been a noisy measure
+besides (37 of 114 names are ordinary words). No series was opened, no plan written, no evaluation run. BY THE
+RULE FIXED IN ADVANCE THE ATTENTION FRONT IS CLOSED AND NOTHING IS PROPOSED (KP-031 closed).
+GENERATION 5 IS CLOSED AND THE SEARCH IS PARKED AGAIN (2026-11-29). Generation 5: 0 of 5 counted submissions, 0
+of 60 sandbox runs, three study evaluations outside the sandbox and one stage of facts. THE FREE LIST IS EMPTY:
+one-minute bars closed, trade-by-trade files not pursued, other exchanges' archives not reachable, attention
+data closed at the facts; the coordinator knows nothing else that is free, long enough and clean, and starts no
+further round. In all: seventy-eight ideas screened or scored, six in counted trials, none Tier 1; four ways of
+widening the search tested before any build and closed. The kernel stays sealed and ready: an idea or a source
+the human brings is tested in one short run or one stage of facts. Everything else (another horizon, what the
+scorer credits, a slower retry of the news index, paid data, live trading) is his decision; none of it is
+recommended by the evidence so far, and none of his money belongs in any rule tested here. Not covered and not
+done without his decision: a paid source, an account or any detail of his sent to a service, a kernel change, a
+build, a counted trial.
 New for a researcher: tf_last and tf_mean (LANGUAGE.md section 6), the DEV readings the sandbox
 prints for a top30 program (RESEARCH_PLAYBOOK 4b), and a G6 threshold of 0.05 in unit core. The counted trial
 of generation 2 keeps the id of the KP-015 kernel; a program submitted under the new kernel is a new trial.
@@ -567,9 +583,10 @@ measurement in null worlds (KP-020).
 16. THE FORWARD RECORDER (KP-015, tools/record_metrics.py) IS NOT RUNNING and never ran. It would store open
    interest and positioning ratios day by day for use in a forward period years from now; it needs a scheduled
    task on his machine. Worth starting only if he means to keep the project alive that long.
-17. THE FREE LIST IS RUNNING OUT (told to the human on 2026-11-29). Three premise studies of wider inputs have
-   closed (the less liquid coins, the spot market, one-minute bars); attention data (KP-031) are the last free
-   candidate the coordinator knows, with odds of a few in a hundred. When it closes, the search under his
-   direction of 2026-11-29 has nothing left to test, and what continues it is his: a source or an idea of his
-   own, another horizon, or the question of decision 10 (what the scorer credits), set aside on 2026-11-27 for
-   the size of his account. No front is invented and no test is loosened to keep the search busy.
+17. THE FREE LIST IS EMPTY AND THE SEARCH IS PARKED AGAIN (told to the human on 2026-11-29). Four ways of
+   widening the search have closed, each before any build (the less liquid coins, the spot market, one-minute
+   bars, attention data); the coordinator knows no other source that is free, long enough and clean. What
+   continues the search is his: a source or an idea of his own (one stage of facts or one short run), a slower
+   retry of the news index (odds of one or two in a hundred), another horizon, or the question of decision 10
+   (what the scorer credits), set aside on 2026-11-27 for the size of his account. The coordinator recommends
+   none of them on the evidence. No front is invented and no test is loosened to keep the search busy.
