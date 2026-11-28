@@ -470,7 +470,8 @@ the human brings is tested in one short run or one stage of facts. Everything el
 scorer credits, a slower retry of the news index, paid data, live trading) is his decision; none of it is
 recommended by the evidence so far, and none of his money belongs in any rule tested here. Not covered and not
 done without his decision: a paid source, an account or any detail of his sent to a service, a kernel change, a
-build, a counted trial.
+build, a counted trial. The kernel's full test suite, run at this close with all 102 strategy files and
+studies/kp030/ and studies/kp031/ in place (2026-11-29, at commit ac4065d): 1228 passed, 0 failed, in 28 min 52 s.
 New for a researcher: tf_last and tf_mean (LANGUAGE.md section 6), the DEV readings the sandbox
 prints for a top30 program (RESEARCH_PLAYBOOK 4b), and a G6 threshold of 0.05 in unit core. The counted trial
 of generation 2 keeps the id of the KP-015 kernel; a program submitted under the new kernel is a new trial.
