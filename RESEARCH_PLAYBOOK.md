@@ -411,6 +411,12 @@ routes through a tunnel. If the human switches his own on and writes "vpn on", t
 21, in that order, and a request to a venue that was blocked is made only under a stage of facts filed and pushed
 for it (KP-034), with that venue's own terms read first.
 
+On his word of 2026-11-30 ("connected warp": his tunnel, switched on by himself) KP-034 is open: a stage of facts
+on other venues' free public archives of trades for BTC and ETH, reached through his tunnel as it is, in the
+form of section 9 (documents and each venue's own terms before any data; listings before any file; one file per
+instrument inside DEV for what a row holds). A premise study follows only if at least two venues other than
+Binance survive.
+
 ## Never
 
 - Never pass a network block or a certificate failure: no tunnel, relay, other name service, mirror or

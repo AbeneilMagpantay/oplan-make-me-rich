@@ -1784,3 +1784,119 @@ free personal kind, with no organisation behind it. Told to him:
   follow, starting with the check of what the machine reaches.
 
 Nothing was started on his words: no request to any exchange, no install, no change to this machine.
+
+## 2026-11-30 (coordinator) The human's words "connected warp": read as his "vpn on"; what it orders and what it does not; KP-034 is filed before any request
+
+His words, at about 00:55 on 2026-11-30, in answer to "If you switch it on yourself and write "vpn on", I begin
+with the check of what this laptop reaches": "connected warp".
+
+Read as his "vpn on": he did the step that was his and reports it. The other reading (a notice that orders
+nothing) is far less likely; both were said to him in the same turn, with what follows and that his word "stop"
+ends it at once. A look that changes nothing confirmed the fact: the client's status reads "Connected", the mode is
+the full tunnel, the registration the free personal kind. The coordinator did not switch it on and changes none of
+its settings.
+
+By decision 21, fixed and told to him before he acted, his word says that he has decided the question of law for
+himself, and it orders, in this order: (1) a check of what the machine reaches, verification on; (2) KP-034, a
+stage of facts, its rules pushed before any request; (3) only if at least two venues other than Binance survive,
+one premise study. It covers reading public market data. It covers no account, key, login or order on any
+exchange, no other tunnel or relay, no change to his tunnel, nothing paid, no live use, no kernel change and no
+counted trial.
+
+The standing rule that the blocked venues are not contacted is changed by his word in one respect only: under
+KP-034's rules, through his own tunnel while it is on, the hosts of KP-034's candidates may be asked for what
+KP-034 allows. The history service of KP-032 stays closed by its operator's wish.
+
+## 2026-11-30 (coordinator, on the human's idea and his word of the same night) KP-034 The aggregate at trade level: the trades of BTC and ETH on other venues, from the venues' own free public archives, reached through the human's own tunnel; a stage of facts first (OPEN)
+
+- What it is: for BTC and ETH, the trade-by-trade record (time, price, size, which side took) of the same coin on
+  venues other than Binance, from each venue's own free public archive of daily trade files, or from its
+  documented public interface where no archive exists. It is the half of "trading on the aggregate" that KP-033
+  could not reach: the split into buying and selling, venue by venue, added together. Liquidations are recorded
+  as a fact where a free archive holds them; none is known to.
+- The route: the human's own tunnel, switched on by him (STATE.md, decision 21). The coordinator and every worker
+  leave it as it is: none switches it on or off, changes its settings, or uses another tunnel, relay, name service
+  or mirror. Before each batch of requests the client's own status command is read; if it does not read
+  "Connected", the batch does not start, and nothing is tried another way.
+- What would be new: the signed flow of other venues. Every flow idea tested so far read the Binance tape alone.
+- For it: where a price is first made moves between venues in this market, and the derivative venues are
+  documented to lead. Against it: the flow ideas on the Binance tape earned nothing (LESSONS 87 to 90); signed
+  flow is closely tied across venues; what it tells is documented to last minutes, while this project decides
+  hourly at the fastest and pays the costs of a taker; and the gap between venues at bar level has just read
+  -0.06 (LESSONS 100). The coordinator's estimate that this ends in a rule that passes: under 1 in 100.
+- The bar check with the finish line (RESEARCH_PLAYBOOK 8c), unchanged: end to end a true Sharpe of about 2.0
+  after costs passes about half the time and about 1.5 one time in eight (upper bounds); the live line needs an
+  observed Sharpe of about 1.71 over VAL plus 60 days at M = 6 (1.76 at M = 7); a rule that passed everything
+  would be expected to earn about 150 to 240 USD a year on 1,000 USD at the default deploy scale.
+- STAGE 0, facts only, documents before any request for data. Candidates: at most six venues, named in the
+  report, the list not padded. By general knowledge and to be verified: three derivative venues that publish
+  daily trade files (two of them among the six found blocked on 2026-11-29; the third keeps its archive on a
+  public cloud store and was not among those diagnosed) and three spot venues with a public interface for past
+  trades (one of them also offers files for download). For each:
+  (1) the state of the route (above) and one handshake per host, judged by the operating system with
+  verification on: the venue's own certificate. A host that still presents the block page, fails verification
+  or refuses the connection is CLOSED; nothing is worked around (the tunnel does not hide where the machine is,
+  and no other is used).
+  (2) Its terms, read in full BEFORE any data file or data endpoint is asked for: its terms of use, the terms of
+  its market data or interface, and its list of places it does not serve.
+  (3) Whether it answers a client that names itself generically, with no key, account, cookie or contact
+  detail, at its stated pace.
+  (4) For BTC and for ETH: which instruments, the first daily file, whether the days run to 2022-06-30, the days
+  missing and the longest gap; and the bytes a study would have to read, from listings, never by downloading.
+  (5) What a row holds: the time stamp (unit and clock), the price, the size and its unit, the side and whose
+  side it is; when a day's file is published, and whether files are rewritten later (the listing's dates of
+  change).
+  (6) Whether the archive goes on to today.
+- What is read, fixed now. From a listing only file names, sizes and dates of change are parsed, and for files
+  dated after 2022-06-30 only their count and the last day present are kept (no size, no date of change). To
+  establish what a row holds, at most ONE daily file per instrument, dated inside DEV, is read as a stream: the
+  scripts keep the number of rows, the first and last time stamps, per column the count of values present and
+  the set of values of the side column, and discard the body. No price or size value is printed, kept in a
+  committed file or looked at in this stage. No file dated after 2022-06-30 is opened. At most 40 requests per
+  venue, no closer than 5 seconds apart, or at its stated pace if that is slower. Listings and documents stay
+  under _build/ (git-ignored); nothing from a listing that carries names or dates after 2022-06-30 enters the
+  repository.
+- The rules that close a candidate at stage 0, fixed now, before any request:
+  - R1, access: its own certificate through the route as it is, and an answer to the generic client at that
+    pace. A block page, a certificate failure, a refusal by the venue, or a demand for a key, an account, a
+    cookie or a contact closes it.
+  - R2, terms: closed if its terms forbid automated reading of the archive; or name the human's place of
+    residence (known to the coordinator, not written in this repository) among the places it does not serve, in
+    words that cover reading its public data; or allow the data only for uses that exclude trading on one's own
+    account. Terms that are silent or unclear on a point are reported as such and the coordinator rules before
+    any study; a clause that is unclear on trading one's own account binds any live use without stopping a study
+    on DEV (as ruled in KP-033).
+  - R3, history (CONSTITUTION 3.2 (a)): usable only if it holds trades for BTC AND for ETH from 2020-07-01 at the
+    latest to 2022-06-30, missing no more than 5% of the days, with no gap longer than 14 days, and goes on after
+    DEV to today.
+  - R4, what was knowable (3.2 (b), (e)): closed if the time stamp or the side of a trade cannot be established
+    from its documents and the one file read, or if past files are rewritten with no way to date it.
+  - R5, size: a study reads the files as streams and reduces them to hourly sums on the way; no raw file is
+    kept. Closed for a study if, by the listings and at the rate measured on the one file read, the files its
+    plan needs (the one or two most traded instruments per coin, 2019-11-01 to 2022-06-30, all surviving venues
+    together) would exceed 250 GB or 48 hours. A venue with an interface only is closed if the history of DEV
+    would take more than 5,000 requests at its stated pace.
+  - R6, the aggregate: usable only if at least TWO venues other than Binance survive R1 to R5.
+- A condition on every survivor, fixed now (R7): whether a venue's hosts are reached WITHOUT the tunnel is
+  recorded where it is known (the six of 2026-11-29's diagnosis are not). An input that is reached only through
+  the tunnel may be studied on DEV. Any LIVE use of it would need the tunnel every day and is bound to the
+  human's own later decision on that, on the law where he lives and on the venue's terms (decisions 21 and 22).
+  The condition does not stop a study.
+- If the source survives: a premise study on DEV in the form of section 9, in unit core, as generation 8, round
+  1. Its pass rule is fixed now: the screen of 8c as made exact in generations/gen006/PLAN.md and used in
+  generation 7 (S0 to S7: stage 1 passed and not liquidated, average exposure within 0.2 of zero, a DEV Sharpe
+  after costs of at least 1.5, each of 2020, 2021 and 2022H1 positive, at least 1.0 above its control, a copy
+  lagged 30 days under half, both corners, the coordinator's reading). The CONTROL is the same book with the
+  other venues' signed flow replaced by Binance's own signed flow of the same kind from the kernel's bars: the
+  other venues must add to what the Binance tape already says. At most three hypotheses, at most two of one
+  mechanism class, each with its sign from outside evidence and not from a look at the data, its defaults, its
+  regime exposure and its bar check in the plan; no mirror or close relative of a logged core run. At most 14
+  evaluations, the hypothesis read first and a control only after the bar is met. An hour of a venue enters one
+  full hour after it closed at the earliest, and no earlier than the venue's own live service would have shown
+  the same trades. The tripwire at 10% of decisions without input, the truncation test before every reading,
+  the harness check before the first reading, and a revision check on a sample of files. The plan and the code
+  are on the remote before the first file of the study is fetched. At most one counted trial could follow a
+  survivor, by the human's decision, after an independent audit.
+- If fewer than two venues survive: KP-034 is closed at stage 0 and nothing is proposed.
+- NO build, no kernel change, no counted trial, nothing paid, no account, no key, no login, no order, no detail
+  of the human's sent, no other tunnel or relay, no change to his tunnel. His word "stop" ends it at any point.
