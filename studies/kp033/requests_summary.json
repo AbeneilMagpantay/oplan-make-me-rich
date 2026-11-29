@@ -1,0 +1,38 @@
+{
+ "by_host_status": {
+  "api.upbit.com 200": 34,
+  "bitvavo.com 403": 2,
+  "docs.bitvavo.com 200": 3,
+  "docs.deribit.com 200": 6,
+  "docs.upbit.com 200": 5,
+  "insights.deribit.com 200": 1,
+  "support.deribit.com 403": 2,
+  "www.cryptodatadownload.com 200": 10,
+  "www.deribit.com 200": 18,
+  "www.upbit.com 200": 1
+ },
+ "by_service": {
+  "cdd": 6,
+  "deribit": 18,
+  "docs": 24,
+  "upbit": 34
+ },
+ "by_service_client": {
+  "cdd python-urllib": 6,
+  "deribit python-urllib": 18,
+  "docs python-urllib": 24,
+  "upbit python-urllib": 34
+ },
+ "data_bodies_saved": 0,
+ "exceptions": {
+  "deribit:recent_day": 2,
+  "upbit:recent_day": 2
+ },
+ "first_utc": "2026-11-29T12:53:00.439767Z",
+ "last_utc": "2026-11-29T13:06:44.375910Z",
+ "refused_hosts": [
+  "bitvavo.com",
+  "support.deribit.com"
+ ],
+ "total": 82
+}

@@ -1,0 +1,790 @@
+{
+ "host": "api.upbit.com",
+ "markets": {
+  "KRW-BTC": {
+   "daily": [
+    {
+     "client": "python-urllib",
+     "first": "2021-12-13T00:00:00Z",
+     "last": "2022-06-30T00:00:00Z",
+     "n": 25,
+     "present_per_column": {
+      "candle_acc_trade_price": 200,
+      "candle_acc_trade_volume": 200,
+      "candle_date_time_utc": 200,
+      "high_price": 200,
+      "low_price": 200,
+      "opening_price": 200,
+      "timestamp": 200,
+      "trade_price": 200
+     },
+     "remaining_req": "group=candles; min=600; sec=9",
+     "rows": 200,
+     "status": 200,
+     "to_exclusive": "2022-07-01T00:00:00Z"
+    },
+    {
+     "client": "python-urllib",
+     "first": "2021-05-27T00:00:00Z",
+     "last": "2021-12-12T00:00:00Z",
+     "n": 26,
+     "present_per_column": {
+      "candle_acc_trade_price": 200,
+      "candle_acc_trade_volume": 200,
+      "candle_date_time_utc": 200,
+      "high_price": 200,
+      "low_price": 200,
+      "opening_price": 200,
+      "timestamp": 200,
+      "trade_price": 200
+     },
+     "remaining_req": "group=candles; min=600; sec=9",
+     "rows": 200,
+     "status": 200,
+     "to_exclusive": "2021-12-13T00:00:00Z"
+    },
+    {
+     "client": "python-urllib",
+     "first": "2020-11-08T00:00:00Z",
+     "last": "2021-05-26T00:00:00Z",
+     "n": 27,
+     "present_per_column": {
+      "candle_acc_trade_price": 200,
+      "candle_acc_trade_volume": 200,
+      "candle_date_time_utc": 200,
+      "high_price": 200,
+      "low_price": 200,
+      "opening_price": 200,
+      "timestamp": 200,
+      "trade_price": 200
+     },
+     "remaining_req": "group=candles; min=600; sec=9",
+     "rows": 200,
+     "status": 200,
+     "to_exclusive": "2021-05-27T00:00:00Z"
+    },
+    {
+     "client": "python-urllib",
+     "first": "2020-04-22T00:00:00Z",
+     "last": "2020-11-07T00:00:00Z",
+     "n": 28,
+     "present_per_column": {
+      "candle_acc_trade_price": 200,
+      "candle_acc_trade_volume": 200,
+      "candle_date_time_utc": 200,
+      "high_price": 200,
+      "low_price": 200,
+      "opening_price": 200,
+      "timestamp": 200,
+      "trade_price": 200
+     },
+     "remaining_req": "group=candles; min=600; sec=9",
+     "rows": 200,
+     "status": 200,
+     "to_exclusive": "2020-11-08T00:00:00Z"
+    },
+    {
+     "client": "python-urllib",
+     "first": "2019-10-05T00:00:00Z",
+     "last": "2020-04-21T00:00:00Z",
+     "n": 29,
+     "present_per_column": {
+      "candle_acc_trade_price": 200,
+      "candle_acc_trade_volume": 200,
+      "candle_date_time_utc": 200,
+      "high_price": 200,
+      "low_price": 200,
+      "opening_price": 200,
+      "timestamp": 200,
+      "trade_price": 200
+     },
+     "remaining_req": "group=candles; min=600; sec=9",
+     "rows": 200,
+     "status": 200,
+     "to_exclusive": "2020-04-22T00:00:00Z"
+    }
+   ],
+   "days": {
+    "core_2020-07-01_2022-06-30": {
+     "days_expected": 730,
+     "days_present": 730,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    },
+    "dev_2020-01-01_2022-06-30": {
+     "days_expected": 912,
+     "days_present": 912,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    }
+   },
+   "hourly_samples": [
+    {
+     "client": "python-urllib",
+     "first": "2020-01-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2020Q1",
+     "last": "2020-01-07T23:00:00Z",
+     "n": 30,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2020-01-01T00:00:00Z",
+      "2020-01-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2020-04-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2020Q2",
+     "last": "2020-04-07T23:00:00Z",
+     "n": 31,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2020-04-01T00:00:00Z",
+      "2020-04-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2020-07-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2020Q3",
+     "last": "2020-07-07T23:00:00Z",
+     "n": 32,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2020-07-01T00:00:00Z",
+      "2020-07-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2020-10-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2020Q4",
+     "last": "2020-10-07T23:00:00Z",
+     "n": 33,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2020-10-01T00:00:00Z",
+      "2020-10-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2021-01-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2021Q1",
+     "last": "2021-01-07T23:00:00Z",
+     "n": 34,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2021-01-01T00:00:00Z",
+      "2021-01-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2021-04-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2021Q2",
+     "last": "2021-04-07T23:00:00Z",
+     "n": 35,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2021-04-01T00:00:00Z",
+      "2021-04-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2021-07-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2021Q3",
+     "last": "2021-07-07T23:00:00Z",
+     "n": 36,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2021-07-01T00:00:00Z",
+      "2021-07-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2021-10-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2021Q4",
+     "last": "2021-10-07T23:00:00Z",
+     "n": 37,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2021-10-01T00:00:00Z",
+      "2021-10-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2022-01-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2022Q1",
+     "last": "2022-01-07T23:00:00Z",
+     "n": 38,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2022-01-01T00:00:00Z",
+      "2022-01-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2022-04-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2022Q2",
+     "last": "2022-04-07T23:00:00Z",
+     "n": 39,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2022-04-01T00:00:00Z",
+      "2022-04-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2022-06-23T21:00:00Z",
+     "hours_expected": 168,
+     "label": "last week of DEV",
+     "last": "2022-06-30T23:00:00Z",
+     "n": 40,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2022-06-24T00:00:00Z",
+      "2022-07-01T00:00:00Z"
+     ]
+    }
+   ],
+   "recent_day": {
+    "client": "python-urllib",
+    "day": "2026-11-28 (UTC)",
+    "hours_asked": 24,
+    "n": 41,
+    "rows": 24,
+    "status": 200
+   }
+  },
+  "KRW-ETH": {
+   "daily": [
+    {
+     "client": "python-urllib",
+     "first": "2021-12-13T00:00:00Z",
+     "last": "2022-06-30T00:00:00Z",
+     "n": 42,
+     "present_per_column": {
+      "candle_acc_trade_price": 200,
+      "candle_acc_trade_volume": 200,
+      "candle_date_time_utc": 200,
+      "high_price": 200,
+      "low_price": 200,
+      "opening_price": 200,
+      "timestamp": 200,
+      "trade_price": 200
+     },
+     "remaining_req": "group=candles; min=600; sec=9",
+     "rows": 200,
+     "status": 200,
+     "to_exclusive": "2022-07-01T00:00:00Z"
+    },
+    {
+     "client": "python-urllib",
+     "first": "2021-05-27T00:00:00Z",
+     "last": "2021-12-12T00:00:00Z",
+     "n": 43,
+     "present_per_column": {
+      "candle_acc_trade_price": 200,
+      "candle_acc_trade_volume": 200,
+      "candle_date_time_utc": 200,
+      "high_price": 200,
+      "low_price": 200,
+      "opening_price": 200,
+      "timestamp": 200,
+      "trade_price": 200
+     },
+     "remaining_req": "group=candles; min=600; sec=9",
+     "rows": 200,
+     "status": 200,
+     "to_exclusive": "2021-12-13T00:00:00Z"
+    },
+    {
+     "client": "python-urllib",
+     "first": "2020-11-08T00:00:00Z",
+     "last": "2021-05-26T00:00:00Z",
+     "n": 44,
+     "present_per_column": {
+      "candle_acc_trade_price": 200,
+      "candle_acc_trade_volume": 200,
+      "candle_date_time_utc": 200,
+      "high_price": 200,
+      "low_price": 200,
+      "opening_price": 200,
+      "timestamp": 200,
+      "trade_price": 200
+     },
+     "remaining_req": "group=candles; min=600; sec=9",
+     "rows": 200,
+     "status": 200,
+     "to_exclusive": "2021-05-27T00:00:00Z"
+    },
+    {
+     "client": "python-urllib",
+     "first": "2020-04-22T00:00:00Z",
+     "last": "2020-11-07T00:00:00Z",
+     "n": 45,
+     "present_per_column": {
+      "candle_acc_trade_price": 200,
+      "candle_acc_trade_volume": 200,
+      "candle_date_time_utc": 200,
+      "high_price": 200,
+      "low_price": 200,
+      "opening_price": 200,
+      "timestamp": 200,
+      "trade_price": 200
+     },
+     "remaining_req": "group=candles; min=600; sec=9",
+     "rows": 200,
+     "status": 200,
+     "to_exclusive": "2020-11-08T00:00:00Z"
+    },
+    {
+     "client": "python-urllib",
+     "first": "2019-10-05T00:00:00Z",
+     "last": "2020-04-21T00:00:00Z",
+     "n": 46,
+     "present_per_column": {
+      "candle_acc_trade_price": 200,
+      "candle_acc_trade_volume": 200,
+      "candle_date_time_utc": 200,
+      "high_price": 200,
+      "low_price": 200,
+      "opening_price": 200,
+      "timestamp": 200,
+      "trade_price": 200
+     },
+     "remaining_req": "group=candles; min=600; sec=9",
+     "rows": 200,
+     "status": 200,
+     "to_exclusive": "2020-04-22T00:00:00Z"
+    }
+   ],
+   "days": {
+    "core_2020-07-01_2022-06-30": {
+     "days_expected": 730,
+     "days_present": 730,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    },
+    "dev_2020-01-01_2022-06-30": {
+     "days_expected": 912,
+     "days_present": 912,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    }
+   },
+   "hourly_samples": [
+    {
+     "client": "python-urllib",
+     "first": "2020-01-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2020Q1",
+     "last": "2020-01-07T23:00:00Z",
+     "n": 47,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2020-01-01T00:00:00Z",
+      "2020-01-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2020-04-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2020Q2",
+     "last": "2020-04-07T23:00:00Z",
+     "n": 48,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2020-04-01T00:00:00Z",
+      "2020-04-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2020-07-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2020Q3",
+     "last": "2020-07-07T23:00:00Z",
+     "n": 49,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2020-07-01T00:00:00Z",
+      "2020-07-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2020-10-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2020Q4",
+     "last": "2020-10-07T23:00:00Z",
+     "n": 50,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2020-10-01T00:00:00Z",
+      "2020-10-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2021-01-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2021Q1",
+     "last": "2021-01-07T23:00:00Z",
+     "n": 51,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2021-01-01T00:00:00Z",
+      "2021-01-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2021-04-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2021Q2",
+     "last": "2021-04-07T23:00:00Z",
+     "n": 52,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2021-04-01T00:00:00Z",
+      "2021-04-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2021-07-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2021Q3",
+     "last": "2021-07-07T23:00:00Z",
+     "n": 53,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2021-07-01T00:00:00Z",
+      "2021-07-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2021-10-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2021Q4",
+     "last": "2021-10-07T23:00:00Z",
+     "n": 54,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2021-10-01T00:00:00Z",
+      "2021-10-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2022-01-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2022Q1",
+     "last": "2022-01-07T23:00:00Z",
+     "n": 55,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2022-01-01T00:00:00Z",
+      "2022-01-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2022-04-01T00:00:00Z",
+     "hours_expected": 168,
+     "label": "first week of 2022Q2",
+     "last": "2022-04-07T23:00:00Z",
+     "n": 56,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2022-04-01T00:00:00Z",
+      "2022-04-08T00:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2022-06-23T21:00:00Z",
+     "hours_expected": 168,
+     "label": "last week of DEV",
+     "last": "2022-06-30T23:00:00Z",
+     "n": 57,
+     "present_per_column": {
+      "candle_acc_trade_price": 168,
+      "candle_acc_trade_volume": 168,
+      "candle_date_time_utc": 168,
+      "high_price": 168,
+      "low_price": 168,
+      "opening_price": 168,
+      "timestamp": 168,
+      "trade_price": 168
+     },
+     "rows": 168,
+     "status": 200,
+     "window": [
+      "2022-06-24T00:00:00Z",
+      "2022-07-01T00:00:00Z"
+     ]
+    }
+   ],
+   "recent_day": {
+    "client": "python-urllib",
+    "day": "2026-11-28 (UTC)",
+    "hours_asked": 24,
+    "n": 58,
+    "rows": 24,
+    "status": 200
+   }
+  }
+ },
+ "service": "upbit"
+}

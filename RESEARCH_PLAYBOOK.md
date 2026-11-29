@@ -389,6 +389,13 @@ exchanges that are not blocked on this connection, and independent publishers. A
 premise study in unit core only if at least two venues other than Binance survive it. The block itself is a
 government order and is not passed.
 
+Outcome of KP-033's stage of facts (2026-11-29; notes/kp033_stage0_other_venues_2026-11-29.md, LESSONS 96 to
+99): two venues survive, a Korean spot exchange and an options and futures venue, and generation 7, round 1 is
+the premise study of his idea on DEV in unit core. Added to the form of section 9: a source is judged for each
+unit separately; an exchange's terms are read in full before a study, and a clause that is unclear on trading
+one's own account binds any live use without stopping the study; where a source does not say whether past
+values are restated, the study re-reads a sample later and compares.
+
 ## Never
 
 - Never pass a network block or a certificate failure: no tunnel, relay, other name service, mirror or

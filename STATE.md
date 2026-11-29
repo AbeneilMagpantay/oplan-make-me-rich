@@ -1,4 +1,4 @@
-# STATE (2026-11-29, 20:40: the human's words "aggr trading", then "aggregate", then "i think aggr trading is the one", were taken as a data source he brings, the free trade aggregator aggr.trade. KP-032's STAGE OF FACTS IS CLOSED WITH NO ROUTE: the tool's own pages send everyone else to their own recorder for history, and its stored bars are rewritten with no date, so nothing can be tested on its past; no request was made to its service and nothing was evaluated. The same evening the certificate failures of the other exchanges' hosts were diagnosed with verification left on: the internet provider blocks Bybit, OKX, Coinbase, Bitfinex and Kraken on this connection, archives and live feeds alike (recorded, not worked around), so the aggregate cannot be rebuilt from their free files either. At 20:40 he wrote "we need proxy or something or a vpn": the block's own notice names a directive of the national telecommunications regulator, so it is a government order and is not passed here; a tunnel is his own decision and act. Instead KP-033 IS UNDER WAY: a stage of facts on lawful free routes to other venues' hourly bars for BTC and ETH (exchanges that are not blocked, and independent publishers), with its closing rules fixed before any request; if at least two other venues survive, his idea is tested on DEV in unit core. As it stood at 14:30: THE SEARCH FOR AN EDGE, AS SET UP, IS OVER. The one last screen, ordered by the human's word "continue" after he was told what it would order (generation 6, round 1: seven symmetric timing ideas on BTC and ETH in unit core), found nothing: the best DEV Sharpe was 0.34 against a floor of 1.5, no counted trial was due, the arena is closed, and the coordinator has no step left to name, so the same word now orders nothing. An independent meta-review (generations/META_REVIEW_2026-11-29.md), ordered under the human's word "continue", answers that the goal is not reachable as set up: a rule needs a true Sharpe of about 2.0 after costs to get through every gate and the live line, nothing found comes near, and a success would earn about 150 to 240 USD a year on 1,000 USD. The human was told so in plain words, with what one word would order; the one screen named as the only step left (BTC and ETH, long and short, about 1 chance in 100) was then ordered by his word and is closed. Before that the free-data direction went to the end of its list: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed; KP-031, attention data, no source survived a stage of facts. Generations 5 and 6 are closed. Eighty-five ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3 to 6 closed without a counted trial; the less liquid coins, the spot market, one-minute bars and attention data were each tested before any build and closed)
+# STATE (2026-11-29, 20:40: the human's words "aggr trading", then "aggregate", then "i think aggr trading is the one", were taken as a data source he brings, the free trade aggregator aggr.trade. KP-032's STAGE OF FACTS IS CLOSED WITH NO ROUTE: the tool's own pages send everyone else to their own recorder for history, and its stored bars are rewritten with no date, so nothing can be tested on its past; no request was made to its service and nothing was evaluated. The same evening the certificate failures of the other exchanges' hosts were diagnosed with verification left on: the internet provider blocks Bybit, OKX, Coinbase, Bitfinex and Kraken on this connection, archives and live feeds alike (recorded, not worked around), so the aggregate cannot be rebuilt from their free files either. At 20:40 he wrote "we need proxy or something or a vpn": the block's own notice names a directive of the national telecommunications regulator, so it is a government order and is not passed here; a tunnel is his own decision and act. Instead KP-033 looked for lawful free routes to other venues' hourly bars for BTC and ETH, and at 21:20 ITS STAGE OF FACTS CLOSED WITH TWO VENUES SURVIVING, a Korean spot exchange (Upbit) and an options and futures venue (Deribit), each with every day of DEV. GENERATION 7, ROUND 1 IS ORDERED: a premise study of his idea (trading on the exchanges taken together) on DEV in unit core, at most three hypotheses, the plan and the code on the remote before any series is fetched; no live use of either input before its exchange's terms are settled. As it stood at 14:30: THE SEARCH FOR AN EDGE, AS SET UP, IS OVER. The one last screen, ordered by the human's word "continue" after he was told what it would order (generation 6, round 1: seven symmetric timing ideas on BTC and ETH in unit core), found nothing: the best DEV Sharpe was 0.34 against a floor of 1.5, no counted trial was due, the arena is closed, and the coordinator has no step left to name, so the same word now orders nothing. An independent meta-review (generations/META_REVIEW_2026-11-29.md), ordered under the human's word "continue", answers that the goal is not reachable as set up: a rule needs a true Sharpe of about 2.0 after costs to get through every gate and the live line, nothing found comes near, and a success would earn about 150 to 240 USD a year on 1,000 USD. The human was told so in plain words, with what one word would order; the one screen named as the only step left (BTC and ETH, long and short, about 1 chance in 100) was then ordered by his word and is closed. Before that the free-data direction went to the end of its list: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed; KP-031, attention data, no source survived a stage of facts. Generations 5 and 6 are closed. Eighty-five ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3 to 6 closed without a counted trial; the less liquid coins, the spot market, one-minute bars and attention data were each tested before any build and closed)
 
 ## For the owner, in plain words (kept current; last change 2026-11-29)
 
@@ -30,12 +30,15 @@
   government order carried out by the internet provider (its own notice says so). You wrote "we need proxy or
   something or a vpn". Passing a government block is not done here, and nothing of this machine is ever sent
   through a free relay; whether you use a VPN yourself is your decision and your set-up.
-- What is being tried instead (KP-033; no cost, no VPN needed): hourly prices and volumes of BTC and ETH on
-  exchanges that are NOT blocked here, and from independent publishers of such files. If at least two other
-  venues have a clean history back to 2020, your idea (trading on the aggregate of the exchanges) is tested on
-  it in the usual way; the odds stay under 1 in 100. Trades and liquidations have no free history anywhere:
-  for those only a paid history would do, which the advice is against at 1,000 USD (your word "paid" would
-  order only a look-up of the price, told to you before anything is bought).
+- What was tried instead (KP-033; no cost, no VPN needed), and its RESULT (2026-11-29, about 21:20): two
+  exchanges that are not blocked here have a full hourly history of BTC and ETH back to 2020, Upbit in Korea
+  and Deribit. A third (Bitstamp) is blocked like the others. So your idea, trading on the exchanges taken
+  together, IS BEING TESTED on BTC and ETH with those two beside Binance (generation 7): at most three rules
+  written down in advance, against the same bar as always. It covers prices and volumes only; trades and
+  liquidations have no free history anywhere (for those only a paid history would do, which the advice is
+  against at 1,000 USD). The odds stay under 1 in 100.
+- One catch for later: both exchanges' terms leave unclear whether their data may be used to trade for
+  profit. That does not stop the test, but it would have to be settled before any real use (decision 22).
 
 ## Where things stand
 
@@ -592,6 +595,19 @@ this connection and on independent publishers of exchange bars, for BTC and ETH 
 R5 and the pass rule of the premise study fixed before any request (at least two venues other than Binance must
 survive; hourly bars from 2020-07-01 at the latest; terms that allow trading on one's own account). If it
 survives, generation 7, round 1 is a premise study of his idea on DEV; the estimate stays under 1 in 100.
+OUTCOME OF KP-033's STAGE OF FACTS (2026-11-29, about 21:20; notes/kp033_stage0_other_venues_2026-11-29.md;
+studies/kp033/; LESSONS 96 to 99): TWO VENUES SURVIVE. Upbit (won markets, spot) and Deribit (the perpetuals)
+answer a generic client, have every day of DEV and every sampled hour for BTC and ETH from 2020-01-01, go on to
+today and stamp a bar at its open. Closed: Bitstamp (the block page) and the one independent publisher found
+(stamps not established; files rewritten whole each day). 82 scripted requests, none to a blocked venue, no
+value read, no data body saved; the coordinator recounted the log and read both exchanges' terms itself. The
+terms leave unclear whether trading one's own account on the data is a permitted use, and do not forbid reading
+through the documented interface: NOT CLOSED for a study on DEV, and NO LIVE USE of either input before the
+question is settled (decision 22). GENERATION 7, ROUND 1 IS ORDERED: a premise study on DEV in unit core under
+the pass rule fixed in KP-033 (the screen of 8c, S1 to S7; a control built from the Binance tape; at most three
+hypotheses and 14 evaluations; no exchange-rate series, so the won-dollar rate must cancel or be removed as a
+slow level; a later re-reading of a sample of bars as the revision check). STAGE 1 (the plan and the code, no
+series fetched, no evaluation) comes first and is pushed before stage 2.
 For a researcher (in use since generation 3, round 1): tf_last and tf_mean (LANGUAGE.md section 6), the DEV readings the sandbox
 prints for a top30 program (RESEARCH_PLAYBOOK 4b), and a G6 threshold of 0.05 in unit core. The counted trial
 of generation 2 keeps the id of the KP-015 kernel; a program submitted under the new kernel is a new trial.
@@ -758,3 +774,9 @@ measurement in null worlds (KP-020).
    relay; whether he uses one himself is his decision and his act, and no legal advice is given here. If he
    turns one on and says so, the coordinator checks again what the machine reaches. Meanwhile KP-033 looks for
    the aggregate by routes that need none.
+22. THE TERMS OF THE TWO EXCHANGES BEFORE ANY LIVE USE (from KP-033, 2026-11-29). Upbit's terms forbid use of its
+   data "for profit-making purposes" without authorisation; Deribit's allow market data "for personal use only"
+   and forbid systematic automated collection on its systems. Whether trading one's own account on these public
+   quotes is permitted is unclear in both. It does not stop the study on DEV. It binds any live step: a rule
+   that uses either input is not traded before the question is settled with the exchange or decided by him. It
+   matters only if a rule passes.

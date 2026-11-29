@@ -1,0 +1,384 @@
+{
+ "files": {
+  "Bitfinex_BTCUSD_1h.csv": {
+   "bytes": 6237104,
+   "client": "python-urllib",
+   "days": {
+    "core_2020-07-01_2022-06-30": {
+     "days_expected": 730,
+     "days_present": 730,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    },
+    "dev_2020-01-01_2022-06-30": {
+     "days_expected": 912,
+     "days_present": 912,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    }
+   },
+   "distinct_hours_in_dev": 21883,
+   "first_bar_in_dev": "2020-01-01T00:00:00Z",
+   "first_bar_in_file": "2018-05-15T06:00:00Z",
+   "header": [
+    "unix",
+    "date",
+    "symbol",
+    "open",
+    "high",
+    "low",
+    "close",
+    "Volume USD",
+    "Volume BTC"
+   ],
+   "headers": {
+    "content-length": "6237104",
+    "content-type": "text/csv",
+    "date": "Sun, 29 Nov 2026 13:05:13 GMT",
+    "last-modified": "Thu, 16 Oct 2025 12:56:31 GMT",
+    "server": "PythonAnywhere"
+   },
+   "hours_expected_in_dev": 21888,
+   "last_bar_in_dev": "2022-06-30T23:00:00Z",
+   "lines": 65049,
+   "n": 81,
+   "notice_line": "url notice line present",
+   "present_per_column_dev": {
+    "Volume BTC": 21884,
+    "Volume USD": 21884,
+    "close": 21884,
+    "date": 21884,
+    "high": 21884,
+    "low": 21884,
+    "open": 21884,
+    "symbol": 21884,
+    "unix": 21884
+   },
+   "rows_after_dev_dropped_at_door": 28866,
+   "rows_after_dev_in_last_7_days_counted_only": 0,
+   "rows_before_dev": 14297,
+   "rows_dev": 21884,
+   "status": 200,
+   "timestamp_unit": "ms",
+   "unparsed_rows": 0,
+   "venue": "Bitfinex"
+  },
+  "Bitfinex_ETHUSD_1h.csv": {
+   "bytes": 6282362,
+   "client": "python-urllib",
+   "days": {
+    "core_2020-07-01_2022-06-30": {
+     "days_expected": 730,
+     "days_present": 730,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    },
+    "dev_2020-01-01_2022-06-30": {
+     "days_expected": 912,
+     "days_present": 912,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    }
+   },
+   "distinct_hours_in_dev": 21875,
+   "first_bar_in_dev": "2020-01-01T00:00:00Z",
+   "first_bar_in_file": "2018-05-15T06:00:00Z",
+   "header": [
+    "unix",
+    "date",
+    "symbol",
+    "open",
+    "high",
+    "low",
+    "close",
+    "Volume USD",
+    "Volume ETH"
+   ],
+   "headers": {
+    "content-length": "6282362",
+    "content-type": "text/csv",
+    "date": "Sun, 29 Nov 2026 13:05:19 GMT",
+    "last-modified": "Thu, 16 Oct 2025 13:12:22 GMT",
+    "server": "PythonAnywhere"
+   },
+   "hours_expected_in_dev": 21888,
+   "last_bar_in_dev": "2022-06-30T23:00:00Z",
+   "lines": 65041,
+   "n": 82,
+   "notice_line": "url notice line present",
+   "present_per_column_dev": {
+    "Volume ETH": 21876,
+    "Volume USD": 21876,
+    "close": 21876,
+    "date": 21876,
+    "high": 21876,
+    "low": 21876,
+    "open": 21876,
+    "symbol": 21876,
+    "unix": 21876
+   },
+   "rows_after_dev_dropped_at_door": 28866,
+   "rows_after_dev_in_last_7_days_counted_only": 0,
+   "rows_before_dev": 14297,
+   "rows_dev": 21876,
+   "status": 200,
+   "timestamp_unit": "ms",
+   "unparsed_rows": 0,
+   "venue": "Bitfinex"
+  },
+  "Bitstamp_BTCUSD_1h.csv": {
+   "bytes": 7117086,
+   "client": "python-urllib",
+   "days": {
+    "core_2020-07-01_2022-06-30": {
+     "days_expected": 730,
+     "days_present": 730,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    },
+    "dev_2020-01-01_2022-06-30": {
+     "days_expected": 912,
+     "days_present": 912,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    }
+   },
+   "distinct_hours_in_dev": 21888,
+   "first_bar_in_dev": "2020-01-01T00:00:00Z",
+   "first_bar_in_file": "2018-05-15T06:00:00Z",
+   "header": [
+    "unix",
+    "date",
+    "symbol",
+    "open",
+    "high",
+    "low",
+    "close",
+    "Volume BTC",
+    "Volume USD"
+   ],
+   "headers": {
+    "content-length": "7117086",
+    "content-type": "text/csv",
+    "date": "Sun, 29 Nov 2026 13:04:08 GMT",
+    "last-modified": "Sun, 29 Nov 2026 00:09:43 GMT",
+    "server": "PythonAnywhere"
+   },
+   "hours_expected_in_dev": 21888,
+   "last_bar_in_dev": "2022-06-30T23:00:00Z",
+   "lines": 74673,
+   "n": 77,
+   "notice_line": "url notice line present",
+   "present_per_column_dev": {
+    "Volume BTC": 21888,
+    "Volume USD": 21888,
+    "close": 21888,
+    "date": 21888,
+    "high": 21888,
+    "low": 21888,
+    "open": 21888,
+    "symbol": 21888,
+    "unix": 21888
+   },
+   "rows_after_dev_dropped_at_door": 38485,
+   "rows_after_dev_in_last_7_days_counted_only": 169,
+   "rows_before_dev": 14298,
+   "rows_dev": 21888,
+   "status": 200,
+   "timestamp_unit": "s",
+   "unparsed_rows": 0,
+   "venue": "Bitstamp"
+  },
+  "Bitstamp_ETHUSD_1h.csv": {
+   "bytes": 7080273,
+   "client": "python-urllib",
+   "days": {
+    "core_2020-07-01_2022-06-30": {
+     "days_expected": 730,
+     "days_present": 730,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    },
+    "dev_2020-01-01_2022-06-30": {
+     "days_expected": 912,
+     "days_present": 912,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    }
+   },
+   "distinct_hours_in_dev": 21888,
+   "first_bar_in_dev": "2020-01-01T00:00:00Z",
+   "first_bar_in_file": "2018-05-15T06:00:00Z",
+   "header": [
+    "unix",
+    "date",
+    "symbol",
+    "open",
+    "high",
+    "low",
+    "close",
+    "Volume ETH",
+    "Volume USD"
+   ],
+   "headers": {
+    "content-length": "7080273",
+    "content-type": "text/csv",
+    "date": "Sun, 29 Nov 2026 13:04:13 GMT",
+    "last-modified": "Sun, 29 Nov 2026 00:10:01 GMT",
+    "server": "PythonAnywhere"
+   },
+   "hours_expected_in_dev": 21888,
+   "last_bar_in_dev": "2022-06-30T23:00:00Z",
+   "lines": 74693,
+   "n": 78,
+   "notice_line": "url notice line present",
+   "present_per_column_dev": {
+    "Volume ETH": 21888,
+    "Volume USD": 21888,
+    "close": 21888,
+    "date": 21888,
+    "high": 21888,
+    "low": 21888,
+    "open": 21888,
+    "symbol": 21888,
+    "unix": 21888
+   },
+   "rows_after_dev_dropped_at_door": 38505,
+   "rows_after_dev_in_last_7_days_counted_only": 169,
+   "rows_before_dev": 14298,
+   "rows_dev": 21888,
+   "status": 200,
+   "timestamp_unit": "s",
+   "unparsed_rows": 0,
+   "venue": "Bitstamp"
+  },
+  "Gemini_BTCUSD_1h.csv": {
+   "bytes": 10271321,
+   "client": "python-urllib",
+   "days": {
+    "core_2020-07-01_2022-06-30": {
+     "days_expected": 730,
+     "days_present": 730,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    },
+    "dev_2020-01-01_2022-06-30": {
+     "days_expected": 912,
+     "days_present": 912,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    }
+   },
+   "distinct_hours_in_dev": 21888,
+   "first_bar_in_dev": "2020-01-01T00:00:00Z",
+   "first_bar_in_file": "2015-10-08T13:00:00Z",
+   "header": [
+    "unix",
+    "date",
+    "symbol",
+    "open",
+    "high",
+    "low",
+    "close",
+    "Volume BTC",
+    "Volume USD"
+   ],
+   "headers": {
+    "content-length": "10271321",
+    "content-type": "text/csv",
+    "date": "Sun, 29 Nov 2026 13:04:59 GMT",
+    "last-modified": "Sun, 29 Nov 2026 00:22:00 GMT",
+    "server": "PythonAnywhere"
+   },
+   "hours_expected_in_dev": 21888,
+   "last_bar_in_dev": "2022-06-30T23:00:00Z",
+   "lines": 97666,
+   "n": 79,
+   "notice_line": "url notice line present",
+   "present_per_column_dev": {
+    "Volume BTC": 21888,
+    "Volume USD": 21888,
+    "close": 21888,
+    "date": 21888,
+    "high": 21888,
+    "low": 21888,
+    "open": 21888,
+    "symbol": 21888,
+    "unix": 21888
+   },
+   "rows_after_dev_dropped_at_door": 38688,
+   "rows_after_dev_in_last_7_days_counted_only": 168,
+   "rows_before_dev": 37088,
+   "rows_dev": 21888,
+   "status": 200,
+   "timestamp_unit": "ms",
+   "unparsed_rows": 0,
+   "venue": "Gemini"
+  },
+  "Gemini_ETHUSD_1h.csv": {
+   "bytes": 9127982,
+   "client": "python-urllib",
+   "days": {
+    "core_2020-07-01_2022-06-30": {
+     "days_expected": 730,
+     "days_present": 730,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    },
+    "dev_2020-01-01_2022-06-30": {
+     "days_expected": 912,
+     "days_present": 912,
+     "longest_gap_days": 0,
+     "share_missing": 0.0
+    }
+   },
+   "distinct_hours_in_dev": 21888,
+   "first_bar_in_dev": "2020-01-01T00:00:00Z",
+   "first_bar_in_file": "2016-05-09T13:00:00Z",
+   "header": [
+    "unix",
+    "date",
+    "symbol",
+    "open",
+    "high",
+    "low",
+    "close",
+    "Volume ETH",
+    "Volume USD"
+   ],
+   "headers": {
+    "content-length": "9127982",
+    "content-type": "text/csv",
+    "date": "Sun, 29 Nov 2026 13:05:04 GMT",
+    "last-modified": "Sun, 29 Nov 2026 00:21:52 GMT",
+    "server": "PythonAnywhere"
+   },
+   "hours_expected_in_dev": 21888,
+   "last_bar_in_dev": "2022-06-30T23:00:00Z",
+   "lines": 92524,
+   "n": 80,
+   "notice_line": "url notice line present",
+   "present_per_column_dev": {
+    "Volume ETH": 21888,
+    "Volume USD": 21888,
+    "close": 21888,
+    "date": 21888,
+    "high": 21888,
+    "low": 21888,
+    "open": 21888,
+    "symbol": 21888,
+    "unix": 21888
+   },
+   "rows_after_dev_dropped_at_door": 38682,
+   "rows_after_dev_in_last_7_days_counted_only": 162,
+   "rows_before_dev": 31952,
+   "rows_dev": 21888,
+   "status": 200,
+   "timestamp_unit": "ms",
+   "unparsed_rows": 0,
+   "venue": "Gemini"
+  }
+ },
+ "host": "www.cryptodatadownload.com",
+ "service": "cdd"
+}

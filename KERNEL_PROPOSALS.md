@@ -1588,3 +1588,40 @@ rates, status.
 - If no source survives: KP-033 is closed at stage 0 and nothing is proposed.
 - NO build, no kernel change, no counted trial, nothing paid, no account, no key, no detail of the human's
   sent, no tunnel, no relay. His word "stop" ends it at any point.
+
+## 2026-11-29 (coordinator) Outcome of KP-033's stage of facts: two venues survive (a Korean spot exchange and an options and futures venue); the premise study of the human's idea is ordered (generation 7, round 1)
+
+- The stage (rules in commit 5e05ada before any request; the report is
+  notes/kp033_stage0_other_venues_2026-11-29.md, scripts and fact files in studies/kp033/): 82 scripted requests
+  under a generic client name, 58 of them to three data services inside their caps, none naming a time after
+  DEV except four count-only requests for a recent day; no value printed or kept, no data body saved; no
+  blocked venue contacted. The coordinator recounted the log, read the fact files, and read the two exchanges'
+  terms itself in a browser.
+- Closed: Bitstamp (the block page at the handshake: the block list is wider than the five venues of KP-032).
+  CryptoDataDownload, the one independent publisher found (R4: the stamp of a bar is not established by its
+  pages and its files are rewritten whole every day with no vintage; terms "non-commercial uses only"). Not
+  taken: Bitvavo (its agreement could not be read by the generic client), Coin Metrics.
+- Survive R1, R3 and R4: UPBIT (won markets for BTC and ETH, spot) and DERIBIT (the BTC and ETH perpetuals).
+  Both answer the generic client, have every day of DEV and every sampled hour for both coins from 2020-01-01,
+  go on to today, and stamp a bar at its open (Upbit by its documentation; Deribit by its example and three
+  windows).
+- R2, ruled on terms the coordinator read. Upbit's Open API terms make the service a way for the user's own
+  programs to read quotes and trade; their article 5 forbids use of the data "for profit-making purposes"
+  without authorisation. Deribit's terms allow market data "for personal use only", processing and aggregating
+  included, and forbid "systematic or automated data collection" on its systems, while its interface policy
+  offers unauthenticated requests for public market data. Both are UNCLEAR at the margin on trading one's own
+  account with the data, and neither forbids reading through the documented interface. NOT CLOSED for a study
+  on DEV. CONDITION, binding: no live use of either input before its exchange's terms question is settled with
+  the exchange or decided by the human (open decisions 15 and 22); requests are kept to what the study needs,
+  once, at the published pace.
+- R5: two venues other than Binance survive, the minimum. THE SOURCE SURVIVES STAGE 0.
+- What follows, by KP-033 and the human's direction and idea: GENERATION 7, ROUND 1, a premise study on DEV in
+  unit core under the pass rule fixed in KP-033 (the screen of 8c, S1 to S7; a control built from the Binance
+  tape; at most three hypotheses and 14 evaluations; the plan and the code on the remote before the first
+  series is fetched). Added by the facts: no exchange-rate series is admitted, so a hypothesis on the won
+  market must make the won-dollar rate cancel or remove it as a slow level; neither venue says whether past
+  bars are restated, so the study re-reads a sample of bars at a later time and compares, and uses a bar only
+  after a margin written in the plan.
+- What it cannot hold: trades, the split into buying and selling, liquidations. It is the bar-level part of the
+  human's idea only. The coordinator's estimate is unchanged: under 1 in 100.
+- No kernel file changed; no evaluation run; M = 6.

@@ -1,0 +1,532 @@
+{
+ "host": "www.deribit.com",
+ "markets": {
+  "BTC-PERPETUAL": {
+   "daily": {
+    "client": "python-urllib",
+    "first": "2019-12-31T08:00:00Z",
+    "hour_of_day_of_ticks": [
+     8
+    ],
+    "last": "2022-06-29T08:00:00Z",
+    "n": 59,
+    "present_per_column": {
+     "close": 912,
+     "cost": 912,
+     "high": 912,
+     "low": 912,
+     "open": 912,
+     "ticks": 912,
+     "volume": 912
+    },
+    "rows": 912,
+    "status": 200,
+    "status_field": "ok"
+   },
+   "days": {
+    "core_2020-07-01_2022-06-30": {
+     "days_expected": 730,
+     "days_present": 729,
+     "longest_gap_days": 1,
+     "share_missing": 0.0014
+    },
+    "dev_2020-01-01_2022-06-30": {
+     "days_expected": 912,
+     "days_present": 911,
+     "longest_gap_days": 1,
+     "share_missing": 0.0011
+    }
+   },
+   "hourly_samples": [
+    {
+     "client": "python-urllib",
+     "first": "2020-01-01T00:00:00Z",
+     "hours_expected": 1000,
+     "label": "start of DEV (2020Q1)",
+     "last": "2020-02-11T15:00:00Z",
+     "minutes_of_ticks": [
+      0
+     ],
+     "n": 60,
+     "present_per_column": {
+      "close": 1000,
+      "cost": 1000,
+      "high": 1000,
+      "low": 1000,
+      "open": 1000,
+      "ticks": 1000,
+      "volume": 1000
+     },
+     "rows": 1000,
+     "rows_per_quarter": {
+      "2020Q1": 1000
+     },
+     "status": 200,
+     "status_field": "ok",
+     "window": [
+      "2020-01-01T00:00:00Z",
+      "2020-02-11T15:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2020-03-11T04:00:00Z",
+     "hours_expected": 1000,
+     "label": "across 2020Q1/2020Q2",
+     "last": "2020-04-21T19:00:00Z",
+     "minutes_of_ticks": [
+      0
+     ],
+     "n": 61,
+     "present_per_column": {
+      "close": 1000,
+      "cost": 1000,
+      "high": 1000,
+      "low": 1000,
+      "open": 1000,
+      "ticks": 1000,
+      "volume": 1000
+     },
+     "rows": 1000,
+     "rows_per_quarter": {
+      "2020Q1": 500,
+      "2020Q2": 500
+     },
+     "status": 200,
+     "status_field": "ok",
+     "window": [
+      "2020-03-11T04:00:00Z",
+      "2020-04-21T19:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2020-09-10T04:00:00Z",
+     "hours_expected": 1000,
+     "label": "across 2020Q3/2020Q4",
+     "last": "2020-10-21T19:00:00Z",
+     "minutes_of_ticks": [
+      0
+     ],
+     "n": 62,
+     "present_per_column": {
+      "close": 1000,
+      "cost": 1000,
+      "high": 1000,
+      "low": 1000,
+      "open": 1000,
+      "ticks": 1000,
+      "volume": 1000
+     },
+     "rows": 1000,
+     "rows_per_quarter": {
+      "2020Q3": 500,
+      "2020Q4": 500
+     },
+     "status": 200,
+     "status_field": "ok",
+     "window": [
+      "2020-09-10T04:00:00Z",
+      "2020-10-21T19:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2021-03-11T04:00:00Z",
+     "hours_expected": 1000,
+     "label": "across 2021Q1/2021Q2",
+     "last": "2021-04-21T19:00:00Z",
+     "minutes_of_ticks": [
+      0
+     ],
+     "n": 63,
+     "present_per_column": {
+      "close": 1000,
+      "cost": 1000,
+      "high": 1000,
+      "low": 1000,
+      "open": 1000,
+      "ticks": 1000,
+      "volume": 1000
+     },
+     "rows": 1000,
+     "rows_per_quarter": {
+      "2021Q1": 500,
+      "2021Q2": 500
+     },
+     "status": 200,
+     "status_field": "ok",
+     "window": [
+      "2021-03-11T04:00:00Z",
+      "2021-04-21T19:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2021-09-10T04:00:00Z",
+     "hours_expected": 1000,
+     "label": "across 2021Q3/2021Q4",
+     "last": "2021-10-21T19:00:00Z",
+     "minutes_of_ticks": [
+      0
+     ],
+     "n": 64,
+     "present_per_column": {
+      "close": 1000,
+      "cost": 1000,
+      "high": 1000,
+      "low": 1000,
+      "open": 1000,
+      "ticks": 1000,
+      "volume": 1000
+     },
+     "rows": 1000,
+     "rows_per_quarter": {
+      "2021Q3": 500,
+      "2021Q4": 500
+     },
+     "status": 200,
+     "status_field": "ok",
+     "window": [
+      "2021-09-10T04:00:00Z",
+      "2021-10-21T19:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2022-03-11T04:00:00Z",
+     "hours_expected": 1000,
+     "label": "across 2022Q1/2022Q2",
+     "last": "2022-04-21T19:00:00Z",
+     "minutes_of_ticks": [
+      0
+     ],
+     "n": 65,
+     "present_per_column": {
+      "close": 1000,
+      "cost": 1000,
+      "high": 1000,
+      "low": 1000,
+      "open": 1000,
+      "ticks": 1000,
+      "volume": 1000
+     },
+     "rows": 1000,
+     "rows_per_quarter": {
+      "2022Q1": 500,
+      "2022Q2": 500
+     },
+     "status": 200,
+     "status_field": "ok",
+     "window": [
+      "2022-03-11T04:00:00Z",
+      "2022-04-21T19:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2022-05-20T08:00:00Z",
+     "hours_expected": 1000,
+     "label": "end of DEV (2022Q2)",
+     "last": "2022-06-30T23:00:00Z",
+     "minutes_of_ticks": [
+      0
+     ],
+     "n": 66,
+     "present_per_column": {
+      "close": 1000,
+      "cost": 1000,
+      "high": 1000,
+      "low": 1000,
+      "open": 1000,
+      "ticks": 1000,
+      "volume": 1000
+     },
+     "rows": 1000,
+     "rows_per_quarter": {
+      "2022Q2": 1000
+     },
+     "status": 200,
+     "status_field": "ok",
+     "window": [
+      "2022-05-20T08:00:00Z",
+      "2022-06-30T23:00:00Z"
+     ]
+    }
+   ],
+   "recent_day": {
+    "client": "python-urllib",
+    "day": "2026-11-28 (UTC)",
+    "hours_asked": 24,
+    "n": 67,
+    "rows": 24,
+    "status": 200,
+    "status_field": "ok"
+   }
+  },
+  "ETH-PERPETUAL": {
+   "daily": {
+    "client": "python-urllib",
+    "first": "2019-12-31T08:00:00Z",
+    "hour_of_day_of_ticks": [
+     8
+    ],
+    "last": "2022-06-29T08:00:00Z",
+    "n": 68,
+    "present_per_column": {
+     "close": 912,
+     "cost": 912,
+     "high": 912,
+     "low": 912,
+     "open": 912,
+     "ticks": 912,
+     "volume": 912
+    },
+    "rows": 912,
+    "status": 200,
+    "status_field": "ok"
+   },
+   "days": {
+    "core_2020-07-01_2022-06-30": {
+     "days_expected": 730,
+     "days_present": 729,
+     "longest_gap_days": 1,
+     "share_missing": 0.0014
+    },
+    "dev_2020-01-01_2022-06-30": {
+     "days_expected": 912,
+     "days_present": 911,
+     "longest_gap_days": 1,
+     "share_missing": 0.0011
+    }
+   },
+   "hourly_samples": [
+    {
+     "client": "python-urllib",
+     "first": "2020-01-01T00:00:00Z",
+     "hours_expected": 1000,
+     "label": "start of DEV (2020Q1)",
+     "last": "2020-02-11T15:00:00Z",
+     "minutes_of_ticks": [
+      0
+     ],
+     "n": 69,
+     "present_per_column": {
+      "close": 1000,
+      "cost": 1000,
+      "high": 1000,
+      "low": 1000,
+      "open": 1000,
+      "ticks": 1000,
+      "volume": 1000
+     },
+     "rows": 1000,
+     "rows_per_quarter": {
+      "2020Q1": 1000
+     },
+     "status": 200,
+     "status_field": "ok",
+     "window": [
+      "2020-01-01T00:00:00Z",
+      "2020-02-11T15:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2020-03-11T04:00:00Z",
+     "hours_expected": 1000,
+     "label": "across 2020Q1/2020Q2",
+     "last": "2020-04-21T19:00:00Z",
+     "minutes_of_ticks": [
+      0
+     ],
+     "n": 70,
+     "present_per_column": {
+      "close": 1000,
+      "cost": 1000,
+      "high": 1000,
+      "low": 1000,
+      "open": 1000,
+      "ticks": 1000,
+      "volume": 1000
+     },
+     "rows": 1000,
+     "rows_per_quarter": {
+      "2020Q1": 500,
+      "2020Q2": 500
+     },
+     "status": 200,
+     "status_field": "ok",
+     "window": [
+      "2020-03-11T04:00:00Z",
+      "2020-04-21T19:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2020-09-10T04:00:00Z",
+     "hours_expected": 1000,
+     "label": "across 2020Q3/2020Q4",
+     "last": "2020-10-21T19:00:00Z",
+     "minutes_of_ticks": [
+      0
+     ],
+     "n": 71,
+     "present_per_column": {
+      "close": 1000,
+      "cost": 1000,
+      "high": 1000,
+      "low": 1000,
+      "open": 1000,
+      "ticks": 1000,
+      "volume": 1000
+     },
+     "rows": 1000,
+     "rows_per_quarter": {
+      "2020Q3": 500,
+      "2020Q4": 500
+     },
+     "status": 200,
+     "status_field": "ok",
+     "window": [
+      "2020-09-10T04:00:00Z",
+      "2020-10-21T19:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2021-03-11T04:00:00Z",
+     "hours_expected": 1000,
+     "label": "across 2021Q1/2021Q2",
+     "last": "2021-04-21T19:00:00Z",
+     "minutes_of_ticks": [
+      0
+     ],
+     "n": 72,
+     "present_per_column": {
+      "close": 1000,
+      "cost": 1000,
+      "high": 1000,
+      "low": 1000,
+      "open": 1000,
+      "ticks": 1000,
+      "volume": 1000
+     },
+     "rows": 1000,
+     "rows_per_quarter": {
+      "2021Q1": 500,
+      "2021Q2": 500
+     },
+     "status": 200,
+     "status_field": "ok",
+     "window": [
+      "2021-03-11T04:00:00Z",
+      "2021-04-21T19:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2021-09-10T04:00:00Z",
+     "hours_expected": 1000,
+     "label": "across 2021Q3/2021Q4",
+     "last": "2021-10-21T19:00:00Z",
+     "minutes_of_ticks": [
+      0
+     ],
+     "n": 73,
+     "present_per_column": {
+      "close": 1000,
+      "cost": 1000,
+      "high": 1000,
+      "low": 1000,
+      "open": 1000,
+      "ticks": 1000,
+      "volume": 1000
+     },
+     "rows": 1000,
+     "rows_per_quarter": {
+      "2021Q3": 500,
+      "2021Q4": 500
+     },
+     "status": 200,
+     "status_field": "ok",
+     "window": [
+      "2021-09-10T04:00:00Z",
+      "2021-10-21T19:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2022-03-11T04:00:00Z",
+     "hours_expected": 1000,
+     "label": "across 2022Q1/2022Q2",
+     "last": "2022-04-21T19:00:00Z",
+     "minutes_of_ticks": [
+      0
+     ],
+     "n": 74,
+     "present_per_column": {
+      "close": 1000,
+      "cost": 1000,
+      "high": 1000,
+      "low": 1000,
+      "open": 1000,
+      "ticks": 1000,
+      "volume": 1000
+     },
+     "rows": 1000,
+     "rows_per_quarter": {
+      "2022Q1": 500,
+      "2022Q2": 500
+     },
+     "status": 200,
+     "status_field": "ok",
+     "window": [
+      "2022-03-11T04:00:00Z",
+      "2022-04-21T19:00:00Z"
+     ]
+    },
+    {
+     "client": "python-urllib",
+     "first": "2022-05-20T08:00:00Z",
+     "hours_expected": 1000,
+     "label": "end of DEV (2022Q2)",
+     "last": "2022-06-30T23:00:00Z",
+     "minutes_of_ticks": [
+      0
+     ],
+     "n": 75,
+     "present_per_column": {
+      "close": 1000,
+      "cost": 1000,
+      "high": 1000,
+      "low": 1000,
+      "open": 1000,
+      "ticks": 1000,
+      "volume": 1000
+     },
+     "rows": 1000,
+     "rows_per_quarter": {
+      "2022Q2": 1000
+     },
+     "status": 200,
+     "status_field": "ok",
+     "window": [
+      "2022-05-20T08:00:00Z",
+      "2022-06-30T23:00:00Z"
+     ]
+    }
+   ],
+   "recent_day": {
+    "client": "python-urllib",
+    "day": "2026-11-28 (UTC)",
+    "hours_asked": 24,
+    "n": 76,
+    "rows": 24,
+    "status": 200,
+    "status_field": "ok"
+   }
+  }
+ },
+ "service": "deribit"
+}

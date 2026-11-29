@@ -577,3 +577,21 @@ without G8, lesson 83.)
     quirk of the client's chain building for the code host. PROCESS: before a certificate failure is written
     down as a cause, look at who issued the certificate that was presented, with verification left on, and
     probe a control host that is known to work.
+
+## From KP-033's stage of facts (other venues' hourly bars; notes/kp033_stage0_other_venues_2026-11-29.md)
+
+96. For BTC and ETH two venues other than Binance can be read freely and lawfully from this connection with a
+    full hourly history from 2020: a Korean spot exchange (won markets) and an options and futures venue
+    (inverse perpetuals in dollars). A third, older spot exchange is blocked like the five of KP-032, and the
+    one independent publisher of exchange bars found does not say how it stamps a bar and rewrites its files
+    whole every day. FACT about the sources on 2026-11-29. It says nothing about markets.
+97. "Only a paid history is left" was said too early: the other venues had been judged for the thirty-coin
+    cross-section, where they fail on coverage, and never for BTC and ETH alone. PROCESS: when a source fails
+    for one unit, say for which, and ask again for the other unit before a list is declared empty.
+98. An exchange's terms can leave open whether trading one's own account on its public quotes is a permitted
+    use. PROCESS: read the terms in full before a study (in a browser if the page is built by script), quote
+    the clauses, let the study go on if reading through the documented interface is not forbidden, and bind any
+    live use to the question being settled first.
+99. The browser tool writes its scratch files into the project folder, where the commit script would stage
+    them; two old ones are tracked. PROCESS: after any use of the browser, move the new scratch files under
+    _build before a commit, and leave the tracked ones where they are.
