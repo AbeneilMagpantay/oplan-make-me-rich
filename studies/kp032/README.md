@@ -65,3 +65,26 @@ From the project root (no network for the last two):
 The network scripts refuse to run again where the log says a host is refused or a URL was already requested (venue
 URLs), and they never touch the history service. Any request to the history service would need a new order from the
 coordinator, through `s0_client.py`, under the same rules.
+
+## The certificate failures: diagnosis (added by the coordinator, 2026-11-29, evening)
+
+Ordered after the stage, because github.com failed certificate verification in `s0_client.py` while other programs
+on the machine reach it. Verification stays on throughout; nothing is fetched from any venue.
+
+9. `t1_tls_diag.ps1` (Windows PowerShell 5.1): for a fixed list of hosts, a name lookup and one TLS 1.2 handshake
+   judged by the operating system's own validator. The validation callback is compiled C#; it records the
+   certificate presented and the chain, and returns the system's verdict unchanged. No request and no byte after
+   the handshake. `api.aggr.trade` is not in the list and the script refuses it. The raw record (resolved
+   addresses, certificates, the machine's certificate stores) is written to the git-ignored
+   `_build/kp032_stage0/tls_diag/`. The copy that ran lived in that folder and wrote next to itself; this copy
+   differs only in where it writes.
+10. `t2_tls_facts.py`: no network. Reads the raw record and writes `tls_diag_facts.json`: per host the group, the
+    class of its addresses, the system's verdict, its policy errors and chain status, and the issuer of the
+    certificate presented. No address is copied.
+
+Result: the five venues' hosts and their live feed hosts are rejected by the operating system (a block page with a
+certificate issued by "blocking-page-authority"); the controls and the Binance hosts are accepted. The block is
+recorded, not worked around.
+
+    powershell -NoProfile -File studies\kp032\t1_tls_diag.ps1      (contacts the listed hosts: handshake only)
+    .venv\Scripts\python.exe -I studies\kp032\t2_tls_facts.py      (no network)

@@ -1,0 +1,412 @@
+{
+ "accepted_by_system": 7,
+ "address_classes_of_accepted": [
+  "public"
+ ],
+ "address_classes_of_rejected": [
+  "private (10/8)",
+  "public"
+ ],
+ "hosts": 19,
+ "issuers_of_rejected": [
+  "blocking-page-authority"
+ ],
+ "made_from": "the raw record of t1_tls_diag.ps1 (outside the repository); no address is copied here",
+ "made_utc": "2026-11-29T12:18:13.0832145Z",
+ "other_outcomes": [
+  "tcp-timeout"
+ ],
+ "rejected_by_system": 11,
+ "rows": [
+  {
+   "accepted_by_system": false,
+   "address_classes": [
+    "private (10/8)",
+    "public"
+   ],
+   "address_count": 2,
+   "chain_length": 1,
+   "chain_status": [
+    "PartialChain"
+   ],
+   "chain_top_cn": "public.bybit.com",
+   "group": "venue",
+   "host": "public.bybit.com",
+   "outcome": "rejected-by-system",
+   "policy_errors": "RemoteCertificateChainErrors",
+   "port": 443,
+   "presented_issuer_cn": "blocking-page-authority",
+   "presented_subject_cn": "public.bybit.com"
+  },
+  {
+   "accepted_by_system": false,
+   "address_classes": [
+    "private (10/8)",
+    "public"
+   ],
+   "address_count": 2,
+   "chain_length": 1,
+   "chain_status": [
+    "PartialChain"
+   ],
+   "chain_top_cn": "www.okx.com",
+   "group": "venue",
+   "host": "www.okx.com",
+   "outcome": "rejected-by-system",
+   "policy_errors": "RemoteCertificateChainErrors",
+   "port": 443,
+   "presented_issuer_cn": "blocking-page-authority",
+   "presented_subject_cn": "www.okx.com"
+  },
+  {
+   "accepted_by_system": false,
+   "address_classes": [
+    "private (10/8)",
+    "public"
+   ],
+   "address_count": 2,
+   "chain_length": 1,
+   "chain_status": [
+    "PartialChain"
+   ],
+   "chain_top_cn": "api.exchange.coinbase.com",
+   "group": "venue",
+   "host": "api.exchange.coinbase.com",
+   "outcome": "rejected-by-system",
+   "policy_errors": "RemoteCertificateChainErrors",
+   "port": 443,
+   "presented_issuer_cn": "blocking-page-authority",
+   "presented_subject_cn": "api.exchange.coinbase.com"
+  },
+  {
+   "accepted_by_system": false,
+   "address_classes": [
+    "private (10/8)",
+    "public"
+   ],
+   "address_count": 2,
+   "chain_length": 1,
+   "chain_status": [
+    "PartialChain"
+   ],
+   "chain_top_cn": "api-pub.bitfinex.com",
+   "group": "venue (also the Bitfinex feed host)",
+   "host": "api-pub.bitfinex.com",
+   "outcome": "rejected-by-system",
+   "policy_errors": "RemoteCertificateChainErrors",
+   "port": 443,
+   "presented_issuer_cn": "blocking-page-authority",
+   "presented_subject_cn": "api-pub.bitfinex.com"
+  },
+  {
+   "accepted_by_system": false,
+   "address_classes": [
+    "private (10/8)",
+    "public"
+   ],
+   "address_count": 2,
+   "chain_length": 1,
+   "chain_status": [
+    "PartialChain"
+   ],
+   "chain_top_cn": "api.kraken.com",
+   "group": "venue",
+   "host": "api.kraken.com",
+   "outcome": "rejected-by-system",
+   "policy_errors": "RemoteCertificateChainErrors",
+   "port": 443,
+   "presented_issuer_cn": "blocking-page-authority",
+   "presented_subject_cn": "api.kraken.com"
+  },
+  {
+   "accepted_by_system": true,
+   "address_classes": [
+    "public"
+   ],
+   "address_count": 1,
+   "chain_length": 4,
+   "chain_status": [],
+   "chain_top_cn": "USERTrust ECC Certification Authority",
+   "group": "control",
+   "host": "github.com",
+   "outcome": "accepted-by-system",
+   "policy_errors": "None",
+   "port": 443,
+   "presented_issuer_cn": "Sectigo Public Server Authentication CA DV E36",
+   "presented_subject_cn": "github.com"
+  },
+  {
+   "accepted_by_system": true,
+   "address_classes": [
+    "public"
+   ],
+   "address_count": 1,
+   "chain_length": 4,
+   "chain_status": [],
+   "chain_top_cn": "USERTrust ECC Certification Authority",
+   "group": "control",
+   "host": "api.github.com",
+   "outcome": "accepted-by-system",
+   "policy_errors": "None",
+   "port": 443,
+   "presented_issuer_cn": "Sectigo Public Server Authentication CA DV E36",
+   "presented_subject_cn": "*.github.com"
+  },
+  {
+   "accepted_by_system": true,
+   "address_classes": [
+    "public"
+   ],
+   "address_count": 8,
+   "chain_length": 4,
+   "chain_status": [],
+   "chain_top_cn": "ISRG Root X1",
+   "group": "control",
+   "host": "raw.githubusercontent.com",
+   "outcome": "accepted-by-system",
+   "policy_errors": "None",
+   "port": 443,
+   "presented_issuer_cn": "YR1",
+   "presented_subject_cn": "*.github.io"
+  },
+  {
+   "accepted_by_system": true,
+   "address_classes": [
+    "public"
+   ],
+   "address_count": 4,
+   "chain_length": 3,
+   "chain_status": [],
+   "chain_top_cn": "Amazon Root CA 1",
+   "group": "control",
+   "host": "data.binance.vision",
+   "outcome": "accepted-by-system",
+   "policy_errors": "None",
+   "port": 443,
+   "presented_issuer_cn": "Amazon RSA 2048 M01",
+   "presented_subject_cn": "*.binance.vision"
+  },
+  {
+   "accepted_by_system": true,
+   "address_classes": [
+    "public"
+   ],
+   "address_count": 1,
+   "chain_length": 4,
+   "chain_status": [],
+   "chain_top_cn": "ISRG Root X1",
+   "group": "control",
+   "host": "aggr.trade",
+   "outcome": "accepted-by-system",
+   "policy_errors": "None",
+   "port": 443,
+   "presented_issuer_cn": "YR1",
+   "presented_subject_cn": "aggr.trade"
+  },
+  {
+   "accepted_by_system": false,
+   "address_classes": [
+    "private (10/8)",
+    "public"
+   ],
+   "address_count": 2,
+   "chain_length": 1,
+   "chain_status": [
+    "PartialChain"
+   ],
+   "chain_top_cn": "stream.bybit.com",
+   "group": "feed (bybit.js)",
+   "host": "stream.bybit.com",
+   "outcome": "rejected-by-system",
+   "policy_errors": "RemoteCertificateChainErrors",
+   "port": 443,
+   "presented_issuer_cn": "blocking-page-authority",
+   "presented_subject_cn": "stream.bybit.com"
+  },
+  {
+   "accepted_by_system": false,
+   "address_classes": [
+    "private (10/8)",
+    "public"
+   ],
+   "address_count": 2,
+   "chain_length": 0,
+   "chain_status": [],
+   "chain_top_cn": null,
+   "group": "feed (okex.js names port 8443)",
+   "host": "ws.okx.com",
+   "outcome": "tcp-timeout",
+   "policy_errors": null,
+   "port": 8443,
+   "presented_issuer_cn": null,
+   "presented_subject_cn": null
+  },
+  {
+   "accepted_by_system": false,
+   "address_classes": [
+    "private (10/8)",
+    "public"
+   ],
+   "address_count": 2,
+   "chain_length": 1,
+   "chain_status": [
+    "PartialChain"
+   ],
+   "chain_top_cn": "ws.okx.com",
+   "group": "feed (okex.js host, port 443 as ordered)",
+   "host": "ws.okx.com",
+   "outcome": "rejected-by-system",
+   "policy_errors": "RemoteCertificateChainErrors",
+   "port": 443,
+   "presented_issuer_cn": "blocking-page-authority",
+   "presented_subject_cn": "ws.okx.com"
+  },
+  {
+   "accepted_by_system": false,
+   "address_classes": [
+    "private (10/8)",
+    "public"
+   ],
+   "address_count": 2,
+   "chain_length": 1,
+   "chain_status": [
+    "PartialChain"
+   ],
+   "chain_top_cn": "advanced-trade-ws.coinbase.com",
+   "group": "feed (coinbase.js)",
+   "host": "advanced-trade-ws.coinbase.com",
+   "outcome": "rejected-by-system",
+   "policy_errors": "RemoteCertificateChainErrors",
+   "port": 443,
+   "presented_issuer_cn": "blocking-page-authority",
+   "presented_subject_cn": "advanced-trade-ws.coinbase.com"
+  },
+  {
+   "accepted_by_system": false,
+   "address_classes": [
+    "private (10/8)",
+    "public"
+   ],
+   "address_count": 2,
+   "chain_length": 1,
+   "chain_status": [
+    "PartialChain"
+   ],
+   "chain_top_cn": "ws-feed.exchange.coinbase.com",
+   "group": "feed (coinbase.js)",
+   "host": "ws-feed.exchange.coinbase.com",
+   "outcome": "rejected-by-system",
+   "policy_errors": "RemoteCertificateChainErrors",
+   "port": 443,
+   "presented_issuer_cn": "blocking-page-authority",
+   "presented_subject_cn": "ws-feed.exchange.coinbase.com"
+  },
+  {
+   "accepted_by_system": false,
+   "address_classes": [
+    "private (10/8)",
+    "public"
+   ],
+   "address_count": 2,
+   "chain_length": 1,
+   "chain_status": [
+    "PartialChain"
+   ],
+   "chain_top_cn": "futures.kraken.com",
+   "group": "feed (kraken.js)",
+   "host": "futures.kraken.com",
+   "outcome": "rejected-by-system",
+   "policy_errors": "RemoteCertificateChainErrors",
+   "port": 443,
+   "presented_issuer_cn": "blocking-page-authority",
+   "presented_subject_cn": "futures.kraken.com"
+  },
+  {
+   "accepted_by_system": false,
+   "address_classes": [
+    "private (10/8)",
+    "public"
+   ],
+   "address_count": 2,
+   "chain_length": 1,
+   "chain_status": [
+    "PartialChain"
+   ],
+   "chain_top_cn": "ws.kraken.com",
+   "group": "feed (kraken.js)",
+   "host": "ws.kraken.com",
+   "outcome": "rejected-by-system",
+   "policy_errors": "RemoteCertificateChainErrors",
+   "port": 443,
+   "presented_issuer_cn": "blocking-page-authority",
+   "presented_subject_cn": "ws.kraken.com"
+  },
+  {
+   "accepted_by_system": true,
+   "address_classes": [
+    "public"
+   ],
+   "address_count": 2,
+   "chain_length": 3,
+   "chain_status": [],
+   "chain_top_cn": "DigiCert Global Root G2",
+   "group": "feed (binance_futures.js)",
+   "host": "dstream.binance.com",
+   "outcome": "accepted-by-system",
+   "policy_errors": "None",
+   "port": 443,
+   "presented_issuer_cn": "GeoTrust TLS RSA CA G1",
+   "presented_subject_cn": "*.binance.com"
+  },
+  {
+   "accepted_by_system": true,
+   "address_classes": [
+    "public"
+   ],
+   "address_count": 8,
+   "chain_length": 3,
+   "chain_status": [],
+   "chain_top_cn": "DigiCert Global Root G2",
+   "group": "feed (binance_futures.js)",
+   "host": "fstream.binance.com",
+   "outcome": "accepted-by-system",
+   "policy_errors": "None",
+   "port": 443,
+   "presented_issuer_cn": "GeoTrust TLS RSA CA G1",
+   "presented_subject_cn": "*.binance.com"
+  }
+ ],
+ "rule": "TLS 1.2 handshake only; verdict = (SslPolicyErrors == None) from the operating system; nothing sent after the handshake; api.aggr.trade not contacted",
+ "windows_stores": {
+  "CurrentUser\\CA": {
+   "added": 0,
+   "after": 45,
+   "before": 45,
+   "removed": 0
+  },
+  "CurrentUser\\Root": {
+   "added": 0,
+   "after": 78,
+   "before": 78,
+   "removed": 0
+  },
+  "LocalMachine\\AuthRoot": {
+   "added": 0,
+   "after": 57,
+   "before": 57,
+   "removed": 0
+  },
+  "LocalMachine\\CA": {
+   "added": 0,
+   "after": 19,
+   "before": 19,
+   "removed": 0
+  },
+  "LocalMachine\\Root": {
+   "added": 0,
+   "after": 78,
+   "before": 78,
+   "removed": 0
+  }
+ }
+}

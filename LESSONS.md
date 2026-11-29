@@ -564,3 +564,16 @@ without G8, lesson 83.)
 93. The human's two words could be read two ways. The cheap, reversible step under the likelier reading was
     started at once, both readings were said to him in the same turn with what each short reply would do, and
     his next word settled it within minutes; nothing had been done under the other reading. PROCESS.
+
+## From the diagnosis of the certificate failures (2026-11-29; notes/kp032_stage0_aggr_2026-11-29.md, last section)
+
+94. The five venue hosts that have failed certificate verification since the desk study (Bybit, OKX, Coinbase,
+    Bitfinex, Kraken) are blocked by the internet provider's name service: it answers their names with a block
+    page whose certificate no system trusts, for their archives and for their live feeds alike; Binance is not
+    blocked. FACT about this connection on 2026-11-29, established by a handshake judged by the operating
+    system with verification on and no request sent. It closes group B of the desk study and any recorder of
+    several venues from this machine. It says nothing about markets.
+95. Two certificate failures with near-identical messages had different causes: a block page for the venues, a
+    quirk of the client's chain building for the code host. PROCESS: before a certificate failure is written
+    down as a cause, look at who issued the certificate that was presented, with verification left on, and
+    probe a control host that is known to work.

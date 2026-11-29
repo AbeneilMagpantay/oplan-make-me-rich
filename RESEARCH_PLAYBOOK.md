@@ -342,6 +342,12 @@ request only for what they cannot settle; a source whose operator asks others to
 without a request; a live aggregator's history is only as long as its recorder's retention and only as clean as
 its repairs.
 
+The certificate failures of the desk study's group B (other venues) were diagnosed the same evening (LESSONS 94
+and 95; studies/kp032/tls_diag_facts.json): the internet provider's name service blocks those exchanges on this
+connection, their archives and their live feeds alike. Group B stays closed and a block is not worked around.
+Added to the form: before a certificate failure is recorded as a cause, the issuer of the certificate presented
+is looked at with verification left on, against a control host that is known to work.
+
 ## 10. The search is parked (2026-11-28)
 
 After generation 4 the coordinator starts no round. Seventy-five ideas were screened or scored and none

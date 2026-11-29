@@ -1414,3 +1414,44 @@ rates, status.
   this machine reach it, which puts the cause in doubt (a gap in this client's list of trusted authorities, or
   an interception on the way). A diagnosis with verification left on is ordered (a handshake judged by the
   operating system; no request, no data); its result and what is put to the human follow in the next entry.
+
+## 2026-11-29 (coordinator) The certificate failures diagnosed: the internet provider's name service blocks five exchanges, archives and live feeds; recorded, not worked around; what is put to the human
+
+- Why it was looked at: in KP-032's stage the code host's main site failed certificate verification in the
+  scripted client while other programs on this machine reach it. That put in doubt the cause recorded since the
+  desk study of 2026-11-28 for the five venue hosts (Bybit, OKX, Coinbase, Bitfinex, Kraken), and with it the
+  sentence "other exchanges' archives are not reachable".
+- What was done (the researcher, on the coordinator's order; the coordinator read the script and recounted the
+  raw record itself): for 19 pairs of host and port, a name lookup and one TLS handshake judged by the operating
+  system's own validator, whose verdict was returned unchanged; no request and no byte after the handshake; the
+  history service of KP-032 not contacted; six more documents from the code host's raw files, to read the names
+  of the live feed hosts. Verification was never disabled; no proxy, other name service or mirror was used.
+- What it shows. All eleven handshakes with the five venues' hosts (their archive or status hosts and the hosts
+  of their live feeds) are REJECTED by the operating system: the name service this connection uses answers
+  those names with the address of a block-page server, which presents a certificate made for the name and
+  signed by "blocking-page-authority", an issuer no system trusts. A twelfth probe, on a port that server does
+  not listen on, timed out. The seven controls are ACCEPTED, with certificates from public authorities: the
+  code host (three names), the Binance archive, both Binance futures feed hosts, and the application's own
+  site. The block sits with the internet provider, upstream of this machine; it is not an antivirus or a local
+  filter. No certificate store of the machine changed.
+- The code host's failure in the scripted client is a different thing: the system accepts its real
+  certificate; the client's library picks a cross-signed copy of one authority from the system's intermediate
+  store and cannot finish that chain. It touches two documentation hosts only and is left as it is.
+- RULING. The cause recorded since the desk study is now established and the fact stands: the five venues are
+  blocked on this connection, their free archives (desk study, group B) and their live feeds alike. A block is
+  recorded, not worked around: no other name service, no proxy, no tunnel, no mirror. Whether those exchanges
+  may be used from where the human is is a legal question that is his; it is neither decided nor tested here.
+- What it means for "aggr trading". (1) The aggregate cannot be rebuilt for 2020 to 2022 from the venues' own
+  free archives, because none of them can be reached. (2) A recorder of the project's own could hear Binance
+  only, which is not an aggregate; the forward recorder stays on the rejected list. (3) The application itself,
+  opened in a browser on this connection, can connect only to the exchanges the connection reaches. (4) What
+  the Binance tape alone says about flow has been tested (twenty flow ideas in unit top30 with a mean of -0.26
+  before costs, the ticket-size, volume and impact ideas of generation 6, the one-minute study, the spot study)
+  and none came near the floor.
+- What is put to the human, in plain words, with what each short reply does. The tool cannot be tested from its
+  own history (KP-032) nor from the exchanges' (this entry). The only route left to that kind of data is a paid
+  history from a vendor, which is his decision and which the coordinator advises against at 1,000 USD: it would
+  cost more than a rule that passed would earn. "paid": the coordinator looks up what such a history costs and
+  covers and tells him the price before anything is bought; nothing is bought on that word. "stop": the project
+  is closed in order. No reply: parked, at no cost. "continue" orders nothing, as before. An idea, a source,
+  more capital or a changed goal of his is taken up as before.
