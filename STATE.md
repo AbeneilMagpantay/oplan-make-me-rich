@@ -1,4 +1,4 @@
-# STATE (2026-11-29, afternoon: THE EDGE SEARCH AS SET UP IS STOPPED. An independent meta-review (generations/META_REVIEW_2026-11-29.md), ordered under the human's word "continue", answers that the goal is not reachable as set up: a rule needs a true Sharpe of about 2.0 after costs to get through every gate and the live line, nothing found comes near, and a success would earn about 150 to 240 USD a year on 1,000 USD. The human has been told so in plain words, with what one word will order; one screen is named as the only step left (BTC and ETH, long and short, about 1 chance in 100), ordered only on his word. Before that the free-data direction went to the end of its list: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed; KP-031, attention data, no source survived a stage of facts. Generation 5 is closed. Seventy-eight ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3, 4 and 5 closed without a counted trial; the less liquid coins, the spot market, one-minute bars and attention data were each tested before any build and closed)
+# STATE (2026-11-29, 13:30: ONE LAST SCREEN IS RUNNING, by the human's word "continue" given after he was told what it would order: generation 6, round 1, symmetric BTC and ETH timing in unit core (about 1 chance in 100; at most one counted trial); nothing follows it. Otherwise THE EDGE SEARCH AS SET UP IS STOPPED. An independent meta-review (generations/META_REVIEW_2026-11-29.md), ordered under the human's word "continue", answers that the goal is not reachable as set up: a rule needs a true Sharpe of about 2.0 after costs to get through every gate and the live line, nothing found comes near, and a success would earn about 150 to 240 USD a year on 1,000 USD. The human has been told so in plain words, with what one word will order; one screen is named as the only step left (BTC and ETH, long and short, about 1 chance in 100), ordered only on his word. Before that the free-data direction went to the end of its list: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed; KP-031, attention data, no source survived a stage of facts. Generation 5 is closed. Seventy-eight ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3, 4 and 5 closed without a counted trial; the less liquid coins, the spot market, one-minute bars and attention data were each tested before any build and closed)
 
 ## For the owner, in plain words (kept current; last change 2026-11-29)
 
@@ -15,6 +15,8 @@
   about 1 chance in 100, about a day: the word "continue" orders it, once); to change the goal (credit steady
   premiums: open decision 10); or to bring an idea, a data source or more capital, which is tested as before.
   With no answer the project stays parked and costs nothing.
+- Now running (your word "continue" of 2026-11-29, 13:30): that one screen on BTC and ETH. When it is done
+  nothing more is started; "continue" orders nothing after it.
 
 ## Where things stand
 
@@ -509,6 +511,11 @@ The coordinator recounted the decisive numbers itself. DECIDED: THE EDGE SEARCH 
 study or retry is ordered; the human is told in plain words (KERNEL_PROPOSALS.md, entry of that date) what the
 bar is, what a success would earn and what one word will order. The one step named: a single screen of
 symmetric BTC and ETH timing in unit core (about 1 chance in 100), only on his word.
+GENERATION 6, ROUND 1 (2026-11-29, 13:30). The human answered the page with "continue" (KERNEL_PROPOSALS.md,
+entry of that time). The one screen is ordered and nothing else: 8 to 10 symmetric timing ideas on BTC and ETH
+in unit core, none a relative of the ten core ideas of generations 0 and 1, under the pass rule of playbook 8c
+(fixed before any idea was written), the plan and the programs on the remote before the first sandbox run, at
+most one counted trial. OUTCOME: pending. Nothing follows it.
 For a researcher (in use since generation 3, round 1): tf_last and tf_mean (LANGUAGE.md section 6), the DEV readings the sandbox
 prints for a top30 program (RESEARCH_PLAYBOOK 4b), and a G6 threshold of 0.05 in unit core. The counted trial
 of generation 2 keeps the id of the KP-015 kernel; a program submitted under the new kernel is a new trial.
@@ -647,3 +654,5 @@ measurement in null worlds (KP-020).
    the one screen left (symmetric BTC and ETH timing in unit core, about 1 chance in 100, about a day, at most
    one counted trial), once; no answer leaves it parked at no cost. A new fact of his (an idea, a data source,
    more capital, or decision 10 answered with "credit premia") is taken up as before.
+   ANSWERED on 2026-11-29 (about 13:30): "continue". The one screen is ordered as generation 6, round 1; after
+   it the same word orders nothing.

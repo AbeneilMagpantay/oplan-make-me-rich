@@ -1210,3 +1210,26 @@ rates, status.
   about 1 in 26 to 1 in 56, and three or more of twelve rarer still; the rule was fixed in advance and the
   closure stands. The entry of 2026-11-29 on "continue" lists the delegations of 2026-11-25, 26 and 27 and omits
   the first, of 2026-11-23 (KP-015).
+
+## 2026-11-29 (coordinator) The human's word after the page: "continue"; the one screen is ordered (generation 6, round 1, unit core)
+
+- What was put to the human on 2026-11-29 (afternoon; the entry above): the bar, the money, the advice to stop,
+  and what each one-word reply would order. "continue" was said to order one thing: a single screen of
+  long-and-short timing rules on BTC and ETH, at about 1 chance in 100 and about a day, after which the same
+  word orders nothing more.
+- His answer, in his words (2026-11-29, about 13:30): "continue".
+- What it orders, and nothing else: the one step named in RESEARCH_PLAYBOOK 8c. GENERATION 6, ROUND 1, unit core,
+  inside the kernel as it is: 8 to 10 symmetric timing ideas on BTC and ETH, at most two per mechanism class,
+  none a mirror or close relative of a logged core run (the trend, breakout, mean-reversion and carry rules of
+  generations 0 and 1), each with its sign, defaults, bar check with the finish line, regime exposure and
+  outside evidence; one default sandbox run each on DEV. The pass rule is the one fixed in the review before
+  any idea was written: average exposure over DEV within 0.2 of zero; a survivor needs a DEV Sharpe of at least
+  1.5 AND each of 2020, 2021 and 2022H1 positive AND at least 1.0 above a control with the same average
+  exposure AND a copy of its own weights lagged 30 days earning under half its DEV Sharpe; then both G5 corners
+  positive and the coordinator's reading; at most ONE counted trial (M would rise to 7 and the live line to
+  about 1.76). No survivor: the arena is closed.
+- The plan and the programs are committed and on the remote BEFORE the first sandbox run, as always.
+- Not covered: a second screen, any step of the rejected list, any change of a kernel file or of a gate, a
+  build, anything paid, any account or detail of his, live trading. After this screen the search has nothing
+  left that the coordinator can name, whatever its result short of a pass, and the human is told so.
+- The coordinator's estimate, unchanged and said to him before he answered: about 1 chance in 100.
