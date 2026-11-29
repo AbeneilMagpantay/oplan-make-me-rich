@@ -1254,3 +1254,105 @@ rates, status.
   as before, in one short run or one stage of facts); to change the goal (decision 10; the advice is to leave the
   scorer as it is); the rule set's confirmation and the older kernel proposals, which matter only if the project
   goes on. None of his money belongs in any rule tested here.
+
+## 2026-11-29 (coordinator) The human's words after the search closed: "aggr trading"; the coordinator's reading and the step it orders
+
+- What was put to the human on 2026-11-29 (afternoon; the entry above): the search is over as set up; "continue"
+  now orders nothing; "stop" closes the project in order; a new fact of his (an idea, a data source, more
+  capital, a changed goal) is taken up as before.
+- His answer, in his words (2026-11-29, evening): "aggr trading".
+- The coordinator's reading, which is its own and is said to him in the same turn so that he can correct it.
+  The two words can be read two ways and neither is certain:
+  - (A) A source. "aggr" is the name of a free, open-source aggregator of trades (aggr.trade): it shows live,
+    side by side, the trades and the forced liquidations of the same coin on many exchanges. Read so, he brings
+    a data source, and with it the kind of rule traders read from such a screen (flow across venues,
+    liquidations). It is not among the 53 candidates of the desk study of 2026-11-28 (the note was searched).
+  - (B) A goal. "Aggressive trading": more risk for more return. Read so, the words name no rule and no bar.
+- What is done under each:
+  - (A) What the record promises for a source of his (RESEARCH_PLAYBOOK 10): one stage of facts against section
+    9. It is KP-032, below. It costs nothing, opens no account, sends no detail of his, changes no kernel file
+    and no gate, and evaluates nothing.
+  - (B) Nothing is started and nothing is changed. More exposure multiplies what a rule earns, and no rule
+    tested here earns; a lower bar is a change of the scoring, which is his to state in terms and is not read
+    into two words. He is answered in words: what the six rules that reached held-back data did there.
+- Not covered by these two words under either reading: an order, live trading, any money, an account or a key,
+  a paid source, a change of the bar or of what the scorer credits, a build, a counted trial.
+- The reading is not put to him as a question that blocks: he is often away. The stage of facts runs now; he is
+  told with its result what each short reply of his will do next.
+
+## 2026-11-29 (coordinator, on the human's words of the same day) KP-032 The trade aggregator aggr (aggr.trade): flow and liquidations across exchanges; a stage of facts first (OPEN)
+
+- What it is, by general knowledge and to be verified in the stage: open-source software in two parts. An
+  application in the browser connects to the public feeds of a dozen or more exchanges and adds up, per market
+  and per bar, the volume bought and sold at market, the number of trades and the volume of forced
+  liquidations. A recording server stores those bars; the hosted application reads its history from a public
+  server run by the software's author.
+- What would be new here: (i) the price and the flow of the same coin on venues other than Binance; (ii)
+  liquidations, of which the desk study found no free history (A5: one contract family, 2023 to 2024; G2:
+  vendors with keys or fees). The kernel already holds the Binance perpetual's own tape (volume, taker flow,
+  trade counts, mark, index, funding).
+- For it: liquidations and the flow on other venues are two market inputs this search never had, and forced
+  selling is among the better documented causes of short-lived reversals. Against it: a volunteer's server has
+  as much history as it recorded and kept, and a history that starts after 2020 or keeps only coarse bars fails
+  CONSTITUTION 3.2 (a); the venues' own archives could not be reached from this machine (desk study, group B:
+  certificate failures, not worked around); the Binance tape alone earned nothing in seven core ideas and three
+  one-minute hypotheses (LESSONS 74 to 77 and 87 to 90); bets against pressure lost in every DEV year (LESSONS
+  56). The coordinator's estimate that this ends in a rule that passes: under 1 in 100.
+- The bar check with the finish line (RESEARCH_PLAYBOOK 8c), which holds for anything built on it: end to end a
+  rule with a true Sharpe of about 2.0 after costs passes about half the time and one of about 1.5 about one
+  time in eight (both upper bounds); the live line needs an observed Sharpe of about 1.71 over VAL plus 60 days
+  at M = 6 (1.76 at M = 7); and a rule that passed everything would be expected to earn about 150 to 240 USD a
+  year on 1,000 USD at the default deploy scale.
+- STAGE 0, facts only. (1) The licence of the software, and what its pages and the hosted service say about use
+  of the hosted history by others and about limits. (2) What a stored bar holds, at which bar sizes, and how
+  long each size is kept (the server's configuration and whatever the hosted service says of itself). (3)
+  Whether the hosted history answers a client that names itself generically and sends no key and no contact
+  detail. (4) Its history inside DEV: for BTC and ETH on each venue it serves, and for the coins of the two
+  tiers, the first and the last bar at each bar size from one hour to one day, and the days missing in between.
+  (5) How a bar is stamped, what happens to the hours when the recorder was down, whether stored bars are ever
+  rewritten, and whether the same service is live (3.2 (b), (c), (e)). (6) One plain request to each venue host
+  the desk study could not reach, for its status only, to know whether that fact has changed; if a host answers
+  now, that is reported to the human as a changed fact and nothing is started on it by this entry.
+- What is read, fixed now: of every answer of the history service the scripts keep the HTTP status, the number
+  of rows, the first and last time stamps and, per column, the count of values present. No price, volume or
+  liquidation value is printed, kept in a committed file or looked at. No bar dated after 2022-06-30 is
+  requested, with two exceptions that read a status and a count of rows and nothing else: one request for a
+  recent day if no request inside DEV returns a row (to tell an empty history from a service that does not
+  answer), and at most six requests after DEV if rule R3 is met inside DEV (3.2 (a) asks for DEV and VAL).
+  At most 60 requests to the history service in all, no closer than 5 seconds apart, or at its stated pace if
+  that is slower.
+- The rules that close it at stage 0, fixed now, before any request:
+  - R1, access: the hosted history must answer the generic client at that pace. A refusal, a demand for a key,
+    an account or a contact, or a certificate failure closes the route. Nothing is worked around.
+  - R2, the operator's wish: if the software's or the service's own pages say the hosted history is for the
+    application only, or ask others to run their own server, the route is closed. The project does not lean on
+    a volunteer's server against its operator's stated wish.
+  - R3, history (3.2 (a)): for unit core the source is usable only if, for BTC AND for ETH, it serves bars of
+    one day or finer that begin no later than 2020-07-01 (so that each of the three periods the screens read,
+    2020, 2021 and 2022H1, has at least six months), run to 2022-06-30, miss no more than 5% of the days in
+    between and have no gap longer than 14 days, AND that carry something the kernel does not hold: a venue
+    other than Binance, or liquidation volume with values present. For unit top30 it is usable only under the
+    coverage rule of KP-031: at no fewer than 90% of the weekly decisions at least 10 coins in play have such a
+    series, in top30 AND in next30, and at least 15 on average in top30.
+  - R4, what was knowable (3.2 (b), (e)): if bars are rewritten or back-filled after the fact with no way to
+    date it, the source is closed.
+  - Running the software's recorder on this machine is not a route: it would be a build, it reaches for the
+    venues this machine could not reach, and a forward recorder at this account size is on the rejected list
+    (RESEARCH_PLAYBOOK 8c).
+- If a route survives stage 0: a premise study on DEV in the form of section 9 is the next step, under the
+  human's direction of 2026-11-29 ("keep looking, in free data": one free candidate at a time, each tested by a
+  premise study and closed by its rule). Its pass rule is fixed now. In unit top30, as KP-031's: the wide screen
+  of 8b with the floor before costs at 1.85, both corners, and at least 0.5 of DEV Sharpe before costs above its
+  control. In unit core, the screen of 8c as made exact in generations/gen006/PLAN.md (S1 to S7): average
+  exposure within 0.2 of zero, a DEV Sharpe after costs of at least 1.5, each of 2020, 2021 and 2022H1 positive,
+  at least 1.0 above its control, a copy lagged 30 days under half, both corners, the coordinator's reading. The
+  CONTROL is the same book with the new quantity replaced by the kernel's own Binance quantity of the same
+  kind: the other venues, or the liquidations, must add to what the Binance tape already says. At most three
+  hypotheses, at most two of one mechanism class, each with its sign, defaults, regime exposure and bar check
+  in the plan; at most 14 evaluations; the tripwire on decisions without a cross-section at 10%; the plan and
+  the code on the remote before the first series is fetched. He is told the facts and the odds in the same
+  turn, and his word "stop" ends it at any point.
+- If no route survives: KP-032 is closed at stage 0, nothing is proposed, and the search stays over as set up.
+- NO build, no kernel change, no counted trial, nothing paid, no account, no key, no detail of the human's
+  sent. A stage of facts is desk work outside any generation; generation 7 opens only if a study follows.
+  Scripts and outputs in studies/kp032/; what the service returns stays outside the repository.
