@@ -527,7 +527,8 @@ CLOSED AND THE SEARCH FOR AN EDGE, AS SET UP, IS OVER (2026-11-29): eighty-five 
 (seventeen in unit core, sixty-eight in unit top30), six in counted trials, none Tier 1. The human's word has
 been carried out to the end of what it ordered, and the same word now orders nothing: the coordinator has no
 step left to name. The kernel stays sealed and usable for an idea, a source, more capital or a changed goal of
-his. Ending the project is his decision.
+his. Ending the project is his decision. The kernel's full test suite, run at this close with all 126 strategy
+files in place (2026-11-29, at commit 57ac15e): 1228 passed, 0 failed, in 28 min 36 s.
 For a researcher (in use since generation 3, round 1): tf_last and tf_mean (LANGUAGE.md section 6), the DEV readings the sandbox
 prints for a top30 program (RESEARCH_PLAYBOOK 4b), and a G6 threshold of 0.05 in unit core. The counted trial
 of generation 2 keeps the id of the KP-015 kernel; a program submitted under the new kernel is a new trial.
