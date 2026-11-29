@@ -1,0 +1,22 @@
+# DIAGNOSTIC CONTROL ONLY - NOT A CANDIDATE - DO NOT SUBMIT (generations/gen006/PLAN.md, version 1, the screen).
+# A constant net exposure e on each coin (weight e / 2 each, net e), held exactly on the rows where the signal of
+# strategies/gen006_ticket_flow.omr is known and finite and flat elsewhere: the term 0 * x carries no value, it only
+# gives the control the idea's own warm-up and gaps. Run once, with --set e=<the idea's printed avg net>, and only if
+# gen006_ticket_flow survives the default items of the screen. It never changes direction, so stage 1 rejects it as
+# activity_dev by design; only its DEV Sharpe is read.
+name = "gen006_ticket_flow_ctl"
+family = "other"
+kind = "single"
+hypothesis = "DIAGNOSTIC CONTROL, not a hypothesis and never to be submitted: a constant net exposure equal to the average exposure of gen006_ticket_flow, on that program's known rows. Read only in the DEV sandbox; the idea needs a DEV Sharpe 1.0 above it."
+
+m = param(3, 2, 4)
+n = param(28, 21, 35)
+k = param(1.0, 0.5, 1.5)
+e = param(0.1, -0.2, 0.2)      # constant net exposure; set at run time to the idea's printed avg net
+
+s = daily(taker_buy_quote_volume) / daily(quote_volume)
+t = daily(quote_volume) / daily(trades)
+fz = (sma(s, m) - sma(s, n)) / std(s, n)
+tz = (sma(t, m) - sma(t, n)) / std(t, n)
+x = fz * tz / k
+signal = e + 0 * x

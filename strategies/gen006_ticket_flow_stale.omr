@@ -1,0 +1,20 @@
+# DIAGNOSTIC STALE COPY ONLY - NOT A CANDIDATE - DO NOT SUBMIT (generations/gen006/PLAN.md, version 1, the screen).
+# The program of strategies/gen006_ticket_flow.omr, line for line, with its signal lagged by `late` daily bars (30 days
+# at the default): the idea's own weights as they were 30 days earlier, traded now. Run once at its defaults, and only
+# if gen006_ticket_flow survives the default items of the screen.
+name = "gen006_ticket_flow_stale"
+family = "flow"
+kind = "single"
+hypothesis = "DIAGNOSTIC STALE COPY, not a hypothesis and never to be submitted: the signal of gen006_ticket_flow lagged by 30 daily bars. Read only in the DEV sandbox; the idea needs this copy's DEV Sharpe under half of its own."
+
+m = param(3, 2, 4)
+n = param(28, 21, 35)
+k = param(1.0, 0.5, 1.5)
+late = param(30, 24, 36)       # daily bars of lag (30 days)
+
+s = daily(taker_buy_quote_volume) / daily(quote_volume)
+t = daily(quote_volume) / daily(trades)
+fz = (sma(s, m) - sma(s, n)) / std(s, n)
+tz = (sma(t, m) - sma(t, n)) / std(t, n)
+x = fz * tz / k
+signal = lag(x, late)

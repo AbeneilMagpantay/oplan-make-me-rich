@@ -1,0 +1,21 @@
+# DIAGNOSTIC STALE COPY ONLY - NOT A CANDIDATE - DO NOT SUBMIT (generations/gen006/PLAN.md, version 1, the screen).
+# The program of strategies/gen006_wick_rejection.omr, line for line, with its signal lagged by `late` daily bars
+# (30 days at the default): the idea's own weights as they were 30 days earlier, traded now. Run once at its defaults,
+# and only if gen006_wick_rejection survives the default items of the screen.
+name = "gen006_wick_rejection_stale"
+family = "other"
+kind = "single"
+hypothesis = "DIAGNOSTIC STALE COPY, not a hypothesis and never to be submitted: the signal of gen006_wick_rejection lagged by 30 daily bars. Read only in the DEV sandbox; the idea needs this copy's DEV Sharpe under half of its own."
+
+m = param(5, 4, 6)
+n = param(28, 21, 35)
+k = param(0.5, 0.3, 0.7)
+late = param(30, 24, 36)       # daily bars of lag (30 days)
+
+o = daily(open)
+h = daily(high)
+l = daily(low)
+c = daily(close)
+a = (o + c - h - l) / (h - l)
+x = sma(a, m) / std(a, n) / k
+signal = lag(x, late)

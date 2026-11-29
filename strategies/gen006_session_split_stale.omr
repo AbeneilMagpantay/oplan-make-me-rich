@@ -1,0 +1,23 @@
+# DIAGNOSTIC STALE COPY ONLY - NOT A CANDIDATE - DO NOT SUBMIT (generations/gen006/PLAN.md, version 1, the screen).
+# The program of strategies/gen006_session_split.omr, line for line, with its signal lagged by `late` daily bars
+# (30 days at the default): the idea's own weights as they were 30 days earlier, traded now. Run once at its defaults,
+# and only if gen006_session_split survives the default items of the screen.
+name = "gen006_session_split_stale"
+family = "other"
+kind = "single"
+hypothesis = "DIAGNOSTIC STALE COPY, not a hypothesis and never to be submitted: the signal of gen006_session_split lagged by 30 daily bars. Read only in the DEV sandbox; the idea needs this copy's DEV Sharpe under half of its own."
+
+a = param(15, 12, 18)
+b = param(21, 16, 26)
+m = param(5, 4, 6)
+n = param(28, 21, 35)
+k = param(1.0, 0.5, 1.5)
+late = param(30, 24, 36)       # daily bars of lag (30 days)
+
+r = logret(close, 1)
+us = (hour >= a) and (hour <= b)
+ru = tf_mean(where(us, r, 0), daily)
+ro = tf_mean(r, daily) - ru
+x0 = ru / sqrt(sma(ru * ru, n)) - ro / sqrt(sma(ro * ro, n))
+x = sma(x0, m) / k
+signal = lag(x, late)

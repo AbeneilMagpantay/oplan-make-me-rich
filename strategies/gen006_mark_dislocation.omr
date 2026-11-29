@@ -1,0 +1,21 @@
+# Generation 6, round 1, C-02 (generations/gen006/PLAN.md, version 1). Last price against the mark price, unit core.
+# dv = (close - mark_close) / mark_close each hour: how far the last trade at the hour's end sits from the exchange's
+# mark price (a smoothed fair price built from the spot index), i.e. a dislocation left by aggressive one-sided flow
+# such as a liquidation sweep. dd = its mean over the 24 hours of each UTC day. z = the mean of the last m daily values
+# minus the mean of the last n, over the standard deviation of the last n (the coin's own four-week norm, so any
+# standing offset between last and mark drops out). Long after forced selling left the last price under the mark,
+# short after forced buying left it above; full size at |z| = k. Each coin alone, weight = signal / 2; decided once a
+# day. No funding or index input.
+name = "gen006_mark_dislocation"
+family = "meanrev"
+kind = "single"
+hypothesis = "Forced flow overshoots: days on which the last price kept printing under the mark price (liquidation selling) are followed by recovery, days on which it printed above (squeezes) by give-back, as the forced flow ends and liquidity returns. Symmetric, centred on the coin's own norm. Falsified by the gen006 screen: |avg net| > 0.2, DEV Sharpe < 1.5, a DEV year <= 0, control, stale copy or a corner."
+
+m = param(3, 2, 4)             # days in the recent dislocation (3)
+n = param(28, 21, 35)          # days in the coin's own norm (4 weeks)
+k = param(2.0, 1.5, 2.5)       # shock (in standard deviations) at which the position is full
+
+dv = (close - mark_close) / mark_close
+dd = tf_mean(dv, daily)
+z = (sma(dd, m) - sma(dd, n)) / std(dd, n)
+signal = -z / k

@@ -1,0 +1,23 @@
+# DIAGNOSTIC CONTROL ONLY - NOT A CANDIDATE - DO NOT SUBMIT (generations/gen006/PLAN.md, version 1, the screen).
+# A constant net exposure e on each coin (weight e / 2 each, net e), held exactly on the rows where the signal of
+# strategies/gen006_impact_asymmetry.omr is known and finite and flat elsewhere: the term 0 * x carries no value, it
+# only gives the control the idea's own warm-up and gaps. Run once, with --set e=<the idea's printed avg net>, and only
+# if gen006_impact_asymmetry survives the default items of the screen. It never changes direction, so stage 1 rejects
+# it as activity_dev by design; only its DEV Sharpe is read.
+name = "gen006_impact_asymmetry_ctl"
+family = "other"
+kind = "single"
+hypothesis = "DIAGNOSTIC CONTROL, not a hypothesis and never to be submitted: a constant net exposure equal to the average exposure of gen006_impact_asymmetry, on that program's known rows. Read only in the DEV sandbox; the idea needs a DEV Sharpe 1.0 above it."
+
+m = param(14, 11, 17)
+n = param(28, 21, 35)
+k = param(2.0, 1.5, 2.5)
+e = param(0.1, -0.2, 0.2)      # constant net exposure; set at run time to the idea's printed avg net
+
+imb = (taker_buy_quote_volume + taker_buy_quote_volume - quote_volume) / quote_volume
+r = logret(close, 1)
+bu = sma(tf_mean(where(imb > 0, r, 0), daily), m) / sma(tf_mean(where(imb > 0, imb, 0), daily), m)
+se = sma(tf_mean(where(imb < 0, r, 0), daily), m) / sma(tf_mean(where(imb < 0, imb, 0), daily), m)
+a = (bu - se) / (abs(bu) + abs(se))
+x = (a - sma(a, n)) / std(a, n) / k
+signal = e + 0 * x

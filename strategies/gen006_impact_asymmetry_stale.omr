@@ -1,0 +1,21 @@
+# DIAGNOSTIC STALE COPY ONLY - NOT A CANDIDATE - DO NOT SUBMIT (generations/gen006/PLAN.md, version 1, the screen).
+# The program of strategies/gen006_impact_asymmetry.omr, line for line, with its signal lagged by `late` daily bars
+# (30 days at the default): the idea's own weights as they were 30 days earlier, traded now. Run once at its defaults,
+# and only if gen006_impact_asymmetry survives the default items of the screen.
+name = "gen006_impact_asymmetry_stale"
+family = "flow"
+kind = "single"
+hypothesis = "DIAGNOSTIC STALE COPY, not a hypothesis and never to be submitted: the signal of gen006_impact_asymmetry lagged by 30 daily bars. Read only in the DEV sandbox; the idea needs this copy's DEV Sharpe under half of its own."
+
+m = param(14, 11, 17)
+n = param(28, 21, 35)
+k = param(2.0, 1.5, 2.5)
+late = param(30, 24, 36)       # daily bars of lag (30 days)
+
+imb = (taker_buy_quote_volume + taker_buy_quote_volume - quote_volume) / quote_volume
+r = logret(close, 1)
+bu = sma(tf_mean(where(imb > 0, r, 0), daily), m) / sma(tf_mean(where(imb > 0, imb, 0), daily), m)
+se = sma(tf_mean(where(imb < 0, r, 0), daily), m) / sma(tf_mean(where(imb < 0, imb, 0), daily), m)
+a = (bu - se) / (abs(bu) + abs(se))
+x = (a - sma(a, n)) / std(a, n) / k
+signal = lag(x, late)

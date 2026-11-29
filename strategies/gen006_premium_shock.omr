@@ -1,0 +1,20 @@
+# Generation 6, round 1, C-01 (generations/gen006/PLAN.md, version 1). Perp premium shock, time series, unit core.
+# p = the perp's premium over its spot index each hour, (close - index_close) / index_close (the basis of LANGUAGE.md
+# section 5); pd = its mean over the 24 hours of each UTC day. z = the mean of the last m daily premiums minus the
+# mean of the last n, over the standard deviation of the last n: how far the premium has moved from the coin's own
+# four-week norm, so a lasting premium level (a bull market's) drops out and only the shock is read. Short a premium
+# shock up (crowded leveraged longs), long a shock down (crowded shorts); full size at |z| = k. Each coin alone,
+# weight = signal / 2; decided once a day. No funding or mark input.
+name = "gen006_premium_shock"
+family = "carry"
+kind = "single"
+hypothesis = "Leverage crowding unwinds: when the perp premium over the spot index rises far above its own four-week norm, leveraged longs are crowded and price tends to fall as they unwind; far below, crowded shorts unwind and price tends to rise. Symmetric, centred on the coin's own norm. Falsified by the gen006 screen: |avg net| > 0.2, DEV Sharpe < 1.5, a DEV year <= 0, control, stale copy or a corner."
+
+m = param(3, 2, 4)             # days in the recent premium (3)
+n = param(28, 21, 35)          # days in the coin's own premium norm (4 weeks)
+k = param(2.0, 1.5, 2.5)       # shock (in standard deviations) at which the position is full
+
+p = (close - index_close) / index_close
+pd = tf_mean(p, daily)
+z = (sma(pd, m) - sma(pd, n)) / std(pd, n)
+signal = -z / k

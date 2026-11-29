@@ -1,0 +1,19 @@
+# DIAGNOSTIC STALE COPY ONLY - NOT A CANDIDATE - DO NOT SUBMIT (generations/gen006/PLAN.md, version 1, the screen).
+# The program of strategies/gen006_mark_dislocation.omr, line for line, with its signal lagged by `late` daily bars
+# (30 days at the default): the idea's own weights as they were 30 days earlier, traded now. Run once at its defaults,
+# and only if gen006_mark_dislocation survives the default items of the screen.
+name = "gen006_mark_dislocation_stale"
+family = "meanrev"
+kind = "single"
+hypothesis = "DIAGNOSTIC STALE COPY, not a hypothesis and never to be submitted: the signal of gen006_mark_dislocation lagged by 30 daily bars. Read only in the DEV sandbox; the idea needs this copy's DEV Sharpe under half of its own."
+
+m = param(3, 2, 4)
+n = param(28, 21, 35)
+k = param(2.0, 1.5, 2.5)
+late = param(30, 24, 36)       # daily bars of lag (30 days)
+
+dv = (close - mark_close) / mark_close
+dd = tf_mean(dv, daily)
+z = (sma(dd, m) - sma(dd, n)) / std(dd, n)
+x = -z / k
+signal = lag(x, late)

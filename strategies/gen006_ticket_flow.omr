@@ -1,0 +1,21 @@
+# Generation 6, round 1, C-03 (generations/gen006/PLAN.md, version 1). Aggressive flow by ticket size, unit core.
+# s = the taker-buy share of the day's quote volume; t = the day's quote volume per trade (USD per trade, so the coin's
+# price level does not enter). fz and tz = the mean of the last m days minus the mean of the last n, over the standard
+# deviation of the last n, for s and for t (each against the coin's own four-week norm). signal = fz x tz / k: follow
+# unusual aggressive buying or selling when tickets are unusually large (institutional, informed), fade it when they
+# are unusually small (retail); flat when either is normal. Each coin alone, weight = signal / 2; decided once a day.
+# The flow share is the SIGNAL input, not a constant, threshold or scale. No funding, mark or index input.
+name = "gen006_ticket_flow"
+family = "flow"
+kind = "single"
+hypothesis = "Who is aggressive matters: an unusual taker-buy (or taker-sell) imbalance carries information when average tickets are unusually large and is retail noise that reverses when tickets are unusually small, so follow large-ticket flow and fade small-ticket flow. Symmetric. Falsified by the gen006 screen: |avg net| > 0.2, DEV Sharpe < 1.5, a DEV year <= 0, control, stale copy or a corner."
+
+m = param(3, 2, 4)             # days in the recent flow and ticket size (3)
+n = param(28, 21, 35)          # days in the coin's own norm (4 weeks)
+k = param(1.0, 0.5, 1.5)       # product of the two shocks at which the position is full
+
+s = daily(taker_buy_quote_volume) / daily(quote_volume)
+t = daily(quote_volume) / daily(trades)
+fz = (sma(s, m) - sma(s, n)) / std(s, n)
+tz = (sma(t, m) - sma(t, n)) / std(t, n)
+signal = fz * tz / k

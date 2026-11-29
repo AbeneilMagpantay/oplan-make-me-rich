@@ -1,0 +1,25 @@
+# Generation 6, round 1, C-07 (generations/gen006/PLAN.md, version 1). Who moved the price: US hours against the rest.
+# r = the hourly log return. us = decision-time hours a .. b (default 15 .. 21: bars opening 14:00 to 20:00 UTC, the
+# US cash session). ru = the mean over the day's 24 hours of r in US hours (0 elsewhere); ro = the day's mean r minus
+# ru, the rest of the day. Each part is scaled by its own root mean square over the last n days, so the two parts
+# weigh the same and the day's total move largely cancels: x = ru / rms(ru) - ro / rms(ro). signal = the mean of x
+# over the last m days / k: long when the US session bought against the other hours, short when it sold against them.
+# The hour only selects which hourly returns enter a daily mean. Each coin alone, weight = signal / 2; decided once a
+# day. No funding, mark or index input.
+name = "gen006_session_split"
+family = "other"
+kind = "single"
+hypothesis = "Clienteles differ by hour: moves made in the US session, when institutions trade, carry information and persist, while moves made in the other hours are more often liquidity-driven and revert. Position = recent US-session return minus other-hours return, each in its own volatility units. Symmetric. Falsified by the gen006 screen: |avg net| > 0.2, DEV Sharpe < 1.5, a DEV year <= 0, control, stale copy or a corner."
+
+a = param(15, 12, 18)          # first decision-time hour of the session (bar opening 14:00 UTC)
+b = param(21, 16, 26)          # last decision-time hour of the session (bar opening 20:00 UTC)
+m = param(5, 4, 6)             # days of the split averaged (5)
+n = param(28, 21, 35)          # days in each part's scale (4 weeks)
+k = param(1.0, 0.5, 1.5)       # mean split (in volatility units) at which the position is full
+
+r = logret(close, 1)
+us = (hour >= a) and (hour <= b)
+ru = tf_mean(where(us, r, 0), daily)
+ro = tf_mean(r, daily) - ru
+x = ru / sqrt(sma(ru * ru, n)) - ro / sqrt(sma(ro * ro, n))
+signal = sma(x, m) / k

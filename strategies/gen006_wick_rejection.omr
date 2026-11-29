@@ -1,0 +1,22 @@
+# Generation 6, round 1, C-05 (generations/gen006/PLAN.md, version 1). Daily wick rejection, unit core.
+# For each UTC day, a = (open + close - high - low) / (high - low) = (lower wick - upper wick) / range: positive when
+# the day's lower wick is the longer one (selling pushed the price down and was absorbed within the day), negative when
+# the upper wick is; it does not depend on the direction of the day's body (a day that runs from its low to its high
+# gives 0). signal = the mean of a over the last m days, in units of a's own standard deviation over n days, / k.
+# Long after net lower wicks, short after net upper wicks. Each coin alone, weight = signal / 2; decided once a day.
+# No funding, mark or index input.
+name = "gen006_wick_rejection"
+family = "other"
+kind = "single"
+hypothesis = "Rejected prices mark where liquidity sits: days whose lower wicks outweigh their upper wicks (selling absorbed) are followed by gains, days of net upper wicks (buying absorbed) by losses. Direction-neutral input. Symmetric. Falsified by the gen006 screen: |avg net| > 0.2, DEV Sharpe < 1.5, a DEV year <= 0, control, stale copy or a corner."
+
+m = param(5, 4, 6)             # days of wick asymmetry averaged (5)
+n = param(28, 21, 35)          # days in the scale of the daily asymmetry (4 weeks)
+k = param(0.5, 0.3, 0.7)       # mean asymmetry (in daily standard deviations) at which the position is full
+
+o = daily(open)
+h = daily(high)
+l = daily(low)
+c = daily(close)
+a = (o + c - h - l) / (h - l)
+signal = sma(a, m) / std(a, n) / k

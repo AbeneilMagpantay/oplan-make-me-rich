@@ -1,0 +1,23 @@
+# Generation 6, round 1, C-08 (generations/gen006/PLAN.md, version 1). Price impact of buying against selling, unit core.
+# imb = the hour's taker imbalance (taker-buy minus taker-sell quote volume, over quote volume); r = the hour's log
+# return. Over the hours of the last m UTC days: bu = mean r over net-buying hours / mean imb over them (how far the
+# price moved per unit of net buying), se = the same over net-selling hours (both normally positive); a = (bu - se) /
+# (|bu| + |se|). a > 0: buying moved the price more than selling did (the offer side is the thinner one, or buyers are
+# the better informed). signal = (a minus its mean over n days) / its standard deviation over n days / k: long when
+# buying has become unusually effective, short when selling has. Each coin alone, weight = signal / 2; decided once a
+# day. No funding, mark or index input.
+name = "gen006_impact_asymmetry"
+family = "flow"
+kind = "single"
+hypothesis = "The thin side of the book gives way: when net buying has recently moved the price more per unit than net selling (thin offers, informed buyers) the price tends to rise, and fall in the reverse case. Measured against the coin's own norm. Symmetric. Falsified by the gen006 screen: |avg net| > 0.2, DEV Sharpe < 1.5, a DEV year <= 0, control, stale copy or a corner."
+
+m = param(14, 11, 17)          # days pooled in the impact estimates (2 weeks)
+n = param(28, 21, 35)          # days in the norm of the asymmetry (4 weeks)
+k = param(2.0, 1.5, 2.5)       # shock (in standard deviations) at which the position is full
+
+imb = (taker_buy_quote_volume + taker_buy_quote_volume - quote_volume) / quote_volume
+r = logret(close, 1)
+bu = sma(tf_mean(where(imb > 0, r, 0), daily), m) / sma(tf_mean(where(imb > 0, imb, 0), daily), m)
+se = sma(tf_mean(where(imb < 0, r, 0), daily), m) / sma(tf_mean(where(imb < 0, imb, 0), daily), m)
+a = (bu - se) / (abs(bu) + abs(se))
+signal = (a - sma(a, n)) / std(a, n) / k

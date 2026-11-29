@@ -1,0 +1,20 @@
+# Generation 6, round 1, C-06 (generations/gen006/PLAN.md, version 1). Realized skewness of hourly returns, unit core.
+# r = the hourly log return. m2 and m3 = the means of r^2 and r^3 over the hours of the last m UTC days (each day's
+# mean by tf_mean, then the mean of m days); skew = m3 / m2^1.5, the uncentred realized skewness of the coin's own
+# hourly returns over two weeks. Short when recent returns were right-skewed (up-jumps), long when left-skewed
+# (down-jumps); full size at |skew| = k. Each coin alone, weight = signal / 2; decided once a day. No funding, mark or
+# index input.
+name = "gen006_skew_fade"
+family = "volatility"
+kind = "single"
+hypothesis = "Lottery-like up-jumps are overpaid and crash-like down-jumps are overdiscounted: after a fortnight of right-skewed hourly returns the coin tends to fall back, after left-skewed returns to recover (the realized-skewness effect of the equity literature, here in time series). Symmetric. Falsified by the gen006 screen: |avg net| > 0.2, DEV Sharpe < 1.5, a DEV year <= 0, control, stale copy or a corner."
+
+m = param(14, 11, 17)          # days in the realized moments (2 weeks)
+k = param(1.0, 0.5, 1.5)       # skewness at which the position is full
+
+r = logret(close, 1)
+r2 = r * r
+m2 = sma(tf_mean(r2, daily), m)
+m3 = sma(tf_mean(r2 * r, daily), m)
+skew = m3 / (m2 * sqrt(m2))
+signal = -skew / k

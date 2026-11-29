@@ -1,0 +1,21 @@
+# Generation 6, round 1, C-04 (generations/gen006/PLAN.md, version 1). Volume-conditioned reversal, unit core.
+# r = the daily log return; zr = r in units of its own standard deviation over n days; vs = the log of the day's base
+# volume over its mean over n days (positive on heavy days, negative on light days; base volume, so a rising price
+# does not inflate it). signal = -(the mean over the last m days of zr x vs) / k: a move made on heavy volume is faded,
+# a move made on light volume is followed, and a move on normal volume carries no weight. Each coin alone, weight =
+# signal / 2; decided once a day. No funding, mark or index input.
+name = "gen006_volume_reversal"
+family = "meanrev"
+kind = "single"
+hypothesis = "Heavy-volume moves are liquidity shocks that reverse; light-volume moves carry information that continues (Campbell, Grossman and Wang): position = minus the recent sum of volatility-scaled daily returns times the log volume shock. Symmetric. Falsified by the gen006 screen: |avg net| > 0.2, DEV Sharpe < 1.5, a DEV year <= 0, control, stale copy or a corner."
+
+m = param(5, 4, 6)             # days of return-volume products averaged (5)
+n = param(28, 21, 35)          # days in the coin's own volatility and volume norm (4 weeks)
+k = param(0.3, 0.2, 0.4)       # mean product at which the position is full
+
+d = daily(close)
+r = logret(d, 1)
+v = daily(volume)
+zr = r / std(r, n)
+vs = log(v / sma(v, n))
+signal = -sma(zr * vs, m) / k
