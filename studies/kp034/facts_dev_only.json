@@ -1,0 +1,103 @@
+{
+ "bitfinex": "its terms pages (terms of service, API terms, market data terms) are built by script and gave no clause text to the generic client; documents: trades interface up to 10000 per page with start and end in milliseconds, stated pace 15 requests per minute; AMOUNT positive bought, negative sold; MTS millisecond epoch",
+ "bitmex": "its own home page states that the exchange has closed and all exchange services have ended; its terms page redirected to a closure host (not followed); nothing further asked",
+ "bybit": {
+  "btc_folders_in_trading": 220,
+  "eth_folders_in_trading": 224,
+  "instruments": {
+   "BTCUSD": {
+    "2019-11-01_2022-06-30": {
+     "days_expected": 973,
+     "days_missing": 0,
+     "days_present": 973,
+     "longest_gap_days": 0
+    },
+    "2020-07-01_2022-06-30": {
+     "days_expected": 730,
+     "days_missing": 0,
+     "days_present": 730,
+     "longest_gap_days": 0
+    },
+    "after_2022-06-30_file_count": 1609,
+    "first_file_day": "2019-10-01"
+   },
+   "BTCUSDT": {
+    "2019-11-01_2022-06-30": {
+     "days_expected": 973,
+     "days_missing": 145,
+     "days_present": 828,
+     "longest_gap_days": 145
+    },
+    "2020-07-01_2022-06-30": {
+     "days_expected": 730,
+     "days_missing": 0,
+     "days_present": 730,
+     "longest_gap_days": 0
+    },
+    "after_2022-06-30_file_count": 1609,
+    "first_file_day": "2020-03-25"
+   },
+   "ETHUSD": {
+    "2019-11-01_2022-06-30": {
+     "days_expected": 973,
+     "days_missing": 0,
+     "days_present": 973,
+     "longest_gap_days": 0
+    },
+    "2020-07-01_2022-06-30": {
+     "days_expected": 730,
+     "days_missing": 0,
+     "days_present": 730,
+     "longest_gap_days": 0
+    },
+    "after_2022-06-30_file_count": 1609,
+    "first_file_day": "2019-10-01"
+   },
+   "ETHUSDT": {
+    "2019-11-01_2022-06-30": {
+     "days_expected": 973,
+     "days_missing": 355,
+     "days_present": 618,
+     "longest_gap_days": 355
+    },
+    "2020-07-01_2022-06-30": {
+     "days_expected": 730,
+     "days_missing": 112,
+     "days_present": 618,
+     "longest_gap_days": 112
+    },
+    "after_2022-06-30_file_count": 1609,
+    "first_file_day": "2020-10-21"
+   }
+  },
+  "liquidation_folder_in_archive_root": false,
+  "perpetual_folders_present": [
+   "BTCUSD",
+   "BTCUSDT",
+   "ETHUSD",
+   "ETHUSDT"
+  ],
+  "source": "directory listings of the public archive host (file names only; no sizes, no dates of change)"
+ },
+ "coinbase": "its terms site answered the generic client with a script challenge (HTTP 403); documents: trades interface paged by a trade-id cursor, default 1000 per page, no time window; side is the maker order side",
+ "kraken": "documents: one whole-history archive of every pair (a zip split in parts) with quarterly increments, no daily files and no dated listing; columns timestamp, price, volume, type (b or s), order_type (l or m), misc, trade_id; whose side b or s is, not stated; interface pages of up to 1000 trades; Global Terms section 9 forbids scraping and automation on its content, while its archive article gives command-line download",
+ "okx": {
+  "documents": "data typically available on T+2; index days end at midnight UTC+8 (time stamps at 16:00 UTC); backfill in progress; old files' headers to be rewritten; no date of change in the index; no liquidation module",
+  "families": [
+   "BTC-USD-SWAP",
+   "BTC-USDT-SWAP",
+   "ETH-USD-SWAP",
+   "ETH-USDT-SWAP"
+  ],
+  "files_before_2021-10": "none: monthly grain 2019-11 to 2021-09 empty for the four swap families; a daily window 2021-06-10..2021-06-19 empty for the swaps and for spot BTC-USDT, ETH-USDT",
+  "monthly_files_in_test_period_per_family": {
+   "BTC-USD-SWAP": 9,
+   "BTC-USDT-SWAP": 9,
+   "ETH-USD-SWAP": 9,
+   "ETH-USDT-SWAP": 9
+  },
+  "monthly_files_span_in_test_period": "2021-10 to 2022-06",
+  "source": "its documented download index GET /api/v5/public/market-data-history, module 1 (tick trades)"
+ },
+ "stage": "KP-034 stage 0 (facts only); no price or size value read; nothing dated after 2022-06-30 opened"
+}
