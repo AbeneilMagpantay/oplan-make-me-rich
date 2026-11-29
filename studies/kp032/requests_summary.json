@@ -1,0 +1,85 @@
+{
+ "after_dev_exceptions_used": {
+  "after_dev": 0,
+  "recent_day": 0
+ },
+ "api_github_com_requests": 1,
+ "by_group": {
+  "docs": 31,
+  "venue": 5
+ },
+ "by_host": {
+  "aggr.trade": 2,
+  "api-pub.bitfinex.com": 1,
+  "api.exchange.coinbase.com": 1,
+  "api.github.com": 1,
+  "api.kraken.com": 1,
+  "github.com": 1,
+  "public.bybit.com": 1,
+  "raw.githubusercontent.com": 27,
+  "www.okx.com": 1
+ },
+ "by_host_status": {
+  "aggr.trade 200": 2,
+  "api-pub.bitfinex.com ERR": 1,
+  "api.exchange.coinbase.com ERR": 1,
+  "api.github.com ERR": 1,
+  "api.kraken.com ERR": 1,
+  "github.com ERR": 1,
+  "public.bybit.com ERR": 1,
+  "raw.githubusercontent.com 200": 25,
+  "raw.githubusercontent.com 404": 2,
+  "www.okx.com ERR": 1
+ },
+ "errors": [
+  {
+   "error_class": "certificate verification failed",
+   "host": "api-pub.bitfinex.com",
+   "n": 1
+  },
+  {
+   "error_class": "certificate verification failed",
+   "host": "api.exchange.coinbase.com",
+   "n": 1
+  },
+  {
+   "error_class": "certificate verification failed",
+   "host": "api.github.com",
+   "n": 1
+  },
+  {
+   "error_class": "certificate verification failed",
+   "host": "api.kraken.com",
+   "n": 1
+  },
+  {
+   "error_class": "certificate verification failed",
+   "host": "github.com",
+   "n": 1
+  },
+  {
+   "error_class": "certificate verification failed",
+   "host": "public.bybit.com",
+   "n": 1
+  },
+  {
+   "error_class": "certificate verification failed",
+   "host": "www.okx.com",
+   "n": 1
+  }
+ ],
+ "first_utc": "2026-11-29T11:55:48.198256Z",
+ "history_service_cap": 60,
+ "history_service_requests": 0,
+ "last_utc": "2026-11-29T12:03:42.825914Z",
+ "refused_hosts": [
+  "api-pub.bitfinex.com",
+  "api.exchange.coinbase.com",
+  "api.github.com",
+  "api.kraken.com",
+  "github.com",
+  "public.bybit.com",
+  "www.okx.com"
+ ],
+ "total_requests": 36
+}

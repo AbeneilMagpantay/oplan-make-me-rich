@@ -1356,3 +1356,61 @@ rates, status.
 - NO build, no kernel change, no counted trial, nothing paid, no account, no key, no detail of the human's
   sent. A stage of facts is desk work outside any generation; generation 7 opens only if a study follows.
   Scripts and outputs in studies/kp032/; what the service returns stays outside the repository.
+
+## 2026-11-29 (coordinator) The human's word during KP-032's stage of facts: "aggregate"; the reading is narrowed and the stage stands
+
+- What was put to the human (2026-11-29, about 19:55, while the stage of facts ran): the two readings of "aggr
+  trading" (the trade aggregator aggr.trade as a data source; "aggressive trading" as a changed goal), what was
+  done under each, and what a short reply would do ("aggressive": the source reading is dropped; "stop": the
+  check ends and the project is closed in order; no reply: the check finishes and he is told the result).
+- His answer, in his words (2026-11-29, about 19:56): "aggregate".
+- The coordinator's reading, its own: the word expands "aggr". Reading (B), "aggressive trading", is DROPPED:
+  nothing was started or changed under it and nothing is owed on it. Reading (A) stands: trading on the
+  AGGREGATE of the exchanges' trades, which is what the tool named aggr shows. KP-032 stands as filed (commit
+  85e2f5c); nothing in it changes: not the facts asked, not the cap, not rules R1 to R4, not the pass rule of a
+  later study.
+- A third sense is possible and is answered from the record, not started: "aggregate" as adding many rules
+  together into one book. That was tested twice in unit top30, registered in advance each time (W-11 in
+  generation 3's round 3 and Y-11 in a later wide screen): DEV Sharpes of 0.72 and 0.35 before costs against a
+  floor of 1.5 (0.37 and 0.01 after costs), earning in 2020 and losing in 2021 and 2022H1 on average
+  (META_REVIEW_2026-11-29, section 1.2 and appendix A; LESSONS 48). A third combination would be another top30
+  idea round, which is on the rejected list (RESEARCH_PLAYBOOK 8c) without a new fact. He is told this in one
+  line so that he can say if it was what he meant.
+- Not covered by this word, as before: an order, live trading, any money, an account or a key, a paid source,
+  a change of the bar or of what the scorer credits, a build, a counted trial.
+- At about 20:08 he added, in his words: "i think aggr trading is the one". Read as two things. He means the
+  tool and the kind of trading read from it, reading (A), which is what the stage checks: that settles the
+  reading. And he expects it to be the edge: that is his hope and changes no rule. R1 to R4, the pass rule and
+  the bar stand as filed, and the coordinator's estimate stays under 1 in 100 until facts say otherwise.
+
+## 2026-11-29 (coordinator) Outcome of KP-032's stage of facts: the hosted history is closed by its operator's wish and by what is knowable; no request was made to it; nothing is proposed
+
+- The stage (rules in commit 85e2f5c before any request; the researcher's report is
+  notes/kp032_stage0_aggr_2026-11-29.md, scripts and fact files in studies/kp032/): 36 scripted requests under a
+  generic client name with no contact detail, all for documents and source code (27 to the code host's raw
+  files, 2 to the application's own site, 2 refused by certificate, 5 venue status checks). NONE to the history
+  service. The coordinator recounted the request log by script and read the decisive lines itself in the saved
+  files.
+- R2, the operator's wish: MET, so the route is CLOSED. The software's README, section "Implement historical
+  data": "In order to show historical data YOU WILL need to setup your own server to provide the data using
+  aggr-server." The hosted application tells a copy running on any other host to configure a server of its own
+  "to use your own data". One file in the server's repository lists the hosted address as a server and says
+  nothing of who may use it; it does not outweigh the two sentences. By the order of work the researcher
+  therefore sent no request to the history service, which is why R1 and R3 are untested.
+- R4, what was knowable: would close it alone. The recorder fills missed trades after the fact when a feed
+  reconnects, its operator can recover any range by hand, larger bars are recomputed and written over, and a
+  served row carries no write time. A revision cannot be dated.
+- R3, for the record, from the software's defaults only: each bar size keeps 5,000 bars, so hourly bars live
+  208 days and no bar of one to six hours dated inside DEV would still exist; only half-day and daily bars
+  could reach 2020, if the recorder ran then. The hosted settings are not public. For unit top30 a user's count
+  of about 15 markets with history today stands against about 60 coins needed.
+- By the rule in KP-032: no route survives stage 0, so KP-032 is CLOSED and nothing is proposed. No series was
+  opened, no plan written, no evaluation run; no kernel file changed; M = 6. The search stays over as set up.
+- What the stage says of "aggr trading" in plain terms: the tool is a live screen, not an archive. What it
+  shows can be watched; it cannot be tested on the past from its free history, and a rule that cannot be tested
+  cannot pass this project's bar.
+- Item 6, unchanged in the scripted client: the five venue hosts of the desk study still fail certificate
+  verification. New on this day: the code host's main site fails in the same client although other programs on
+  this machine reach it, which puts the cause in doubt (a gap in this client's list of trusted authorities, or
+  an interception on the way). A diagnosis with verification left on is ordered (a handshake judged by the
+  operating system; no request, no data); its result and what is put to the human follow in the next entry.

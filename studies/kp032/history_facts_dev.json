@@ -1,0 +1,33 @@
+{
+ "stage": "KP-032 stage 0 (aggr, aggr.trade), item 4: history inside DEV",
+ "made_utc": "2026-11-29",
+ "status": "not requested (R2)",
+ "reason": "Order of work B: the software's own README asks others to run their own server for historical data (aggr master README.md, section 'Implement historical data': 'In order to show historical data YOU WILL need to setup your own server to provide the data using aggr-server.'; fetched by script from raw.githubusercontent.com at 2026-11-29T11:57:04Z). The hosted application's bundle (aggr.trade/index.5c4cb14.js, fetched 2026-11-29T12:02:02Z) shows a copy running on a host other than aggr.trade the notice 'Failed to reach api' with the link 'Configure aggr-server' and the words 'to use your own data'. By the researcher's reading this is a sentence of the kind rule R2 names, so NO request was sent to the history service. The ruling is the coordinator's.",
+ "history_service": {
+  "host": "api.aggr.trade",
+  "host_sources": [
+   "aggr master .env.production: VITE_APP_API_URL=https://api.aggr.trade/",
+   "aggr.trade/index.5c4cb14.js: the URL builder returns https://api.aggr.trade/ + path",
+   "aggr-server master docs/schema.yaml: servers url https://api.aggr.trade/ (description 'AGGR Trade server')"
+  ],
+  "endpoint_shape": "GET /historical/{from, ms since epoch UTC}/{to, ms}/{bar size, ms}/{markets joined by '+'}; markets with history listed by GET /products",
+  "requests_made": 0,
+  "cap": 60,
+  "after_dev_exceptions_used": {"recent_day": 0, "after_dev": 0}
+ },
+ "markets_probed": [],
+ "table": [],
+ "bar_sizes_in_scope_1h_to_1d": ["1h", "2h", "4h", "6h", "8h", "12h", "1d"],
+ "bar_sizes_hosted_app_lists_seconds": [5, 10, 15, 30, 60, 180, 300, 900, 1260, 1800, 3600, 7200, 14400, 21600, 28800, 43200, 86400],
+ "columns_of_a_served_bar": ["time", "market", "open", "high", "low", "close", "vbuy", "vsell", "cbuy", "csell", "lbuy", "lsell"],
+ "liquidation_columns": ["lbuy", "lsell"],
+ "column_notes": "time = bar open, served in seconds since epoch (UTC); v* = sum of price x size of market trades by aggressor side; c* = trade counts by side; l* = sum of price x size of liquidations by side; a field is written only when non-zero (volumes/counts) or when the bar has a trade (OHLC), so absent fields read as null, not 0.",
+ "what_the_recorder_tracks_by_default": {
+  "note": "server default pair list (src/config.js); the hosted server's list is served by /products and was not requested",
+  "pairs_total": 35, "btc_pairs": 19, "eth_pairs": 16,
+  "venue_ids": ["BINANCE", "BINANCE_FUTURES", "BITFINEX", "BITMEX", "BITSTAMP", "BYBIT", "COINBASE", "DERIBIT", "HUOBI", "KRAKEN", "OKEX", "POLONIEX"]
+ },
+ "retention_if_server_defaults": "see retention_defaults.json: bars of 1h, 2h, 4h and 6h dated inside DEV would have expired by 2026-11-29; 8h would reach back only to 2022-05-07; 12h to 2020-01-25; 1d to 2013. The hosted configuration is not public and differs from the defaults.",
+ "tier_coverage_count": "not due: no request was made (R2), so the service is not shown to hold DEV history for more than a handful of coins. Navigation only (WebFetch paraphrase of aggr issue #446, opened 2026-09-23 by a user, not the operator): about 15 markets currently have historical data, against about 60 coins the KP-031 coverage rule needs.",
+ "values_printed_or_written": false
+}

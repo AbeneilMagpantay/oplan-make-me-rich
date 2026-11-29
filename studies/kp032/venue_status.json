@@ -1,0 +1,45 @@
+{
+ "results": [
+  {
+   "error_class": "certificate verification failed",
+   "error_detail": "URLError: SSLCertVerificationError: SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')",
+   "http_status": null,
+   "location_header_present": false,
+   "url": "https://public.bybit.com/trading/",
+   "utc": "2026-11-29T12:03:42.011141Z"
+  },
+  {
+   "error_class": "certificate verification failed",
+   "error_detail": "URLError: SSLCertVerificationError: SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')",
+   "http_status": null,
+   "location_header_present": false,
+   "url": "https://www.okx.com/api/v5/public/time",
+   "utc": "2026-11-29T12:03:42.110284Z"
+  },
+  {
+   "error_class": "certificate verification failed",
+   "error_detail": "URLError: SSLCertVerificationError: SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')",
+   "http_status": null,
+   "location_header_present": false,
+   "url": "https://api.exchange.coinbase.com/time",
+   "utc": "2026-11-29T12:03:42.274880Z"
+  },
+  {
+   "error_class": "certificate verification failed",
+   "error_detail": "URLError: SSLCertVerificationError: SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')",
+   "http_status": null,
+   "location_header_present": false,
+   "url": "https://api-pub.bitfinex.com/v2/platform/status",
+   "utc": "2026-11-29T12:03:42.561120Z"
+  },
+  {
+   "error_class": "certificate verification failed",
+   "error_detail": "URLError: SSLCertVerificationError: SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')",
+   "http_status": null,
+   "location_header_present": false,
+   "url": "https://api.kraken.com/0/public/Time",
+   "utc": "2026-11-29T12:03:42.825914Z"
+  }
+ ],
+ "rule": "one plain GET each, status or error only, body neither saved nor read, no retry, no redirect followed"
+}

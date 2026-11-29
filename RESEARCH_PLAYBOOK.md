@@ -334,6 +334,14 @@ pace is dropped). Added to the form: a stage of facts first whenever coverage or
 without its data; and nothing built from a source's metadata of today is committed if it carries names or dates
 from after 2022-06-30.
 
+Outcome of the fourth (2026-11-29; KP-032; notes/kp032_stage0_aggr_2026-11-29.md, LESSONS 91 to 93): the trade
+aggregator aggr (aggr.trade), brought by the human, was closed at a stage of facts with no request to its
+history service: its own pages send everyone else to their own recorder for history, and its stored bars are
+filled in and rewritten after the fact with no write time. Added to the form: documents and code first, and a
+request only for what they cannot settle; a source whose operator asks others to host their own copy is closed
+without a request; a live aggregator's history is only as long as its recorder's retention and only as clean as
+its repairs.
+
 ## 10. The search is parked (2026-11-28)
 
 After generation 4 the coordinator starts no round. Seventy-five ideas were screened or scored and none
@@ -365,6 +373,9 @@ as set up, the one step it named was run on the human's word and closed with no 
 coordinator has no step left to name. A researcher session is ordered only for a new fact of the human's: an
 idea (one short run against the screen of its unit), a data source (one stage of facts against section 9), more
 capital, or a changed goal.
+
+The first such fact came the same evening: the human's words "aggr trading" (the trade aggregator aggr.trade).
+One stage of facts, KP-032, closed with no route (section 9). The search stays over as set up.
 
 ## Never
 

@@ -1,4 +1,4 @@
-# STATE (2026-11-29, 20:00: the human's words "aggr trading" are read as a data source he brings, the free trade aggregator aggr.trade, and ONE STAGE OF FACTS on it is under way as KP-032, with its closing rules fixed before any request; nothing is evaluated and nothing else is running. As it stood at 14:30: THE SEARCH FOR AN EDGE, AS SET UP, IS OVER. The one last screen, ordered by the human's word "continue" after he was told what it would order (generation 6, round 1: seven symmetric timing ideas on BTC and ETH in unit core), found nothing: the best DEV Sharpe was 0.34 against a floor of 1.5, no counted trial was due, the arena is closed, and the coordinator has no step left to name, so the same word now orders nothing. An independent meta-review (generations/META_REVIEW_2026-11-29.md), ordered under the human's word "continue", answers that the goal is not reachable as set up: a rule needs a true Sharpe of about 2.0 after costs to get through every gate and the live line, nothing found comes near, and a success would earn about 150 to 240 USD a year on 1,000 USD. The human was told so in plain words, with what one word would order; the one screen named as the only step left (BTC and ETH, long and short, about 1 chance in 100) was then ordered by his word and is closed. Before that the free-data direction went to the end of its list: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed; KP-031, attention data, no source survived a stage of facts. Generations 5 and 6 are closed. Eighty-five ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3 to 6 closed without a counted trial; the less liquid coins, the spot market, one-minute bars and attention data were each tested before any build and closed)
+# STATE (2026-11-29, 20:40: the human's words "aggr trading", then "aggregate", then "i think aggr trading is the one", were taken as a data source he brings, the free trade aggregator aggr.trade. KP-032's STAGE OF FACTS IS CLOSED WITH NO ROUTE: the tool's own pages send everyone else to their own recorder for history, and its stored bars are rewritten with no date, so nothing can be tested on its past; no request was made to its service and nothing was evaluated. As it stood at 14:30: THE SEARCH FOR AN EDGE, AS SET UP, IS OVER. The one last screen, ordered by the human's word "continue" after he was told what it would order (generation 6, round 1: seven symmetric timing ideas on BTC and ETH in unit core), found nothing: the best DEV Sharpe was 0.34 against a floor of 1.5, no counted trial was due, the arena is closed, and the coordinator has no step left to name, so the same word now orders nothing. An independent meta-review (generations/META_REVIEW_2026-11-29.md), ordered under the human's word "continue", answers that the goal is not reachable as set up: a rule needs a true Sharpe of about 2.0 after costs to get through every gate and the live line, nothing found comes near, and a success would earn about 150 to 240 USD a year on 1,000 USD. The human was told so in plain words, with what one word would order; the one screen named as the only step left (BTC and ETH, long and short, about 1 chance in 100) was then ordered by his word and is closed. Before that the free-data direction went to the end of its list: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed; KP-031, attention data, no source survived a stage of facts. Generations 5 and 6 are closed. Eighty-five ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3 to 6 closed without a counted trial; the less liquid coins, the spot market, one-minute bars and attention data were each tested before any build and closed)
 
 ## For the owner, in plain words (kept current; last change 2026-11-29)
 
@@ -18,12 +18,13 @@
 - Done on 2026-11-29: the one screen your word "continue" ordered (seven long-and-short timing ideas on BTC and
   ETH). The best scored 0.34 where 1.5 was needed, so no test on held-back data was due. "continue" now orders
   nothing, because nothing is left to try.
-- New on 2026-11-29 (evening): your words "aggr trading". They can be read two ways. As the free tool
-  aggr.trade, which shows the trades and forced liquidations of many exchanges side by side: its facts as a
-  data source are being checked (how far back its free history goes, and whether it may be read by others).
-  That costs nothing and tests no rule yet. As "aggressive trading": nothing is changed, because more risk on
-  a rule that does not earn only loses faster, and no rule tested here earns. No money, no account and no
-  order is involved either way.
+- New on 2026-11-29 (evening): your words "aggr trading", then "aggregate", then "i think aggr trading is the
+  one". Taken as: trading on the trades of many exchanges added together, which is what the free tool
+  aggr.trade shows. RESULT of the check: the tool is a live screen, not an archive. Its own pages tell everyone
+  else to run their own recorder if they want history, and what such a recorder keeps is short (about seven
+  months of hourly bars by default) and is rewritten later without a date. So no rule can be tested on its
+  past, and a rule that cannot be tested cannot pass the bar here. Nothing was fetched from its service. No
+  money, no account and no order was involved.
 
 ## Where things stand
 
@@ -542,6 +543,23 @@ the operator's wish, what a bar holds and how long it is kept, access for a gene
 DEV, what was knowable at the time), with the rules that close it (R1 to R4) and the pass rule of any later
 premise study fixed before the first request. Under the second nothing is started or changed. Not covered
 either way: an order, money, an account, a paid source, a change of the bar, a build, a counted trial.
+HIS WORD "aggregate" (2026-11-29, about 19:56, while the stage ran; KERNEL_PROPOSALS.md, entry of that time):
+the second reading is dropped, the first stands, and KP-032 stands as filed. Adding many rules into one book, a
+third sense of the word, was tested twice in unit top30 (0.72 and 0.35 before costs against a floor of 1.5) and
+is not started again. At about 20:08 he added "i think aggr trading is the one": the reading is settled; his
+hope changes no rule.
+OUTCOME OF KP-032's STAGE OF FACTS (2026-11-29, about 20:10; notes/kp032_stage0_aggr_2026-11-29.md;
+studies/kp032/; LESSONS 91 to 93): NO ROUTE SURVIVES. R2, the operator's wish, is met: the software's README says
+"In order to show historical data YOU WILL need to setup your own server to provide the data using aggr-server",
+and the hosted application tells any copy elsewhere to use its own data. By the order of work NO request was
+therefore sent to the history service (0 of 60); R1 and R3 are untested. R4 would close it alone: missed trades
+are filled in after the fact, any range can be recovered by hand, larger bars are written over, and a row has
+no write time. From the software's defaults a recorder keeps 5,000 bars per bar size (hourly bars for 208
+days). 36 scripted requests in all, for documents and code; the coordinator recounted the log and read the
+decisive lines itself. KP-032 IS CLOSED, nothing is proposed, no kernel file changed, M = 6, and the search
+stays over as set up. The five venue hosts still fail the certificate check in the scripted client; because the
+code host's main site fails the same way there while other programs reach it, the cause is being diagnosed with
+verification left on (no request, no data).
 For a researcher (in use since generation 3, round 1): tf_last and tf_mean (LANGUAGE.md section 6), the DEV readings the sandbox
 prints for a top30 program (RESEARCH_PLAYBOOK 4b), and a G6 threshold of 0.05 in unit core. The counted trial
 of generation 2 keeps the id of the KP-015 kernel; a program submitted under the new kernel is a new trial.
@@ -689,3 +707,9 @@ measurement in null worlds (KP-020).
    (KP-032: one stage of facts, under way, at no cost) or as "aggressive trading" (a changed goal: nothing is
    started and nothing changed; more exposure or a lower bar is his to state in terms). Which he meant is his
    to say; neither reading moves any money or places any order.
+   ANSWERED on 2026-11-29 (about 19:56): "aggregate". The second reading is dropped; the first stands (trading
+   on the aggregate of the exchanges' trades) and KP-032 goes on as filed. If he meant adding many rules into
+   one book, that was tested twice and is not started again without a new fact; he is told so.
+   He added at about 20:08: "i think aggr trading is the one" (the reading is settled; no rule changes).
+   OUTCOME (2026-11-29, about 20:10): KP-032 closed at its stage of facts with no route (the operator's pages
+   send others to their own recorder; stored bars cannot be dated); nothing was tested and nothing is proposed.

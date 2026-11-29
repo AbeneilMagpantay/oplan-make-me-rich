@@ -549,3 +549,18 @@ without G8, lesson 83.)
     has no step left that the coordinator can name; what would reopen it is the human's (an idea or a source of
     his, more capital, a changed goal). The human was told before he ordered it what the word would do and what
     the odds were; a one-word reply was then enough, and nothing had to be asked twice. PROCESS.
+
+## From KP-032's stage of facts (the trade aggregator aggr; notes/kp032_stage0_aggr_2026-11-29.md)
+
+91. A live aggregator of trades is a screen, not an archive. The open-source aggregator aggr shows the trades and
+    liquidations of many exchanges as they happen; its history is whatever its author's server recorded and
+    kept. Its own README sends everyone else to their own recorder for history; the recorder keeps 5,000 bars
+    per bar size by default (208 days of hourly bars), fills gaps after the fact and rewrites bars, and a
+    served row has no write time. FACT about the source (its pages and code as of 2026-11-29); it says nothing
+    about markets.
+92. Reading a source's own pages and code before the first request closed it with no request to its service at
+    all: the operator's wish and what is knowable at the time were both settled from documents. PROCESS: in a
+    stage of facts, documents first; a request is made only for what documents cannot settle.
+93. The human's two words could be read two ways. The cheap, reversible step under the likelier reading was
+    started at once, both readings were said to him in the same turn with what each short reply would do, and
+    his next word settled it within minutes; nothing had been done under the other reading. PROCESS.
