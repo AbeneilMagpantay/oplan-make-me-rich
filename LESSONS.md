@@ -162,14 +162,18 @@ on synthetic worlds. No lesson recommends a parameter value.
 
 Lessons 6 and 7 are about unit core. The KP-015 kernel (semantic 5ea66b0fb79ca267, sealed 2026-11-23
 at G6 0.10 for core and 0.10 for top30) reproduces those rows exactly
-(ledger/calibration_5ea66b0fb79ca267.json).
+(ledger/calibration_5ea66b0fb79ca267.json). (Added 2026-11-29: unit core has been sealed at G6 0.05 since
+2026-11-26, lesson 37, so these are not the current rates; and the power of lesson 7 is an upper bound, taken
+without G8, lesson 83.)
 
 ## About the instrument, unit top30 (ledger/ucalibration_5ea66b0fb79ca267.json; audits/AUDIT_LOG.md, round 7)
 
 12. A market-neutral top30 book with a true VAL Sharpe of 1.5 passes Tier 1 in 68% to 82% of cases
     at G6 0.10 (holding periods of 5 and 20 days). No Sharpe 1.0 level was measured in this unit, so
     a failure says even less about a modest edge than in unit core. INSTRUMENT: 100 oracle books per
-    configuration.
+    configuration. (Corrected 2026-11-29: an UPPER BOUND, not the odds. The oracle books pass G5 automatically
+    and G8 is not run, omr/upipeline.py evaluate_weights_u; and Tier 1 is not the line that decides live use.
+    See lesson 83.)
 13. The no-skill calibration families of unit top30 (cross-sectional momentum and its mirror on
     daily bars, and funding carry) lose money after costs in the no-skill worlds (mean VAL Sharpe
     -0.5 to -1.9): 4 of 1,089 evaluated pairs pass G1 and 1 passes Tier 1. In this unit costs, not
@@ -223,7 +227,8 @@ at G6 0.10 for core and 0.10 for top30) reproduces those rows exactly
     0.46 and 0.76 against 0.33 in two books of generation 2, sandbox rows 40 and 41), whether or not the book
     reads funding: such a book pays and receives 0.3 to 0.5 of equity in gross funding over DEV, and G2 charges
     half of each. A top30 idea needs a DEV Sharpe of about 0.7 before either stress to survive both. WEAK as a
-    number; a design yardstick. INSTRUMENT.
+    number; a design yardstick. INSTRUMENT. (Corrected 2026-11-29: 0.7 is the MEAN drop under G2 over 60 books,
+    0.53 to 0.86; a book needs more than its own drop, so up to about 0.9, not 0.7.)
 43. Process: a screen fixed in advance on the kernel's own DEV readings stopped three defaults in 3 sandbox runs
     of 12 planned, before any placebo or corner run, with no counted trial. Across generations 2 and 3, fifteen
     pre-registered market-neutral top30 ideas have now been screened on DEV: every bet against a recent move
@@ -347,7 +352,9 @@ at G6 0.10 for core and 0.10 for top30) reproduces those rows exactly
     1.0 or more with the registered sign, by a rule fixed before any idea was written: three or more and a unit
     for that tier is proposed, two or fewer and the front is closed. k = 2 (a reversal where price impact rose,
     1.259; trade size against the premium, 1.559); the twelve read a mean of -0.106, six above 0. With no edge
-    two or more of twelve happen in about 14 rounds of 100. Generation 4 PLAN run log, round 1, runs 1 to 12;
+    two or more of twelve happen in about 14 rounds of 100 (corrected 2026-11-29: that rate left out the cost
+    drag; with next30 readings centred at minus the drag it is about 2 to 8 rounds of 100; the rule and the
+    closure stand). Generation 4 PLAN run log, round 1, runs 1 to 12;
     no trial id. WEAK: DEV only, one default each; under the rule the place gap is closed as a front for these
     data.
 63. Across that round the top30 and next30 DEV Sharpes of the same program pulled apart (correlation -0.589,
@@ -477,3 +484,39 @@ at G6 0.10 for core and 0.10 for top30) reproduces those rows exactly
     ways of widening the search, each closed before any build, with no kernel change and no counted trial.
     Seventy-eight ideas screened or scored, six counted; none passed. The search is PARKED again; what would
     reopen it is the human's. PROCESS and INSTRUMENT.
+
+## From the meta-review of 2026-11-29 (generations/META_REVIEW_2026-11-29.md; counted from the summary logs)
+
+82. The 68 top30 readings taken together. Before costs they centre near zero (median 0.09; 0.06 over the 60 with
+    a measured G4 reading) and spread 1.4 times what chance gives. The excess is two things, both bound to the
+    period and both closed: continuation of recent winners in 2020 and 2021 (7 of 7 such books positive before
+    costs, 6 of 7 negative in 2022H1, nothing on next30), and the funding and premium family of generation 2,
+    whose counted trial earned about nothing in VAL. The sixteen unsigned characteristics centre on 0.00 with
+    less spread than chance, and the top30 and next30 readings of the same programs over the same days correlate
+    0.10. The four DEV-positive counted trials kept 0.11 of an average DEV Sharpe of 1.47. INSTRUMENT and
+    RESULT; DEV readings, six trials.
+83. The bar was understated in the record. (i) The Tier-1 power figures (0.68 to 0.82 at a true 1.5 in top30,
+    lesson 12; the core figures of lesson 7) are UPPER BOUNDS: the calibration's test books pass G5 automatically
+    and G8 is not run (omr/upipeline.py, evaluate_weights_u). (ii) Tier 1 is not the finish line. Real money
+    needs a deflated Sharpe of 0.95 on VAL plus the forward period at the current trial count (CONSTITUTION 11,
+    item 4): an observed annual Sharpe of about 1.71 at M = 6, 1.76 at M = 7, 1.87 at M = 10. End to end (screen,
+    corners, Tier 1, the live line) a true Sharpe of 1.5 that holds in both tiers gets about 0.13, a true 2.0
+    about one half (an estimate; the steps are treated as independent). INSTRUMENT.
+84. The money test. At the exposure the rules allow by default (the deploy scale, about 0.5 gross) a
+    market-neutral weekly book has about 10 to 12% of account volatility a year: a rule with a true Sharpe of
+    1.5 to 2.0 would earn about 150 to 240 USD a year on 1,000 USD, and premia with a true Sharpe of 0.5 to 1.0
+    about 50 to 100 USD with losing half-years. This test stopped the premium study on 2026-11-27 and was not
+    applied to the timing search until this review. PROCESS: state what a success would earn, at the owner's
+    size, before a search is ordered.
+85. The instrument did not cause the failures: 62 of the 68 ideas failed the floor before costs. What it turns
+    away for reasons other than size: premia and slow books (G6, by design), edges that live in the top 30 only
+    (G8 and the screen's next30 item, which 12 of 60 readings met and which at 0.3 is stricter than the gate's
+    line of 0), and mirrors of failed rules. The cost rate of 12.5 bps per side is about twice what a small
+    account pays by the reviewer's memory, and G2's per-leg stress takes a near-constant 0.69 from a neutral
+    book (KP-025); neither changed a verdict. INSTRUMENT.
+86. Process: (i) DEV holds one regime and its reversal (continuation in 2020 and 2021, the opposite in 2022H1),
+    and the full-DEV reading follows 2020 (correlation 0.74 across ideas). Thirty of the 68 ideas were contrarian
+    by design and read -0.26 before costs on average: the known regime predicted those verdicts. State each
+    idea's expected exposure to the two regimes at registration. (ii) When a review puts every remaining step
+    under about 1 in 100, the search is parked, the owner is told on one page what the bar is and what a success
+    would earn, and he is told beforehand what a one-word reply will order. PROCESS.

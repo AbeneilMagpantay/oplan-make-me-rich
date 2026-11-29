@@ -1164,3 +1164,49 @@ rates, status.
   the designed place to choose, it is due, and it costs some hours of reading and no data.
 - After it: what lies inside this reading is acted on without asking; what needs his decision is put to him in
   plain words. The review is desk work: no run, no data file, no kernel change.
+
+## 2026-11-29 (coordinator) Outcome of the meta-review of 2026-11-29: the goal is not reachable as set up; the edge search is stopped as set up; what is put to the human
+
+- The review (generations/META_REVIEW_2026-11-29.md; an independent reviewer, desk work on the records and the
+  summary logs, no run, no data, no network) was ordered under the human's word "continue" of the same day. The
+  coordinator recounted its decisive numbers with its own script and read the two texts its new findings rest
+  on (the note at the end of the review).
+- Its findings, accepted. (1) The readings: before costs the 68 top30 ideas centre near zero; what is not chance
+  is the continuation of 2020 and 2021, reversed in 2022H1 and absent on next30, and one funding family that
+  earned nothing in VAL. (2) The instrument did not cause the failures (62 of 68 failed before costs). (3) The
+  record understated the bar: the power figures are upper bounds (G5 passed and G8 not run in the calibration),
+  and the line that decides whether his money is used is CONSTITUTION 11's deflated Sharpe of 0.95, an observed
+  Sharpe of about 1.7 over VAL plus 60 days at M = 6; end to end a true Sharpe of 1.5 gets about 0.13 and a true
+  2.0 about one half. (4) The money: a rule that passed would earn about 150 to 240 USD a year on 1,000 USD at
+  the exposure the rules allow by default. (5) IS THE GOAL REACHABLE: NO, not as set up; nothing in 78 ideas,
+  six counted trials or the known literature suggests a rule of that size exists for a small account in liquid
+  perpetuals with free data.
+- Decided by the coordinator, inside the reading of "continue": the edge search as set up is STOPPED. No round,
+  no study and no retry is ordered. Rejected with the review's reasons, each under about 1 in 200: a slower
+  retry of the news index (the value, not the access, is the reason), a DEV study of premia (arithmetic answers
+  the question that matters at this size), another horizon, another top30 wide screen, a counted trial for a
+  near miss, a forward recorder. The playbook is amended (section 8c) and the errors the review found in the
+  records are corrected.
+- What is put to the human, in plain words (2026-11-29): (a) the bar: to be trusted with his money a rule must
+  show a return-to-risk score of about 1.7 over three years of held-back data, and the best of 78 ideas showed
+  0.8 there, as a trend rule on BTC and ETH that did no better than holding them; (b) the money: a rule that
+  passed everything would be expected to earn about 150 to 240 USD a year on 1,000 USD at the exposure the rules
+  allow, up to four times that with four times the swings if he raised the exposure to the hard ceiling; (c) his
+  open decision 10: crediting steady premiums would allow rules worth about 50 to 100 USD a year with losing
+  half-years, so the coordinator and the reviewer advise leaving the scorer as it is; (d) the advice: stop here
+  and keep his 1,000 USD out of it; (e) the one step left: a single screen of long-and-short timing rules on BTC
+  and ETH, the only corner of the kernel not searched in this form, at about 1 chance in 100 and about a day.
+- What one word will do, said to him beforehand. "continue": that one screen (the review's Step 2, under its
+  pass rule: 8 to 10 symmetric ideas in unit core, at most two per class; average exposure within 0.2 of zero; a
+  survivor needs a DEV Sharpe of 1.5, every DEV year positive, 1.0 above a control of the same exposure, and a
+  30-day stale copy under half of it; then both corners and at most one counted trial), and after it the same
+  word orders nothing more. "stop": the project is closed down in order. No answer: it stays parked and costs
+  nothing. An idea, a source, more capital or a changed goal of his is taken up as before.
+- Decision 10 is NOT decided by the coordinator: its recommendation and the review's is (A), timing only, as
+  now. It stays his.
+- Corrections to earlier entries of this file, which are not edited in place. The entry of 2026-11-27 on the
+  tier premise test gave chance rates without the cost drag ("one such reading in about 18", "three or more of
+  twelve in about 3 rounds of 100"): with next30 readings centred at minus the drag a reading of 1.0 or more is
+  about 1 in 26 to 1 in 56, and three or more of twelve rarer still; the rule was fixed in advance and the
+  closure stands. The entry of 2026-11-29 on "continue" lists the delegations of 2026-11-25, 26 and 27 and omits
+  the first, of 2026-11-23 (KP-015).

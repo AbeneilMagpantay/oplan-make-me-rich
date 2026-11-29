@@ -1,4 +1,20 @@
-# STATE (2026-11-29, noon: told that the free list is empty and the search parked again, the human answered "continue"; the coordinator reads that as: not parked, the next step its own choice inside the old limits, and has ordered the META-REVIEW the playbook schedules, by an independent reviewer; nothing else is started before it. Before that the free-data direction went to the end of its list: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed; KP-031, attention data, no source survived a stage of facts. Generation 5 is closed. Seventy-eight ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3, 4 and 5 closed without a counted trial; the less liquid coins, the spot market, one-minute bars and attention data were each tested before any build and closed)
+# STATE (2026-11-29, afternoon: THE EDGE SEARCH AS SET UP IS STOPPED. An independent meta-review (generations/META_REVIEW_2026-11-29.md), ordered under the human's word "continue", answers that the goal is not reachable as set up: a rule needs a true Sharpe of about 2.0 after costs to get through every gate and the live line, nothing found comes near, and a success would earn about 150 to 240 USD a year on 1,000 USD. The human has been told so in plain words, with what one word will order; one screen is named as the only step left (BTC and ETH, long and short, about 1 chance in 100), ordered only on his word. Before that the free-data direction went to the end of its list: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed; KP-031, attention data, no source survived a stage of facts. Generation 5 is closed. Seventy-eight ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3, 4 and 5 closed without a counted trial; the less liquid coins, the spot market, one-minute bars and attention data were each tested before any build and closed)
+
+## For the owner, in plain words (kept current; last change 2026-11-29)
+
+- Where it stands: 78 ideas tested, none passed. Four ways of widening the data were tried and closed. An
+  independent review of everything says the goal cannot be reached the way the project is set up.
+- The bar: to be trusted with real money a rule must show a return-to-risk score (Sharpe) of about 1.7 over
+  three years of held-back data. The best of the 78 showed 0.8 there, and it was a trend rule on BTC and ETH
+  that did no better than simply holding them.
+- The money: a rule that passed everything would be expected to earn about 150 to 240 USD a year on 1,000 USD
+  at the exposure the rules allow by default (up to four times that, with four times the swings, at the hard
+  ceiling). Steady premiums instead of timing would be worth about 50 to 100 USD a year, with losing half-years.
+- The advice: stop here; none of the 1,000 USD belongs in anything tested.
+- What is yours to decide: to end the project; to order the one screen left (BTC and ETH, long and short,
+  about 1 chance in 100, about a day: the word "continue" orders it, once); to change the goal (credit steady
+  premiums: open decision 10); or to bring an idea, a data source or more capital, which is tested as before.
+  With no answer the project stays parked and costs nothing.
 
 ## Where things stand
 
@@ -74,11 +90,12 @@
   pushes at gates (`tools/git_gate.ps1`, which pushes the current branch). Research sessions make no
   git writes.
 
-## How a generation runs (as done in generation 1)
+## How a generation runs (as done in generations 1 and 2; since 2026-11-27 a round is a wide screen or a premise study, RESEARCH_PLAYBOOK 8b and 9)
 
 1. A fresh researcher session reads LANGUAGE.md, RESEARCH_PLAYBOOK.md, LESSONS.md, the last two
    REPORTs, trial rows and `python -m omr.status` (never ledger/returns, ledger/trials/ or data/).
-2. It writes generations/genNNN/PLAN.md with 3 to 5 hypotheses BEFORE its first sandbox run, then
+2. It writes generations/genNNN/PLAN.md with 3 to 5 hypotheses (ten to twelve in a wide screen, at most six in
+   a premise study) BEFORE its first sandbox run, then
    explores on DEV only with `python -m omr.sandbox` (at most 60 runs, every run logged in the plan).
 3. The coordinator commits and pushes the plan and programs BEFORE scoring, reads each candidate's
    source (RESEARCH_PLAYBOOK section 5), and runs every counted `python -m omr.evaluate` itself. Since
@@ -88,8 +105,9 @@
 
 ## Next
 
-Generation 3 is the research step now running (2026-11-26; see "Now" at the end of this section): unit
-top30, on the kernel sealed on 2026-11-26. Generation 2 ran on the KP-015 kernel and is closed. A program
+(History, in the order it happened; corrected 2026-11-29: generations 3, 4 and 5 are closed, and the current
+state is the header, the block for the owner and the last paragraphs of this section.) Generation 3 was the
+research step that began on 2026-11-26: unit top30, on the kernel sealed on 2026-11-26. Generation 2 ran on the KP-015 kernel and is closed. A program
 driven by funding or by the perp-index basis is submitted for a counted trial in unit top30 only after the
 coordinator's per-program measurement (open decision 6; RESEARCH_PLAYBOOK 4b), and a top30 Tier-1 result
 enters the pool only after a per-program measurement in null worlds (open decision 8, KP-020).
@@ -479,9 +497,19 @@ the coordinator's choice inside the old limits (no kernel or gate change, no bui
 detail of his, no loosened test). Ordered: the meta-review of playbook section 8, by an independent reviewer, as
 desk work on the records and logs: whether the instrument turns away real edges for reasons other than their
 size, what the seventy-eight readings say together, whether the goal is reachable with free data and in which
-class, and at most three next steps ranked by worth ("nothing is worth it" allowed). OUTCOME: pending. Nothing
-else is started before it.
-New for a researcher: tf_last and tf_mean (LANGUAGE.md section 6), the DEV readings the sandbox
+class, and at most three next steps ranked by worth ("nothing is worth it" allowed).
+OUTCOME (2026-11-29, afternoon; generations/META_REVIEW_2026-11-29.md with the coordinator's note; LESSONS 82
+to 86; RESEARCH_PLAYBOOK 8c): THE GOAL IS NOT REACHABLE AS SET UP. The readings of the 68 top30 ideas centre near
+zero before costs; what is not chance is the continuation of 2020 and 2021, reversed in 2022H1, and one funding
+family that earned nothing in VAL. The instrument did not cause the failures (62 of 68 failed before costs).
+The record understated the bar: the power figures are upper bounds, and real money needs CONSTITUTION 11's
+deflated Sharpe of 0.95, an observed Sharpe of about 1.7 over VAL plus 60 days at M = 6; end to end a true 1.5
+gets about 0.13 and a true 2.0 about one half. A success would earn about 150 to 240 USD a year on 1,000 USD.
+The coordinator recounted the decisive numbers itself. DECIDED: THE EDGE SEARCH AS SET UP IS STOPPED; no round,
+study or retry is ordered; the human is told in plain words (KERNEL_PROPOSALS.md, entry of that date) what the
+bar is, what a success would earn and what one word will order. The one step named: a single screen of
+symmetric BTC and ETH timing in unit core (about 1 chance in 100), only on his word.
+For a researcher (in use since generation 3, round 1): tf_last and tf_mean (LANGUAGE.md section 6), the DEV readings the sandbox
 prints for a top30 program (RESEARCH_PLAYBOOK 4b), and a G6 threshold of 0.05 in unit core. The counted trial
 of generation 2 keeps the id of the KP-015 kernel; a program submitted under the new kernel is a new trial.
 The rules for the rounds stand: no rule that was shaped on a DEV result is submitted for a counted trial
@@ -541,6 +569,10 @@ measurement in null worlds (KP-020).
    first; (C) stop. The coordinator recommended (A) then (B). DECIDED BY DELEGATION on 2026-11-26 (the human:
    "decide whats the best"): (A) is withdrawn (its ideas do not pass the new entry rule), no timing round is
    ordered now, and decision 10 is taken up by a study (KP-028). The human may reverse any part of it.
+   CORRECTED on 2026-11-29 (second meta-review): the 68 to 82% are an UPPER BOUND (the calibration's test books
+   pass G5 automatically and G8 is not run), and Tier 1 is not the finish line: real money also needs a deflated
+   Sharpe of 0.95 (CONSTITUTION 11), an observed Sharpe of about 1.7 over VAL plus 60 days at M = 6. End to end
+   a true 1.5 gets about 0.13 and a true 2.0 about one half.
 10. WHAT THE BOT SHOULD LOOK FOR (review Q4). The scorer credits timing skill only: G6 and its speed limit fail
    any book whose stale copies earn as much, and G2 halves funding income, so steady premia (funding carry,
    size, low volatility), the best-documented source of return in crypto, cannot pass by construction. Is that
@@ -548,6 +580,9 @@ measurement in null worlds (KP-020).
    calibrations again. Taken up by delegation on 2026-11-26 as a STUDY ONLY (KP-028): what the funding premium
    without price risk was worth on DEV after costs, how it could be scored honestly, what a build would cost
    and what the risks are. The build itself stays the human's decision, with the study's numbers.
+   The study was stopped on 2026-11-27 (some tens of dollars a year at his size). The second meta-review
+   (2026-11-29) puts it in money: crediting premia would allow rules worth about 50 to 100 USD a year on 1,000
+   USD, with losing half-years; its advice and the coordinator's is to leave the scorer as it is. STILL HIS.
 11. THE COST BASIS (review Q1 and Q6). No document says which account size and order type the top30 cost rate
    of 12.5 bps per side (5.5 fee + 7 slippage) stands for; the human's intended capital and execution style
    would settle it by a forward measurement. Lower costs would not have changed any verdict so far, and they
@@ -603,3 +638,12 @@ measurement in null worlds (KP-020).
    ANSWERED on 2026-11-29 (about noon): "continue". Read as: not parked, and the choice of the step delegated;
    the meta-review of playbook section 8 is ordered and chooses among the candidates (KERNEL_PROPOSALS.md,
    entry of that date). What needs his own decision (decision 10, a build, anything paid, going live) stays his.
+   OUTCOME of the meta-review (2026-11-29, afternoon): the goal is not reachable as set up; the edge search is
+   stopped; see decision 18.
+18. AFTER THE SECOND META-REVIEW (put to the human on 2026-11-29, afternoon, in plain words). The bar (an
+   observed Sharpe of about 1.7 over the held-back years before any of his money is used; the best of 78 ideas
+   showed 0.8), the money (about 150 to 240 USD a year on 1,000 USD for a rule that passed everything) and the
+   advice (stop here). His choices, each one word or none: "stop" ends the project in order; "continue" orders
+   the one screen left (symmetric BTC and ETH timing in unit core, about 1 chance in 100, about a day, at most
+   one counted trial), once; no answer leaves it parked at no cost. A new fact of his (an idea, a data source,
+   more capital, or decision 10 answered with "credit premia") is taken up as before.

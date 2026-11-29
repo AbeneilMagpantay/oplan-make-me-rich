@@ -29,7 +29,8 @@ cannot fit VAL's period-by-period history (CONSTITUTION section 9).
 ## 3. Pre-register: write `generations/genNNN/PLAN.md` BEFORE any evaluation
 
 The evaluator refuses generation N without `generations/genNNN/PLAN.md`, and records the PLAN's
-sha256 in every counted trial (so editing the plan after a result is visible). 3 to 5 hypotheses.
+sha256 in every counted trial (so editing the plan after a result is visible). 3 to 5 hypotheses (ten to
+twelve in a wide screen, section 8b; at most six in a premise study, section 9).
 For each:
 - the rule as the exact program text (or its signal line), params with declared ranges;
 - mechanism: why would this edge exist and persist, and who is on the other side of the trade;
@@ -178,7 +179,7 @@ the work; it is not a budget: every counted trial raises M in every later DSR.
 - A verdict per hypothesis against its pre-registered falsifier.
 - LESSONS.md takes only what the evidence supports, with trial ids. Mark anything suggestive but
   unproven as such.
-- When a generation closes, the coordinator has the kernel's full test suite run (about 45 minutes; LESSONS
+- When a generation closes, the coordinator has the kernel's full test suite run (about 30 minutes; LESSONS
   36: a kernel test broke on a new generation's files and nobody saw it until the next kernel build).
 
 ## 7. Pool decisions
@@ -256,6 +257,44 @@ What changed in this playbook and why (coordinator, on the independent analyst's
   negative ones would be flipped readings, not discoveries). The next30 reading keeps its place as item five of
   the wide screen. The form is worth keeping: when a front would need a build, test its premise first with the
   tools as they are, under a count rule written before the ideas.
+
+## 8c. Meta-review of 2026-11-29 (after generation 5; generations/META_REVIEW_2026-11-29.md)
+
+What changed in this playbook and why (coordinator, on the independent reviewer's review of generations 0 to 5,
+ordered under the human's word "continue"; LESSONS 82 to 86):
+
+- The search for an edge as set up is STOPPED. The review's answer to "is the goal reachable" is no: end to end
+  a rule needs a true Sharpe after costs of about 2.0, in both tiers, from 2020 to 2025, and nothing in 78 ideas,
+  six counted trials or the known literature suggests one exists for a small account with free data. No round,
+  study or retry is ordered by the coordinator's own choice.
+- The finish line is part of the bar check from now on. A hypothesis states, before any run: the true Sharpe it
+  needs for Tier 1; the observed Sharpe the live line needs at the current M (a deflated Sharpe of 0.95 over VAL
+  plus 60 days: about 1.71 at M = 6, 1.76 at 7, 1.87 at 10); and what it would earn in a year at the owner's
+  account size and the deploy scale.
+- Power figures are quoted as upper bounds (the calibration's test books pass G5 automatically and G8 is not
+  run). A chance rate written for a count rule on next30 readings includes the cost drag.
+- The next30 item of the wide screen (0.3) stays, and is said for what it is: stricter than the gate it stands
+  for (G8 asks for more than 0), and charged at the top30 cost rate.
+- At registration every idea states its expected exposure to the two regimes DEV holds (continuation in 2020 and
+  2021, its reversal in 2022H1). A contrarian idea was expected to fail the floor in this DEV whatever its merit.
+- The stopping rule. When a review puts every remaining step under about 1 in 100, the search is parked; the
+  owner is told on one page what the bar is, what a success would earn and what each one-word reply will order;
+  and a round restarts only on a new fact (an idea or a source of his, more capital, a changed goal) or on his
+  word for a step named to him beforehand.
+- The one step named (2026-11-29): a single wide screen of symmetric (long and short) timing rules on BTC and
+  ETH in unit core, the only arena of the kernel not searched in this form; about 1 chance in 100. Its pass
+  rule, fixed in the review before any idea is written: 8 to 10 ideas, at most two per mechanism class, each
+  with its sign, defaults and outside evidence; average exposure over DEV within 0.2 of zero; one default run
+  each; a survivor needs a DEV Sharpe of at least 1.5 AND each of 2020, 2021 and 2022H1 positive AND at least
+  1.0 above a control with the same average exposure AND a copy of its own weights lagged 30 days earning under
+  half its DEV Sharpe; then both G5 corners positive and the coordinator's reading; at most one counted trial.
+  No survivor: the arena is closed. It is ordered only on the human's word after he has been told the odds.
+- Rejected, each under about 1 in 200, and not to be proposed again without a new fact: a slower retry of the
+  news index; a DEV study of steady premia (it becomes the first step only if the human answers decision 10
+  with "credit premia"); another horizon inside the kernel; another top30 wide screen; a counted trial for a
+  near miss; a forward recorder at this account size.
+- One block for the owner at the top of STATE.md, in plain words, kept current: where it stands, what a success
+  would earn, what is his to decide.
 
 ## 9. New data sources
 
