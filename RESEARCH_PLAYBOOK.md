@@ -404,6 +404,13 @@ that builds its own runner: before the first reading the runner reproduces one l
 frames; the hypothesis is read first and a control only after the bar is met; when a stage holds a fixed wait, a
 wake-up is set for the decisive reading itself, and at any wake-up the run files are read first.
 
+After generation 7 the human asked for the next plan and named a tunnel of his own (2026-11-30;
+KERNEL_PROPOSALS.md, the two entries of that date; STATE.md, decisions 21 and 23). Nothing is started on it. The
+first line under "Never" stands for the coordinator and for every worker: none of them opens, switches on or
+routes through a tunnel. If the human switches his own on and writes "vpn on", the steps are those of decision
+21, in that order, and a request to a venue that was blocked is made only under a stage of facts filed and pushed
+for it (KP-034), with that venue's own terms read first.
+
 ## Never
 
 - Never pass a network block or a certificate failure: no tunnel, relay, other name service, mirror or

@@ -632,3 +632,15 @@ without G8, lesson 83.)
      what was tested and what was not: tested and closed, the gap between venues at bar level; not testable for
      free, what the tool he named shows (the trades and liquidations of many exchanges). Neither his belief nor
      the result changes a rule.
+
+## From the human's words after generation 7 (2026-11-30; KERNEL_PROPOSALS.md, the two entries of that date)
+
+106. A warning should name the property that matters, not a stand-in for it. "Never a free one" was said of
+     tunnels, and the human then named a free one run by a large, known network company; the warning had to be
+     corrected to what it meant: an unknown operator who can read and change what passes through. PROCESS: say
+     the property (who operates it, what it can see), and look at what is on the machine before answering (a
+     look that changes nothing showed the client installed, switched off and personal).
+107. "The coordinator decides then" is not an answer the human can weigh. The reply word for a tunnel of his own
+     had been left at that; when he said he needed one, he could not know what it would buy. PROCESS: before the
+     human spends effort or money on a step that is his, say exactly what his word will order, in order, and
+     what it will not change (the bar, the odds, the money).

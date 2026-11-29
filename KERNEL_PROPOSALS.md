@@ -1698,3 +1698,89 @@ before two hours after the first fetch (plan section 6, D3); the researcher wait
 coordinator's wake-up came at 23:37. The result was read from the run files then and told to the human in that
 turn. The coordinator first took the wait for a stall and sent the researcher a message to resume; it corrected
 that within minutes, and the revision check ran at its planned time. Nothing was run twice. LESSONS 100 to 105.
+
+## 2026-11-30 (coordinator) The human's question after generation 7: "whats the next plan?"; what he was told; it orders nothing
+
+His words, at about 00:30 on 2026-11-30, after he had been told the outcome of generation 7: "whats the next
+plan?"
+
+Read as a question, not as an order: it starts no round, no study and no request, and it changes no rule. It was
+answered in the same turn, in plain words.
+
+What he was told:
+
+- The coordinator has no next step to name and invents none. Its advice is to stop here, or to leave the project
+  parked, which costs nothing, and to keep his 1,000 USD out of everything tested. The reasons given: real money
+  asks for an observed Sharpe of about 1.7 over the held-back years and the best of 86 ideas showed 0.8 there; his
+  own idea read -0.06 on DEV at bar level; a rule that passed everything would earn about 150 to 240 USD a year on
+  1,000 USD.
+- What would change the picture is his to bring, and each word covers only what is written beside it:
+  - an idea of his own, said in a sentence (what is bought or sold, and when): one short run against the same
+    screen;
+  - "paid": only a look-up of what a paid history of all exchanges' trades and liquidations costs and covers, told
+    to him before anything is bought (STATE.md, decision 20; advised against at this account size). It is the only
+    route to the part of his idea that was not tested;
+  - more capital, as an amount: it does not raise the odds of finding a rule; it changes what a paid history or a
+    small edge is worth;
+  - "premiums": only a write-up of what crediting steady premia instead of timing would take (decision 10: a change
+    of the scorer, his to approve, with both calibrations again); about 50 to 100 USD a year on 1,000 USD with
+    losing half-years; advised against at this size;
+  - "vpn on", after a tunnel he has set up himself: the coordinator checks again what the machine reaches and
+    decides then what is done with it (decision 21); none is set up, paid for or recommended here;
+  - "stop": the project is closed down in order; nothing is deleted;
+  - "continue": starts nothing; no reply: the project stays parked.
+
+Nothing of this is covered by an earlier delegation, and nothing was started on his question.
+
+## 2026-11-30 (coordinator) The human's words after the answer on the next plan: "we do need a vpn"; the coordinator's reading; what a tunnel of his own would order and what it would not
+
+His words, at about 00:40 on 2026-11-30, in answer to the list of what would change the picture: "we do need a
+vpn".
+
+Read two ways, and both said to him in the same turn:
+
+- (a) he has decided that a tunnel is needed and will set one up himself: nothing is due from the coordinator until
+  he writes "vpn on";
+- (b) he asks the coordinator to get or set one up: that is not done here. The ruling of 2026-11-29 stands: the
+  block is a government order; the coordinator passes none, sets up, chooses and pays for no tunnel or relay, and
+  gives no legal advice.
+
+What he was told, in plain words, so that he can decide knowing what follows:
+
+- He is right on one point: without a tunnel of his own or a paid history, the half of his idea that was not
+  tested (the trades of several exchanges added together) cannot be tested.
+- The set-up is his: he chooses it, installs it and turns it on, on this machine; never a free one (a free relay
+  can read and change what passes through it). Whether going around the block is allowed where he lives is his
+  question. By the words "vpn on" he tells the coordinator that he has decided that for himself.
+- WHAT "vpn on" ORDERS (decided now; it replaces "decides then" in STATE.md, decision 21):
+  1. a check of what this machine then reaches, with verification on and a genuine certificate from each host;
+  2. a stage of facts on the exchanges' free public archives of trades for BTC and ETH (KP-034, to be filed then,
+     its closing rules written and pushed before any request): documents first; each exchange's own terms read in
+     full before any data request, and an exchange whose terms forbid access from where he is, or this use of its
+     data, is not used; coverage of DEV; time stamps; restatement;
+  3. only if at least two venues other than Binance survive: one premise study of the aggregate of trades on DEV in
+     unit core, pre-registered, under the screen as it stands.
+  Read-only public market data throughout: no account, no key, no login and no order on any of those exchanges;
+  certificate verification stays on; nothing is paid.
+- What it does not change: the bar; the estimate (under 1 chance in 100: flow rules on the Binance tape alone
+  found nothing); the money (about 150 to 240 USD a year on 1,000 USD for a rule that passed everything). A rule
+  that reads those exchanges would need their data every day, so the tunnel and the questions of law and of terms
+  would be standing ones for any live use, which stays his later decision.
+- The coordinator's advice is unchanged: stop, or leave the project parked.
+
+He added at about 00:45: "i have cloudflare warp". Read as: he has a tunnel of his own already (and, less
+likely, that it is on). A look that changes nothing was made (the client's own status, settings and registration
+commands; no connection was opened and nothing was sent to any exchange): the client is installed on this
+machine, it is switched OFF ("Manual Disconnection"), its mode is the full tunnel, and its registration is the
+free personal kind, with no organisation behind it. Told to him:
+
+- it counts as a tunnel of his own, and it is off at this moment; the warning against free ones was aimed at
+  unknown operators of free tunnels and relays, and this one is run by a large, known network company, which
+  carries the traffic encrypted and does not open the content of secure connections in the personal client;
+  whether he trusts it is his call;
+- it does not hide the country: an exchange that itself refuses connections from where he is would still refuse;
+  while it is on, all of this machine's traffic passes through that company's network;
+- the coordinator does not switch it on. If he switches it on himself and writes "vpn on", the three steps above
+  follow, starting with the check of what the machine reaches.
+
+Nothing was started on his words: no request to any exchange, no install, no change to this machine.
