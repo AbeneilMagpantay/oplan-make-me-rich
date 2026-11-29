@@ -644,3 +644,23 @@ without G8, lesson 83.)
      had been left at that; when he said he needed one, he could not know what it would buy. PROCESS: before the
      human spends effort or money on a step that is his, say exactly what his word will order, in order, and
      what it will not change (the bar, the odds, the money).
+
+## From KP-034's stage of facts (other venues' trades through the human's own tunnel; notes/kp034_stage0_trades_2026-11-30.md)
+
+108. "Reachable" is not "usable". With the human's own tunnel on, every host of six venues presented its own
+     certificate, and still no free public history of trades survived: one venue's files begin late (2021-10),
+     one venue has closed, one's terms bar its information where it is not authorized, one refuses a generic
+     client and has an interface with no time window, one requires an account for its interface, and one was
+     left undecided because a single venue is not an aggregate. FACT about the sources on 2026-11-30. It says
+     nothing about markets. The block was never the only gate.
+109. A venue's terms can exclude a place without naming it ("where we are not authorized to provide"). PROCESS:
+     read the terms for the class of places as well as for the list, and where a government order blocks the
+     venue in the human's place, take that as the sign that such a clause applies; whether the venue is
+     authorized there is a question of law, and an unclear point of that kind is ruled against use.
+110. Terms shown as a document inside a page viewer, or built by script, cannot be read by a scripted client.
+     PROCESS: the coordinator extracts the text in a browser (the page's own document library can give every
+     page), saves it under _build, reads the decisive clauses itself, and moves the browser's scratch files out
+     of the repository before any commit.
+111. A worker took listings of an archive before the venue's terms had been read, and flagged it itself.
+     PROCESS: "no data before the terms" names listings and index pages too: nothing is asked of a venue's
+     archive or data host, listings included, until its terms have been read.

@@ -1900,3 +1900,49 @@ KP-034 allows. The history service of KP-032 stays closed by its operator's wish
 - If fewer than two venues survive: KP-034 is closed at stage 0 and nothing is proposed.
 - NO build, no kernel change, no counted trial, nothing paid, no account, no key, no login, no order, no detail
   of the human's sent, no other tunnel or relay, no change to his tunnel. His word "stop" ends it at any point.
+
+## 2026-11-30 (coordinator) Outcome of KP-034's stage of facts: no venue survives; with the block out of the way the venues' own terms and histories close the route; KP-034 is closed and nothing is proposed
+
+What ran (notes/kp034_stage0_trades_2026-11-30.md; studies/kp034/; evidence under _build/kp034_stage0/). The
+rules were on the remote as 1e724cb before the first request. The human's tunnel read "Connected" before every
+batch and was switched by nobody but him. A worker made one handshake per host (all 20 hosts of the six
+candidates presented their own certificates through the tunnel) and 56 requests for documents, listings and
+index pages through the generic client, inside the caps, never less than 5.6 seconds apart on a host. No trade
+file was downloaded, no price or size value was read, nothing dated after 2022-06-30 was opened. The coordinator
+recounted the request log, read in a browser the terms the worker could not open (one venue's 31-page document
+and another's three pages) and ruled.
+
+The six candidates, by the rules fixed in KP-034:
+
+- Bybit (derivatives; daily trade files; the only candidate whose listing covers the whole of DEV for both
+  coins): CLOSED by R2, on the coordinator's ruling. Its terms (clauses 3.4 and 6.4) say that its information and
+  services are not provided to, and may not be used by, any individual in a jurisdiction where it is not
+  authorized to provide them or where providing or using them would be contrary to the laws that apply there. In
+  the human's place of residence a government order has the venue blocked. Whether it is authorized there is a
+  question of law the coordinator cannot settle, and that order is the strongest sign there is that it is not.
+  The place is not named but described, and the words cover information. A venue is not read against its own
+  terms.
+- OKX (derivatives): CLOSED by R3. Its own index holds no trade files before 2021-10.
+- BitMEX (derivatives): CLOSED by R3. The venue has closed; its archive cannot go on to today.
+- Coinbase (spot): CLOSED by R1 and R5. Its terms site refuses the generic client, and its interface for past
+  trades takes no time window.
+- Bitfinex (spot): CLOSED by R1. Its interface terms require an account to use the interface; none is opened.
+- Kraken (spot): undecided and left so. One venue cannot meet R6, so nothing more was asked of it.
+
+RULED: R6 is not met and cannot be. KP-034 IS CLOSED AT STAGE 0. No premise study follows (generation 8 is not
+opened), nothing is proposed, no kernel file changed, M = 6. The search stays over as set up.
+
+A deviation, recorded: six listings of one archive were taken before that venue's terms had been read (the
+worker flagged it itself). A listing is not a data file, but it is a request to the archive; from now on it waits
+for the terms. Nothing is to be undone.
+
+What the outcome says, and what it does not. It says that the block was never the only gate: with the human's
+tunnel on, every host answered, and the route was closed by what the venues themselves allow and hold. It does
+not say that other venues' trades hold nothing (none was read), and it does not speak about a paid history,
+where a vendor's licence would govern (STATE.md, decision 20; advised against at this account size).
+
+The human's word ("connected warp", his "vpn on") covered this check and is answered by its outcome. It orders
+nothing further. His tunnel is his: the coordinator does not switch it off, and nothing of the project needs it
+now. Still his, as before: to end the project; a paid history (decision 20); what the scorer credits (decision
+10); or a new fact (an idea, a source, more capital, a changed goal), which is tested as before. LESSONS 108 to
+111.

@@ -348,6 +348,17 @@ connection, their archives and their live feeds alike. Group B stays closed and 
 Added to the form: before a certificate failure is recorded as a cause, the issuer of the certificate presented
 is looked at with verification left on, against a control host that is known to work.
 
+Outcome of the fifth (2026-11-30; KP-034; notes/kp034_stage0_trades_2026-11-30.md, LESSONS 108 to 111): other
+venues' free public histories of trades, reached through the human's own tunnel, were closed at a stage of facts
+with no data file read: one venue by its own terms (its information may not be used where it is not authorized,
+and a government order blocks it in the human's place), the others by their histories (begun too late; the venue
+closed) or by their access (a refusal of the generic client; an account required); one was left undecided because
+a single venue is not an aggregate. Added to the form: a venue's terms are read for the class of places they
+exclude as well as for the list, and an unclear point of that kind is ruled against use; nothing is asked of a
+venue's archive or data host, listings included, before its terms have been read; terms shown in a viewer or
+built by script are read by the coordinator in a browser; a tunnel of the human's changes what is reached, not
+what a venue allows.
+
 ## 10. The search is parked (2026-11-28)
 
 After generation 4 the coordinator starts no round. Seventy-five ideas were screened or scored and none
@@ -416,6 +427,9 @@ on other venues' free public archives of trades for BTC and ETH, reached through
 form of section 9 (documents and each venue's own terms before any data; listings before any file; one file per
 instrument inside DEV for what a row holds). A premise study follows only if at least two venues other than
 Binance survive.
+
+Outcome of KP-034 (2026-11-30): closed at its stage of facts with no venue surviving (section 9, the fifth
+outcome). The search stays over as set up. His tunnel is his to switch off; nothing of the project needs it.
 
 ## Never
 
