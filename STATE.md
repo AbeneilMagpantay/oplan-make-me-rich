@@ -1,4 +1,4 @@
-# STATE (2026-11-29: THE SEARCH IS PARKED AGAIN. Reopened by the human's direction in one direction, free data, it went to the end of the free list: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed; KP-031, attention data, no source survived a stage of facts. Generation 5 is closed. Seventy-eight ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3, 4 and 5 closed without a counted trial; the less liquid coins, the spot market, one-minute bars and attention data were each tested before any build and closed)
+# STATE (2026-11-29, noon: told that the free list is empty and the search parked again, the human answered "continue"; the coordinator reads that as: not parked, the next step its own choice inside the old limits, and has ordered the META-REVIEW the playbook schedules, by an independent reviewer; nothing else is started before it. Before that the free-data direction went to the end of its list: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed; KP-031, attention data, no source survived a stage of facts. Generation 5 is closed. Seventy-eight ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3, 4 and 5 closed without a counted trial; the less liquid coins, the spot market, one-minute bars and attention data were each tested before any build and closed)
 
 ## Where things stand
 
@@ -472,6 +472,15 @@ recommended by the evidence so far, and none of his money belongs in any rule te
 done without his decision: a paid source, an account or any detail of his sent to a service, a kernel change, a
 build, a counted trial. The kernel's full test suite, run at this close with all 102 strategy files and
 studies/kp030/ and studies/kp031/ in place (2026-11-29, at commit ac4065d): 1228 passed, 0 failed, in 28 min 52 s.
+THE HUMAN'S WORD "continue" (2026-11-29, about noon) AND THE META-REVIEW. Told that the free list is empty and
+that the coordinator advises leaving the search parked, the human answered "continue". The coordinator's reading
+(KERNEL_PROPOSALS.md, entry of that date): he does not want it parked and names no option, so the next step is
+the coordinator's choice inside the old limits (no kernel or gate change, no build, nothing paid, no account or
+detail of his, no loosened test). Ordered: the meta-review of playbook section 8, by an independent reviewer, as
+desk work on the records and logs: whether the instrument turns away real edges for reasons other than their
+size, what the seventy-eight readings say together, whether the goal is reachable with free data and in which
+class, and at most three next steps ranked by worth ("nothing is worth it" allowed). OUTCOME: pending. Nothing
+else is started before it.
 New for a researcher: tf_last and tf_mean (LANGUAGE.md section 6), the DEV readings the sandbox
 prints for a top30 program (RESEARCH_PLAYBOOK 4b), and a G6 threshold of 0.05 in unit core. The counted trial
 of generation 2 keeps the id of the KP-015 kernel; a program submitted under the new kernel is a new trial.
@@ -591,3 +600,6 @@ measurement in null worlds (KP-020).
    retry of the news index (odds of one or two in a hundred), another horizon, or the question of decision 10
    (what the scorer credits), set aside on 2026-11-27 for the size of his account. The coordinator recommends
    none of them on the evidence. No front is invented and no test is loosened to keep the search busy.
+   ANSWERED on 2026-11-29 (about noon): "continue". Read as: not parked, and the choice of the step delegated;
+   the meta-review of playbook section 8 is ordered and chooses among the candidates (KERNEL_PROPOSALS.md,
+   entry of that date). What needs his own decision (decision 10, a build, anything paid, going live) stays his.

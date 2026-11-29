@@ -311,6 +311,11 @@ The free list is empty (2026-11-29): KP-031 closed at its stage of facts, genera
 is parked again on the terms of this section's first paragraph. A source the human brings is first put through a
 stage of facts against section 9; an idea of his is one short run against the wide screen.
 
+By the human's word "continue" of 2026-11-29 the search is not left parked. The meta-review of section 8 is run
+first, by an independent reviewer; a round or a study follows only from its agenda and only inside the limits
+recorded with his word in KERNEL_PROPOSALS.md (no kernel or gate change, no build, nothing paid, no loosened
+test).
+
 ## Never
 
 - Never edit the kernel or anything under `ledger/` or `data/`.

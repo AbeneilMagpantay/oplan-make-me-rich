@@ -1136,3 +1136,31 @@ rates, status.
   of a different screen; an idea or a source of his own (one short run, or one stage of facts); another horizon;
   what the scorer credits. Still open for him, unchanged: the rule set's confirmation, KP-020 to KP-027 and the
   older proposals, the data terms before any step toward live trading, the forward recorder.
+
+## 2026-11-29 (coordinator) The human's word after the free list ran out: "continue"; the coordinator's reading and the step it orders
+
+- What was put to the human on 2026-11-29 (early morning): the free list is empty, the search is parked again,
+  four things could restart it (an idea or a source of his own; a slower retry of the news index; another
+  horizon; what the scorer credits), and the coordinator recommends none of them on the evidence and advises
+  leaving it parked.
+- His answer, in his words (2026-11-29, about noon): "continue".
+- The coordinator's reading, said to him in the same turn so that he can correct it: he does not want the
+  search left parked, and he names no option, so the choice of the next step is the coordinator's, as with
+  "decide whats the best" (2026-11-25, 2026-11-26) and "continue go ahead what u think is best" (2026-11-27).
+  It covers: desk work, a study on data already held or free under rules fixed in advance, and rounds inside
+  the kernel as it is. It does not cover: any change of a kernel file or of a gate, any build, anything paid,
+  any account or detail of his, live trading, or any loosening of a test. Decision 10 (what the scorer credits)
+  stays his; a study that informs it changes nothing by itself.
+- The step ordered: the META-REVIEW the playbook schedules (section 8; the last one was early, on 2026-11-26,
+  after generation 3's second round; generations 3, 4 and 5 have closed since). An independent reviewer reads
+  the whole record and answers, with numbers counted from the logs: whether the instrument could be turning
+  away real edges for reasons other than their size; what the readings of the seventy-eight ideas say taken
+  together; whether the goal (a rule that passes Tier 1) is reachable at all with free data, in which class and
+  at what size; and at most three next steps ranked by what they are worth, each with a rule that can be fixed
+  in advance, "nothing is worth it" being an allowed answer. The slower retry of the news index is one of the
+  candidates it weighs; it is not started before the review.
+- Why this and not one of the four at once: the coordinator recommended none of them, each is a long shot of a
+  few in a hundred at best, and the human's word asks for more search, not for a particular bet. The review is
+  the designed place to choose, it is due, and it costs some hours of reading and no data.
+- After it: what lies inside this reading is acted on without asking; what needs his decision is put to him in
+  plain words. The review is desk work: no run, no data file, no kernel change.
