@@ -595,3 +595,40 @@ without G8, lesson 83.)
 99. The browser tool writes its scratch files into the project folder, where the commit script would stage
     them; two old ones are tracked. PROCESS: after any use of the browser, move the new scratch files under
     _build before a commit, and leave the tracked ones where they are.
+
+## From generation 7, round 1, the premise study of the human's idea at bar level (generations/gen007/REPORT.md; studies/kp033/)
+
+100. One rule was registered: a pair on Binance (ETH against BTC, net zero, decided daily) that follows the gap
+     between two other venues' ETH/BTC price ratio and Binance's, measured against the gap's own four-week norm.
+     DEV Sharpe after costs -0.06 against a floor of 1.5 (2020 -0.09, 2021 +0.04, first half of 2022 -0.30); net
+     -3.0% over 912 days, with costs of 11.6% of equity. On DEV, at a horizon of days, the level of the gap
+     between venues did not lead the Binance pair; what the book made before costs (by arithmetic from the logged
+     readings, a few percent a year) was far under the bar either way. WEAK as evidence about the idea at
+     large: one construction, one default, one period. It says nothing about minutes, about trades and
+     liquidations, or about the constructions that were considered and not registered.
+101. The two venues' hourly history was complete enough for a daily rule: one served every hour of DEV for both
+     instruments, the other lacked 29 and 30 hours of 21,888 (an hour without a trade, or an outage); 31 hours
+     were filled under the six-hour bound and no daily decision of 912 lacked its input. Ten windows re-read
+     two hours after the fetch came back equal in every field (5,200 bars). FACT about the sources on
+     2026-11-29; a re-read after two hours says nothing about restatement over days. It says nothing about
+     markets.
+102. A harness check before the first reading makes a "no" believable. The study's own runner reproduced a
+     logged sandbox run on the study's own frames, with the venue fields in place, to the last digit; so the
+     result is the rule's and not the runner's. It cost one run of five seconds and no evaluation. PROCESS: a
+     premise study that builds its own runner reproduces one logged run on its own frames before it reads a
+     registered program.
+103. The fixed order (the hypothesis first; a control only after the bar is met) used one evaluation of the
+     fourteen allowed, and no control, stale copy or corner was ever seen. PROCESS: keep the order; a failed
+     hypothesis is not given a second life by what a control would have shown.
+104. The stage ended with a fixed wait (the revision check may not run before two hours after the first
+     fetch), the researcher reports only at the end, and the wake-up was set after that wait; so the decisive
+     reading lay on disk for an hour before the human was told. At the wake-up the coordinator first took the
+     researcher's waiting for a stall, and corrected itself within minutes, before anything was done on it.
+     PROCESS: when a stage holds a fixed wait, set a wake-up for the decisive reading itself; at any wake-up
+     read the run files first and tell the result in the same turn; and before a worker is called stalled, look
+     at what its last tool call is doing.
+105. The human believed in his idea ("is the one"); the test covered the one construction to which outside
+     evidence gave a sign, at the level of hourly bars. PROCESS: when such a test fails, say in the same breath
+     what was tested and what was not: tested and closed, the gap between venues at bar level; not testable for
+     free, what the tool he named shows (the trades and liquidations of many exchanges). Neither his belief nor
+     the result changes a rule.

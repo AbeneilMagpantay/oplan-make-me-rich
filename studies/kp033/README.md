@@ -85,3 +85,15 @@ Stage 2, in this order, only when the coordinator orders it (generations/gen007/
 
 Raw bodies stay under `_build/kp033/` (git-ignored) and are never committed; committed after stage 2: `run_log.jsonl`,
 `g7_coverage.json`, `g7_harness.json`, `g7_revision_check.json` (readings and counts, no data).
+
+## Outcome of generation 7, round 1 (appended by the coordinator, 2026-11-30)
+
+Stage 2 ran once, in the order above. H1 failed the screen at S2 (DEV Sharpe after costs -0.056 against 1.500), so
+no control, stale copy or corner was run: `run_log.jsonl` has one row. The harness check, the coverage count, the
+truncation test and the revision check passed (`g7_harness.json`, `g7_coverage.json`, `g7_revision_check.json`).
+There is no survivor: the study is closed with no pass, and KP-033 with it. The report is
+`generations/gen007/REPORT.md`; the run log of stage 2 is section 14 of `generations/gen007/PLAN.md`.
+
+The raw bodies, the request log (292 rows) and the manifests stay under `_build/kp033/` (about 20 MB, git-ignored);
+they are the only copy of what the run read. The condition on the two exchanges' terms (no live use of either
+input before the question is settled; STATE.md, decision 22) stays on record for any later study on these inputs.

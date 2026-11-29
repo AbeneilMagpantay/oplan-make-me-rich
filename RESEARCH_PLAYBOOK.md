@@ -396,6 +396,14 @@ unit separately; an exchange's terms are read in full before a study, and a clau
 one's own account binds any live use without stopping the study; where a source does not say whether past
 values are restated, the study re-reads a sample later and compares.
 
+Outcome of generation 7, round 1 (2026-11-30; generations/gen007/REPORT.md, LESSONS 100 to 105): the one
+registered rule failed the first bar (a DEV Sharpe of -0.06 after costs against 1.5), no control was due, and
+KP-033 and the generation are closed with nothing proposed. The search stays over as set up, on the terms of the
+paragraph above that begins "The search is over as set up". Added to the form of section 9, for a premise study
+that builds its own runner: before the first reading the runner reproduces one logged run on the study's own
+frames; the hypothesis is read first and a control only after the bar is met; when a stage holds a fixed wait, a
+wake-up is set for the decisive reading itself, and at any wake-up the run files are read first.
+
 ## Never
 
 - Never pass a network block or a certificate failure: no tunnel, relay, other name service, mirror or

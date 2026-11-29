@@ -1625,3 +1625,76 @@ rates, status.
 - What it cannot hold: trades, the split into buying and selling, liquidations. It is the bar-level part of the
   human's idea only. The coordinator's estimate is unchanged: under 1 in 100.
 - No kernel file changed; no evaluation run; M = 6.
+
+## 2026-11-29 (coordinator) Outcome of generation 7, round 1 (the premise study of the human's idea, KP-033): the one registered rule fails the first bar; no control was due; KP-033 and the generation are closed; nothing is proposed
+
+What ran (stage 2; ordered at 22:07 after the pre-registration 08643f3; generations/gen007/PLAN.md sections 13
+and 14 and generations/gen007/REPORT.md; studies/kp033/run_log.jsonl, g7_harness.json, g7_coverage.json,
+g7_revision_check.json):
+
+- The fetch: 282 requests, 234 to Upbit and 48 to Deribit, each answered 200, none retried, never less than
+  5.2 seconds apart within a service, every window inside 2019-11-01 00:00 to 2022-06-30 23:00 UTC. Raw bodies
+  are under _build/kp033/ (git-ignored) and are not committed.
+- The harness check (ruling C7): on frames carrying the real venue fields in the two slot columns, the study's
+  runner reproduced the logged run gen006_wick_rejection in all ten readings compared (DEV Sharpe
+  0.21889640994261533, equal to the last digit; direction changes 358; rebalances 1585; the three year rows).
+- Coverage: Deribit served every hour of DEV for both instruments (21,888 of 21,888); Upbit lacked 29 (BTC)
+  and 30 (ETH) DEV hours; 31 hours were filled under the six-hour bound; of H1's 912 daily decisions none lacked
+  its input. The tripwire (10%) was not reached.
+- The one evaluation, kp033_h1_venue_gap at its defaults (m 3, n 28, k 2.0): the truncation test passed (8 cuts);
+  S0 passed (388 direction changes; not liquidated); S1 passed (average net 0.0001, average gross 0.307);
+  S2 FAILED: DEV Sharpe after costs -0.056 against a floor of 1.500; S3 failed: 2020 -0.090, 2021 +0.041,
+  2022 (its first half) -0.299. Net return -3.0% over 912 days; costs 11.6% of equity; funding received 1.0%;
+  maximum drawdown 14.6%; 1,348 rebalances.
+- Not run, by the fixed order (each only if the step before it passed): control A, control B, the stale copy
+  and the two corners. One evaluation was used of the fourteen KP-033 allows.
+- The revision check (plan section 6, D3: always last, not before two hours after the first fetch): run two
+  hours and one minute after the first request (16:05 UTC; five past midnight here). Ten windows were re-read,
+  six at Upbit and four at Deribit, each answered 200, which brings the requests to 292 in all (Upbit 240 of
+  250, Deribit 52 of 56). 5,200 bars were compared: every field of every bar equal to the first fetch, and no
+  hour present in one fetch only. No restatement was seen within two hours.
+
+The coordinator's gate. The request log and the fetch manifest were recounted by a script of the coordinator's
+own, once after the decisive run and once after the revision check (hosts, statuses, caps, pace, every window
+against the ceiling, the revision check's requests after the two-hour mark: no finding). The sha256 of each of
+the eleven study files as it is now equals the hash the harness record and the run-log row carry, and git shows
+no change to a committed file under studies/kp033/, so the code that ran is the code pre-registered at 08643f3.
+The plan's pre-registered 35,007 bytes are an unchanged prefix (114 lines added, none removed). The run-log
+row, the harness record, the coverage record and the revision record were read by the coordinator itself. No
+price or volume value of a venue is in any committed file.
+
+RULED, by the pass rule fixed in KP-033 before any request and by plan section 12:
+
+- H1 fails at S2 (and at S3). No hypothesis passes. S7 (the coordinator's reading) is not due.
+- KP-033 IS CLOSED. Generation 7 is closed with no pass and no counted trial. Nothing is proposed. No kernel
+  file changed; M = 6. The second reading of the revision sample (ruling C5: only for a survivor) is not made.
+- The sign is not turned and no parameter is tried: a loss is a loss. By arithmetic from the logged readings
+  the book made a few percent a year before costs, far under the floor either way.
+- The constructions that were considered and not registered (the premium of the won market over the dollar
+  venues; the dollar venue against Binance directly; the venues' share of volume; H1 with one venue at a time)
+  are not registered now: no outside evidence gave them a sign before the data were seen, and after this result
+  any of them would be shaped on DEV.
+- The condition on the two exchanges' terms (decision 22) binds only a live use of their data. No rule passed,
+  so none arises; the condition stays on record for any later study on these inputs.
+
+What the result says, and what it does not. It says that on DEV, at a daily decision with one full hour of
+margin, the gap between the two other venues' ETH/BTC ratio and Binance's, against its own four-week norm, did
+not lead the Binance pair. It does not speak about minutes: hourly bars read with that margin cannot see them.
+It does not speak about the trades and liquidations of many exchanges, which is what the tool the human named
+shows: those have no free history (KP-032), the exchanges that would supply them are blocked on this connection
+by a government order that is not passed, and a paid history is his decision (decision 20), advised against at
+this account size.
+
+The human's words of this evening ("aggr trading", "aggregate", "i think aggr trading is the one", "we need
+proxy or something or a vpn") were taken as a data source and an idea he brings and as a wish for a route to the
+other exchanges. They covered two stages of facts and this one premise study by lawful free routes, and they are
+answered by this outcome. They order nothing further: no round, no other construction, no route past the block,
+nothing paid. THE SEARCH STAYS OVER AS SET UP. Still his, as before: to end the project; a paid history
+(decision 20); a tunnel of his own (decision 21); what the scorer credits (decision 10); or a new fact (an
+idea, a source, more capital, a changed goal), which is tested as before.
+
+Process. The decisive reading was on disk at 22:30. The stage's last step, the revision check, may not run
+before two hours after the first fetch (plan section 6, D3); the researcher waited for that as planned, and the
+coordinator's wake-up came at 23:37. The result was read from the run files then and told to the human in that
+turn. The coordinator first took the wait for a stall and sent the researcher a message to resume; it corrected
+that within minutes, and the revision check ran at its planned time. Nothing was run twice. LESSONS 100 to 105.

@@ -1,0 +1,148 @@
+{
+ "at": "2026-11-29T14:30:06Z",
+ "control_b_decisions_lost_to_index_gaps": 19,
+ "decisions": {
+  "kp033_h1_venue_gap": {
+   "days_without_input_first20": [],
+   "decisions": 912,
+   "first_known_decision": "2020-01-01 23:00:00+00:00",
+   "share": 0.0,
+   "without_input": 0
+  },
+  "kp033_h1_venue_gap_ctl": {
+   "days_without_input_first20": [
+    "2020-01-01",
+    "2020-01-02",
+    "2020-01-03",
+    "2020-01-04",
+    "2020-01-05",
+    "2020-01-06",
+    "2020-01-07",
+    "2020-01-08",
+    "2020-01-09",
+    "2020-01-10",
+    "2020-01-11",
+    "2020-01-12",
+    "2020-01-13",
+    "2020-01-14",
+    "2020-01-15",
+    "2020-01-16",
+    "2020-01-17",
+    "2020-01-18"
+   ],
+   "decisions": 912,
+   "first_known_decision": "2020-01-19 23:00:00+00:00",
+   "share": 0.019736842105263157,
+   "without_input": 18
+  },
+  "kp033_h1_venue_gap_ctlx": {
+   "days_without_input_first20": [
+    "2020-01-01",
+    "2020-01-02",
+    "2020-01-03",
+    "2020-01-04",
+    "2020-01-05",
+    "2020-01-06",
+    "2020-01-07",
+    "2020-01-08",
+    "2020-01-09",
+    "2020-01-10",
+    "2020-01-11",
+    "2020-01-12",
+    "2020-01-13",
+    "2020-01-14",
+    "2020-01-15",
+    "2020-01-16",
+    "2020-01-17",
+    "2020-01-18",
+    "2020-01-19"
+   ],
+   "decisions": 912,
+   "first_known_decision": "2020-01-20 23:00:00+00:00",
+   "share": 0.020833333333333332,
+   "without_input": 19
+  },
+  "kp033_h1_venue_gap_stale": {
+   "days_without_input_first20": [
+    "2020-01-01",
+    "2020-01-02",
+    "2020-01-03",
+    "2020-01-04",
+    "2020-01-05",
+    "2020-01-06",
+    "2020-01-07",
+    "2020-01-08",
+    "2020-01-09",
+    "2020-01-10",
+    "2020-01-11",
+    "2020-01-12",
+    "2020-01-13",
+    "2020-01-14",
+    "2020-01-15",
+    "2020-01-16",
+    "2020-01-17",
+    "2020-01-18",
+    "2020-01-19",
+    "2020-01-20"
+   ],
+   "decisions": 912,
+   "first_known_decision": "2020-01-24 23:00:00+00:00",
+   "share": 0.025219298245614034,
+   "without_input": 23
+  }
+ },
+ "known_rows": {
+  "aggregate": 21888,
+  "asof_filled_deribit": 0,
+  "asof_filled_upbit": 31,
+  "control_b_index": 21888,
+  "control_b_index_missing_where_h1_known": 0,
+  "control_reference": 21888,
+  "deribit": 21888,
+  "dev_rows": 21888,
+  "upbit": 21888
+ },
+ "margin_rows": 1,
+ "reasons": [],
+ "stale_hours": 6,
+ "stop": false,
+ "tripwire": 0.1,
+ "venues": {
+  "deribit:BTC-PERPETUAL": {
+   "bars": 23352,
+   "dev_hours": 21888,
+   "dev_hours_without_bar": 0,
+   "dropped_after_ceiling": 0,
+   "dropped_bad_close": 0,
+   "dropped_before_floor": 0,
+   "files": 24
+  },
+  "deribit:ETH-PERPETUAL": {
+   "bars": 23352,
+   "dev_hours": 21888,
+   "dev_hours_without_bar": 0,
+   "dropped_after_ceiling": 0,
+   "dropped_bad_close": 0,
+   "dropped_before_floor": 0,
+   "files": 24
+  },
+  "upbit:KRW-BTC": {
+   "bars": 23323,
+   "dev_hours": 21888,
+   "dev_hours_without_bar": 29,
+   "dropped_after_ceiling": 0,
+   "dropped_bad_close": 0,
+   "dropped_before_floor": 0,
+   "files": 117
+  },
+  "upbit:KRW-ETH": {
+   "bars": 23321,
+   "dev_hours": 21888,
+   "dev_hours_without_bar": 30,
+   "dropped_after_ceiling": 0,
+   "dropped_bad_close": 0,
+   "dropped_before_floor": 0,
+   "files": 117
+  }
+ }
+}

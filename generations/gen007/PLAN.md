@@ -390,3 +390,117 @@ writes its own counts to studies/kp033/g7_revision_check_2.json; the first readi
 first written, a plain second --recheck would have found the windows already stored and asked nothing). Its 10
 requests fit the caps of C6 only if stage 2 needs no retry at Deribit (48 + 4 + 4 = 56 of 56; Upbit 234 + 6 + 6 = 246
 of 250); if retries were spent, the second reading waits for the coordinator's word on the cap.
+
+## 14. Stage 2: run log, amendments, readings (appended by the researcher; the plan above is unchanged)
+
+(Appended below section 13 so that the 35,007 bytes pre-registered as 08643f3 (sha256 61167d210fec4917...) stay an
+unchanged prefix. Before the first request: `git log --oneline -1` and `git rev-parse origin/main` both 08643f3. Every
+step from the project root with `.venv\Scripts\python.exe -I`, in the order of section 13's table, each once; every
+python step started with at least 4.1 million KB of physical and 12.3 million KB of virtual memory free. Times are
+UTC on the day of stage 2. Outputs saved as ASCII in the session scratch folder gen007_r1/ (fetch_go.txt,
+step1b_harness.txt, step2_coverage.txt, step3_h1.txt, step8_recheck.txt, step9_summary.txt); the numbers below are
+read from the study's files by a script, not copied by hand. No price or volume value of a venue is written here.)
+
+Requests (the request log, _build/kp033/requests_log.jsonl, 292 rows): Upbit 240 of its cap of 250 (234 for the fetch,
+6 for the revision check; api.upbit.com only), Deribit 52 of 56 (48 and 4; www.deribit.com only); every answer HTTP
+200; every request by the stage-0 client unchanged (python urllib; no curl fallback, no retry, no refusal, no
+certificate failure, no refusal record written); the smallest gap between two requests to the same host 5.2 s; first
+request 14:04:38.9, last 16:06:08.0. No window ending after 2022-06-30 23:00 UTC was named, and no bar after it came
+back.
+
+Step 1, the fetch (`g7_fetch.py --go`, 14:04:38 to 14:28:56): 282 bodies kept, none bad (0 dropped at the ceiling, 0
+before the floor, 0 bad closes). Bars kept, 2019-11-01 00:00 .. 2022-06-30 23:00:
+
+| market | bars | DEV hours without a bar (of 21,888) |
+|---|---|---|
+| Upbit KRW-BTC | 23,323 | 29 |
+| Upbit KRW-ETH | 23,321 | 30 |
+| Deribit BTC-PERPETUAL | 23,352 | 0 |
+| Deribit ETH-PERPETUAL | 23,352 | 0 |
+
+(Upbit's 117 windows of 200 candles overlap where hours have no candle; the overlapping candles were identical and
+are kept once.)
+
+Step 1b, the harness (`g7_run.py --harness`, venue slots; studies/kp033/g7_harness.json): gen006_wick_rejection
+reproduced, every reading equal: DEV Sharpe 0.21889640994261533 against the sandbox log's 0.21889640994261533 (bit
+for bit); direction changes 358 and rebalances 1585 against 358 and 1585; against the printed numbers, avg net 0.338
+(0.337645), avg gross 0.642 (0.642049), costs 0.2479 (0.247947), funding paid 0.2550 (0.254977), years 2020 / 2021 /
+2022 0.517 / 0.436 / -1.007 (0.516524 / 0.435961 / -1.006931). No stop.
+
+Step 2, the coverage count (`g7_run.py --coverage`; studies/kp033/g7_coverage.json): on the 21,888 DEV rows the
+aggregate venue ratio is known on all 21,888 (Upbit's ratio filled as of on 31 rows, never more than 6 hours back;
+Deribit's on none); Binance's index bar exists at every DEV hour (0 rows at which H1 is known and control B's index is
+not). DEV daily decisions without input, from masks: H1 0 of 912 (0.0%); control A 18 (2.0%: 2020-01-01 to 01-18,
+its 28-day Binance reference and the norm after it start with the kernel's ETH frame, which begins 2019-11-27);
+control B 19 (2.1%: 2020-01-01 to 01-19; the kernel's index bars begin 2019-12-23 11:00, so control B's norm is
+complete from 2020-01-20; the coverage file counts these 19 as "lost to index gaps"; no index hour is missing inside
+DEV); the stale copy 23 (2.5%, its 30-day lag). Tripwire (10%): not set.
+
+Step 3, H1's default (`g7_run.py kp033_h1_venue_gap`, from 14:30:33, 6.7 s; one row of studies/kp033/run_log.jsonl):
+
+| run | truncation test | S0 (stage 1; chg; liq.) | DEV SR | avg gross | avg net | costs | funding paid | 2020 | 2021 | 2022H1 | item | outcome |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1 kp033_h1_venue_gap (m 3, n 28, k 2.0) | PASS, 8 cuts | pass (25 cuts and 6 start cuts OK; 388; False) | -0.056 | 0.307 | 0.000 | 0.1156 | -0.0097 | -0.090 | 0.041 | -0.299 | S2 | FAIL |
+
+The truncation test's cuts, every one equal bit for bit (rows with a known value up to the cut 1,945 to 22,009): the
+six fixed (2020-03-15 23:00, 2020-11-01 22:00, 2021-05-19 13:00, 2021-11-28 23:00, 2022-05-11 07:00, 2022-06-29 23:00)
+and two random (2020-07-06 11:00, 2020-08-29 00:00). Other printed numbers: PSR(0) 0.465, total -0.030, CAGR -0.012,
+maxDD 0.146, Calmar -0.082, rebalances 1348, year returns -0.018 / -0.002 / -0.010 (the 2021 row has a return of
+-0.002 and a Sharpe of +0.041; S3 reads the Sharpe column), the known share of DEV hours 1.000, benchmark 0.925 (maxDD
+0.766). No Sharpe before costs is printed in unit core (the core path has no G4 reading).
+
+Steps 4, 4b, 5, 6 and 7 NOT RUN: H1 met S0 and S1 and failed S2 (and S3), so by the order of section 13 no control
+(A or B), no stale copy and no corner was due. One evaluation of the 14 allowed.
+
+Step 8, the revision check (`g7_fetch.py --recheck`, 16:05:23 to 16:06:09, two hours and one minute after the first
+request, as section 7 fixed; studies/kp033/g7_revision_check.json): 10 windows re-read, all HTTP 200, every field of
+every bar equal to the first fetch's bar of the same hour, no hour in one fetch only:
+
+| market | windows (end of window) | rows re-read | rows compared | bars differing | fields differing | equal |
+|---|---|---|---|---|---|---|
+| Upbit KRW-BTC | 3 (2020-06-30 23:00, 2021-06-30 23:00, 2022-06-30 23:00), 200 each | 600 | 600 | 0 | 0 of 7 | yes |
+| Upbit KRW-ETH | the same | 600 | 600 | 0 | 0 of 7 | yes |
+| Deribit BTC-PERPETUAL | 2 (2020-07-01 00:00 .. 08-11 15:00; 2022-05-20 08:00 .. 06-30 23:00), 1,000 each | 2,000 | 2,000 | 0 | 0 of 6 | yes |
+| Deribit ETH-PERPETUAL | the same | 2,000 | 2,000 | 0 | 0 of 6 | yes |
+
+No stop. The second reading (C5) is not due: there is no survivor.
+
+Step 9 (`g7_run.py --summary`): 1 evaluation logged (cap 14); H1: S0 to S3 not met, first failed S2; S4 to S6 not
+reached; survives S0 to S6: no. "no survivor: by the rule fixed in KP-033 the study closes with no pass".
+
+## Amendments (round 1), stage 2
+
+none: no program, default, sign, window, margin, bound, screen item or order was changed after the first request,
+nothing was re-run, and in the repository no file but the four outputs named in section 8 and this section was
+written.
+
+## The round's reading
+
+| item | H1 kp033_h1_venue_gap |
+|---|---|
+| S0 (stage 1 PASS, not liquidated) | pass (388 direction changes) |
+| S1 (abs avg net <= 0.200) | pass (0.000) |
+| S2 (DEV Sharpe after costs >= 1.500) | FAIL (-0.056) |
+| S3 (2020, 2021, 2022H1 Sharpe > 0) | FAIL (-0.090, 0.041, -0.299) |
+| S4 (at least 1.000 above control A and above control B) | not reached |
+| S5 (stale copy under half), S6 (both corners) | not reached |
+
+By the rule fixed in KP-033 and made exact in this plan: H1 fails the screen at S2; there is NO survivor of S0 to S6,
+so the premise study of trading on the exchanges taken together closes with no pass, nothing goes to the
+coordinator's reading or to the human as a candidate, and no counted trial follows.
+
+## DEV observations (round 1; NOT hypotheses)
+
+- The other venues' relative price of ETH against BTC, taken against its own four-week norm, did not time Binance's
+  ETH/BTC on DEV: -0.056 after costs, close to zero in every year, at an average gross of only 0.307 (the shock seldom
+  reached full size). Its costs, 0.116 of equity over DEV, exceed the book's loss of 0.030: before costs it was
+  slightly positive (about +0.09 of equity over 2.5 years by simple addition; not a Sharpe and not a finding).
+- What it does not say: lead-lag at minutes, trades, the split into buying and selling and liquidations were not in
+  the data; one construction, one default and one DEV period were read. Its mirror (betting that Binance moves away
+  from the other venues) would be a flipped reading of this DEV, not a discovery (C2).
+- The data were clean: both venues answered every request at their published pace; Deribit had every hour; Upbit's
+  won markets lacked 29 and 30 DEV hours, none in a run long enough to leave the 6-hour bound; Binance's index had
+  every DEV hour; the 10 re-read windows matched field for field two hours later. Coverage decided nothing.
+- The harness reproduced a logged core run to the last bit with the real venue fields in the slots: the study measured
+  what the core sandbox would have measured.
+- WEAK: one DEV period, one default, one hypothesis; nothing here is a parameter recommendation.

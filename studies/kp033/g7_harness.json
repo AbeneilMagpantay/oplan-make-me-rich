@@ -1,0 +1,108 @@
+{
+ "at": "2026-11-29T14:29:46Z",
+ "compare": [
+  {
+   "decimals": 3,
+   "equal": true,
+   "logged": 0.21889640994261533,
+   "reading": "dev_sharpe (sandbox log)",
+   "reproduced": 0.21889640994261533
+  },
+  {
+   "decimals": 0,
+   "equal": true,
+   "logged": 358,
+   "reading": "direction_changes_dev (sandbox log)",
+   "reproduced": 358
+  },
+  {
+   "decimals": 0,
+   "equal": true,
+   "logged": 1585,
+   "reading": "rebalances (sandbox log)",
+   "reproduced": 1585
+  },
+  {
+   "decimals": 3,
+   "equal": true,
+   "logged": 0.338,
+   "reading": "avg_net (printed)",
+   "reproduced": 0.337645366004697
+  },
+  {
+   "decimals": 3,
+   "equal": true,
+   "logged": 0.642,
+   "reading": "avg_gross (printed)",
+   "reproduced": 0.6420493042010047
+  },
+  {
+   "decimals": 4,
+   "equal": true,
+   "logged": 0.2479,
+   "reading": "costs (printed)",
+   "reproduced": 0.2479474437069631
+  },
+  {
+   "decimals": 4,
+   "equal": true,
+   "logged": 0.255,
+   "reading": "funding_paid (printed)",
+   "reproduced": 0.25497721938439355
+  },
+  {
+   "decimals": 3,
+   "equal": true,
+   "logged": 0.517,
+   "reading": "year 2020 sharpe (printed)",
+   "reproduced": 0.516523653926166
+  },
+  {
+   "decimals": 3,
+   "equal": true,
+   "logged": 0.436,
+   "reading": "year 2021 sharpe (printed)",
+   "reproduced": 0.4359613917675235
+  },
+  {
+   "decimals": 3,
+   "equal": true,
+   "logged": -1.007,
+   "reading": "year 2022 sharpe (printed)",
+   "reproduced": -1.0069310724150875
+  }
+ ],
+ "logged_row_at": "2026-11-29T06:11:33Z",
+ "params": {
+  "k": 0.5,
+  "m": 5,
+  "n": 28
+ },
+ "program": "gen006_wick_rejection",
+ "reasons": [],
+ "seconds": 5.4,
+ "slots": "venue",
+ "slots_replaced": true,
+ "stage1": {
+  "code": null,
+  "cuts": 25,
+  "direction_changes_dev": 358,
+  "fault": null,
+  "ok": true,
+  "start_cuts": 6
+ },
+ "stop": false,
+ "study_hashes": {
+  "g7_client.py": "bf847bc6d340dc8587e7abbdaa185eab484226850fa2d50b92ce97f942daaacb",
+  "g7_eval.py": "9b337b1765c57a8cd1d127935da384ef8fdbf5aa9af911a3330803f82dab6058",
+  "g7_fetch.py": "89c25b957012056a7e043d7aa2b5dac4043ca5537d4307c96b9c3c4df3723ada",
+  "g7_fields.py": "b24366ffb7f42cb2096f3ba7efcc6d66b20f510409d242fa68dc31791bed24c2",
+  "g7_run.py": "1b0f9c40f97945f8f4aa8d9438ac7fcb4ba5584d301de686c62ba6133763e019",
+  "g7_synthetic_tests.py": "9f4c8250af52d998ff9cb849aba2066d2022eaee63cb5757a355f77367d49eac",
+  "g7_venues.py": "fc2b8910d61264f9e9957fc8789d0512a9be071d23a4db7ae7c516a899756333",
+  "programs/kp033_h1_venue_gap.omr": "f77fb62c2870a8901f7c94db5862d70878fc1e1c5974aab36ffbb710cb97800c",
+  "programs/kp033_h1_venue_gap_ctl.omr": "f63c075fa2dc184700e397f0e1b7812c5d520c1ed46e5ba72310cc3bfbb3c9de",
+  "programs/kp033_h1_venue_gap_ctlx.omr": "3df2ed0070e517c69bddd1ee5074073b40415f8352224c54cec4d1447afa10a7",
+  "programs/kp033_h1_venue_gap_stale.omr": "24d220ac391d26f1defc831400ff241b715f4f891d99dcc712bcfe982962e4f2"
+ }
+}
