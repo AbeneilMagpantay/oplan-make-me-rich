@@ -1,0 +1,20 @@
+# KP-033 premise study (generation 7, round 1; PLAN version 1), the CONTROL of H1. Never a strategy; scored only by
+# studies/kp033 with the CONTROL SLOT MAP (g7_fields.py): for ETHUSDT the field volume holds BINANCE's OWN ETH/BTC
+# ratio, its geometric mean over the 672 hours (28 days) ending at the hour the margin allows (the other venues'
+# quantity replaced by the kernel's own Binance quantity of the same kind: its price against its own average), and
+# taker_buy_volume holds Binance's ratio at the same hours as in H1; for BTCUSDT both are inverted; served only where
+# H1's slots are known (coverage matched). The body is H1's, line for line: the same book, with the other venues'
+# relative price replaced by Binance's own recent average (a relative reversal of ETH against BTC on Binance alone).
+name = "kp033_h1_venue_gap_ctl"
+family = "relative"
+kind = "single"
+hypothesis = "Control of H1 (KP-033 premise study): the same daily pair book, long the coin whose Binance price against the other coin sits below its own 28-day average, beyond its norm, on the hours where H1's venue input is known. Never a strategy; read only against H1."
+
+m = param(3, 2, 4)             # days in the recent gap (3)
+n = param(28, 21, 35)          # days in the gap's own norm (4 weeks)
+k = param(2.0, 1.5, 2.5)       # shock (in standard deviations) at which the position is full
+
+g = log(volume / taker_buy_volume)
+gd = tf_mean(g, daily)
+z = (sma(gd, m) - sma(gd, n)) / std(gd, n)
+signal = z / k

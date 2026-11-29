@@ -1,0 +1,19 @@
+# KP-033 premise study (generation 7, round 1; PLAN version 1), the STALE COPY of H1. Never a strategy; scored only
+# by studies/kp033 with H1's VENUE SLOT MAP (g7_fields.py). The program of kp033_h1_venue_gap.omr, line for line,
+# with its signal lagged by `late` daily bars (30 days at the default): H1's own weights as they were 30 days earlier,
+# traded now. Run once at its defaults, and only if H1 survives S0 to S3 and its control.
+name = "kp033_h1_venue_gap_stale"
+family = "relative"
+kind = "single"
+hypothesis = "STALE COPY of H1 (KP-033 premise study), not a hypothesis: H1's signal lagged by 30 daily bars. H1 needs this copy's DEV Sharpe under half of its own."
+
+m = param(3, 2, 4)
+n = param(28, 21, 35)
+k = param(2.0, 1.5, 2.5)
+late = param(30, 24, 36)       # daily bars of lag (30 days)
+
+g = log(volume / taker_buy_volume)
+gd = tf_mean(g, daily)
+z = (sma(gd, m) - sma(gd, n)) / std(gd, n)
+x = z / k
+signal = lag(x, late)

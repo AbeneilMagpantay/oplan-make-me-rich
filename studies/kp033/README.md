@@ -44,3 +44,44 @@ to `_build/kp033_stage0/`.
 Under `_build/kp033_stage0/`: the request log and the refusal record, the saved documents (including the two
 terms texts the coordinator read in a browser), and the raw records of the handshakes, which hold this machine's
 resolved addresses and certificate stores.
+
+## Generation 7, round 1: the premise study on DEV (appended; the stage-0 files above are unchanged)
+
+The plan, the hypothesis, the pass rule, the data rules, the margin and the guards are in `generations/gen007/PLAN.md`
+(version 1) and the coordinator's rulings after it; those texts rule. Unit core (the BTC and ETH perpetuals of
+Binance); the kernel's interpreter, stage 1 and core engine are called from outside (omr.pipeline), the venues are
+served through two slot columns of the kernel's own core frames; omr.sandbox and omr.evaluate are never run and no
+ledger row is written. New files, all standard library plus the project's numpy and pandas:
+
+| file | what | stage |
+|---|---|---|
+| `g7_client.py` | wrapper of `s0_client.py` (imported, not changed): log in `_build/kp033/`, caps Upbit 250, Deribit 56, two endpoints | 2 |
+| `g7_fetch.py` | the fetch plan (234 Upbit, 48 Deribit requests, nothing after 2022-06-30 23:00 UTC); `--go`; `--recheck` (revision check) | 2 only |
+| `g7_venues.py` | parsing of the venue bodies, the ceiling, the store of raw bodies under `_build/kp033/raw/` | 2 |
+| `g7_fields.py` | the aligned fields: the margin (venue hour h from kernel row h + 1), as of at most 6 hours, the slot maps | 1, 2 |
+| `g7_eval.py` | the core sandbox's calls and readings, S0 to S6, the truncation test, the tripwire from masks | 1, 2 |
+| `g7_run.py` | `--harness` (ruling C7), `--coverage` (counts and the tripwire), one evaluation per call into `run_log.jsonl`, `--summary` | 2 only |
+| `g7_synthetic_tests.py` | tests on made-up series only (alignment, margin, won rate, truncation, tripwire, control B, harness, budget) | 1 (run) |
+| `programs/kp033_h1_venue_gap*.omr` | H1, control A (`_ctl`), control B (`_ctlx`, stage 1b), its stale copy (study programs, never strategies) | 2 |
+| `g7_harness_stage1b.json` | stage 1b: the harness on the kernel's DEV frames with made-up slots (a logged program's readings) | 1b |
+
+Stage 1b (done): `.venv\Scripts\python.exe -I studies\kp033\g7_run.py --harness-made-up` (no venue data).
+
+Stage 2, in this order, only when the coordinator orders it (generations/gen007/PLAN.md, section 13):
+
+    .venv\Scripts\python.exe -I studies\kp033\g7_fetch.py --go
+    .venv\Scripts\python.exe -I studies\kp033\g7_run.py --harness           (STOP on any difference)
+    .venv\Scripts\python.exe -I studies\kp033\g7_run.py --coverage          (STOP above 10%: report)
+    .venv\Scripts\python.exe -I studies\kp033\g7_run.py kp033_h1_venue_gap
+    then, only if it met S0 to S3, in order and stopping at the first failed item:
+    .venv\Scripts\python.exe -I studies\kp033\g7_run.py kp033_h1_venue_gap_ctl       (control A)
+    .venv\Scripts\python.exe -I studies\kp033\g7_run.py kp033_h1_venue_gap_ctlx      (control B, if H1 beat A by 1.000)
+    .venv\Scripts\python.exe -I studies\kp033\g7_run.py kp033_h1_venue_gap_stale     (if H1 beat B by 1.000)
+    .venv\Scripts\python.exe -I studies\kp033\g7_run.py kp033_h1_venue_gap --label corner08
+    .venv\Scripts\python.exe -I studies\kp033\g7_run.py kp033_h1_venue_gap --label corner12
+    .venv\Scripts\python.exe -I studies\kp033\g7_fetch.py --recheck         (STOP on any difference)
+    .venv\Scripts\python.exe -I studies\kp033\g7_fetch.py --recheck --second   (only if H1 survives S0 to S6, >= 24 h later)
+    .venv\Scripts\python.exe -I studies\kp033\g7_run.py --summary
+
+Raw bodies stay under `_build/kp033/` (git-ignored) and are never committed; committed after stage 2: `run_log.jsonl`,
+`g7_coverage.json`, `g7_harness.json`, `g7_revision_check.json` (readings and counts, no data).

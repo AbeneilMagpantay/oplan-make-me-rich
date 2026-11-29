@@ -1,0 +1,25 @@
+# KP-033 premise study (generation 7, round 1; generations/gen007/PLAN.md, version 1), H1. NOT a strategy of the
+# kernel and never run by omr.sandbox or omr.evaluate: a study program, scored only by studies/kp033 with the VENUE
+# SLOT MAP (studies/kp033/g7_fields.py): for ETHUSDT the field volume holds the OTHER VENUES' ETH/BTC price ratio
+# (the geometric mean of Upbit's won ratio KRW-ETH / KRW-BTC and Deribit's dollar ratio ETH-PERPETUAL /
+# BTC-PERPETUAL) and taker_buy_volume holds BINANCE's own ETH/BTC ratio at the same hours; for BTCUSDT both are
+# inverted. A venue hour h enters from kernel row h + 1 only (first trade at the open of h + 2), as of its last bar at
+# most 6 hours old, else unknown. Every other field is the perpetual's own.
+# g = log(volume / taker_buy_volume): how much richer the other venues price ETH against BTC than Binance does (+g
+# for ETH, -g for BTC). gd = its mean over the 24 hours of each UTC day; z = the mean of the last m daily values
+# minus the mean of the last n, over the standard deviation of the last n (the gap's own norm, so a standing offset
+# between venues drops out). Long the coin the other venues price richer, short the other, on Binance; full size at
+# |z| = k. Each coin alone, weight = signal / 2: a pair, net zero by construction. Decided once a day.
+name = "kp033_h1_venue_gap"
+family = "relative"
+kind = "single"
+hypothesis = "Cross-venue convergence: when the other venues price ETH against BTC richer than Binance does, beyond the gap's own norm, Binance's relative price moves toward theirs (the error-correction of one asset's prices across venues). Long ETH and short BTC on Binance when the gap rises above its norm, the reverse below. KP-033 premise study; sign never flipped."
+
+m = param(3, 2, 4)             # days in the recent gap (3)
+n = param(28, 21, 35)          # days in the gap's own norm (4 weeks)
+k = param(2.0, 1.5, 2.5)       # shock (in standard deviations) at which the position is full
+
+g = log(volume / taker_buy_volume)
+gd = tf_mean(g, daily)
+z = (sma(gd, m) - sma(gd, n)) / std(gd, n)
+signal = z / k

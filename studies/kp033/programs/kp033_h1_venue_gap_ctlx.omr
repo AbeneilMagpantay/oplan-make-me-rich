@@ -1,0 +1,21 @@
+# KP-033 premise study (generation 7, round 1; PLAN version 1, ruling C4, stage 1b), CONTROL B of H1. Never a
+# strategy; scored only by studies/kp033 with the INDEX SLOT MAP (g7_fields.py): for ETHUSDT the field volume holds
+# BINANCE's OWN INDEX ratio, ETH index_close / BTC index_close, of the same hour(s) as H1's slot (the same margin:
+# venue hours <= t - 1; the same as-of hours of at most 6 hours; the index bar of that hour itself, never filled), and
+# taker_buy_volume holds Binance's perpetual ratio at the same hours as in H1; for BTCUSDT both inverted; served only
+# where H1's slots are known (coverage matched). The body is H1's, line for line: the same book with the other venues'
+# relative price replaced by Binance's own index ratio, so that it holds the perpetuals' own premium over their index
+# (ETH's less BTC's), which the kernel already has. H1 must beat it by 1.000 as well as control A.
+name = "kp033_h1_venue_gap_ctlx"
+family = "relative"
+kind = "single"
+hypothesis = "Control B of H1 (KP-033 premise study): the same daily pair book, long the coin whose Binance index price against the other coin sits richer than its perpetual price ratio does, beyond its norm, on the hours where H1's venue input is known. Never a strategy; read only against H1."
+
+m = param(3, 2, 4)             # days in the recent gap (3)
+n = param(28, 21, 35)          # days in the gap's own norm (4 weeks)
+k = param(2.0, 1.5, 2.5)       # shock (in standard deviations) at which the position is full
+
+g = log(volume / taker_buy_volume)
+gd = tf_mean(g, daily)
+z = (sma(gd, m) - sma(gd, n)) / std(gd, n)
+signal = z / k
