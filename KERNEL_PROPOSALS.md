@@ -1233,3 +1233,24 @@ rates, status.
   build, anything paid, any account or detail of his, live trading. After this screen the search has nothing
   left that the coordinator can name, whatever its result short of a pass, and the human is told so.
 - The coordinator's estimate, unchanged and said to him before he answered: about 1 chance in 100.
+
+## 2026-11-29 (coordinator) Outcome of the one screen (generation 6, round 1): no idea survived; the core arena is closed and the search is over as set up
+
+- The screen (pre-registered in commit e6c8a20 before any run): eight symmetric timing ideas on BTC and ETH in
+  unit core were registered, one (the premium shock) was struck by ruling before any run as descended from the
+  top30 premium family, and seven were run once each at their defaults on DEV.
+- The result, read by the coordinator from the sandbox log's seven rows: DEV Sharpes after costs -0.357 (the last
+  price against the mark), -1.098 (flow by ticket size), -1.047 (volume-conditioned reversal), 0.219 (wick
+  asymmetry), -0.681 (skew fade), 0.339 (the US session against the other hours) and -0.239 (impact asymmetry),
+  against the floor of 1.5; none positive in all three DEV years; one also over the exposure limit. No control,
+  stale copy or corner was due; 7 runs of the 24 allowed; nothing re-run, nothing amended.
+- By the rule fixed in advance: no survivor, so the arena is CLOSED. No counted trial; M = 6. Generation 6 is
+  closed.
+- With it the human's word "continue" of 2026-11-29 (13:30) has been carried out to the end of what it ordered.
+  As he was told before he gave it, the same word now orders nothing: the coordinator has no step left to name.
+  THE SEARCH FOR AN EDGE, AS SET UP, IS OVER: eighty-five ideas screened or scored, six counted trials, none
+  passing; four ways of widening the inputs and the one remaining arena each closed by a rule fixed in advance.
+- What stays open is his, unchanged: to end the project; to bring an idea, a data source or more capital (tested
+  as before, in one short run or one stage of facts); to change the goal (decision 10; the advice is to leave the
+  scorer as it is); the rule set's confirmation and the older kernel proposals, which matter only if the project
+  goes on. None of his money belongs in any rule tested here.

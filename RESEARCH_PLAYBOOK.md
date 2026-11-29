@@ -295,6 +295,11 @@ ordered under the human's word "continue"; LESSONS 82 to 86):
   near miss; a forward recorder at this account size.
 - One block for the owner at the top of STATE.md, in plain words, kept current: where it stands, what a success
   would earn, what is his to decide.
+- Outcome of the one step (2026-11-29; generations/gen006/REPORT.md, LESSONS 87 to 90): ordered by the human's
+  word and run as generation 6, round 1. Eight ideas registered, one struck before any run, seven run: none
+  survived (best DEV Sharpe 0.339 against 1.5). Symmetric timing on BTC and ETH in unit core joins the stop list.
+  The search is over as set up: no step is left for the coordinator to name, and none is ordered on a one-word
+  reply.
 
 ## 9. New data sources
 
@@ -354,6 +359,12 @@ By the human's word "continue" of 2026-11-29 the search is not left parked. The 
 first, by an independent reviewer; a round or a study follows only from its agenda and only inside the limits
 recorded with his word in KERNEL_PROPOSALS.md (no kernel or gate change, no build, nothing paid, no loosened
 test).
+
+The search is over as set up (2026-11-29, afternoon): the meta-review answered that the goal is not reachable
+as set up, the one step it named was run on the human's word and closed with no survivor (section 8c), and the
+coordinator has no step left to name. A researcher session is ordered only for a new fact of the human's: an
+idea (one short run against the screen of its unit), a data source (one stage of facts against section 9), more
+capital, or a changed goal.
 
 ## Never
 

@@ -520,3 +520,32 @@ without G8, lesson 83.)
     idea's expected exposure to the two regimes at registration. (ii) When a review puts every remaining step
     under about 1 in 100, the search is parked, the owner is told on one page what the bar is and what a success
     would earn, and he is told beforehand what a one-word reply will order. PROCESS.
+
+## From generation 6, round 1, the one screen of symmetric timing in unit core (generations/gen006/REPORT.md)
+
+87. In unit core on DEV, seven pre-registered symmetric timing ideas on BTC and ETH (the last price against the
+    mark price, taker flow by ticket size, volume-conditioned reversal, daily wick asymmetry, realized skewness of
+    hourly returns, the US session against the other hours, the price impact of buying against selling) met one
+    screen fixed in the meta-review before any idea was written, and none came near it: DEV Sharpes after costs
+    -1.098 to 0.339 (mean -0.409, spread 0.57, about chance), none positive in all three DEV years; one also
+    failed the exposure item (avg net 0.338). An eighth registered idea (the premium shock) was struck before any
+    run as descended from the top30 premium family. Generation 6 PLAN run log, round 1, runs 1 to 7; no trial id.
+    WEAK: DEV only, one default each; under the rule fixed in advance the core arena of symmetric timing is
+    closed.
+88. A centred or direction-neutral input did not make a neutral book: two of the seven leaned about half their
+    gross to one side over DEV (the wick asymmetry long, avg net 0.338 of gross 0.642; the flow-by-ticket product
+    short, -0.197 of 0.402), and their year rows followed the lean (long: positive in 2020 and 2021, -1.007 in
+    2022H1; short: the reverse). The exposure item caught one and passed the other at -0.197 against 0.2. Read
+    the average exposure; do not assume it from the construction. Round 1, runs 2 and 4. WEAK; PROCESS.
+89. Yardstick: daily-decided continuous books in unit core cost 0.060 to 0.354 of equity over DEV at 7.5 bps per
+    side (0.11 to 0.85 per unit of average gross). On the plan's own volatility assumption the drags were about
+    0.06 to 0.22 for six books, at or under their registered estimates, and about 0.48 for the session split (a
+    difference of two daily parts), twice its estimate. Round 1, runs 1 to 7. WEAK as a number; a design
+    yardstick.
+90. Process: the one step the meta-review named was run as ordered and closed by its rule in one day: plan and
+    programs on the remote before any run, one idea struck by ruling before any run, seven default runs of the
+    24 allowed, no control, stale copy or corner reached, no counted trial. Eighty-five ideas have been screened
+    or scored (seventeen in unit core), six in counted trials; none Tier 1. With the screen closed, the search
+    has no step left that the coordinator can name; what would reopen it is the human's (an idea or a source of
+    his, more capital, a changed goal). The human was told before he ordered it what the word would do and what
+    the odds were; a one-word reply was then enough, and nothing had to be asked twice. PROCESS.

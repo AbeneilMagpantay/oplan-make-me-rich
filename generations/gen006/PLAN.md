@@ -527,3 +527,93 @@ generation-6 program has been run by anyone.
 9. No default, sign, window, scale, item or order changes after the first run, and nothing is re-run. A survivor
    of S0 to S6 is a candidate for the coordinator's reading, not a result. Stage 2 starts only after this plan
    with these rulings and the 24 programs are committed and on the remote.
+
+## Run log (round 1), stage 2
+
+(Appended below the coordinator's rulings, so that the 42,639 bytes pre-registered as e6c8a20 (sha256
+36f6f5df03c44d89...) stay an unchanged prefix. Before the first run: `git log -1` e6c8a20; the lock and the ledger
+verified; ledger/sandbox_log.jsonl 95 rows; the plan 42,639 bytes with that sha256. Each run was started from the
+project root with `.venv\Scripts\python.exe -m omr.sandbox strategies\gen006_<idea>.omr`, no `--set`, no `--quick`,
+one at a time, after a memory check (every run started with about 6.7 million KB physical and 18.4 million KB
+virtual memory free). The full printed outputs are saved as ASCII in the session scratch folder gen006_r1/,
+run_01_mark_dislocation.txt to run_07_impact_asymmetry.txt; the table below is read from them by a script
+(gen006_r1/append_log.py), not copied by hand. C-01 gen006_premium_shock was not run (ruling 1).)
+
+Columns: chg = DEV direction changes (stage 1, 25 truncation cuts each, all OK); reb = rebalances; gross and net =
+avg gross and avg net (equity units, over all DEV hours); n/g = |avg net| / avg gross (R6, for the reading only);
+costs and funding = of equity over DEV (funding paid; negative = received); SR = DEV Sharpe after costs; the year
+columns give the year's Sharpe and, in brackets, the days of its row; bench = the printed benchmark DEV Sharpe.
+
+| # | program | params | chg | reb | gross | net | n/g | costs | funding | SR | PSR(0) | total | maxDD | 2020 (days) | 2021 (days) | 2022H1 (days) | bench | first failed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | C-02 gen006_mark_dislocation | {'m': 3, 'n': 28, 'k': 2.0} | 372 | 1418 | 0.291 | 0.000 | 0.00 | 0.0869 | -0.0625 | -0.357 | 0.286 | -0.297 | 0.376 | -0.000 (366) | -0.958 (365) | 0.180 (181) | 0.925 | S2 |
+| 2 | C-03 gen006_ticket_flow | {'m': 3, 'n': 28, 'k': 1.0} | 582 | 2472 | 0.402 | -0.197 | 0.49 | 0.1031 | -0.0447 | -1.098 | 0.039 | -0.703 | 0.825 | -1.539 (366) | -1.775 (365) | 1.880 (181) | 0.925 | S2 |
+| 3 | C-04 gen006_volume_reversal | {'m': 5, 'n': 28, 'k': 0.3} | 431 | 1654 | 0.394 | 0.102 | 0.26 | 0.0662 | -0.0274 | -1.047 | 0.039 | -0.819 | 0.836 | -0.885 (366) | -0.780 (365) | -2.050 (181) | 0.925 | S2 |
+| 4 | C-05 gen006_wick_rejection | {'m': 5, 'n': 28, 'k': 0.5} | 358 | 1585 | 0.642 | 0.338 | 0.53 | 0.2479 | 0.2550 | 0.219 | 0.634 | -0.157 | 0.670 | 0.517 (366) | 0.436 (365) | -1.007 (181) | 0.925 | S1 |
+| 5 | C-06 gen006_skew_fade | {'m': 14, 'k': 1.0} | 198 | 1689 | 0.555 | 0.150 | 0.27 | 0.0602 | -0.0440 | -0.681 | 0.137 | -0.744 | 0.772 | -0.376 (366) | -0.753 (365) | -1.281 (181) | 0.925 | S2 |
+| 6 | C-07 gen006_session_split | {'a': 15, 'b': 21, 'm': 5, 'n': 28, 'k': 1.0} | 505 | 1825 | 0.418 | -0.003 | 0.01 | 0.3542 | -0.0286 | 0.339 | 0.706 | 0.151 | 0.453 | 1.890 (366) | -0.184 (365) | -1.380 (181) | 0.925 | S2 |
+| 7 | C-08 gen006_impact_asymmetry | {'m': 14, 'n': 28, 'k': 2.0} | 140 | 2594 | 0.589 | -0.013 | 0.02 | 0.0863 | 0.1143 | -0.239 | 0.352 | -0.479 | 0.605 | -0.205 (366) | -0.140 (365) | -0.569 (181) | 0.925 | S2 |
+
+Every run: stage 1 `-> PASS`, not liquidated, exit code 0; no kernel fault, no refusal, no memory wait. CAGR and
+Calmar as printed: C-02 -0.131, -0.350; C-03 -0.385, -0.467; C-04 -0.495, -0.593; C-05 -0.066, -0.098; C-06 -0.421,
+-0.545; C-07 0.058, 0.128; C-08 -0.229, -0.379. Benchmark (long BTC and ETH half each) DEV Sharpe 0.925, maxDD
+0.766, in every run. No default survivor of S0 to S3, so no control, stale copy or corner was due (section 3.6): 7
+runs of the 24 allowed. ledger/sandbox_log.jsonl now holds 102 rows (95 + 7); the lock and the ledger chains verify
+after the runs.
+
+## Amendments (round 1), stage 2
+
+none to the rule: no program, default, sign, window, scale, screen item or run order was changed after the first
+run, nothing was re-run, and no file but this plan (appended) was written in the project. One correction of FACT to
+the plan's text, no rule touched: section 3.4's remark and R8 say a late start would show as fewer days in the
+`days` column. It does not: the year rows count every DEV day of the run, flat days included (every row above has
+366, 365 and 181 days). A late start shows only as flat days inside the year's return and Sharpe.
+
+## The round's reading
+
+| idea | S0 (PASS, not liq.) | S1 (abs net <= 0.200) | S2 (SR >= 1.500) | S3 (2020, 2021, 2022H1 > 0) | S4 control | S5 stale | S6 corners | first failed | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| C-02 mark_dislocation | pass (372) | pass (0.000) | FAIL (-0.357) | FAIL (-0.000, -0.958, 0.180) | not run | not run | not run | S2 | fails the screen |
+| C-03 ticket_flow | pass (582) | pass (-0.197) | FAIL (-1.098) | FAIL (-1.539, -1.775, 1.880) | not run | not run | not run | S2 | fails the screen |
+| C-04 volume_reversal | pass (431) | pass (0.102) | FAIL (-1.047) | FAIL (-0.885, -0.780, -2.050) | not run | not run | not run | S2 | fails the screen |
+| C-05 wick_rejection | pass (358) | FAIL (0.338) | FAIL (0.219) | FAIL (0.517, 0.436, -1.007) | not run | not run | not run | S1 | fails the screen |
+| C-06 skew_fade | pass (198) | pass (0.150) | FAIL (-0.681) | FAIL (-0.376, -0.753, -1.281) | not run | not run | not run | S2 | fails the screen |
+| C-07 session_split | pass (505) | pass (-0.003) | FAIL (0.339) | FAIL (1.890, -0.184, -1.380) | not run | not run | not run | S2 | fails the screen |
+| C-08 impact_asymmetry | pass (140) | pass (-0.013) | FAIL (-0.239) | FAIL (-0.205, -0.140, -0.569) | not run | not run | not run | S2 | fails the screen |
+| C-01 premium_shock | struck before any run (ruling 1) | - | - | - | - | - | - | - | not run |
+
+Every idea passed S0. The first item failed: S1 for 1 idea (C-05, avg net 0.338), S2 for 6 (every other idea; none
+came within 1.161 of the floor). S3 would have failed for all seven as well: no idea was positive in all three DEV
+years. S4 to S6 were not reached. By the rule fixed in the review before any idea was written (RESEARCH_PLAYBOOK
+8c) and made exact in section 3: there is NO survivor, so the arena (symmetric timing rules on BTC and ETH in unit
+core, in this form) is CLOSED. No counted trial follows from this round.
+
+## DEV observations (round 1; NOT hypotheses)
+
+- The seven DEV Sharpes after costs run from -1.098 to 0.339, mean -0.409, standard deviation 0.569 (the null
+  standard error of one DEV reading is about 0.63); 2 of 7 above 0; the best, C-07 session_split, sits 1.8 standard
+  errors under the floor of 1.5. No idea was positive in all three DEV years; the most was two (C-05: 2020 and
+  2021). 2022H1 was at or below 0 for 5 of 7.
+- Two books built from centred or direction-neutral inputs leaned to one side over DEV: C-05 wick_rejection long
+  (avg net 0.338, 0.53 of its gross 0.642; it paid 0.255 of equity in funding), C-03 ticket_flow short (avg net
+  -0.197, 0.49 of its gross 0.402, just inside S1). Their year rows follow the lean (Sharpe, days): C-05 0.517
+  (366), 0.436 (365), -1.007 (181); C-03 -1.539 (366), -1.775 (365), 1.880 (181). So the daily wick asymmetry's
+  five-day mean was positive more often than not in DEV, and the product of the flow shock and the ticket-size
+  shock negative; recorded, not explained.
+- C-07 session_split earned in 2020 only (1.890 (366); then -0.184 (365), -1.380 (181)), the year that sets most
+  full-DEV readings in the record (LESSONS 86). It also cost the most: 0.354 of equity over DEV, 0.85 per unit of
+  average gross.
+- C-04 volume_reversal, C-06 skew_fade and C-08 impact_asymmetry lost in every DEV year (C-04 -0.885, -0.780,
+  -2.050; C-06 -0.376, -0.753, -1.281; C-08 -0.205, -0.140, -0.569). C-06's sign lost in top30 too (resid_skew,
+  LESSONS 21), as C-08's did (X-03). DEV is spent for all three mirrors: a mirror would be a rule descended from
+  these readings (playbook 8b).
+- C-02 mark_dislocation: avg net 0.000, DEV -0.357; its 2020 row printed a Sharpe of -0.000 with a return of -0.046
+  (failing S3 by the rule, as at or below 0).
+- Costs ran 0.060 to 0.354 of equity over DEV (0.11 to 0.85 per unit of average gross). On the plan's own
+  assumption (book volatility 0.7 x average gross; not a measurement: the core sandbox prints no G4 reading) the
+  drags were about C-02 0.17, C-03 0.15, C-04 0.10, C-05 0.22, C-06 0.06, C-07 0.48, C-08 0.08; registered: C-02
+  0.25-0.35, C-03 0.25-0.4, C-04 0.2-0.3, C-05 0.2-0.3, C-06 0.15-0.2, C-07 0.2-0.3, C-08 0.15-0.2. C-07 cost about
+  twice its estimate; C-05 came in inside its range and the other five under theirs.
+- Activity 140 to 582 DEV direction changes, rebalances 1418 to 2594; funding paid net: C-05 0.255, C-08 0.114; the
+  other five received 0.027 to 0.062.
+- WEAK throughout: one DEV period, one default each, seven ideas; nothing here is a parameter recommendation.
