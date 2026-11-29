@@ -88,3 +88,13 @@ recorded, not worked around.
 
     powershell -NoProfile -File studies\kp032\t1_tls_diag.ps1      (contacts the listed hosts: handshake only)
     .venv\Scripts\python.exe -I studies\kp032\t2_tls_facts.py      (no network)
+
+## The block's own notice (added by the coordinator, 2026-11-29, about 20:41)
+
+11. `t3_block_notice.py <name> ...`: resolves each name with the machine's own name service and, only if it
+    resolves to a private address (the block-page server), sends one plain HTTP request for `/` to it; a name
+    that resolves to a public address gets nothing. No request reaches an exchange. The answer (a redirect to
+    the internet provider's notice page) is kept in the git-ignored `_build/kp032_stage0/block_notice/`. The
+    notice says access is restricted under a directive of the national telecommunications regulator: the block
+    is a government order. It is not passed (KERNEL_PROPOSALS.md, entries of 2026-11-29; KP-033 looks for
+    lawful routes).

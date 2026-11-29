@@ -1455,3 +1455,136 @@ rates, status.
   covers and tells him the price before anything is bought; nothing is bought on that word. "stop": the project
   is closed in order. No reply: parked, at no cost. "continue" orders nothing, as before. An idea, a source,
   more capital or a changed goal of his is taken up as before.
+
+## 2026-11-29 (coordinator) The human's words on the block: "we need proxy or something or a vpn"; the coordinator's reading; what is done and what stays his
+
+- What was put to the human (2026-11-29, about 20:35): the aggregate cannot be tested from this machine by any
+  free route; the other exchanges are blocked by the internet provider; a block is not worked around here, and
+  whether those exchanges may be used where he is is his legal question; the short replies ("paid", "stop",
+  "continue" or none) and what each does.
+- His answer, in his words (2026-11-29, about 20:40): "we need proxy or something or a vpn".
+- The coordinator's reading, its own: he wants the block passed so that the aggregate can be had. He names the
+  need, not a service, an account or a payment, and he does not say that he has weighed why the block is there.
+  It is read as his view of what is needed, not yet as an informed decision to pass the block.
+- What the coordinator does at once: one fact he needs for that decision, WHO blocks and WHY. The block-page
+  server's own notice is read over plain HTTP (the names still resolve to it; the request never reaches an
+  exchange; nothing is sent but the name). A regulator's order and a filter on his own account call for
+  different answers: the second he can switch off himself, and then nothing is passed at all.
+- What the coordinator does not do on these words: choose, install, sign up for or pay for a tunnel or a
+  relay; send any traffic of this machine through a free relay of unknown ownership; change the machine's
+  network settings; write its own way around the block into the scripts. Each of those is either a use of his
+  money, name or accounts, a change to his machine as a whole, or the act of passing a block that a third party
+  put there on purpose. The choice and the act are his.
+- What is his, and what follows from it: if he puts this connection behind a tunnel of his own choosing, or
+  lifts a filter on his account, the coordinator checks again which hosts answer with their own certificates
+  (the same handshake, verification on) and, where they do, takes the exchanges' own free archives through a
+  stage of facts as a new source (group B of the desk study; it would be KP-033), then a premise study on DEV
+  in the usual form. He is told with it: the odds stay under 1 in 100; a rule built on several venues needs the
+  same access for as long as it runs; an exchange may refuse customers from his country whatever the tunnel, so
+  trading there is a separate question; and a rule that passed everything would earn about 150 to 240 USD a
+  year on 1,000 USD, against the yearly price of the tunnel.
+
+## 2026-11-29 (coordinator) The block's own notice: a directive of the national telecommunications regulator; what the human is told about a tunnel; another lawful route is looked for (KP-033)
+
+- The notice (read at about 20:41 by studies/kp032/t3_block_notice.py: one plain HTTP request per name to the
+  block-page server, which the names still resolve to; no request reached an exchange): the server answers
+  with a redirect to the internet provider's page titled "Prohibited Access". That page says access has been
+  restricted in compliance with a directive of the national telecommunications regulator, on guidance from the
+  government's cybercrime coordinating centre; it cites no order number, gives no reason beyond that and names
+  no way to appeal. Public reports of 2025 (read through a search, not verified one by one) say that the
+  securities regulator named a list of exchanges as operating without a licence, that the telecommunications
+  regulator ordered providers to block them and later a longer list of about fifty platforms, and that users of
+  such platforms have no legal redress for funds lost or stuck.
+- So the block is not a filter on his account that he could switch off: it is a GOVERNMENT ORDER carried out by
+  his provider.
+- RULING on "proxy or something or a vpn". The coordinator does not pass a block ordered by a government: not
+  by a tunnel, a relay, another name service or code of its own, and it does not choose, install, sign up for
+  or pay for one. It also never sends this machine's traffic through a free relay of unknown ownership,
+  whatever the purpose. Whether he himself uses a tunnel is his decision and his act; the coordinator gives no
+  legal advice. He is told what bears on it: the block is a regulator's; an exchange may refuse customers from
+  his country whatever the tunnel; a rule built on those venues would need the same access for as long as it
+  runs; the regulator says there is no redress for money stuck on such a platform. If he turns one on himself
+  and says so, the coordinator checks again what this machine reaches, and what is then done is decided then.
+- A correction to what he was told an hour earlier: "the only route left is a paid history" was too strong.
+  It holds for trades and liquidations. For plain hourly prices and volumes of other venues two lawful free
+  routes were not looked at: exchanges that are NOT on the block list and answer this connection with their
+  own certificates (the desk study reached two such venues for other purposes), and independent publishers
+  that compile their own files of exchange bars. The desk study judged other venues for the thirty-coin
+  cross-section, where they fail on coverage; for BTC and ETH alone they were never judged.
+- What is done: KP-033, below, a stage of facts on those two routes for unit core, under his direction of
+  2026-11-29 ("keep looking, in free data") and his idea of the same evening (trading on the aggregate of the
+  exchanges). It needs no tunnel and passes no block.
+
+## 2026-11-29 (coordinator, on the human's idea and words of the same evening) KP-033 The aggregate at bar level: hourly prices and volumes of BTC and ETH on other venues, from sources this connection reaches lawfully; a stage of facts first (OPEN)
+
+- What it is: for BTC and ETH, hourly bars (open, high, low, close, volume) of the same coin on venues other
+  than Binance, from one of two kinds of source. (i) An exchange's own public market-data service, where the
+  exchange is not blocked on this connection: by general knowledge and to be verified, a Korean spot exchange
+  (won markets), an options and futures venue with perpetuals on both coins, and an old European spot exchange
+  (dollar and euro markets). (ii) An independent publisher that compiles and gives away its own files of
+  exchange bars. Not trades, not the split into buying and selling, not liquidations: those have no free
+  history (KP-032; desk study G2).
+- What would be new: the gap between the same coin's price on different venues and in different currencies,
+  and each venue's share of the volume, hour by hour. It is the part of "trading on the aggregate" that can be
+  rebuilt for 2020 to 2022 without passing any block.
+- For it: it is a different kind of input from anything tested (every core idea so far read the Binance tape
+  alone), and a premium between venues is a documented fact of this market. Against it: the documented premiums
+  mark limits to moving money between venues, and the evidence that they time the next move is thin and of
+  mixed sign; other venues' volume is closely tied to Binance's; seven core timing ideas and three spot-market
+  hypotheses earned nothing (LESSONS 69 to 73 and 87 to 90). The coordinator's estimate that this ends in a
+  rule that passes: under 1 in 100.
+- The bar check with the finish line (RESEARCH_PLAYBOOK 8c), as in KP-032: end to end a true Sharpe of about
+  2.0 after costs passes about half the time and about 1.5 one time in eight (upper bounds); the live line
+  needs an observed Sharpe of about 1.71 over VAL plus 60 days at M = 6 (1.76 at M = 7); a rule that passed
+  everything would be expected to earn about 150 to 240 USD a year on 1,000 USD at the default deploy scale.
+- Unit top30 is not part of it: the venues that answer list too few of the coins and only those that survived
+  (desk study B9), so the coverage rule of KP-031 cannot be met, and nothing new speaks against that.
+- STAGE 0, facts only, documents before any request to a data service. Candidates: at most three exchanges of
+  kind (i) and at most three publishers of kind (ii), named in the report; the list is not padded. For each:
+  (1) whether its host answers this connection with its own certificate (one handshake judged by the operating
+  system, verification on); a host that presents the block page is CLOSED and is not reached by any other way.
+  (2) Its terms for automated reading of public market data and for use of the data (research, and trading on
+  one's own account), and its stated limits. (3) Whether it answers a client that names itself generically,
+  with no key, no account and no contact detail, at its stated pace. (4) For BTC and for ETH: which markets,
+  the first hourly bar, whether the hours run to 2022-06-30, the days missing and the longest gap. (5) How a
+  bar is stamped (open or close, which clock), how soon after the hour it is published, whether past bars are
+  ever restated, and for a publisher where its bars come from and how often its files are rebuilt. (6) Whether
+  the same service is live today.
+- What is read, fixed now. Of every answer of a data service the scripts keep the HTTP status, the number of
+  rows, the first and last time stamps and, per column, the count of values present. No price or volume value
+  is printed, kept in a committed file or looked at in this stage. Nothing dated after 2022-06-30 is requested
+  where the service lets a window be named. Where a service only gives a whole history in one file, the file
+  is read as a stream and every row dated after 2022-06-30 is dropped at the door: not stored, not printed,
+  only counted. At most 40 requests per data service, no closer than 5 seconds apart, or at its stated pace if
+  that is slower.
+- The rules that close a candidate at stage 0, fixed now, before any request:
+  - R1, access: its own certificate, and an answer to the generic client at that pace. A block page, a
+    certificate failure, a refusal, or a demand for a key, an account or a contact closes it. Nothing is
+    worked around.
+  - R2, terms: closed if its terms forbid automated reading, or allow the data only for uses that exclude
+    trading on one's own account (a rule that may never be traded is of no use here), or if its operator asks
+    others not to lean on it. Terms that are silent or unclear on a point are reported as such and the
+    coordinator rules before any study.
+  - R3, history (CONSTITUTION 3.2 (a)): usable only if it serves hourly bars for BTC AND for ETH that begin no
+    later than 2020-07-01, run to 2022-06-30, miss no more than 5% of the days and have no gap longer than 14
+    days, and that go on after DEV to today (by its documentation, or by a count of rows without a value read).
+  - R4, what was knowable (3.2 (b), (e)): closed if the stamp of a bar cannot be established, or if past bars
+    are restated with no way to date it. A publisher's file that is rebuilt whole is judged by this rule.
+  - R5, the aggregate: the source as a whole is usable only if at least TWO venues other than Binance survive
+    R1 to R4, from one candidate or from several. One venue is a pair, not an aggregate.
+- If the source survives: a premise study on DEV in the form of section 9, in unit core, as generation 7,
+  round 1. Its pass rule is fixed now: the screen of 8c as made exact in generations/gen006/PLAN.md (S1 to S7:
+  average exposure within 0.2 of zero, a DEV Sharpe after costs of at least 1.5, each of 2020, 2021 and 2022H1
+  positive, at least 1.0 above its control, a copy lagged 30 days under half, both corners, the coordinator's
+  reading). The CONTROL is the same book with the other venues' quantity replaced by the kernel's own Binance
+  quantity of the same kind (its price against its own average, its own volume): the other venues must add to
+  what the Binance tape already says. At most three hypotheses, at most two of one mechanism class, each with
+  its sign, defaults, regime exposure and bar check in the plan, the sign taken from outside evidence and not
+  from a look at the data; no mirror or close relative of a logged core run. At most 14 evaluations. A bar is
+  known only after its venue or publisher had published it, with a margin written in the plan. Before any
+  evaluation the runner counts the decisions at which a registered book would have no input, and stops for a
+  ruling above 10%. The plan and the code are on the remote before the first series is fetched. At most one
+  counted trial could follow a survivor, by the human's decision, after an independent audit.
+- If no source survives: KP-033 is closed at stage 0 and nothing is proposed.
+- NO build, no kernel change, no counted trial, nothing paid, no account, no key, no detail of the human's
+  sent, no tunnel, no relay. His word "stop" ends it at any point.

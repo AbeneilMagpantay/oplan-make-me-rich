@@ -383,8 +383,17 @@ capital, or a changed goal.
 The first such fact came the same evening: the human's words "aggr trading" (the trade aggregator aggr.trade).
 One stage of facts, KP-032, closed with no route (section 9). The search stays over as set up.
 
+On his idea of that evening (trading on the aggregate of the exchanges) and his words about the block ("we need
+proxy or something or a vpn"), KP-033 looks for other venues' hourly bars of BTC and ETH by lawful free routes:
+exchanges that are not blocked on this connection, and independent publishers. A stage of facts first; a
+premise study in unit core only if at least two venues other than Binance survive it. The block itself is a
+government order and is not passed.
+
 ## Never
 
+- Never pass a network block or a certificate failure: no tunnel, relay, other name service, mirror or
+  unverified connection. Record it, find out who blocks and why with verification left on, and look for a
+  lawful route. A tunnel is the human's own decision and act.
 - Never edit the kernel or anything under `ledger/` or `data/`.
 - Never compute vault performance or any post-VAL performance outside the census.
 - Never tune a program on VAL results and resubmit it as if it were new.

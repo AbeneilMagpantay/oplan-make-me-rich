@@ -1,4 +1,4 @@
-# STATE (2026-11-29, 20:40: the human's words "aggr trading", then "aggregate", then "i think aggr trading is the one", were taken as a data source he brings, the free trade aggregator aggr.trade. KP-032's STAGE OF FACTS IS CLOSED WITH NO ROUTE: the tool's own pages send everyone else to their own recorder for history, and its stored bars are rewritten with no date, so nothing can be tested on its past; no request was made to its service and nothing was evaluated. The same evening the certificate failures of the other exchanges' hosts were diagnosed with verification left on: the internet provider blocks Bybit, OKX, Coinbase, Bitfinex and Kraken on this connection, archives and live feeds alike (recorded, not worked around), so the aggregate cannot be rebuilt from their free files either. The search stays over as set up; nothing is running. As it stood at 14:30: THE SEARCH FOR AN EDGE, AS SET UP, IS OVER. The one last screen, ordered by the human's word "continue" after he was told what it would order (generation 6, round 1: seven symmetric timing ideas on BTC and ETH in unit core), found nothing: the best DEV Sharpe was 0.34 against a floor of 1.5, no counted trial was due, the arena is closed, and the coordinator has no step left to name, so the same word now orders nothing. An independent meta-review (generations/META_REVIEW_2026-11-29.md), ordered under the human's word "continue", answers that the goal is not reachable as set up: a rule needs a true Sharpe of about 2.0 after costs to get through every gate and the live line, nothing found comes near, and a success would earn about 150 to 240 USD a year on 1,000 USD. The human was told so in plain words, with what one word would order; the one screen named as the only step left (BTC and ETH, long and short, about 1 chance in 100) was then ordered by his word and is closed. Before that the free-data direction went to the end of its list: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed; KP-031, attention data, no source survived a stage of facts. Generations 5 and 6 are closed. Eighty-five ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3 to 6 closed without a counted trial; the less liquid coins, the spot market, one-minute bars and attention data were each tested before any build and closed)
+# STATE (2026-11-29, 20:40: the human's words "aggr trading", then "aggregate", then "i think aggr trading is the one", were taken as a data source he brings, the free trade aggregator aggr.trade. KP-032's STAGE OF FACTS IS CLOSED WITH NO ROUTE: the tool's own pages send everyone else to their own recorder for history, and its stored bars are rewritten with no date, so nothing can be tested on its past; no request was made to its service and nothing was evaluated. The same evening the certificate failures of the other exchanges' hosts were diagnosed with verification left on: the internet provider blocks Bybit, OKX, Coinbase, Bitfinex and Kraken on this connection, archives and live feeds alike (recorded, not worked around), so the aggregate cannot be rebuilt from their free files either. At 20:40 he wrote "we need proxy or something or a vpn": the block's own notice names a directive of the national telecommunications regulator, so it is a government order and is not passed here; a tunnel is his own decision and act. Instead KP-033 IS UNDER WAY: a stage of facts on lawful free routes to other venues' hourly bars for BTC and ETH (exchanges that are not blocked, and independent publishers), with its closing rules fixed before any request; if at least two other venues survive, his idea is tested on DEV in unit core. As it stood at 14:30: THE SEARCH FOR AN EDGE, AS SET UP, IS OVER. The one last screen, ordered by the human's word "continue" after he was told what it would order (generation 6, round 1: seven symmetric timing ideas on BTC and ETH in unit core), found nothing: the best DEV Sharpe was 0.34 against a floor of 1.5, no counted trial was due, the arena is closed, and the coordinator has no step left to name, so the same word now orders nothing. An independent meta-review (generations/META_REVIEW_2026-11-29.md), ordered under the human's word "continue", answers that the goal is not reachable as set up: a rule needs a true Sharpe of about 2.0 after costs to get through every gate and the live line, nothing found comes near, and a success would earn about 150 to 240 USD a year on 1,000 USD. The human was told so in plain words, with what one word would order; the one screen named as the only step left (BTC and ETH, long and short, about 1 chance in 100) was then ordered by his word and is closed. Before that the free-data direction went to the end of its list: KP-030, one-minute bars of the same perpetuals, 0 of 3 passed; KP-031, attention data, no source survived a stage of facts. Generations 5 and 6 are closed. Eighty-five ideas screened or scored, none passing; six counted trials in generations 0 to 2, none Tier 1; generations 3 to 6 closed without a counted trial; the less liquid coins, the spot market, one-minute bars and attention data were each tested before any build and closed)
 
 ## For the owner, in plain words (kept current; last change 2026-11-29)
 
@@ -26,12 +26,16 @@
   past, and a rule that cannot be tested cannot pass the bar here. Nothing was fetched from its service. No
   money, no account and no order was involved.
 - Also found on 2026-11-29: the other big exchanges (Bybit, OKX, Coinbase, Bitfinex, Kraken) are blocked on
-  this internet connection by the internet provider, their free archives and their live feeds alike; Binance
-  is not. A block is not worked around here. So the "aggregate" cannot be rebuilt from the exchanges' own free
-  files either, and a recorder on this machine would hear Binance alone. The only route left to that kind of
-  data is a paid history, which is yours to decide and which the advice is against at 1,000 USD: it would cost
-  more than a rule that passed would earn. Your word "paid" would order only a look-up of the price, told to
-  you before anything is bought.
+  this internet connection, their free archives and their live feeds alike; Binance is not. The block is a
+  government order carried out by the internet provider (its own notice says so). You wrote "we need proxy or
+  something or a vpn". Passing a government block is not done here, and nothing of this machine is ever sent
+  through a free relay; whether you use a VPN yourself is your decision and your set-up.
+- What is being tried instead (KP-033; no cost, no VPN needed): hourly prices and volumes of BTC and ETH on
+  exchanges that are NOT blocked here, and from independent publishers of such files. If at least two other
+  venues have a clean history back to 2020, your idea (trading on the aggregate of the exchanges) is tested on
+  it in the usual way; the odds stay under 1 in 100. Trades and liquidations have no free history anywhere:
+  for those only a paid history would do, which the advice is against at 1,000 USD (your word "paid" would
+  order only a look-up of the price, told to you before anything is bought).
 
 ## Where things stand
 
@@ -576,6 +580,18 @@ worked around; group B of the desk study stays closed, now with its cause known.
 aggregate cannot be rebuilt from the venues' free archives, a recorder here would hear Binance alone, and what
 the Binance tape alone says about flow has been tested without success. Put to the human: the only route left
 is a paid history (decision 20), advised against at this account size.
+HIS WORDS "we need proxy or something or a vpn" (2026-11-29, about 20:40; KERNEL_PROPOSALS.md, two entries of
+that time). The block-page server's own notice was read (studies/kp032/t3_block_notice.py; no request reached
+an exchange): access is restricted under a directive of the national telecommunications regulator. It is a
+GOVERNMENT ORDER, not a filter on his account. RULED: the coordinator passes no such block (no tunnel, relay,
+other name service or code of its own), sets up and pays for none, and never routes this machine through a free
+relay; a tunnel is his decision and his act, with no legal advice given here (decision 21). CORRECTED: "the
+only route left is a paid history" holds for trades and liquidations; for plain hourly bars of other venues two
+lawful free routes had not been looked at. KP-033 (OPEN): A STAGE OF FACTS on exchanges that are not blocked on
+this connection and on independent publishers of exchange bars, for BTC and ETH in unit core, with rules R1 to
+R5 and the pass rule of the premise study fixed before any request (at least two venues other than Binance must
+survive; hourly bars from 2020-07-01 at the latest; terms that allow trading on one's own account). If it
+survives, generation 7, round 1 is a premise study of his idea on DEV; the estimate stays under 1 in 100.
 For a researcher (in use since generation 3, round 1): tf_last and tf_mean (LANGUAGE.md section 6), the DEV readings the sandbox
 prints for a top30 program (RESEARCH_PLAYBOOK 4b), and a G6 threshold of 0.05 in unit core. The counted trial
 of generation 2 keeps the id of the KP-015 kernel; a program submitted under the new kernel is a new trial.
@@ -730,9 +746,15 @@ measurement in null worlds (KP-020).
    OUTCOME (2026-11-29, about 20:10): KP-032 closed at its stage of facts with no route (the operator's pages
    send others to their own recorder; stored bars cannot be dated); nothing was tested and nothing is proposed.
 20. A PAID HISTORY OF THE EXCHANGES' TRADES AND LIQUIDATIONS (put to the human on 2026-11-29, evening). It is the
-   only route left to the data that "aggr trading" needs: the tool's own history is closed (KP-032) and the
-   other exchanges are blocked on this connection by the internet provider, which is not worked around. The
-   coordinator advises against it at 1,000 USD: it would cost more than a rule that passed would earn, and
-   nothing tested on the Binance tape suggests the edge is there. His word "paid" orders only a look-up of
-   price and coverage, told to him before anything is bought. Whether the blocked exchanges may be used from
-   where he is is a legal question that is his.
+   only route left to the trades and liquidations that "aggr trading" reads: the tool's own history is closed
+   (KP-032) and the other exchanges are blocked on this connection by a government order, which is not passed.
+   (Plain hourly bars of other venues may be had free and lawfully: KP-033.) The coordinator advises against a
+   paid history at 1,000 USD: it would cost more than a rule that passed would earn, and nothing tested on the
+   Binance tape suggests the edge is there. His word "paid" orders only a look-up of price and coverage, told
+   to him before anything is bought. Whether the blocked exchanges may be used from where he is is a legal
+   question that is his.
+21. A TUNNEL (VPN) PAST THE BLOCK (his words of 2026-11-29: "we need proxy or something or a vpn"). The block is a
+   government order carried out by his provider. The coordinator passes no such block and sets up no tunnel or
+   relay; whether he uses one himself is his decision and his act, and no legal advice is given here. If he
+   turns one on and says so, the coordinator checks again what the machine reaches. Meanwhile KP-033 looks for
+   the aggregate by routes that need none.
