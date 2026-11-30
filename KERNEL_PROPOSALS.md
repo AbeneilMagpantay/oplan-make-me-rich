@@ -2184,3 +2184,37 @@ being judged by where he lives.
 
 The stage keeps waiting for a tunnel of his that comes out in his own country (the one of the night before does)
 and for his "vpn on".
+
+## 2026-11-30 (coordinator) The human's question "how about taiwan": the route rule of KP-035's stage is amended before any further request; documents may be read from a third country, and one look from his own country comes before anything is asked of an archive
+
+His words, at about 10:18 on 2026-11-30: "how about taiwan".
+
+Read as: may the tunnel he has bought come out there. A question; it orders nothing. When the coordinator looked
+no tunnel was on. Nothing was asked of any venue.
+
+The rule as it stood since this morning (a batch runs only when the connection comes out in his own country)
+was written to make sure of one thing: that what a venue shows and refuses to a person in his place is seen.
+That can be had with less. AMENDED, before any further request:
+
+1. A venue's DOCUMENTS (its terms, its lists of places, its interface documents) may be read through a tunnel of
+   his that comes out in a third country. The first thing read is the venue's own list of places: if that third
+   country is on it, or if the venue refuses the connection, nothing more is asked through that route. A refusal
+   or a notice seen from a third country CLOSES NOTHING: it only means the look is made again from his own
+   country. The terms are judged by where he lives, as before (R2, lists and classes).
+2. NOTHING is asked of a venue's archive or data host, listings and index pages included, until ONE LOOK has been
+   made from a connection that comes out in his own country: one handshake per host and the venue's front page
+   and terms page, to see what the venue shows to his place. A refusal or a notice there is judged by R1 and R2
+   as written.
+3. Before each batch the country the connection appears to come from is read from two neutral services and
+   logged: his own as "own", a third country by its code. A tunnel is switched by nobody but him.
+
+Why this is not a loosening: the pass rule and R1 to R7 are untouched, the terms are still read before anything
+is asked of an archive, and what a venue shows to his own place is still established before any data is
+touched. What changes is only the order: the long reading may be done from a third country.
+
+About the place he names: by the lists read in KP-034, none of the three venues whose lists are known excludes
+it, unlike the two places of this morning; for the two new venues the list is the first thing read.
+
+What he is told: it serves for reading the rules; one short look from his own country (the tunnel of the night
+before, for about two minutes) is needed before any file is touched; or that tunnel alone does both in one go.
+His word "vpn on", after he has switched a tunnel on himself, starts it; the coordinator looks first.

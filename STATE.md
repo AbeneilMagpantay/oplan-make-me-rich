@@ -104,6 +104,11 @@
   he seems to be in, and Hong Kong and Singapore are places some of them refuse. I had put my rule too broadly:
   I will not use another location to get from an exchange what it refuses to people where you live; if its
   rules allow you, where your server sits is fine.
+- 2026-11-30, about 10:18: you asked "how about taiwan". It serves for the long part: through Taiwan I can read
+  each exchange's rules (none of the three exchanges whose lists I know excludes Taiwan). Before I touch any
+  exchange's files I need one short look from your own country, about two minutes with WARP on, to see whether
+  an exchange turns away people where you live. WARP alone would do both in one go. Either way: switch the VPN
+  on yourself and write "vpn on".
 
 ## Where things stand
 
@@ -986,3 +991,9 @@ measurement in null worlds (KP-020).
    not used to get from a venue what it refuses to a person where he lives; where a venue's terms serve him,
    where a server stands is no concern. The route rule stands for the stage of facts only; a later live plan
    names the server's country (one the venue serves), with R2 by where he lives.
+   HIS QUESTION of about 10:18: "how about taiwan". THE ROUTE RULE IS AMENDED before any further request: a
+   venue's documents may be read through his tunnel from a third country (its own list of places is read first;
+   a refusal or notice seen from there closes nothing and is looked at again from his own country); nothing is
+   asked of an archive or data host until ONE LOOK has been made from a connection that comes out in his own
+   country (handshakes, front page, terms page), judged by R1 and R2 as written; the country is read from two
+   services before each batch. The pass rule and R1 to R7 are untouched.
