@@ -2218,3 +2218,18 @@ it, unlike the two places of this morning; for the two new venues the list is th
 What he is told: it serves for reading the rules; one short look from his own country (the tunnel of the night
 before, for about two minutes) is needed before any file is touched; or that tunnel alone does both in one go.
 His word "vpn on", after he has switched a tunnel on himself, starts it; the coordinator looks first.
+
+## 2026-11-30 (coordinator) The human's words "taiwan connected": read as his "vpn on" under the amended route rule; the reading of the venues' documents is ordered; nothing is asked of any archive
+
+His words, at about 10:21 on 2026-11-30: "taiwan connected".
+
+Read as his "vpn on" with the tunnel he bought, coming out in the place he had asked about. The look that
+changes nothing: the vendor's tunnel is up; two neutral services both give that third country; the three venues'
+sites present their own certificates through it.
+
+Ordered, under the route rule as amended and pushed (the entry before this one), and nothing beyond it: for each
+of the two new venues, through this tunnel, its own list of places first, then its terms in full (lists and
+classes of places, automation, permitted use); for the undecided venue nothing more is read, its terms being on
+file and its list not naming that third country. NOTHING is asked of any archive or data host, listings and
+index pages included: that waits for the one look from a connection that comes out in his own country, which he
+will be asked for when the reading is done. A refusal or a notice seen through this tunnel closes nothing.
