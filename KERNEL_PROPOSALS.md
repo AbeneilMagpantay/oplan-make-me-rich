@@ -2381,3 +2381,44 @@ Ordered under KP-035 and the amended route rule, in this order, and nothing beyo
 
 At most 40 requests per venue in all; no price or size value kept; nothing dated after 2022-06-30 opened; the
 country is read before each batch and a batch runs only while it is his own.
+
+## 2026-11-30 (coordinator) KP-035, stage 0, the look from the human's own country and one venue's download page: neither venue refuses his place; the page asks for no login and shows no terms; rulings before the archive is asked
+
+What ran (17:13 to 17:26, through the tunnel that keeps his own country; before every batch its client read
+"Connected" and two neutral services gave his own country).
+
+- THE LOOK FROM HIS OWN COUNTRY. HTX: its front page and its terms page are byte for byte what was served to the
+  third country; no redirect, refusal or notice. The venue KP-034 left undecided: no restriction; its site
+  detects the visitor's place and serves the version for it; its terms are line for line the copy of the night
+  before. Neither venue refuses or restricts his place.
+- That venue's public interface, three requests with a start inside DEV: pages of 1,000 trades, stamps in seconds
+  since 1970 with a fraction, side letters b and s, order-type letters l and m; one page covers four to fourteen
+  minutes, so DEV would take some 93,000 to 338,000 requests a pair. Its archive: 14 parts, all present, 28.5 GB
+  by their headers; no part was read.
+- HTX's demonstration repository (a document): the address scheme of its daily trade files by kind of market,
+  their columns (a number, a stamp in milliseconds, price, amount, a direction that reads buy or sell), commands
+  to fetch them by program, and no mention of a login or a key. From when the files run it does not say.
+- HTX's download page is built by script and could not be read by the generic client. The coordinator read it in
+  a browser through the same tunnel (text under _build/kp035_stage0/docs/browser/): "Download the historical
+  market data to empower your trading strategies"; trade data "for every individual trade ... including
+  execution price, size, and direction"; "Historical data from February 1, 2026 is supported. For older data,
+  please visit the old version", with a link to that older listing on the venue's own site. The page asks for
+  no login, account or key to download and shows no terms or notice of its own; its footer links the user
+  agreement already read.
+
+RULED, before anything is asked of that archive:
+
+1. The look from his own country is made and closes neither venue.
+2. HTX's download page raises nothing against R1 or R2: no login is asked for, and the venue itself offers the
+   files for use in "your trading strategies", which bears on the open point about commercial purposes without
+   settling it for a live use. Its archive may now be asked, within what is left of its cap.
+3. The other venue: its interface alone would fail R5 (far over 5,000 requests); its archive is the route. R3
+   is taken on the venue's own statement that the archive holds its whole trade history, and is counted at the
+   door of a study (rows per day inside DEV; more than 5% of days missing or a gap over 14 days puts the venue
+   out, and R6 with it). R4: the stamp's unit is established; the side is the taker's, since rows of order type
+   "m" (market) exist and a resting order cannot be one; the quarterly rebuilding of the archive is met by a
+   revision check in the study, a sample of archive rows inside DEV against the same trades from the public
+   interface. R5: 28.5 GB is within the bound; only the two pairs' own byte ranges need be read.
+
+NEXT: HTX's R3, by header requests for the daily trade files of 2020-07-01 and 2022-06-30 for both coins, then
+sizes and one daily file inside DEV for what a row holds.
