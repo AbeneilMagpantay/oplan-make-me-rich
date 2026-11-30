@@ -2361,3 +2361,23 @@ per host; the front page and the terms page of each of the two remaining venues)
 the venue's download page and listings, and for the venue KP-034 left undecided the three requests to its public
 interface and the sizes of its archive parts. The human is asked for the tunnel that keeps his country; the
 coordinator switches nothing.
+
+## 2026-11-30 (coordinator) The human's words "warp on": the tunnel that keeps his own country; the look from his own country and the two remaining venues' archive facts are ordered
+
+His words, at about 17:11 on 2026-11-30: "warp on". The look that changes nothing: the client of that tunnel
+reads "Connected"; two neutral services both give his own country; the hosts of the two remaining venues,
+their interface and archive hosts among them, present their own certificates.
+
+Ordered under KP-035 and the amended route rule, in this order, and nothing beyond it:
+
+1. THE LOOK FROM HIS OWN COUNTRY: one handshake per host, and the front page and the terms page of each of the
+   two venues. A refusal or a notice shown to his place is judged by R1 and R2 as written and stops that venue.
+2. Only then, for HTX: its own demonstration repository as a document; its download page, where any terms or
+   notice are read before a listing is taken; its listings (R3, R5); a login, an account or a key asked for
+   there closes it (R1).
+3. For the venue KP-034 left undecided: at most three requests to its public interface with a start inside DEV,
+   and the sizes of its archive parts from headers; no part of the archive is read.
+4. What a row holds (R4): one daily file per instrument inside DEV, only where a venue's files are daily.
+
+At most 40 requests per venue in all; no price or size value kept; nothing dated after 2022-06-30 opened; the
+country is read before each batch and a batch runs only while it is his own.
