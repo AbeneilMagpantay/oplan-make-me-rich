@@ -2280,3 +2280,18 @@ NEXT, by the amended route rule: the ONE LOOK from a connection that comes out i
 anything is asked of any archive. Since the third country is on one venue's list, the rest of the stage is run
 through that own-country route as well. The human is asked to switch to the tunnel that keeps his country and
 to say so; the coordinator switches nothing.
+
+## 2026-11-30 (coordinator) The human's words "ill use US": that place is on one venue's list for all its services; nothing is asked through it; what he is told
+
+His words, at about 16:16 on 2026-11-30, in answer to the request for the tunnel that keeps his country: "ill use
+US". His tunnel still came out in the third country of this morning when the coordinator looked. Nothing was
+asked of any venue.
+
+No new ruling is needed; the amended route rule is applied. The place he names is on HTX's list of places whose
+users are "prohibited from using all services" (read this afternoon), so nothing may be asked of that venue
+through it; and the one look from his own country cannot be made from any other place.
+
+What he is told: that place does not serve; what does is either the tunnel that keeps his country for all that
+is left, or a place that neither of the two remaining venues excludes for the reading and the files, together
+with one short look from his own country before any file is touched. If that tunnel gives him trouble he is
+asked to say what happens. The coordinator switches nothing; the stage waits.

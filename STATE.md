@@ -1013,3 +1013,7 @@ measurement in null worlds (KP-020).
    at its archive). The third country is on one of HTX's lists, so the rest is run from his own country. R6
    needs two venues: HTX and the one KP-034 left undecided are the only candidates left. HE IS ASKED for the
    tunnel that keeps his country; nothing is asked of any archive before that look.
+   HIS WORDS of about 16:16: "ill use US". That place is on HTX's list for all its services, so nothing is asked
+   through it, and the look from his own country cannot be made from elsewhere. Told: either the tunnel that
+   keeps his country for all that is left, or a place neither remaining venue excludes plus one short look from
+   his own country before any file. The stage waits.
