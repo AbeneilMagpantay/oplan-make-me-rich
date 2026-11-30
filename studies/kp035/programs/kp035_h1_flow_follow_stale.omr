@@ -1,0 +1,18 @@
+# KP-035 premise study (generation 8, round 1; PLAN version 1), the STALE COPY of H1. Never a strategy; scored only by
+# studies/kp035 with H1's VENUE SLOT MAP (g8_fields.py). The program of kp035_h1_flow_follow.omr, line for line, with
+# its signal lagged by `late` daily bars (30 days at the default): H1's own weights as they were 30 days earlier,
+# traded now. Run once at its defaults, and only if H1 survives S0 to S3 and its control.
+name = "kp035_h1_flow_follow_stale"
+family = "flow"
+kind = "single"
+hypothesis = "STALE COPY of H1 (KP-035 premise study), not a hypothesis: H1's signal lagged by 30 daily bars. H1 needs this copy's DEV Sharpe under half of its own."
+
+m = param(3, 2, 4)
+n = param(28, 21, 35)
+k = param(2.0, 1.5, 2.5)
+late = param(30, 24, 36)       # daily bars of lag (30 days)
+
+s = daily(taker_buy_volume) / daily(volume)
+z = (sma(s, m) - sma(s, n)) / std(s, n)
+x = z / k
+signal = lag(x, late)

@@ -52,3 +52,46 @@ Under `_build/kp035_stage0/`: the request log and the route log, the refused and
 and listing page, the working fact files, the raw handshake records (they hold resolved addresses), and the
 coordinator's browser reading under `docs/browser/`. Two saved pages of one venue carried its own detection of the
 visitor's country; those fields were masked. The place of residence is named in none of the files here.
+
+## Generation 8, round 1: the premise study of the aggregate of trades (KP-034, KP-035; generations/gen008/PLAN.md)
+
+Written in stage 1 and stage 1b (plan and code; nothing fetched, no registered program evaluated). The stage-0 files
+above are unchanged. Every file below is new; all Python is run with `-I` from the project's venv.
+
+- `g8_client.py`: the one HTTP client of stage 2, copied and adapted from `s0_client.py` (not modified, not imported):
+  the generic name, allowed requests only (checked from the URL), caps htx 2,200, kraken_archive 80, kraken_api 30,
+  route 600, at least 5 s between requests to a host, the route check (the tunnel client's status "Connected" and the
+  owner's own country from two neutral services, compared in memory with `_build/kp035/own_country.txt`, logged only
+  as "own" or "not own").
+- `g8_parse.py`: the parsers and hourly reducers (HTX daily zips; Kraken's ZIP64 archive read from its tail and each
+  pair streamed from its local header, stopping at the first row at or after 2022-07-01), the revision digests, R3.
+- `g8_store.py`: the hourly sums and manifests under `_build/kp035/`, and the store the study reads.
+- `g8_fetch.py`: the fetch (plan print without `--go`; `--go`; `--recheck-htx`). Checksum files are read only for the
+  24 files of HTX's revision sample (ruling G7).
+- `g8_fields.py`: the aligned fields: the two slot columns (the venues' taker size and taker-buy size, each venue in
+  units of its own trailing mean hourly size, summed over the venues that cover the hour; venue hour t - 1 at row t).
+- `g8_eval.py`: the kernel's stage 1, engine and statistics called as the core sandbox does; the screen; the study's
+  truncation test; the tripwire from masks.
+- `g8_run.py`: the runner (the door, the harness, the coverage and tripwire, one evaluation per call in a fixed order,
+  the summary).
+- `g8_synthetic_tests.py`: the synthetic tests (made-up data only; the network stubbed).
+- `g8_harness_stage1.json`: the harness on the kernel's DEV frames with made-up slots (stage 1).
+- `programs/kp035_h1_flow_follow.omr` (H1; its control is the same file on the kernel's frames unmodified) and
+  `programs/kp035_h1_flow_follow_stale.omr` (the stale copy).
+
+Stage 2, in this order (`.venv\Scripts\python.exe -I studies\kp035\...`), after the plan and the code are on the remote
+and the expected-code file is written by hand under `_build/kp035/`:
+1. `g8_fetch.py --go` (HTX's first file by HEAD; Kraken's directory, its two pairs, its count at the door and its
+   revision check against the public interface; then HTX's daily files)
+2. `g8_run.py --door` (R3 for both venues; R6)
+3. `g8_run.py --harness`
+4. `g8_run.py --coverage` (the tripwire; per coin and per year the decisions resting on one venue)
+5. `g8_run.py H1`, then only as the order allows `H1-control`, `H1-stale`, `H1 --label corner08`, `H1 --label corner12`
+6. `g8_fetch.py --recheck-htx` (at least 2 hours after the sampled files' first read)
+7. `g8_run.py --summary`; then the expected-code file is deleted.
+
+Committed after stage 2: the code, the plan, `g8_door.json`, `g8_coverage.json`, `g8_harness.json`,
+`g8_run_log.jsonl`, `g8_revision_kraken.json`, `g8_revision_htx.json` (counts and readings; no value of a venue).
+Kept out of the repository, under `_build/kp035/` (git-ignored): the request and route logs, the hourly sums, the
+manifests, the archive's directory record, the revision sample's digests and re-read manifest, and the expected-code
+file (deleted at the end). No raw venue file is kept anywhere.

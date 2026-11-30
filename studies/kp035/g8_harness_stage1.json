@@ -1,0 +1,107 @@
+{
+ "at": "2026-11-30T10:19:44Z",
+ "compare": [
+  {
+   "decimals": 3,
+   "equal": true,
+   "logged": 0.21889640994261533,
+   "reading": "dev_sharpe (sandbox log)",
+   "reproduced": 0.21889640994261533
+  },
+  {
+   "decimals": 0,
+   "equal": true,
+   "logged": 358,
+   "reading": "direction_changes_dev (sandbox log)",
+   "reproduced": 358
+  },
+  {
+   "decimals": 0,
+   "equal": true,
+   "logged": 1585,
+   "reading": "rebalances (sandbox log)",
+   "reproduced": 1585
+  },
+  {
+   "decimals": 3,
+   "equal": true,
+   "logged": 0.338,
+   "reading": "avg_net (printed)",
+   "reproduced": 0.337645366004697
+  },
+  {
+   "decimals": 3,
+   "equal": true,
+   "logged": 0.642,
+   "reading": "avg_gross (printed)",
+   "reproduced": 0.6420493042010047
+  },
+  {
+   "decimals": 4,
+   "equal": true,
+   "logged": 0.2479,
+   "reading": "costs (printed)",
+   "reproduced": 0.2479474437069631
+  },
+  {
+   "decimals": 4,
+   "equal": true,
+   "logged": 0.255,
+   "reading": "funding_paid (printed)",
+   "reproduced": 0.25497721938439355
+  },
+  {
+   "decimals": 3,
+   "equal": true,
+   "logged": 0.517,
+   "reading": "year 2020 sharpe (printed)",
+   "reproduced": 0.516523653926166
+  },
+  {
+   "decimals": 3,
+   "equal": true,
+   "logged": 0.436,
+   "reading": "year 2021 sharpe (printed)",
+   "reproduced": 0.4359613917675235
+  },
+  {
+   "decimals": 3,
+   "equal": true,
+   "logged": -1.007,
+   "reading": "year 2022 sharpe (printed)",
+   "reproduced": -1.0069310724150875
+  }
+ ],
+ "logged_row_at": "2026-11-29T06:11:33Z",
+ "params": {
+  "k": 0.5,
+  "m": 5,
+  "n": 28
+ },
+ "program": "gen006_wick_rejection",
+ "reasons": [],
+ "seconds": 4.5,
+ "slots": "made-up",
+ "slots_replaced": true,
+ "stage1": {
+  "code": null,
+  "cuts": 25,
+  "direction_changes_dev": 358,
+  "fault": null,
+  "ok": true,
+  "start_cuts": 6
+ },
+ "stop": false,
+ "study_hashes": {
+  "g8_client.py": "ed3d3c7021fb4b5a25e9c42e10e810204cc1f2049f4abae221917b2cb53bc30b",
+  "g8_eval.py": "c457293dd642d4ab450adc3165565d951f0ccdecce0ab2fe09cd6bdfca3c5a4b",
+  "g8_fetch.py": "30b265ae11552cd84a985c83d3ac9baf7a67a2798dc8d26eba20b6744c580a62",
+  "g8_fields.py": "ced5b553f2808675cf6dcce409cad2e44d535e00e5f4bbe5987efc1a8f38bd67",
+  "g8_parse.py": "1a613a67b0452c62e6fc77cba75d37edb086fa404641f7673668d79072ce8509",
+  "g8_run.py": "2fee963e426877034807cf1fe534af1d509b8ecbbf1cab1fab397f24b8187e43",
+  "g8_store.py": "6dfb1b2cbed5d029e37ce15e0e4ad89857b1597c856c6037e11ea115b966cbaf",
+  "g8_synthetic_tests.py": "38dd51077c96d314bf056d5a58c9a907a3920f235ca9110e5d5f062a51753842",
+  "programs/kp035_h1_flow_follow.omr": "b0315c81379ffba58ae9c47e10ea7d6dcf0efc62b51faa583ca8e7c737299447",
+  "programs/kp035_h1_flow_follow_stale.omr": "b6bd0ad13b0e70561b4abfb39ce0d17c9b25407643e9d878cf432ac22aa810b2"
+ }
+}

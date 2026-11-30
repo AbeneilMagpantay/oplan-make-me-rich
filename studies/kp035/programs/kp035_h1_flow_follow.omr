@@ -1,0 +1,24 @@
+# KP-035 premise study (generation 8, round 1; generations/gen008/PLAN.md, version 1), H1. NOT a strategy of the
+# kernel and never run by omr.sandbox or omr.evaluate: a study program, scored only by studies/kp035 with the VENUE
+# SLOT MAP (studies/kp035/g8_fields.py): for each coin, the field volume holds the OTHER VENUES' taker-buy plus
+# taker-sell size of the hour and taker_buy_volume their taker-buy size (HTX's coin-margined perpetual and Kraken's
+# spot pair of the same coin, each venue in units of its own trailing mean hourly size, added together). A venue hour
+# h enters from kernel row h + 1 only (first trade at the open of h + 2); an hour no venue covers is unknown, never
+# zero, never repeated. Every other field is the perpetual's own and is not read here.
+# The CONTROL is this same program on the kernel's frames unmodified (Binance's own taker flow of the perpetual).
+# s = the other venues' taker-buy share of the UTC day; z = the mean of its last m daily values minus the mean of the
+# last n, over the standard deviation of the last n (the share against its own four-week norm, so a standing lean of
+# a venue drops out). Follow the flow: long when the other venues' net taker buying has risen above its norm, short
+# when it has fallen below; full size at |z| = k. Each coin alone, weight = signal / 2. Decided once a day.
+name = "kp035_h1_flow_follow"
+family = "flow"
+kind = "single"
+hypothesis = "Aggregate flow continuation: when the taker-buy share of the other venues' trading, added together, has risen above its own four-week norm over the last days, the price keeps moving the way of that net buying (the continuation of lagged order flow documented at a horizon of days), and the reverse for net selling; the other venues add to what Binance's own flow says. KP-035 premise study (generation 8, round 1); sign never flipped."
+
+m = param(3, 2, 4)             # days in the recent share (3)
+n = param(28, 21, 35)          # days in the share's own norm (4 weeks)
+k = param(2.0, 1.5, 2.5)       # shock (in standard deviations) at which the position is full
+
+s = daily(taker_buy_volume) / daily(volume)
+z = (sma(s, m) - sma(s, n)) / std(s, n)
+signal = z / k
