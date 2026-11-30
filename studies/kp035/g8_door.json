@@ -1,0 +1,121 @@
+{
+ "at": "2026-11-30T14:17:07Z",
+ "reasons": [],
+ "rule": "R3 at the door: more than 5% of the days of 2020-07-01..2022-06-30 missing, or a gap longer than 14 days, for either coin, puts the venue out; R6 needs two venues",
+ "stop": false,
+ "venues": {
+  "htx": {
+   "BTC": {
+    "bad_rows": 0,
+    "checksum_differs": 0,
+    "checksum_equal": 12,
+    "checksum_read_outside_sample": 0,
+    "crc32_checked_files": 827,
+    "date_of_change_after_2022_06_30": 1,
+    "door": {
+     "days": 730,
+     "in": true,
+     "longest_gap_days": 1,
+     "missing": 1,
+     "missing_share": 0.0013698630136986301,
+     "present": 729
+    },
+    "etag_md5_differs": 0,
+    "etag_md5_equal": 754,
+    "files_by_outcome": {
+     "kept": 827,
+     "unreadable": 1
+    },
+    "first_file_day": "2020-03-25",
+    "out_of_order": 0,
+    "outside_window": 1186418,
+    "past_ceiling": 0,
+    "revision_sample_files_kept": 12,
+    "rows_kept": 258287027,
+    "sample_files_without_checksum": 0,
+    "skipped_lines": 0
+   },
+   "ETH": {
+    "bad_rows": 0,
+    "checksum_differs": 0,
+    "checksum_equal": 12,
+    "checksum_read_outside_sample": 0,
+    "crc32_checked_files": 818,
+    "date_of_change_after_2022_06_30": 1,
+    "door": {
+     "days": 730,
+     "in": true,
+     "longest_gap_days": 1,
+     "missing": 1,
+     "missing_share": 0.0013698630136986301,
+     "present": 729
+    },
+    "etag_md5_differs": 0,
+    "etag_md5_equal": 706,
+    "files_by_outcome": {
+     "kept": 818,
+     "unreadable": 1
+    },
+    "first_file_day": "2020-04-03",
+    "out_of_order": 0,
+    "outside_window": 435576,
+    "past_ceiling": 0,
+    "revision_sample_files_kept": 12,
+    "rows_kept": 310423810,
+    "sample_files_without_checksum": 0,
+    "skipped_lines": 0
+   },
+   "in": true
+  },
+  "kraken": {
+   "BTC": {
+    "bad_rows": 4,
+    "bytes_read": 719978496,
+    "door": {
+     "days": 730,
+     "in": true,
+     "longest_gap_days": 0,
+     "missing": 0,
+     "missing_share": 0.0,
+     "present": 730
+    },
+    "end_of_file_before_ceiling": false,
+    "entry": "XBTUSD.csv",
+    "first": "2019-11-01T00:00:12.672736Z",
+    "last": "2022-06-30T23:59:59.944089Z",
+    "out_of_order": 0,
+    "reached_ceiling": true,
+    "requests": 3,
+    "rows_before_floor": 18470889,
+    "rows_kept": 31553709,
+    "rows_past_ceiling_seen_and_dropped": 2756,
+    "rows_read_before_ceiling": 50024602
+   },
+   "ETH": {
+    "bad_rows": 2,
+    "bytes_read": 556859392,
+    "door": {
+     "days": 730,
+     "in": true,
+     "longest_gap_days": 0,
+     "missing": 0,
+     "missing_share": 0.0,
+     "present": 730
+    },
+    "end_of_file_before_ceiling": false,
+    "entry": "ETHUSD.csv",
+    "first": "2019-11-01T00:00:00.846540Z",
+    "last": "2022-06-30T23:59:56.085878Z",
+    "out_of_order": 0,
+    "reached_ceiling": true,
+    "requests": 3,
+    "rows_before_floor": 13491758,
+    "rows_kept": 24396082,
+    "rows_past_ceiling_seen_and_dropped": 3303,
+    "rows_read_before_ceiling": 37887842
+   },
+   "in": true
+  }
+ },
+ "venues_in": 2
+}

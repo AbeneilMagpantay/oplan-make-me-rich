@@ -446,6 +446,18 @@ On his words "okay check more" of the same day KP-035 looked at two more venues 
 trades on DEV in unit core, under the pass rule fixed in KP-034. It is the one line of work open; nothing else
 is started by the coordinator.
 
+Outcome of generation 8, round 1 (2026-11-30 to 2026-12-01; generations/gen008/REPORT.md, LESSONS 117 to 123):
+the one registered rule failed the first bar (a DEV Sharpe of -0.36 after costs against 1.5), no control was
+due, and KP-035 and the generation are closed with nothing proposed. The human's idea has been read at bar level
+and at trade level as far as lawful free routes reach. The search stays over as set up, on the terms of the
+paragraph above that begins "The search is over as set up"; no further venue is looked for by the coordinator's
+choice. Added to the form of section 9, for a study that fetches files: the client compares every body with its
+announced length and treats a short one as a network failure under the retry rule; a long fetch runs as a
+process that does not need its worker, logs what a coordinator can read, and resumes where it left; a stage with
+a fixed wait is ordered in two parts, the first ending with the decisive reading; when a step waits for
+something only the human can give, he is told at once what is missing; a route check names in advance a third
+service to be asked when one of its two refuses, and how many refusals end a step.
+
 ## Never
 
 - Never pass a network block or a certificate failure: no tunnel, relay, other name service, mirror or

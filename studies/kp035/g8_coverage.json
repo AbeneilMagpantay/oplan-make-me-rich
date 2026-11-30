@@ -1,0 +1,166 @@
+{
+ "at": "2026-11-30T15:11:01Z",
+ "decisions": {
+  "H1": {
+   "days_without_input_first20": [],
+   "decisions": 912,
+   "first_known_decision": "2020-01-01 23:00:00+00:00",
+   "share": 0.0,
+   "without_input": 0
+  },
+  "H1-control": {
+   "days_without_input_first20": [],
+   "decisions": 912,
+   "first_known_decision": "2020-01-01 23:00:00+00:00",
+   "share": 0.0,
+   "without_input": 0
+  },
+  "H1-stale": {
+   "days_without_input_first20": [
+    "2020-01-01",
+    "2020-01-02",
+    "2020-01-03",
+    "2020-01-04",
+    "2020-01-05",
+    "2020-01-06",
+    "2020-01-07",
+    "2020-01-08",
+    "2020-01-09",
+    "2020-01-10",
+    "2020-01-11",
+    "2020-01-12",
+    "2020-01-13",
+    "2020-01-14",
+    "2020-01-15",
+    "2020-01-16",
+    "2020-01-17",
+    "2020-01-18",
+    "2020-01-19",
+    "2020-01-20"
+   ],
+   "decisions": 912,
+   "first_known_decision": "2020-01-24 23:00:00+00:00",
+   "share": 0.025219298245614034,
+   "without_input": 23
+  }
+ },
+ "decisions_by_year_and_coin": {
+  "BTCUSDT": {
+   "2020": {
+    "no_input_some_hour": 0,
+    "one_venue_every_hour": 90,
+    "one_venue_some_hours": 1,
+    "two_venues_every_hour": 275
+   },
+   "2021": {
+    "no_input_some_hour": 0,
+    "one_venue_every_hour": 0,
+    "one_venue_some_hours": 2,
+    "two_venues_every_hour": 363
+   },
+   "2022": {
+    "no_input_some_hour": 0,
+    "one_venue_every_hour": 0,
+    "one_venue_some_hours": 1,
+    "two_venues_every_hour": 180
+   }
+  },
+  "ETHUSDT": {
+   "2020": {
+    "no_input_some_hour": 0,
+    "one_venue_every_hour": 99,
+    "one_venue_some_hours": 1,
+    "two_venues_every_hour": 266
+   },
+   "2021": {
+    "no_input_some_hour": 0,
+    "one_venue_every_hour": 0,
+    "one_venue_some_hours": 2,
+    "two_venues_every_hour": 363
+   },
+   "2022": {
+    "no_input_some_hour": 0,
+    "one_venue_every_hour": 0,
+    "one_venue_some_hours": 1,
+    "two_venues_every_hour": 180
+   }
+  }
+ },
+ "g4_2020_one_venue": {
+  "BTCUSDT": {
+   "decisions_2020": 366,
+   "more_than_half": false,
+   "one_venue_hours": {
+    "htx": 0,
+    "kraken": 2176
+   },
+   "resting_on_one_venue": 91,
+   "share": 0.24863387978142076,
+   "strictly_one_venue": 90,
+   "venue_alone_most_hours": "kraken"
+  },
+  "ETHUSDT": {
+   "decisions_2020": 366,
+   "more_than_half": false,
+   "one_venue_hours": {
+    "htx": 0,
+    "kraken": 2392
+   },
+   "resting_on_one_venue": 100,
+   "share": 0.273224043715847,
+   "strictly_one_venue": 99,
+   "venue_alone_most_hours": "kraken"
+  }
+ },
+ "margin_rows": 1,
+ "reasons": [],
+ "require_all_venues": false,
+ "rows": {
+  "BTCUSDT": {
+   "dev_rows": 21888,
+   "htx_contributing": 19681,
+   "known": 21888,
+   "kraken_contributing": 21888,
+   "no_venue": 0,
+   "one_venue": 2207,
+   "two_venues": 19681
+  },
+  "ETHUSDT": {
+   "dev_rows": 21888,
+   "htx_contributing": 19465,
+   "known": 21888,
+   "kraken_contributing": 21888,
+   "no_venue": 0,
+   "one_venue": 2423,
+   "two_venues": 19465
+  }
+ },
+ "scale_hours": 720,
+ "scale_min": 168,
+ "stop": false,
+ "tripwire": 0.1,
+ "venue_counts": {
+  "htx:BTC": {
+   "files_by_outcome": {
+    "kept": 827,
+    "unreadable": 1
+   },
+   "hours_covered": 19848
+  },
+  "htx:ETH": {
+   "files_by_outcome": {
+    "kept": 818,
+    "unreadable": 1
+   },
+   "hours_covered": 19632
+  },
+  "kraken:BTC": {
+   "days_with_trades": 973,
+   "hours_covered": 23352
+  },
+  "kraken:ETH": {
+   "days_with_trades": 973,
+   "hours_covered": 23352
+  }
+ }
+}

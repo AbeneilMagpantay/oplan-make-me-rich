@@ -2,10 +2,11 @@
 
 ## For the owner, in plain words (kept current; last change 2026-11-29)
 
-- Where it stands: 86 ideas tested, none passed. Four ways of widening the data were tried and closed, so was
-  the one last screen on BTC and ETH, and so was the test of your own idea on the evening of 2026-11-29 (see
-  below). An independent review of everything says the goal cannot be reached the way the project is set up.
-  The search is over as set up; nothing is running.
+- Where it stands: 87 ideas tested, none passed. Four ways of widening the data were tried and closed, so was
+  the one last screen on BTC and ETH, and so were the two tests of your own idea: on other exchanges' hourly
+  prices (2026-11-29) and on other exchanges' trades (2026-11-30); see below. An independent review of
+  everything says the goal cannot be reached the way the project is set up. The search is over as set up;
+  nothing is running.
 - The bar: to be trusted with real money a rule must show a return-to-risk score (Sharpe) of about 1.7 over
   three years of held-back data. The best of the six ideas ever tested there showed 0.8, and it was a trend
   rule on BTC and ETH that did no better than simply holding them.
@@ -135,6 +136,17 @@
   rule built on Binance's own buying and selling by 1.0. NEXT: the download, about 3 to 5 hours, then a
   two-hour wait before one last check. It needs WARP on and the laptop awake the whole time; if the connection
   drops, it goes on where it stopped.
+- RESULT of that test (2026-11-30, about 23:15): NO. Following the share of buying on HTX and Kraken together
+  scored -0.36 on the test years where 1.5 was needed (2020 -0.77, 2021 -0.68, first half of 2022 +0.85) and
+  lost about 21% after costs; it lost before costs as well. So the comparison with Binance's own buying and
+  selling was not due and nothing goes to the held-back data. The checks behind it held: the machinery
+  reproduced a result already on record to the last digit, HTX had 729 of 730 days and Kraken all 730, and
+  19,129 Kraken trades matched its live feed exactly.
+- What your idea has now been tested on: other exchanges' hourly prices (-0.06) and the trades of the two
+  exchanges that may be used (-0.36). NOT tested, and not testable for free: the trades of the big exchanges
+  that are blocked where you live (Bybit is out by its own rules, OKX has no early files) and liquidations
+  anywhere. For those only a paid history would do, which the advice is against at 1,000 USD. You can switch
+  your VPN off; nothing here needs it any more.
 
 ## Where things stand
 
@@ -807,6 +819,28 @@ slots to the last digit. Nothing was fetched and no registered program was evalu
 coordinator's order once the human's tunnel is on: the spot venue's archive, its count at the door and its
 revision check first; then the other venue's daily files; then the door, the harness, the tripwire, H1 and, only
 if due, its control, stale copy and corners; the second revision check at least two hours later.
+GENERATION 8, ROUND 1, STAGE 2 AND THE OUTCOME (2026-11-30, 18:39, to 2026-12-01; generations/gen008/PLAN.md
+section 15 and REPORT.md; studies/kp035/; KERNEL_PROPOSALS.md, the outcome entry; LESSONS 117 to 123). The fetch
+ran through the human's own tunnel, every route check "own": 1.28 GB of one venue's archive by ranged requests,
+stopped at the first row past DEV, and 1,647 daily files of the other (6.8 GB), reduced to hourly sums on the
+way; 1,793 requests inside the caps. Two daily files came back short and were thrown out by the study's own
+check (a fault of the client, reported, not mended). At the door: 729 and 729 days of 730 for one venue, 730 and
+730 for the other; 19,129 archive trades equal to the same trades from the venue's public interface. The harness
+reproduced a logged core run to the last digit on the venue slots; none of 912 decisions lacked its input; a
+quarter of 2020's decisions rest on one venue, under the bound. H1's one run read a DEV SHARPE OF -0.360 AFTER
+COSTS against a floor of 1.5 (2020 -0.771, 2021 -0.679, first half of 2022 +0.845; net -20.7% with costs of 10.5%
+of equity; 602 direction changes), failing S2 and S3, so neither the control nor the stale copy nor a corner was
+due (1 evaluation of 14). HTX's revision check was NOT RUN: its route check could not pass because one of the
+two neutral country services began to refuse (HTTP 429) while the tunnel was on; a refusal is reported, not
+mended, and the step was stopped (it could not have changed the verdict). The coordinator recounted the request
+log, compared the hashes of the code that ran with the pre-registered code and read the output records itself.
+BY THE RULE FIXED IN KP-034 THERE IS NO PASS:
+KP-035 AND GENERATION 8 ARE CLOSED, nothing is proposed, no counted trial follows, no kernel file changed, M = 6,
+and THE SEARCH STAYS OVER AS SET UP: eighty-seven ideas screened or scored (nineteen in unit core, sixty-eight in
+unit top30), six in counted trials, none Tier 1. His idea has been read at bar level (-0.06) and at trade level
+with the two venues that may be used (-0.36); the large venues blocked in his place and liquidations were not
+tested, for want of any lawful free history (decision 20). His words of 2026-11-30 are answered and order
+nothing further; no further venue is looked for by the coordinator's choice.
 For a researcher (in use since generation 3, round 1): tf_last and tf_mean (LANGUAGE.md section 6), the DEV readings the sandbox
 prints for a top30 program (RESEARCH_PLAYBOOK 4b), and a G6 threshold of 0.05 in unit core. The counted trial
 of generation 2 keeps the id of the KP-015 kernel; a program submitted under the new kernel is a new trial.
@@ -1009,6 +1043,7 @@ measurement in null worlds (KP-020).
    use of its data "for commercial purposes" (unclear on trading one's own account, beside its download page's
    words "to empower your trading strategies"); the other venue allows use "only for your own benefit". Both
    are blocked where he lives. No live use of either input before these points are settled by him.
+   NOT DUE (2026-11-30, about 23:15): no rule passed in generation 8, so no use of either input arises.
 23. AFTER GENERATION 7: HIS QUESTION "whats the next plan?" (2026-11-30, about 00:30). A question, which orders
    nothing. Told in plain words: the coordinator has no next step to name and invents none; its advice is to stop
    or to leave the project parked, with none of his 1,000 USD in anything tested. What would change the picture
@@ -1094,3 +1129,8 @@ measurement in null worlds (KP-020).
    by R1. R6 is met, with the missing days of both counted at the door of the study. GENERATION 8, ROUND 1 IS
    ORDERED as fixed in KP-034. Any live use stays bound: both venues need his tunnel or a server elsewhere, and
    the terms and the law where he lives are his to settle (decisions 21 and 22).
+   OUTCOME OF GENERATION 8, ROUND 1 (2026-11-30, about 23:15): the one registered rule failed the first bar (DEV
+   Sharpe after costs -0.360 against 1.5); no control was due; no counted trial; KP-035 and the generation are
+   closed and nothing is proposed. His words "check more" are answered by it and order nothing further; the
+   coordinator looks for no further venue by its own choice. Not tested, for want of any lawful free history:
+   the large venues blocked in his place and liquidations (decision 20).

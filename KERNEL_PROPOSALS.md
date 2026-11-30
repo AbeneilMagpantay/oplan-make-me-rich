@@ -2472,3 +2472,66 @@ any live use the conditions above.
 
 A deviation of the stage, recorded: HTX's missing days could not be counted inside the cap of 40 requests,
 because 21 were spent finding its terms through pages built by script. LESSONS 113 to 116.
+
+## 2026-12-01 (coordinator) Outcome of generation 8, round 1 (the premise study of the aggregate of trades, KP-034 and KP-035): the one registered rule fails the first bar; no control was due; KP-035 and the generation are closed; nothing is proposed
+
+What ran (stage 2; ordered at 18:39 on 2026-11-30 after the pre-registration 18ba0f0; generations/gen008/PLAN.md
+section 15 and generations/gen008/REPORT.md; studies/kp035/g8_door.json, g8_harness.json, g8_coverage.json,
+g8_run_log.jsonl, g8_revision_kraken.json):
+
+- The fetch, through the human's own tunnel, switched by nobody but him (every route check "own"): 1,793 requests
+  in the first part, inside the caps, never less than 5.03 seconds apart on a host. Of one venue's archive 1.28 GB
+  were read by ranged requests, each reading stopped at the first row past DEV; the other venue's 1,647 daily
+  files were read (6.8 GB) and reduced to hourly sums on the way. No raw file is kept.
+- A fault of the client, reported and not mended: two daily files came back short with a status of success and no
+  error; the study's own zip check caught both; they count as two missing days and were not fetched again.
+- The counts at the door: 729 and 729 days of 730 for one venue, 730 and 730 for the other: both in; R6 met.
+- The spot venue's revision check, before any evaluation: 19,129 trades of its archive equal to the same trades
+  from its public interface.
+- The harness check: the study's runner reproduced the logged run gen006_wick_rejection on frames carrying the
+  venue fields in all ten readings (DEV Sharpe equal to the last digit).
+- Coverage: none of H1's 912 daily decisions lacked its input; a quarter of 2020's decisions rest on one venue
+  only (the other's files begin in late March and early April 2020), none after: under the bound of G4 and G14.
+- The one evaluation, kp035_h1_flow_follow at its defaults (m 3, n 28, k 2.0): the truncation test passed (8
+  cuts); S0 passed (602 direction changes; not liquidated); S1 passed (average net -0.004, gross 0.219); S2
+  FAILED: DEV Sharpe after costs -0.360 against a floor of 1.500; S3 failed: 2020 -0.771, 2021 -0.679, 2022 (its
+  first half) +0.845. Net return -20.7% over DEV; costs 10.5% of equity; funding paid 1.5%; maximum drawdown
+  32.9%.
+- Not run, by the fixed order: the control, the stale copy and the two corners. One evaluation of fourteen.
+- HTX's revision check: NOT RUN. Started two hours after the sampled files' first read; its route check failed
+  four times (once a name lookup failure of this machine, then the second neutral route service answering every
+  request with HTTP 429, too many requests, while the tunnel was on and the first service gave the human's own
+  country). RULED: a refusal is reported, not mended, and the route check is not changed after the
+  pre-registration; the coordinator stopped the step; no file was re-read. It could not have changed the verdict;
+  that is said, not used as the reason.
+
+The coordinator's gate. The request log was recounted by a script of the coordinator's own after the reading and
+again at the close (only the five allowed hosts; the caps; the pace; no file and no start dated after
+2022-06-30). The ten study files hash to what the run-log row carries and git shows no change to a
+committed file: the code that ran is the code pre-registered at 18ba0f0. The run-log row and the door, harness,
+coverage and revision records and the route log were read by the coordinator itself. No price or size value of a venue is in a
+committed file, and the human's place is named in none.
+
+RULED, by the pass rule fixed in KP-034 before any request and by plan sections 12 and 14:
+
+- H1 fails at S2 (and at S3). No hypothesis passes. S7 is not due.
+- KP-035 IS CLOSED. Generation 8 is closed with no pass and no counted trial. Nothing is proposed. No kernel file
+  changed; M = 6. The later reading of HTX's sample (ruling G12: only for a survivor) is not made.
+- The sign is not turned and no parameter is tried: the book lost before costs as well, and fading the flow would
+  be a flipped reading of this DEV.
+- The constructions considered and not registered stay unregistered.
+- The conditions on a live use of the two venues' data (R7; STATE.md, decisions 21 and 22) do not arise: no rule
+  passed. They stay on record.
+
+What the result says, and what it does not. It says that on DEV, at a daily decision with an hour's margin, the
+taker-buy share of the two usable venues' trading, added together and read against its own four-week norm, did
+not lead the Binance perpetuals: followed, it lost. It does not speak about minutes; about the large venues that
+are blocked in the human's place and could not be used (KP-034); or about liquidations, which no free history
+holds. With generation 7, his idea of trading on the exchanges taken together has now been read at bar level
+(-0.06) and at trade level (-0.36) as far as lawful free routes reach.
+
+The human's words of 2026-11-30 ("okay check more", and his tunnels switched by himself) covered KP-035 and this
+one study, and are answered by this outcome. They order nothing further: no round, no other construction, no
+further venue by the coordinator's choice, nothing paid. THE SEARCH STAYS OVER AS SET UP. Still his, as before: to
+end the project; a paid history (decision 20); what the scorer credits (decision 10); or a new fact (an idea, a
+source, more capital, a changed goal), which is tested as before. LESSONS 117 to 123.

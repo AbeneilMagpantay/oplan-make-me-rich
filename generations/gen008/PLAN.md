@@ -604,3 +604,180 @@ b6bd0ad1....
   before and after) and printed the fetch plan without --go (about 3.2 to 4.7 hours in all; the caps of G7).
 - The plan and the code are committed and pushed as they stand. The first request of stage 2 is made only after
   that, through the human's own tunnel, switched on by him and read before each batch.
+
+## 15. Stage 2: run log, amendments, readings (appended by the researcher; the plan above is unchanged)
+
+(Appended below section 14 so that the 58,038 bytes pre-registered as 18ba0f0 (sha256
+8bf621061ff4fb6113bd5affb3bd00ff151acf6c7833aba587d8531d9bfe1824) stay an unchanged prefix. Every step from the project
+root with `.venv\Scripts\python.exe -I`, by path, in the order of section 9 as amended in section 13, each once. Times
+are UTC on the day of stage 2. The numbers below are read from the study's files and logs by a script, not copied by
+hand. No price or size value of a venue is written here. The expected-code file of the route check was written by
+hand under _build/kp035/ before the first request; it is named here only as a file.)
+
+Requests (_build/kp035/requests_log.jsonl, 1,799 rows; only the five hosts of section 8): htx 1,687 of its cap of
+2,200 (16 HEAD, 1,647 daily files, 24 checksum files); kraken_archive 8 of 80 (all answered 206); kraken_api 20 of 30
+(all 200); route 84 of 600 (42 checks of two requests each). HTX answered 200 to everything but 8 HEAD requests of the
+first-file search (404, as a binary search must). No refusal by a venue, no certificate failure, no retry, no request
+closed unread; 2 archive requests ended by the reader at the ceiling. Smallest gap between the end of one request and
+the start of the next to the same host: www.htx.com 5.03 s, assets.kraken.com 5.30 s, api.kraken.com 5.30 s, the two
+route services 7.06 s. First request 10:40:06.4, last of part A 14:16:06.9; part B's six route requests 16:07:21 to
+16:29:36. Nothing dated after 2022-06-30 was named; no byte of the archive after the request in flight at the first
+row after DEV was asked.
+
+The route (_build/kp035/route_log.jsonl, 42 rows): part A, 39 checks from 10:40:07 to 14:15:29, every one "own" (the
+tunnel client read Connected, the trace showed the tunnel on, both services gave the owner's own country); no resume
+was needed. Part B: 3 checks, each "not own": 16:07:25 (both services unreachable: a name lookup failure of this
+machine; the tunnel client read Connected), 16:18:52 and 16:29:36 (the trace answered with the tunnel on; the second
+service answered HTTP 429, Too Many Requests). A fourth try scheduled for 16:40 was cancelled at 16:33, before it
+started, on the coordinator's order. The worker itself was stopped by a usage limit of its model at about 13:00 and
+resumed after it; the fetch ran on alone and was not touched.
+
+Step 1, the fetch (`g8_fetch.py --go`, 10:40:04 to about 14:16:50, exit 0, one run, no resume). Its steps ran in the
+order of section 8 (HTX's first-file search first, then the spot venue's archive, its count at the door and its
+revision check, then HTX's files):
+- HTX's first files (HEAD, 8 per instrument): BTC-USD 2020-03-25 (its first trade at 09:45 UTC that day), ETH-USD
+  2020-04-03.
+- Kraken's archive directory (2 ranged requests): ZIP64, 1,706 entries; the name rule found exactly one entry for each
+  pair, XBTUSD.csv and ETHUSD.csv, both deflate and not encrypted; their whole-history compressed sizes 1,467,079,720
+  and 967,369,135 bytes. MANIFEST.json was not read.
+- Kraken's two pairs (3 ranged requests of 256 MiB each; BTC inside one part, ETH inside another; 184 s and 148 s):
+  bytes read 719,978,496 and 556,859,392 (1,277,018,812 with the directory, about 52% of the two entries); each
+  reading stopped at the first row stamped after 2022-06-30, and the rows decoded with it in the last piece (2,756 and
+  3,303) were counted and dropped. Rows read before the ceiling 50,024,602 and 37,887,842, of which kept (from
+  2019-11-01) 31,553,709 and 24,396,082, before the floor 18,470,889 and 13,491,758; bad rows 4 and 2; out of order 0
+  and 0; UTC days with trades 973 of 973 for each pair.
+- Kraken's count at the door (step 4): 730 of 730 days for each pair: in.
+- Kraken's revision check (step 5, ended 10:49:13; studies/kp035/g8_revision_kraken.json): 20 interface pages, 19,129
+  trades compared by trade id with the archive's digests (XBTUSD 10,000, ETHUSD 9,129), every one equal (digest and
+  stamp within 1 ms), no archive trade missing from a page's span; 871 page rows after the archive's 2-hour windows
+  were not compared. No stop. (The researcher's progress note during the run said 18,129; the count is 19,129.)
+- HTX's daily files (step 6): 1,647 files read (BTC-USD 828, ETH-USD 819: every day from each first file to the file
+  dated 2022-06-30), 1,645 kept (827 and 818), 2 unreadable, none answered 404; 6,817,007,499 bytes; 568,710,837 rows kept, all
+  files with 6 columns and the expected entry name, no bad line, none out of order, none past the ceiling; 1,621,994
+  rows lay outside their own file's window and were dropped, all in the two files dated 2020-04-16; the 24 checksum
+  files (the revision sample's days, the form ".CHECKSUM") all equal to their files' sha256, none read outside the
+  sample; the ETag equal to the md5 of the bytes read for 1,460 files, not of an md5 form for 185; dates of change:
+  976 files in 2021-07 (the files of 2020-03 to 2021-07, written as a batch then), then month by month, and 2 files
+  after DEV.
+- THE CLIENT FAULT, said plainly: two files came back SHORT with status 200 and no error logged: BTC-USD 2021-03-18
+  (2,097,152 bytes of the 6,787,511 its answer declared) and ETH-USD 2021-08-21 (65,128 of 2,684,329). Cause: Python's
+  urllib returns empty bytes from a read of a given size when the server closes the connection early, without raising
+  an error, and g8_client.py did not compare the bytes received with the Content-Length. The zip check caught both
+  (no end-of-central-directory record: "not a zip"), so they were recorded as unreadable, no data from them entered,
+  and the door counted those two days as missing. Nothing was mended and nothing was fetched again.
+
+Step 2, the door (`g8_run.py --door`, 14:17:07; studies/kp035/g8_door.json):
+
+| venue | coin | days present of 730 | missing | longest gap | verdict |
+|---|---|---|---|---|---|
+| HTX | BTC | 729 | 1 (2021-03-18, the short read) | 1 | in |
+| HTX | ETH | 729 | 1 (2021-08-21, the short read) | 1 | in |
+| Kraken | BTC | 730 | 0 | 0 | in |
+| Kraken | ETH | 730 | 0 | 0 | in |
+
+Both venues in; R6 met. No stop.
+
+The memory floor: the harness's first start at 14:18 was refused by the runner's own floor (available commit 3,658,972
+KB under its 4,000,000) before anything was loaded or written; the researcher waited, and the floor was met at 15:10:07
+(4,735,096 KB physical, 10,715,260 KB commit by the runner's measure). Every later step started with at least 4.8
+million KB of physical and 11.4 million KB of virtual memory free.
+
+Step 3, the harness (`g8_run.py --harness`, venue slots, 15:10:46; studies/kp035/g8_harness.json): gen006_wick_rejection
+reproduced, every reading equal: DEV Sharpe 0.21889640994261533 against the sandbox log's 0.21889640994261533 (bit for
+bit); direction changes 358 and rebalances 1585 against 358 and 1585; against the printed numbers, avg net 0.338
+(0.337645), avg gross 0.642 (0.642049), costs 0.2479 (0.247947), funding paid 0.2550 (0.254977), years 2020 / 2021 /
+2022 0.517 / 0.436 / -1.007 (0.516524 / 0.435961 / -1.006931). No stop.
+
+Step 4, the coverage (`g8_run.py --coverage`, 15:11:01; studies/kp035/g8_coverage.json): on the 21,888 DEV rows of
+each coin the slot is known on all; BTCUSDT two venues 19,681 rows and one venue 2,207 (Kraken alone; HTX before its
+first file and scale, on its two missing days and after 16:00 of the last DEV day), ETHUSDT 19,465 and 2,423; no row
+without a venue. DEV decisions without input, from masks: H1 0 of 912, the control 0, the stale copy 23 (2.5%, its
+30-day lag). Tripwire (10%): not set. Decisions resting on one venue (always Kraken alone), STRICT (one venue on every
+hour of the decision's own daily bin) / WIDE (one venue on at least one hour):
+
+| coin | 2020 (366) | 2021 (365) | 2022H1 (181) |
+|---|---|---|---|
+| BTCUSDT | 90 / 91 | 0 / 2 | 0 / 1 |
+| ETHUSDT | 99 / 100 | 0 / 2 | 0 / 1 |
+
+By G4 and G14: on the strict count 2020 rests on one venue for 24.6% (BTC) and 27.0% (ETH) of its decisions, under
+half; the wide counts are on the same side; the file's flag is false. The third count named in G14 (decisions whose
+norm window still holds one-venue days) is not computed by the runner (the code stood as pre-registered).
+
+Step 5, H1's default (`g8_run.py H1`, 15:11:21, 5.4 s; one row of studies/kp035/g8_run_log.jsonl):
+
+| run | truncation test | S0 (stage 1; chg; liq.) | DEV SR | avg gross | avg net | costs | funding paid | 2020 | 2021 | 2022H1 | item | outcome |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1 kp035_h1_flow_follow (m 3, n 28, k 2.0) | PASS, 8 cuts | pass (25 cuts and 6 start cuts OK; 602; False) | -0.360 | 0.219 | -0.004 | 0.1050 | 0.0153 | -0.771 | -0.679 | 0.845 | S2 | FAIL |
+
+The truncation test's cuts, every one equal bit for bit (rows with a known value up to the cut 911 to 22,489): the six
+fixed (2020-03-15 23:00, 2020-11-01 22:00, 2021-05-19 13:00, 2021-11-28 23:00, 2022-05-11 07:00, 2022-06-29 23:00) and
+two random (2020-01-12 21:00, 2021-07-22 00:00). Other printed numbers: PSR(0) 0.286, total -0.207, CAGR -0.088, maxDD
+0.329, Calmar -0.268, rebalances 1269, year returns -0.133 / -0.158 / +0.087, the known share of DEV hours 1.000,
+|avg net| / avg gross 0.020, benchmark 0.925 (maxDD 0.766). No Sharpe before costs is printed in unit core.
+
+Steps 6, 7, 8 and 9 NOT RUN: H1 met S0 and S1 and failed S2 (and S3), so by the order of section 9 no control, no stale
+copy and no corner was due. One evaluation of the 14 allowed.
+
+Step 10, HTX's revision check (`g8_fetch.py --recheck-htx`), NOT RUN, by the coordinator's ruling of the day: started
+at 16:07, more than two hours after the sampled files' first read (the last at 14:06:02); its route check failed three
+times (16:07 a name lookup failure of this machine; 16:18 and 16:29 the second route service refusing with HTTP 429)
+and a fourth try was cancelled before it started; by the stop rule a refusal is reported, not mended, and the route
+check is not changed after the pre-registration (no service substituted, no check dropped). No file was re-read and
+studies/kp035/g8_revision_htx.json does not exist. It cannot change the verdict (there is no survivor); that is said,
+not used as the reason. The second reading of G12 is not due.
+
+Step 11 (`g8_run.py --summary`, 16:33:50): "1 evaluations logged (cap 14)"; H1: S0 to S3 not met, first failed S2; S4
+to S6 not reached; survives S0 to S6: no. "no survivor: by the rule fixed in KP-034 the study closes with no pass".
+
+After this section, B4: the expected-code file under _build/kp035/ is deleted.
+
+## Amendments (round 1), stage 2
+
+none to the study: no program, default, sign, window, margin, scale, rule of the aggregate, screen item or order was
+changed after the first request, nothing was re-run, and in the repository no file but the five outputs named in
+section 8 that exist (g8_door.json, g8_harness.json, g8_coverage.json, g8_run_log.jsonl, g8_revision_kraken.json) and
+this section was written. Recorded, not mended: the client fault of the two short reads (two HTX days counted missing);
+step 10 not run (the route check could not pass while one of its services refused). Recorded: the harness waited 52
+minutes for the runner's memory floor; the fetch ran HTX's first-file search before the spot venue's archive, as
+section 8 orders.
+
+## The round's reading
+
+| item | H1 kp035_h1_flow_follow |
+|---|---|
+| S0 (stage 1 PASS, not liquidated) | pass (602 direction changes) |
+| S1 (abs avg net <= 0.200) | pass (-0.004) |
+| S2 (DEV Sharpe after costs >= 1.500) | FAIL (-0.360) |
+| S3 (2020, 2021, 2022H1 Sharpe > 0) | FAIL (-0.771, -0.679, 0.845) |
+| S4 (at least 1.000 above the control) | not reached |
+| S5 (stale copy under half), S6 (both corners) | not reached |
+
+By the rule fixed in KP-034 and made exact in this plan: H1 fails the screen at S2; there is NO survivor of S0 to S6,
+so the premise study of the aggregate of trades closes with no pass, nothing goes to the coordinator's reading or to
+the human as a candidate, and no counted trial follows.
+
+## DEV observations (round 1; NOT hypotheses)
+
+- Following the two other venues' aggregate taker-buy share, against its own four-week norm, lost on DEV: -0.360 after
+  costs, negative in 2020 (-0.771) and 2021 (-0.679), positive in 2022H1 (+0.845), at an average gross of 0.219 (the
+  shock seldom reached full size) and an average net of about zero. Its costs, 0.105 of equity over DEV, are about half
+  of its loss of 0.207: before costs it lost too (about 0.10 of equity over 2.5 years by simple addition; not a Sharpe
+  and not a finding).
+- What it says: on DEV, at a horizon of days, the other venues' net taker buying did not lead Binance's perpetuals the
+  way the daily order-flow evidence of other markets would have it. What it does not say: anything about minutes or
+  hours, about other venues or other instruments of these venues, about trade sizes, order types or liquidations, or
+  about another construction or default; one construction, one default and one DEV period were read, and the control
+  (Binance's own flow) was never due.
+- Its mirror (fading the other venues' flow) would be a flipped reading of this DEV, not a discovery (G2: the sign is
+  never turned); and by the same simple addition it would have earned about nothing after costs.
+- The data were close to complete and clean: the spot venue had every day of DEV for both pairs and matched its own
+  interface trade for trade on 19,129 trades; HTX had every day from its first files (2020-03-25, 2020-04-03) but the
+  two short reads; 2020's decisions rested on the spot venue alone for 90 (BTC) and 99 (ETH) of 366 on the strict
+  count; no decision of H1 lacked input. Coverage decided nothing.
+- HTX's files of 2020-03 to 2021-07 carry a date of change in 2021-07: they were written as a batch more than a year
+  after their first days. Neither revision check could show what was shown live then (G8); with step 10 not run, the
+  re-read over hours was not made either. A point for any later use under CONSTITUTION 3.2 (e), not for this verdict.
+- The harness reproduced a logged core run to the last bit with the real venue fields in the slots: the study measured
+  what the core sandbox would have measured.
+- WEAK: one DEV period, one default, one hypothesis; nothing here is a parameter recommendation.

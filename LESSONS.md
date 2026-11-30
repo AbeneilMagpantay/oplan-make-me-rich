@@ -691,3 +691,41 @@ without G8, lesson 83.)
      its terms through pages built by script, and its missing days could not be counted. PROCESS: budget a
      stage's requests by step before the first one, decisive tests first; a count that does not fit is moved to
      the door of the study by a ruling made before any file is fetched.
+
+## From generation 8, round 1, the premise study of the human's idea at trade level (generations/gen008/REPORT.md; studies/kp035/)
+
+117. One rule was registered: follow, each day and each coin alone, the taker-buy share of two other venues'
+     trading (one venue's coin-margined perpetuals, a spot venue's pairs; each in units of its own activity, added
+     together) against its own four-week norm. DEV Sharpe after costs -0.36 against a floor of 1.5 (2020 -0.77,
+     2021 -0.68, first half of 2022 +0.85); net -20.7% with costs of 10.5% of equity, so it lost before costs as
+     well. On DEV, at a horizon of days, the other venues' signed flow did not lead the Binance perpetuals. WEAK
+     as evidence about the idea at large: one construction, one default, one period, two venues that are small
+     beside Binance. The mirror would be a flipped reading of this DEV, not a finding.
+118. Two venues' trade histories were complete enough for a daily rule: one venue's daily files (first files
+     in late March and early April 2020; 729 of 730 days kept for each coin; the 24 checksums of its sample
+     equal at the first read; its later re-read was not run), the other's whole-history archive, of which
+     1.28 GB of 28.5 GB sufficed when read by ranged requests up to the first row past DEV; 19,129 of its trades
+     equalled the same trades from its public interface. FACT about the sources on 2026-11-30. Nothing here
+     shows what was live in 2020; one venue's early files carry a date of change in 2021. It says nothing about
+     markets.
+119. A body can come back short with a status of success: two daily files did, and the client logged no error
+     because it never compared the bytes received with the length announced. The study's own zip check caught
+     both, and they counted as missing days. PROCESS: a client compares every body with its announced length and
+     treats a short one as a network failure under the retry rule; that is written before a study, since nothing
+     is mended once its data have been seen.
+120. Splitting a stage at the decisive reading works: the part that ends with the reading reported at once, and
+     the fixed wait of the last revision check ran afterwards. PROCESS (lesson 104 applied): a stage with a
+     fixed wait is ordered in two parts, the first ending with the reading.
+121. A worker's usage limit stopped the worker and not its fetch, which ran on as a process of its own and was
+     found alive by a look at the processes and the request log. PROCESS: a long fetch runs as a process that
+     does not need its worker, writes a log a coordinator can read, and resumes where it left; after a worker's
+     stop, look at the process and the log first, then resume the same worker for what is missing.
+122. The reading waited fifty minutes for the machine's memory floor. PROCESS: when a step waits for something
+     only the human can give (memory, a tunnel, power), tell him at once what is missing and what he can do; he
+     closed some programs and the step ran by itself.
+123. A guard can depend on a free service that stops answering: after 39 route checks one of the two neutral
+     country services began to answer every request with "too many requests" (probably because the tunnel's
+     exit address is shared by many users), so the route check could not pass and the last revision check could
+     not run. The guard held and the step was stopped, not mended. PROCESS: a route check names in advance a
+     third service to be asked when one of the two refuses, and how many refusals end a step, so that no rule
+     has to be changed after a pre-registration.
