@@ -93,6 +93,10 @@
   go by the person and not by the machine. So Bybit stays out even from a server abroad. For an exchange whose
   own rules do serve you, a server abroad would be a normal, lasting way to read its data without a VPN at
   home; that is a decision for the day a rule has passed. The check today still needs your own country.
+- 2026-11-30, about 10:10: you wrote "connected to own country". The VPN is on, but two independent look-ups
+  say the connection comes out in Singapore: ExpressVPN's location named after your country is run from there,
+  and that is what the exchanges would see (several do not serve Singapore). So the check still waits. The
+  short way: switch ExpressVPN off, switch WARP on, and write "vpn on"; I look again before anything starts.
 
 ## Where things stand
 
@@ -963,3 +967,7 @@ measurement in null worlds (KP-020).
    which rules apply to him; a venue's terms and the law where he lives go by the person, so a venue whose
    terms bar him stays closed; for a venue whose terms do serve him it would be an ordinary, lasting route in
    place of a tunnel at home (R7), his to decide with going live. The route rule of the stage stands.
+   HIS WORDS of about 10:09: "connected to own country". By two neutral services the connection comes out in a
+   third country (the vendor's location named after his country is served from there). By the route rule the
+   batch did not start and nothing was asked of any venue. Told: the tunnel of the night before keeps his own
+   country; "vpn on" again once it is switched, and the coordinator looks again first.

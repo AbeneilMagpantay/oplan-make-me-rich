@@ -2132,3 +2132,20 @@ country. The stage keeps waiting for that and for his "vpn on".
 Noted for a later plan, should a study ever be due: where the bot would run is to be written into it, and the
 access of each input is then judged from that place as well (R1), while R2 goes on being judged by where he
 lives.
+
+## 2026-11-30 (coordinator) The human's words "connected to own country": by two neutral services the connection comes out in a third country; the stage keeps waiting; what he is told
+
+His words, at about 10:09 on 2026-11-30: "connected to own country".
+
+Read as his "vpn on" under the route rule as it stands. The look the rule asks for, which changes nothing: the
+vendor's tunnel is up, and two neutral services both give, as the country the connection appears to come from,
+not his own and not Hong Kong but a third country (the vendor's location named after his country is, by all
+appearance, served from there). A host that was blocked in the morning now presents its own certificate; nothing
+was requested of it.
+
+RULED: by the route rule the batch does not start. The venues would see that third country, which several of
+them do not serve, and not the place where he lives. Nothing was asked of any venue.
+
+What he is told: the name of the location in the vendor's program is not what the venues see; the tunnel of the
+night before keeps his own country and worked; switching either is his alone; "vpn on" again once it is done, and
+the coordinator looks again before anything is asked.
