@@ -2034,3 +2034,39 @@ his own tunnel, and he is told so.
   proposed, and the coordinator looks for no further venue by its own choice.
 - NO build, no kernel change, no counted trial, nothing paid, no account, no key, no login, no order, no detail
   of the human's sent, no change to his tunnel. His word "stop" ends it at any point.
+
+## 2026-11-30 (coordinator) KP-035, stage 0, first pass: with no tunnel on, the terms hosts of all three venues are blocked or refuse; nothing was asked of any archive; the stage waits for the human's own tunnel; two rulings
+
+What ran (09:00 to 09:07; evidence under _build/kp035_stage0/). The tunnel of the night before read
+"Disconnected" before every batch and nobody switched it. One handshake per host, verification on:
+
+- HTX: its site, its futures and data pages and one interface host present the block page; an older interface
+  host and its interface documents (on a code host) answer. A download page its documents name did not resolve.
+- Gate: its .io site presents the block page; its .com site presented its own certificate and then refused the
+  generic client's request for the terms (status 403, an access-denied page of its edge; not asked again); one
+  interface host answers; the host said to hold its files did not resolve.
+- The venue KP-034 left undecided: all five hosts present the block page, as on 2026-11-29.
+
+So both new venues are blocked in the human's place of residence by the same order as the six of 2026-11-29.
+Two requests were made in all (one interface document of HTX on the code host; the refused terms page of Gate).
+Nothing was asked of any archive or data host, no file was read, no price or size value seen. The coordinator
+read the request log and the handshake summary itself.
+
+RULED:
+
+1. The undecided venue's general clauses, read again for a class of places (its global terms as saved): to use
+   its services one must "not be located in ... any sanctioned or embargoed jurisdiction ..., or any
+   jurisdiction where we may have restricted use of any services", and "You will not attempt to access any
+   services that are unavailable in your location." Both turn on the venue's OWN restrictions, and its own page
+   on where it operates says that it serves every country it has not listed as prohibited; the place of
+   residence is not listed. That is not unclear in the sense of KP-035: the venue is NOT closed by R2 on this
+   point. (The clause that closed a venue in KP-034 turned on whether the venue is authorized in the place.)
+2. Gate's refusal. Its .com site refused the generic client once, with no tunnel on, and its .io site is
+   blocked. By the route provision of KP-035 the venue waits for the human's tunnel. If its terms site still
+   refuses the generic client then, R1 closes it, as it closed the venue of KP-034 whose terms site refused: a
+   browser is used for pages built by script or shown in a viewer, not to get past a server that refuses.
+
+THE STAGE WAITS FOR THE HUMAN'S OWN TUNNEL. He is told that all three venues need it and that nothing is switched
+for him. After he has switched it on himself and said so ("vpn on"), the stage goes on where it stopped: the
+handshakes again for the hosts that were blocked, then each venue's terms, then, only for a venue its terms do
+not close, its archive. With no word from him the stage stays open and idle; "stop" closes it.
