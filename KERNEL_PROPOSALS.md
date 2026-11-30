@@ -1946,3 +1946,33 @@ nothing further. His tunnel is his: the coordinator does not switch it off, and 
 now. Still his, as before: to end the project; a paid history (decision 20); what the scorer credits (decision
 10); or a new fact (an idea, a source, more capital, a changed goal), which is tested as before. LESSONS 108 to
 111.
+
+## 2026-11-30 (coordinator) The human's words after KP-034 closed: "i have a vpn now"; it reopens nothing; a gap in the check is said to him plainly, and what one word of his would order
+
+His words, at about 02:10 on 2026-11-30, after he had been told that KP-034 closed with no venue usable and that
+switching a tunnel on again starts nothing: "i have a vpn now".
+
+Read as: he has another tunnel than the one of that night and expects that it changes the outcome. The other
+reading (a notice, written before he had read the outcome) leads to the same answer. Nothing was started on it,
+and no look at the machine was needed: nothing that closed KP-034 depended on the connection.
+
+What he was told, in plain words:
+
+- Another tunnel reopens nothing. One venue is closed by its own terms as they apply to where he lives, and a
+  tunnel does not change where he lives; a tunnel used so that a venue takes him to be somewhere else would be a
+  false statement of his place to that venue, which its terms forbid and which is not done here. The other
+  closures (a history that begins too late, a venue that has closed, an interface without a time window, an
+  account required) do not depend on the connection either.
+- A gap, said plainly: KP-034 examined six venues, the best known. Two more, smaller ones, are known to the
+  coordinator by general knowledge as possibly publishing free files of past trades; whether those files cover
+  DEV and what the venues' terms allow is not known. With one venue of KP-034 left undecided, one more venue that
+  passed would meet R6.
+- What his words "check more" would order, and nothing else: one more stage of facts on those two venues under
+  KP-034's rules as they stand (documents and terms before anything is asked of an archive, listings included;
+  R1 to R7 unchanged; the pass rule of a later study unchanged), filed and pushed as KP-035 before any request,
+  through his own tunnel if their hosts need it, switched by him alone; and with it the open points of the
+  undecided venue. About an hour. The estimate stays under 1 in 100 and the money is the same; the coordinator's
+  advice is still to stop.
+- No reply leaves the project parked.
+
+Nothing of this is covered by an earlier word of his. The coordinator starts no further check by its own choice.
