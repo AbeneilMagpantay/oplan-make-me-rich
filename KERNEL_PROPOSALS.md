@@ -2295,3 +2295,15 @@ What he is told: that place does not serve; what does is either the tunnel that 
 is left, or a place that neither of the two remaining venues excludes for the reading and the files, together
 with one short look from his own country before any file is touched. If that tunnel gives him trouble he is
 asked to say what happens. The coordinator switches nothing; the stage waits.
+
+## 2026-11-30 (coordinator) The human's words "singapore connected": that place too is on one remaining venue's list for all its services; nothing is asked through it; the stage waits
+
+His words, at about 16:19 on 2026-11-30: "singapore connected". Two neutral services confirm that place. It is
+on HTX's list of places whose users are "prohibited from using all services", and it was among the places he had
+been told do not serve. By the amended route rule nothing is asked of that venue through it; for the other
+remaining venue nothing is left to read, and its archive waits for the one look from his own country. Nothing
+was asked of any venue.
+
+What he is told, shortly: this place does not serve; the two ways that do (the tunnel that keeps his country for
+all that is left; or a place neither remaining venue excludes, two of which are named to him, plus one short
+look from his own country). The coordinator switches nothing; the stage waits.

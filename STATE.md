@@ -1017,3 +1017,5 @@ measurement in null worlds (KP-020).
    through it, and the look from his own country cannot be made from elsewhere. Told: either the tunnel that
    keeps his country for all that is left, or a place neither remaining venue excludes plus one short look from
    his own country before any file. The stage waits.
+   HIS WORDS of about 16:19: "singapore connected". Confirmed by two services; that place too is on HTX's list
+   for all its services; nothing was asked of any venue; he is told again, shortly, what serves.
