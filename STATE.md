@@ -97,6 +97,13 @@
   say the connection comes out in Singapore: ExpressVPN's location named after your country is run from there,
   and that is what the exchanges would see (several do not serve Singapore). So the check still waits. The
   short way: switch ExpressVPN off, switch WARP on, and write "vpn on"; I look again before anything starts.
+- 2026-11-30, about 10:13: you asked why your own country matters when the bot will later run abroad all day.
+  You are right that in the end it does not: no server in your country is needed. What counts is what each
+  exchange's rules say about someone who lives where you live, and that follows you anywhere. I ask for your
+  own country for this one check because an exchange's site shows a visitor the rules and notices of the place
+  he seems to be in, and Hong Kong and Singapore are places some of them refuse. I had put my rule too broadly:
+  I will not use another location to get from an exchange what it refuses to people where you live; if its
+  rules allow you, where your server sits is fine.
 
 ## Where things stand
 
@@ -971,3 +978,11 @@ measurement in null worlds (KP-020).
    third country (the vendor's location named after his country is served from there). By the route rule the
    batch did not start and nothing was asked of any venue. Told: the tunnel of the night before keeps his own
    country; "vpn on" again once it is switched, and the coordinator looks again first.
+   HIS QUESTION of about 10:13: why his own country matters when the bot will later run abroad all day and no
+   server is offered in his country. ANSWERED: the place a connection comes from is not what counts in the end;
+   what a venue's rules say about a person where he lives is, and that goes with him. The stage asks for his own
+   country only because a venue's site shows a visitor the terms and notices of the place he seems to be in,
+   and the two places tried are places some venues refuse. CORRECTED: the principle is that another place is
+   not used to get from a venue what it refuses to a person where he lives; where a venue's terms serve him,
+   where a server stands is no concern. The route rule stands for the stage of facts only; a later live plan
+   names the server's country (one the venue serves), with R2 by where he lives.

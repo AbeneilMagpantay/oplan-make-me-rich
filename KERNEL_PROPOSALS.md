@@ -2149,3 +2149,38 @@ them do not serve, and not the place where he lives. Nothing was asked of any ve
 What he is told: the name of the location in the vendor's program is not what the venues see; the tunnel of the
 night before keeps his own country and worked; switching either is his alone; "vpn on" again once it is done, and
 the coordinator looks again before anything is asked.
+
+## 2026-11-30 (coordinator) The human's question on the route rule: "why does it matter when im in my country where in the future we are gonna put this on a vpn that runs 24 7 ..."; the answer; a principle stated too broadly is corrected; the rule of the stage stands
+
+His words, at about 10:13 on 2026-11-30: "why does it matter when im in my country where in the future we are
+gonna put this on a vpn that runs 24 7 and the vps providers dont offer [a base in his country]" (the last
+words are given in substance: they name his country, which is not written in this repository).
+
+A question, and a fair one. It orders nothing. When the coordinator looked, no tunnel was on at all (the vendor's
+tunnel had been switched off, the one of the night before was off) and the three venues' sites presented the
+block page again. Nothing was asked of any venue.
+
+The answer given to him, in plain words:
+
+- He is right that the place a connection comes from is not what counts in the end: a bot may run on a server
+  in another country, and no server in his own country is needed.
+- What counts is what each venue's own rules say about a person who lives where he lives. That goes with him to
+  any server (the entry of this morning on a server abroad).
+- Why the stage of facts still asks for a connection that comes out in his own country: a venue's site shows a
+  visitor the company, the terms and the notices that belong to the place the visitor seems to be in. To judge
+  whether a venue serves HIM, the pages it shows to his place are the ones to read. And the two places tried are
+  poor places to look from: by the terms read in KP-034 one venue excludes both and another excludes one of
+  them; for the two new venues it is not known, and a refusal there would close a venue for the wrong reason.
+
+CORRECTED, a principle the coordinator stated too broadly (the entries of this morning; STATE.md, decision 24):
+"a tunnel is not used to make a venue take him to be somewhere else". Stated exactly: another place is not used
+to get from a venue what the venue refuses to a person where he lives. Where a venue's own terms serve him, the
+place a tunnel or a server stands in deceives nobody and is not the coordinator's concern.
+
+RULED: the route rule of KP-035 stands for the stage of facts, for the reason just given (what the venues show
+to his place), and for that stage only. For a later live plan, should a study ever be due: the country of the
+server is written into the plan; it must be one the venue itself serves and answers (R1 from there); R2 goes on
+being judged by where he lives.
+
+The stage keeps waiting for a tunnel of his that comes out in his own country (the one of the night before does)
+and for his "vpn on".
