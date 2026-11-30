@@ -2307,3 +2307,13 @@ was asked of any venue.
 What he is told, shortly: this place does not serve; the two ways that do (the tunnel that keeps his country for
 all that is left; or a place neither remaining venue excludes, two of which are named to him, plus one short
 look from his own country). The coordinator switches nothing; the stage waits.
+
+## 2026-11-30 (coordinator) The human's words "australia adelaide connected": a place neither remaining venue excludes; the rest of the documents is ordered through it; nothing is asked of any archive
+
+His words, at about 16:21 on 2026-11-30: "australia adelaide connected". Two neutral services confirm that
+place. It is on neither of HTX's two lists and not among the regions the other remaining venue prohibits, and
+both venues' sites present their own certificates through the tunnel.
+
+Ordered under the amended route rule, and nothing beyond it: for HTX, the rest of its documents (its user
+agreement read to the end from the saved text; its terms for the interface or for data, if it has any). Nothing
+is asked of any archive or data host. After that the human is asked for the one look from his own country.

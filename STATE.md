@@ -1019,3 +1019,6 @@ measurement in null worlds (KP-020).
    his own country before any file. The stage waits.
    HIS WORDS of about 16:19: "singapore connected". Confirmed by two services; that place too is on HTX's list
    for all its services; nothing was asked of any venue; he is told again, shortly, what serves.
+   HIS WORDS of about 16:21: "australia adelaide connected". Confirmed by two services; on neither venue's
+   lists. THE REST OF HTX's DOCUMENTS IS ORDERED through it; nothing is asked of any archive; the look from his
+   own country is asked for after that.
