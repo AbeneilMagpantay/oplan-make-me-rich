@@ -2070,3 +2070,34 @@ THE STAGE WAITS FOR THE HUMAN'S OWN TUNNEL. He is told that all three venues nee
 for him. After he has switched it on himself and said so ("vpn on"), the stage goes on where it stopped: the
 handshakes again for the hosts that were blocked, then each venue's terms, then, only for a venue its terms do
 not close, its archive. With no word from him the stage stays open and idle; "stop" closes it.
+
+## 2026-11-30 (coordinator) The human's words "vpn on connected to hongkong": a tunnel that comes out in another country is not used for the stage; KP-035 keeps waiting; what he is told
+
+Before these words, at about 09:25, he wrote that his browser on this machine could not open the site of a
+tunnel vendor while his telephone could. A look that changes nothing found the cause on the machine itself: one
+outbound block rule of its own firewall covers the addresses that site sits on. Not his provider, not the
+browser. The coordinator changed nothing and told him that the tunnel he already has is enough for the stage.
+
+His words, at about 10:00 on 2026-11-30: "vpn on connected to hongkong".
+
+Read as his "vpn on", with the place where his new tunnel comes out. A look that changes nothing confirmed it: a
+tunnel adapter of the vendor is up, the tunnel of the night before is off, and the connection appears to come
+from Hong Kong.
+
+RULED: the stage is NOT run through a tunnel that comes out in another country, and nothing is asked of any venue
+through it.
+
+- What KP-035 has to establish is what each venue shows and allows to a person where the human lives. Through
+  such a tunnel the venues answer as they answer that other place: a refusal, a notice or a version of the terms
+  would be the other place's, not his. Several of these venues do not serve that other place at all.
+- A tunnel is not used to make a venue take him to be somewhere else (the entry of this morning; STATE.md,
+  decision 24). Going on would do exactly that, whatever was intended.
+
+What he is told: nothing was started; the stage goes on once his tunnel comes out in his own country, either by
+choosing that location in the vendor's program or by using the tunnel of the night before, which keeps his
+country; then "vpn on" again. Which he uses is his choice; the coordinator switches nothing. With no word the
+stage stays open and idle; "stop" closes it.
+
+Added to the route rule of KP-035, before any further request: before each batch the country the connection
+appears to come from is read from a neutral service (the country code only; no address kept), and a batch runs
+only when it is the human's own country.
