@@ -2233,3 +2233,50 @@ classes of places, automation, permitted use); for the undecided venue nothing m
 file and its list not naming that third country. NOTHING is asked of any archive or data host, listings and
 index pages included: that waits for the one look from a connection that comes out in his own country, which he
 will be asked for when the reading is done. A refusal or a notice seen through this tunnel closes nothing.
+
+## 2026-11-30 (coordinator) KP-035, stage 0, second pass (documents, through the human's tunnel from a third country): one new venue is closed by R1, the other is not closed by its user agreement; rulings; the look from his own country is asked for
+
+What ran. The worker began at 10:23, was stopped at 10:25 by a network failure of this machine, and was resumed at
+16:05 after the human's word "continue" (16:04; read as: go on with the stage that was running; it orders
+nothing new). Before every batch two neutral services gave the same third country. Twelve requests to the two
+new venues in all since the morning, to document hosts only; nothing was asked of any archive or data host; no
+tunnel was touched. The coordinator read the request log and the decisive lines of the saved text itself.
+
+- Gate: both of its sites present their own certificates and both answer the generic client's request for the
+  user agreement with an access-denied page of their edge (403): once from the human's plain connection in the
+  morning, and through the tunnel. No document of the venue could be read.
+- HTX: its front page is built by script; its user agreement was found through the page's own scripts and is
+  served as readable text ("HTX Platform User Agreement", last updated 2026-09). Its clause 1.2 lists the places
+  whose users are "prohibited from using all services" and a second list of places whose users are "prohibited
+  from trading in derivatives". The human's place of residence is on neither list. The third country the tunnel
+  comes out in is on the second list, so by the amended route rule nothing more was asked of the venue through
+  that route. Other clauses, quoted: "It is your responsibility to abide by your local laws in relation to the
+  use of the Services"; a representation that "your use of the Services and your Account activity is in
+  compliance with all applicable laws"; "we may not be regulated in all jurisdictions that we operate in";
+  "You shall not copy, modify, transmit or use any of the Intellectual Property for commercial purposes" (the
+  term includes databases); "Unless you have an Account ... you shall not use the Services intended to be
+  provided to Users with an Account"; interface access "may be offered" subject to eligibility.
+
+RULED:
+
+1. Gate is CLOSED by R1, by the ruling of this morning: none of its own sites serves its terms to the generic
+   client, and a browser is not used to get past a server that refuses.
+2. HTX, on its user agreement:
+   - Places: not named in either list, and no class of places is excluded by the venue. Its terms put the law
+     of the place on the user and say that the venue may not be regulated wherever it operates; that is not a
+     venue's exclusion (contrast the clause that closed a venue in KP-034). Whether his use keeps the law where
+     he lives is the question he has decided for himself (STATE.md, decision 21), and it stays a condition on
+     any live use. NOT closed on this point.
+   - "For commercial purposes" is unclear on trading one's own account: as ruled in KP-033, that does not stop a
+     study on DEV and binds any live use (decision 22, which now covers this venue too).
+   - An account: unclear whether its public downloads and interface are services "intended" for account holders.
+     R1 decides at the archive: a demand for an account or a key there closes it.
+   - Its interface or data terms, if it has any, are still unread, and are read from his own country.
+3. The venue KP-034 left undecided: unchanged, not closed so far.
+4. R6 needs two venues: HTX and the undecided one are the only candidates left, and both must survive what
+   remains (the look from his own country; R3 to R5).
+
+NEXT, by the amended route rule: the ONE LOOK from a connection that comes out in his own country, before
+anything is asked of any archive. Since the third country is on one venue's list, the rest of the stage is run
+through that own-country route as well. The human is asked to switch to the tunnel that keeps his country and
+to say so; the coordinator switches nothing.
