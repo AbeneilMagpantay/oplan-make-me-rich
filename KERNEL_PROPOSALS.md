@@ -2317,3 +2317,47 @@ both venues' sites present their own certificates through the tunnel.
 Ordered under the amended route rule, and nothing beyond it: for HTX, the rest of its documents (its user
 agreement read to the end from the saved text; its terms for the interface or for data, if it has any). Nothing
 is asked of any archive or data host. After that the human is asked for the one look from his own country.
+
+## 2026-11-30 (coordinator) KP-035, stage 0, third pass (the rest of one venue's documents, through the human's tunnel from a place neither venue excludes): the venue is still not closed; rulings; the look from his own country is asked for
+
+What ran (16:22 to 16:34). Before every batch two neutral services gave the same place, which is on neither of
+the venue's lists. The worker read the saved user agreement of HTX to the end, every line with its appendices,
+and looked on the venue's own document hosts for terms of its interface or its data: twelve more requests (21
+of 40 for this venue in all), document pages only. Nothing was asked of any archive or data host; no tunnel was
+touched. The coordinator read the request log and two decisive lines itself. (One local search pattern of the
+worker held a fragment of the name of the human's place; it was written to no file, request or log.)
+
+Found:
+
+- Places: no appendix names further places, and none excludes a class of places; one clause shuts out places
+  under comprehensive sanctions, which his is not.
+- Automation: the agreement says nothing of scraping, robots or rate. The venue's interface documents give rates
+  for the public interface and say: "Public API: It is for basic information and market data. It doesn't need
+  authentication."
+- Use of data: as found before ("for commercial purposes"; no publishing). Nothing on historical data.
+- An account: the agreement reserves "the Services intended to be provided to Users with an Account"; one
+  interface document says a key is created "before you use API", beside the sentence quoted above.
+- No separate terms for the interface, for market data or for downloads are named or found. One page (its
+  introduction to the interface) is built by script and was left unread.
+- Where its history may be downloaded: a page of its own site linked from the footer, and, from its interface
+  documents, a demonstration in a code repository of the venue's own. From when: no document says.
+
+RULED:
+
+1. HTX is NOT closed by R2. Its terms do not forbid automated reading; its own interface documents provide for
+   it and state the public interface's rates. The points that stay unclear are as ruled this afternoon: "for
+   commercial purposes" binds any live use and does not stop a study on DEV; the law of the place is his own
+   decision and a condition on any live use.
+2. An account or a key: by the venue's own interface document the public interface for market data needs
+   none. R1 decides at the archive: if its download page or its files ask for a login, an account or a key, the
+   venue is closed.
+3. The venue's own demonstration repository on the code host may be read as a document of the venue (its
+   description and file names; no data file), once the look from his own country has been made.
+4. The script-built introduction page is left unread: nothing in the venue's other documents points to terms on
+   it. Should the archive's own page show terms or a notice, they are read before any listing is taken.
+
+NEXT, by the amended route rule: the ONE LOOK from a connection that comes out in his own country (a handshake
+per host; the front page and the terms page of each of the two remaining venues), and only then the archives:
+the venue's download page and listings, and for the venue KP-034 left undecided the three requests to its public
+interface and the sizes of its archive parts. The human is asked for the tunnel that keeps his country; the
+coordinator switches nothing.
