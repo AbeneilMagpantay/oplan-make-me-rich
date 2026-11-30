@@ -664,3 +664,10 @@ without G8, lesson 83.)
 111. A worker took listings of an archive before the venue's terms had been read, and flagged it itself.
      PROCESS: "no data before the terms" names listings and index pages too: nothing is asked of a venue's
      archive or data host, listings included, until its terms have been read.
+
+## From the morning of 2026-11-30 (the human's words after KP-034; KERNEL_PROPOSALS.md, the entries of that morning)
+
+112. A time written into the record was assumed, not read: the human's words of about 08:50 were filed as of
+     about 02:10, because the coordinator took the hour from its own last entry. PROCESS: before a time is
+     written, the clock is read (and the last commit's time, where a commit bounds it); a wrong time is corrected
+     in the next entry, in words, and in the state file.

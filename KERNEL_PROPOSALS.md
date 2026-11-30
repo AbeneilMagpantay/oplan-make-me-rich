@@ -1976,3 +1976,61 @@ What he was told, in plain words:
 - No reply leaves the project parked.
 
 Nothing of this is covered by an earlier word of his. The coordinator starts no further check by its own choice.
+
+## 2026-11-30 (coordinator) The human's words "okay check more": the one further stage of facts is ordered; a correction of a time; KP-035 is filed before any request
+
+His words, at about 08:55 on 2026-11-30, in answer to what "check more" would order (the entry before this one;
+STATE.md, decision 24): "okay check more".
+
+Read as the word that was defined for him, and nothing else: one more stage of facts on two venues KP-034 did not
+examine, with the open points of the venue it left undecided, under KP-034's rules as they stand, filed and pushed
+before any request. It covers reading public market data and documents. It covers no account, key, login or
+order, nothing paid, no kernel change, no counted trial, no live use, and no further venue.
+
+Correction. The entry before this one gives the time of his words "i have a vpn now" as about 02:10. They came
+at about 08:50 on 2026-11-30: the coordinator wrote a time it had not read from the clock (STATE.md corrected;
+LESSONS 112).
+
+The state of the route when he wrote, by a look that changes nothing: the tunnel of last night is switched off
+("Manual Disconnection"), and no other tunnel is seen running on this machine. Nothing is switched by the
+coordinator. The stage therefore begins with what the machine reaches as it is; a host that is blocked waits for
+his own tunnel, and he is told so.
+
+## 2026-11-30 (coordinator, on the human's words "okay check more") KP-035 Two more venues' free public histories of trades for BTC and ETH, and the open points of the venue KP-034 left undecided; a stage of facts under KP-034's rules (OPEN)
+
+- What it is: the stage of facts of KP-034 for two venues it did not examine (by general knowledge and to be
+  verified: two smaller venues, each with derivative and spot markets, said to publish files of past trades for
+  download), and the open points of the spot venue KP-034 left undecided (its whole-history archive and its public
+  interface). The premise, the reasons for and against, the estimate (under 1 in 100) and the bar check with the
+  finish line are KP-034's and are not repeated here.
+- The rules are KP-034's as they stand: the six things looked at for each venue, what is read and what is never
+  kept, the caps and the pace (at most 40 requests per venue, at least 5 seconds apart), the rules R1 to R7 that
+  close a candidate, and the pass rule of a later premise study (generation 8, round 1). The additions of
+  2026-11-30 to the form (RESEARCH_PLAYBOOK 9) apply from the first request: nothing is asked of a venue's archive
+  or data host, listings and index pages included, before its terms have been read; the terms are read for the
+  class of places they exclude as well as for the list, and a point of that kind that stays unclear is ruled
+  against use; terms shown in a viewer or built by script are read by the coordinator in a browser before the
+  venue is asked for anything more.
+- The route: the machine's connection as the human has set it, with his own tunnel on or off. Nobody but he
+  switches a tunnel or changes its settings; no other tunnel, relay, name service or mirror is used. Before each
+  batch the state is read without changing it. A host that presents the block page, fails verification or
+  refuses is closed for this stage and nothing is worked around; where that is because his tunnel is off, he is
+  told, and the host may be asked again only after he has switched it on himself and said so. Which hosts are
+  reached WITHOUT a tunnel is recorded (R7): such an input would not need one for a live use.
+- Two provisions for the undecided venue, fixed now:
+  - Its terms forbid scraping and automation in general words, while its own article on the downloadable history
+    says "use the command line", gives the command, and says that "the same data is available programmatically"
+    through its public interface (read by the coordinator in the saved text). RULED: for those two routes the
+    venue's own specific instruction governs and the general words do not close them; any other scripted reading
+    of its sites stays out. Its terms are read once more for a class of places they exclude.
+  - Its history exists only as one archive that runs past DEV. As in KP-033, such an archive is read as a stream
+    and every row dated after 2022-06-30 is dropped at the door: not stored, not printed, only counted. In this
+    stage no part of the archive is read: what a row holds is established through its public interface with at
+    most three requests whose windows end on or before 2022-06-30, and the archive's size from its own listing or
+    headers.
+- The aggregate (R6): at least TWO venues other than Binance must survive, counted over KP-034's undecided venue
+  and the two new ones.
+- If it is met: generation 8, round 1, as fixed in KP-034. If it is not: KP-035 is closed at stage 0, nothing is
+  proposed, and the coordinator looks for no further venue by its own choice.
+- NO build, no kernel change, no counted trial, nothing paid, no account, no key, no login, no order, no detail
+  of the human's sent, no change to his tunnel. His word "stop" ends it at any point.
