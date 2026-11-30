@@ -88,6 +88,11 @@
   they show Hong Kong, not what applies where you live (several do not serve Hong Kong at all); and I do not use
   a VPN to make an exchange think you are somewhere else. Set the VPN's location to your own country, or use
   WARP, which keeps your country, and write "vpn on" again. Until then the check waits.
+- 2026-11-30, about 10:05: you wrote that the bot will later run on a server in another country. That changes
+  where the bot connects from, not which rules apply to you: an exchange's terms, and the law where you live,
+  go by the person and not by the machine. So Bybit stays out even from a server abroad. For an exchange whose
+  own rules do serve you, a server abroad would be a normal, lasting way to read its data without a VPN at
+  home; that is a decision for the day a rule has passed. The check today still needs your own country.
 
 ## Where things stand
 
@@ -953,3 +958,8 @@ measurement in null worlds (KP-020).
    take him to be somewhere else); nothing was asked of any venue. It goes on once his tunnel comes out in his
    own country and he says "vpn on" again. Added to the route rule: before each batch the country the
    connection appears to come from is read, and a batch runs only when it is his own.
+   HIS WORDS of about 10:05: "in the future we are gonna put this bot on a vps in a different country". A plan
+   for the live stage; it orders nothing now. Told: a server abroad changes where the bot connects from, not
+   which rules apply to him; a venue's terms and the law where he lives go by the person, so a venue whose
+   terms bar him stays closed; for a venue whose terms do serve him it would be an ordinary, lasting route in
+   place of a tunnel at home (R7), his to decide with going live. The route rule of the stage stands.

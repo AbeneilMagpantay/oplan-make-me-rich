@@ -2101,3 +2101,34 @@ stage stays open and idle; "stop" closes it.
 Added to the route rule of KP-035, before any further request: before each batch the country the connection
 appears to come from is read from a neutral service (the country code only; no address kept), and a batch runs
 only when it is the human's own country.
+
+## 2026-11-30 (coordinator) The human's words "in the future we are gonna put this bot on a vps in a different country": what a server abroad changes and what it does not; the ruling on the stage's route stands
+
+His words, at about 10:05 on 2026-11-30, after he had been told that the stage is not run through a tunnel that
+comes out in another country: "in the future we are gonna put this bot on a vps in a different country".
+
+Read as a plan for a later, live stage, and as an argument that the place the connection comes from need not be
+his own. It orders nothing now. His tunnel still came out in Hong Kong when the coordinator looked, and nothing
+was asked of any venue.
+
+What he is told, in plain words:
+
+- A server abroad changes where the bot connects from. It would not sit behind his provider's block. But the
+  block has closed nothing so far: each venue's own terms and its own history did.
+- A venue's terms go by the person, not by the machine: they speak of where a person lives or is, and of use by
+  or for the benefit of such a person. A venue whose terms bar its information to a person so placed stays
+  closed wherever the server stands (KP-034's ruling on one venue is unchanged), and a server abroad is not
+  used to make a venue take him to be somewhere else, any more than a tunnel is.
+- The law where he lives also goes with him and not with the server. That question is his; no advice is given.
+- Where the plan helps: for a venue whose own terms do serve him, a server abroad would be an ordinary and
+  lasting way to read its data every day, in place of a tunnel at home (the standing condition R7 of KP-034 on
+  inputs that need the tunnel). That belongs to the live stage, which is his decision after a pass and the
+  forward test; nothing of it is built or decided now.
+
+RULED: the route rule of KP-035 stands for the stage of facts. What it has to establish is what each venue shows
+and allows to a person where he lives, and that is seen only from a connection that comes out in his own
+country. The stage keeps waiting for that and for his "vpn on".
+
+Noted for a later plan, should a study ever be due: where the bot would run is to be written into it, and the
+access of each input is then judged from that place as well (R1), while R2 goes on being judged by where he
+lives.
