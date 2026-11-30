@@ -359,6 +359,16 @@ venue's archive or data host, listings included, before its terms have been read
 built by script are read by the coordinator in a browser; a tunnel of the human's changes what is reached, not
 what a venue allows.
 
+Outcome of the sixth (2026-11-30; KP-035; notes/kp035_stage0_more_venues_2026-11-30.md, LESSONS 113 to 116): two
+more venues and the one KP-034 left undecided, on the human's word after he was told that the first list had
+been the coordinator's own. Two survive, one by daily files of trades and one by a whole-history archive; one
+is closed because none of its sites serves its terms to the generic client. Added to the form: when a stage
+closes on a list drawn from general knowledge, the outcome names what was left off the list; a route rule is
+written from its purpose (a venue is not asked through a place its own list excludes, and what it shows to the
+human's own place is seen before any of its data is touched), with the country read from two neutral services
+before each batch; a stage's requests are budgeted by step, decisive tests first; a count that does not fit the
+cap is moved to the door of the study by a ruling made before any file is fetched.
+
 ## 10. The search is parked (2026-11-28)
 
 After generation 4 the coordinator starts no round. Seventy-five ideas were screened or scored and none
@@ -430,6 +440,11 @@ Binance survive.
 
 Outcome of KP-034 (2026-11-30): closed at its stage of facts with no venue surviving (section 9, the fifth
 outcome). The search stays over as set up. His tunnel is his to switch off; nothing of the project needs it.
+
+On his words "okay check more" of the same day KP-035 looked at two more venues and at the one left undecided
+(section 9, the sixth outcome): two survive, and GENERATION 8, ROUND 1 is the premise study of the aggregate of
+trades on DEV in unit core, under the pass rule fixed in KP-034. It is the one line of work open; nothing else
+is started by the coordinator.
 
 ## Never
 

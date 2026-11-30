@@ -1,0 +1,80 @@
+{
+ "stage": "KP-035 stage 0 (facts only); no trading rule evaluated; no price or size value read or kept",
+ "route_by_pass": {
+  "1": "own, no tunnel (the tunnel client read Disconnected)",
+  "2": "TW (the owner's tunnel; documents only)",
+  "3": "AU (the owner's tunnel; documents only)",
+  "4": "own, through the owner's tunnel that keeps his own country (the tunnel client read Connected)"
+ },
+ "gate": {
+  "verdict": "CLOSED by R1 (coordinator's ruling)",
+  "facts": [
+   "pass 1: www.gate.io presented the block page; www.gate.com presented its own certificate but answered the generic client with an edge 'Access Denied' page (403); download.gatedelivery.com did not resolve (twice)",
+   "pass 2: www.gate.com and www.gate.io both presented their own certificates and both answered the generic client with the same 'Access Denied' page (403)",
+   "no list of places, terms or interface document could be read; nothing was asked of its archive or data hosts"
+  ]
+ },
+ "htx": {
+  "verdict": "not closed at stage 0; R3 end-point test passed for the coin-margined perpetuals",
+  "R1": [
+   "pass 1: www.htx.com, futures.htx.com, api.htx.com presented the block page; api.huobi.pro and huobiapi.github.io presented their own certificates",
+   "passes 2 to 4: www.htx.com presented its own certificate; front page and terms page byte for byte the same in passes 2 and 4",
+   "the download page asks for no login, account or key (read by the coordinator in a browser)",
+   "futures.huobi.com (the repository's base address) did not resolve (twice); the files were reached on the venue's own site by the address its listing script builds"
+  ],
+  "R2": [
+   "user agreement read to the end: the place of residence is on neither of its two lists of places; the third country of pass 2 is on its list for trading derivatives",
+   "no class-of-places clause of the 'not authorized / unlawful' kind; no clause on scraping, robots or rate in the agreement",
+   "intellectual property (including databases) not to be used for 'commercial purposes' (coordinator: binds live use only)",
+   "interface documents: public market data needs no authentication; stated rates: public interface 240 per 3 s per IP, market data 800 per s per IP (REST)"
+  ],
+  "archive": {
+   "listing_address": "https://www.htx.com/data?delimiter=/&prefix=data/trades/<kind>/daily/<symbol>/ (S3-style XML; not requested in this stage)",
+   "file_address": "https://www.htx.com/data/data/trades/<kind>/daily/<symbol>/<symbol>-trades-YYYY-MM-DD.zip",
+   "kinds_named_by_repository": ["spot", "future", "swap", "linear-swap", "option"],
+   "heads": [
+    {"instrument": "swap BTC-USD", "date": "2019-11-01", "status": 404},
+    {"instrument": "swap BTC-USD", "date": "2020-07-01", "status": 200, "bytes": 1798220},
+    {"instrument": "swap BTC-USD", "date": "2021-01-01", "status": 200, "bytes": 5305702},
+    {"instrument": "swap BTC-USD", "date": "2021-07-01", "status": 200, "bytes": 4066444},
+    {"instrument": "swap BTC-USD", "date": "2022-06-30", "status": 200, "bytes": 572442},
+    {"instrument": "swap ETH-USD", "date": "2020-07-01", "status": 200, "bytes": 1687186},
+    {"instrument": "swap ETH-USD", "date": "2021-07-01", "status": 200, "bytes": 6535371},
+    {"instrument": "swap ETH-USD", "date": "2022-06-30", "status": 200, "bytes": 1212859}
+   ],
+   "days_present_and_longest_gap": "not established (no listing taken; end points and samples only)",
+   "first_file_day": "not established: absent on 2019-11-01, present on 2020-07-01"
+  },
+  "one_file_read_as_stream": {
+   "instrument": "swap BTC-USD", "date": "2021-06-15", "bytes": 4600670, "seconds": 2.554, "rate_MB_per_s": 1.801,
+   "zip_entry": "BTC-USD-trades-2021-06-15.csv", "header": null, "rows": 403484, "columns": 6,
+   "present_per_column": [403484, 403484, 403484, 403484, 403484, 403484],
+   "columns_by_repository": ["id", "ts", "price", "amount", "quantity", "direction"],
+   "stamp_unit": "milliseconds since 1970 UTC",
+   "first_ts": "2021-06-14T16:00:00.081Z", "last_ts": "2021-06-15T15:59:59.289Z", "ts_out_of_order": 0,
+   "file_day_boundary": "UTC+8 (a file's day runs 16:00 UTC to 16:00 UTC)",
+   "direction_values": ["buy", "sell"],
+   "direction_is": "the taker's side, by its interface documents ('the direction of the taker (active transaction)')"
+  },
+  "R5_extrapolation": {
+   "mean_sampled_bytes_per_day": {"BTC-USD": 3268696, "ETH-USD": 3145139},
+   "2020-07-01_2022-06-30_730_days_both_GB": 4.68,
+   "2019-11-01_2022-06-30_973_days_both_GB_upper_bound": 6.24,
+   "ceiling_largest_sample_x_973_x_2_GB": 12.72,
+   "hours_at_measured_rate": {"6.24_GB": 0.96, "12.72_GB": 1.96}
+  },
+  "liquidations": "public interface: past 90 days only; the archive was not examined for liquidations"
+ },
+ "kraken": {
+  "verdict": "not closed at stage 0; R3 counted at the door of a study (coordinator's ruling)",
+  "R1": "pass 1: all five hosts presented the block page; pass 4: all presented their own certificates; no refusal or notice",
+  "R2": "global terms text identical to the copy of KP-034; the third countries of passes 2 and 3 are not among its prohibited regions; two class-of-places clauses (eligibility; 'services that are unavailable in your location') ruled on by the coordinator",
+  "interface": {
+   "requests": 3, "rows_per_page": 1000, "fields_per_row": 7, "stamp_unit": "seconds since 1970 UTC with a fraction",
+   "side_letters": ["b", "s"], "order_type_letters": ["l", "m"],
+   "page_span_seconds": {"XBTUSD_p1": 232.846, "ETHUSD_p1": 850.747, "XBTUSD_p2": 716.204},
+   "implied_requests_per_pair_2020-01-01_2022-06-30": [338407, 92621, 110020]
+  },
+  "archive": {"parts_named": 14, "parts_present": 14, "bytes_per_part": "13 x 2097152000 and 1 x 1253291234", "total_bytes": 28516267234}
+ }
+}

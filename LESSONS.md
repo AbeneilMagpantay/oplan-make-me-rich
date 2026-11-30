@@ -671,3 +671,23 @@ without G8, lesson 83.)
      about 02:10, because the coordinator took the hour from its own last entry. PROCESS: before a time is
      written, the clock is read (and the last commit's time, where a commit bounds it); a wrong time is corrected
      in the next entry, in words, and in the state file.
+
+## From KP-035's stage of facts (two more venues and the undecided one; notes/kp035_stage0_more_venues_2026-11-30.md)
+
+113. Two venues other than Binance have a free public history of trades that may and can be read for BTC and
+     ETH back to mid-2020: one venue's daily files of its coin-margined perpetuals, about 6 GB, and a spot
+     venue's whole-history archive, 28.5 GB. Both are blocked in the human's place and are reached only through
+     his own tunnel. FACT about the sources on 2026-11-30. It says nothing about markets. It took a second
+     list of candidates to find them: the first six were the best known, not the only ones.
+114. A list of candidates "not padded" was read as "complete". PROCESS: when a stage of facts closes on a list
+     drawn from general knowledge, say that the list was the coordinator's and name what was left off it, in
+     the same breath as the outcome; the human may then order the rest.
+115. The rule about where a connection comes out was written three times in one morning. What it protects is
+     narrow: that a venue is not asked through a place its own list excludes, and that what it shows to the
+     human's own place is seen before any of its data is touched. PROCESS: write a route rule from its
+     purpose, read the country from two neutral services before each batch, and give the human one concrete
+     place or tunnel to pick, not a list of places to avoid.
+116. A cap on requests can be spent before the decisive fact is reached: 21 of one venue's 40 went on finding
+     its terms through pages built by script, and its missing days could not be counted. PROCESS: budget a
+     stage's requests by step before the first one, decisive tests first; a count that does not fit is moved to
+     the door of the study by a ruling made before any file is fetched.

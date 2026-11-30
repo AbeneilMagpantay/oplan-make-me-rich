@@ -2422,3 +2422,53 @@ RULED, before anything is asked of that archive:
 
 NEXT: HTX's R3, by header requests for the daily trade files of 2020-07-01 and 2022-06-30 for both coins, then
 sizes and one daily file inside DEV for what a row holds.
+
+## 2026-11-30 (coordinator) Outcome of KP-035's stage of facts: two venues survive (HTX by its coin-margined perpetuals; the spot venue KP-034 left undecided); the premise study of the aggregate of trades is ordered (generation 8, round 1)
+
+What ran last (17:27 to 17:33, through the tunnel that keeps the human's own country; notes/
+kp035_stage0_more_venues_2026-11-30.md; studies/kp035/). Header requests on HTX's own site: the daily trade
+files of its coin-margined perpetuals for BTC and for ETH exist on 2020-07-01, on 2022-06-30 and on the dates
+sampled between; none exists for 2019-11-01. One daily file inside DEV, read as a stream: six columns, every
+value present, stamps in milliseconds, the direction the taker's by the venue's own interface document. Sizes:
+about 6 GB for both instruments over DEV. In all for KP-035: HTX 39 requests of 40, the other venue 19, Gate 3,
+never less than 5.7 seconds apart on a host; no price or size value read; nothing dated after 2022-06-30 asked
+for. The coordinator recounted the request log and read the fact files and the decisive lines itself.
+
+RULED, by the rules of KP-034 as KP-035 took them over:
+
+- Gate: CLOSED by R1 (ruled this afternoon).
+- HTX SURVIVES R1 to R5 for its coin-margined perpetuals BTC-USD and ETH-USD. R3 is met at its end points
+  (2020-07-01 and 2022-06-30, both coins) and is COUNTED AT THE DOOR of the study: more than 5% of the days of
+  2020-07-01 to 2022-06-30 missing, or a gap longer than 14 days, for either coin, puts the venue out. That it
+  goes on to today is taken from the venue's own statement on its download page. R4: the stamp and the side are
+  established; rewriting is met by a revision check against the checksum files.
+- The venue KP-034 left undecided (spot, BTC/USD and ETH/USD) SURVIVES, as ruled this afternoon: R3 on the
+  venue's own statement and counted at the door in the same way; the side the taker's; its quarterly rebuilding
+  met by a revision check against its public interface; its whole-history archive read as a stream with every
+  row dated after 2022-06-30 dropped at the door.
+- R6 IS MET: two venues other than Binance. If either count at the door fails, R6 fails with it and the study
+  stops with no pass.
+- R7 and the terms, binding on any LIVE use and not on the study: both venues are reached from the human's
+  place only through his own tunnel or from a server elsewhere; HTX's ban on use "for commercial purposes" is
+  unclear on trading one's own account; the law where he lives is his own question (STATE.md, decisions 21, 22
+  and 24).
+
+ORDERED: GENERATION 8, ROUND 1, the premise study fixed in KP-034, on DEV, in unit core, outside the sandbox.
+Its pass rule is KP-034's and is not changed: the screen of 8c as generation 6 made it exact and generation 7
+used it (S0 to S7); the CONTROL is the same book with the other venues' signed flow replaced by Binance's own
+signed flow of the same kind from the kernel's bars, to be beaten by 1.000; at most three hypotheses, at most
+two of one mechanism class, each with its sign from outside evidence and not from a look at the data; no mirror
+or close relative of a logged core run or of generation 6's flow ideas; at most 14 evaluations, the hypothesis
+first and a control only after the bar is met; a venue's hour enters one full hour after it closed at the
+earliest; the tripwire at 10% of decisions without input; the truncation test before every reading; the
+harness check before the first reading; the counts at the door and the two revision checks above. STAGE 1 (the
+plan and the code; no file fetched, no evaluation) comes first and is pushed before stage 2. The fetch runs
+through the human's own tunnel, switched by him alone, read before each batch.
+
+The coordinator's estimate is unchanged: under 1 chance in 100 that this ends in a rule that passes. The two
+venues are small beside Binance; the flow ideas on the Binance tape earned nothing; and the gap between venues at
+bar level read -0.06. A pass would still need a counted trial (his decision, after an independent audit), and
+any live use the conditions above.
+
+A deviation of the stage, recorded: HTX's missing days could not be counted inside the cap of 40 requests,
+because 21 were spent finding its terms through pages built by script. LESSONS 113 to 116.

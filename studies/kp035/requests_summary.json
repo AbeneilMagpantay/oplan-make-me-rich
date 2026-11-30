@@ -1,0 +1,111 @@
+{
+ "gaps_per_host": {
+  "api.kraken.com": {
+   "min_end_to_start_s": 5.3,
+   "min_start_to_start_s": 6.01,
+   "requests": 3
+  },
+  "assets.kraken.com": {
+   "min_end_to_start_s": 5.3,
+   "min_start_to_start_s": 5.78,
+   "requests": 14
+  },
+  "huobiapi.github.io": {
+   "min_end_to_start_s": 26516.1,
+   "min_start_to_start_s": 26601.31,
+   "requests": 2
+  },
+  "ipinfo.io": {
+   "min_end_to_start_s": 7.03,
+   "min_start_to_start_s": 7.53,
+   "requests": 39
+  },
+  "raw.githubusercontent.com": {
+   "min_end_to_start_s": 6.9,
+   "min_start_to_start_s": 7.48,
+   "requests": 2
+  },
+  "www.cloudflare.com": {
+   "min_end_to_start_s": 7.19,
+   "min_start_to_start_s": 7.53,
+   "requests": 39
+  },
+  "www.gate.com": {
+   "min_end_to_start_s": 4940.07,
+   "min_start_to_start_s": 4940.21,
+   "requests": 2
+  },
+  "www.gate.io": {
+   "requests": 1
+  },
+  "www.htx.com": {
+   "min_end_to_start_s": 5.3,
+   "min_start_to_start_s": 5.71,
+   "requests": 35
+  },
+  "www.kraken.com": {
+   "min_end_to_start_s": 5.81,
+   "min_start_to_start_s": 6.64,
+   "requests": 2
+  }
+ },
+ "note": "route = the two neutral services read before each batch (not counted against a venue's cap)",
+ "per_venue": {
+  "gate": {
+   "by_kind": {
+    "doc": 3
+   },
+   "cap": 40,
+   "network_failure_retries": 0,
+   "refused_by_venue_401_403_429_451": 3,
+   "requests": 3,
+   "statuses": {
+    "403": 3
+   }
+  },
+  "htx": {
+   "by_kind": {
+    "doc": 29,
+    "file": 1,
+    "head": 8,
+    "listing": 1
+   },
+   "cap": 40,
+   "network_failure_retries": 0,
+   "refused_by_venue_401_403_429_451": 0,
+   "requests": 39,
+   "statuses": {
+    "200": 33,
+    "301": 4,
+    "404": 2
+   }
+  },
+  "kraken": {
+   "by_kind": {
+    "data": 3,
+    "doc": 2,
+    "head": 14
+   },
+   "cap": 40,
+   "network_failure_retries": 0,
+   "refused_by_venue_401_403_429_451": 0,
+   "requests": 19,
+   "statuses": {
+    "200": 19
+   }
+  },
+  "route": {
+   "by_kind": {
+    "route": 78
+   },
+   "cap": null,
+   "network_failure_retries": 0,
+   "refused_by_venue_401_403_429_451": 0,
+   "requests": 78,
+   "statuses": {
+    "200": 78
+   }
+  }
+ },
+ "total_requests": 139
+}
