@@ -2535,3 +2535,84 @@ one study, and are answered by this outcome. They order nothing further: no roun
 further venue by the coordinator's choice, nothing paid. THE SEARCH STAYS OVER AS SET UP. Still his, as before: to
 end the project; a paid history (decision 20); what the scorer credits (decision 10); or a new fact (an idea, a
 source, more capital, a changed goal), which is tested as before. LESSONS 117 to 123.
+
+## 2026-12-01 (coordinator) The human's words "express vpn will help on the warp problem": his other tunnel would not serve the route rule; HTX's revision check is not reopened on it; what he is told
+
+His words, at about 00:45 on 2026-12-01, after he was told that HTX's revision check was not run because one of
+the two route services refused through his tunnel: "express vpn will help on the warp problem".
+
+Read as: switching to his other tunnel would get past the refusing route service so that the check could run.
+They order nothing by themselves, and nothing was started.
+
+What he is told, in plain words:
+
+- The route check of generation 8, as registered, asks for a connection that comes out in his own country. His
+  other tunnel's location named after his country came out in a third country on 2026-11-30 (two services), and
+  HTX's own list excludes that country from all its services, so the other tunnel can serve neither the route
+  check nor the venue. The route check is not changed after a pre-registration.
+- The check could not change the verdict: H1 has no survivor. The coordinator's advice is to leave it.
+- If he wants it done anyway: his word "recheck", written after he has switched on the tunnel that keeps his own
+  country, orders ONE try of the registered step under the unchanged route check (48 requests to HTX; recorded as
+  run late, on his word); it may fail again for the same reason. With no such word nothing is done.
+
+He wrote next, at about 00:50: "lets go with japan". Read as: his other tunnel set to that country for the check.
+That country is on neither of HTX's lists, but the route check of generation 8, as registered, runs a batch only
+when the connection comes out in his own country, and it is not changed after the pre-registration; so nothing
+is asked through it. He is told so, with the advice to leave the check, which cannot change the verdict; the
+word "recheck" stands as above. Nothing was started.
+
+He wrote next, at about 00:55: "australia". Read first as the same request with another country, and answered
+the same way (any country but his own stops the registered check; it is not changed). Read second as a choice of
+the country for a later server: that country is on neither of the two venues' lists, but no rule passed, so
+nothing would run there. Both readings were said to him. Nothing was started.
+
+## 2026-12-01 (coordinator) The human's words after the result: "i have no idea now, mayve iwas wrong maybe the most obvious works"; what he is told; they order nothing
+
+His words, at about 01:00 on 2026-12-01. Read as a reflection and a question (does the most obvious thing work?),
+not as an idea to test: they name no rule. They order nothing, and nothing was started.
+
+What he is told, in plain words:
+
+- Trying his idea was right, and a "no" is the usual end of an idea; it was tested properly, twice.
+- The most obvious rules were the first ones tested here (generations 0 and 1): two trend rules on BTC and ETH
+  reached held-back Sharpes of 0.83 and 0.38, both under simply holding BTC and ETH over the same years (0.92),
+  and both explained by the market's drift (G6). They "worked" only as far as the market rose.
+- The most obvious thing of all, holding, is a bet on the price and not an edge (on DEV it fell 77% at its
+  worst); it cannot pass a scorer that credits timing (decision 10), and a bot adds only costs to it. Whether he
+  holds any coin is his own decision; no advice is given on it.
+- The advice stays: stop, or leave the project parked; none of his 1,000 USD in anything tested. A concrete rule
+  of his, said in one sentence, is first checked against the record and run once if it is new.
+
+## 2026-12-05 (coordinator) The human's words: "im having gemini 4 hydrogen on this what its thoughts and whats the next plan on antigravity collaborate pls"; a second assistant on this folder; the rules that bind it; what is set up; nothing is run
+
+His words, at about 23:35 on 2026-12-05. Read as: he has opened a second assistant (another maker's model, in
+another tool) on this folder and wants the two to work together: its view of the project, and a next plan.
+
+What the coordinator found, by a look that changes nothing (the other tool's own session files on this machine:
+names, times and the commands it had run): its session on this folder had begun minutes before; so far it had
+only read (the file list, the git history and the uncommitted change, the project's status command, the kernel's
+file list). It had written nothing in the repository, and no conclusion that the coordinator could see. So its
+thoughts cannot be told yet; the human is told so.
+
+RULED:
+
+- A second assistant is a worker like any other, and the rules of the playbook bind it: read only; no git write;
+  nothing of the held-back data and nothing under ledger/returns or ledger/trials; no run that writes the ledger;
+  no request to a venue or a vendor; no detail of the human in any file. They are written out for it in
+  notes/brief_second_reviewer_2026-12-05.md.
+- What is asked of it there: an independent second opinion on four questions (whether the meta-review's
+  conclusion is right; whether the instrument could make a true edge fail; what the record shows was not tried;
+  its advice to the human at his account size), and at most three ideas in the form a pre-registration needs.
+- Its answer goes into one file, notes/second_review_2026-12-05.md; the coordinator answers in a reply file
+  beside it. An idea of its is an idea the human brings: checked against the record, pre-registered, one run
+  against the same screen. A flaw it finds in the instrument is verified by an independent audit, and a change of
+  the kernel stays the human's decision.
+- The bar is not changed by a second opinion, and nothing is run on these words. The coordinator's advice (stop,
+  or leave the project parked) stands until something in the answer changes it.
+- Said to the human plainly: a second assistant that looks at the held-back years, edits the kernel or commits
+  would destroy what the project's results are worth. The brief is there to prevent that; the coordinator looks
+  at the working tree before every commit; if anything of that kind is found it is reported to him at once and
+  not mended in silence.
+
+Also recorded here: the kernel's full test suite at the close of generation 8 (at commit 126401e): 1228 passed,
+0 failed, in 42 min 10 s.
