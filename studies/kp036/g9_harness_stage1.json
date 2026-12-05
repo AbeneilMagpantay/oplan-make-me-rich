@@ -1,0 +1,199 @@
+{
+ "at": "2026-12-05T20:06:35Z",
+ "kernel_combined": "d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07",
+ "pass": true,
+ "programs": {
+  "gen003_w01_high_anchor": {
+   "avg_gross": {
+    "printed": 0.855,
+    "study": 0.855
+   },
+   "avg_net": {
+    "study": 0.002
+   },
+   "costs": {
+    "printed": 0.3024,
+    "study": 0.3024
+   },
+   "dev_sharpe": {
+    "diff_study_minus_logged": 3.1319025772802433e-07,
+    "kernel_blocked_run": 1.5575183131902577,
+    "logged": 1.557518,
+    "study": 1.5575183131902577
+   },
+   "direction_changes_dev": {
+    "kernel": 1198,
+    "logged": 1198,
+    "study": 1198
+   },
+   "equity_bit_identical_to_kernel_blocked_run": true,
+   "equity_first_row_differing": null,
+   "equity_max_abs_diff_to_kernel_blocked_run": 0.0,
+   "funding_paid_gross": {
+    "logged": 0.731965,
+    "study": 0.7319648340789904
+   },
+   "funding_received_gross": {
+    "logged": 0.793809,
+    "study": 0.7938086272196251
+   },
+   "inplay_equal_to_kernel": true,
+   "inplay_equal_to_kernel_inplay_matrix": true,
+   "kernel_blocked_run_sharpe_minus_study": 0.0,
+   "pass": true,
+   "rebalances": {
+    "kernel_blocked_run": 571,
+    "logged": 571,
+    "study": 571
+   },
+   "years_sharpe": {
+    "printed": [
+     3.721,
+     1.831,
+     -2.093
+    ],
+    "study": [
+     3.721,
+     1.831,
+     -2.093
+    ]
+   }
+  },
+  "gen003_x09_state_continuation": {
+   "avg_gross": {
+    "printed": 0.855,
+    "study": 0.855
+   },
+   "avg_net": {
+    "study": 0.0
+   },
+   "costs": {
+    "printed": 0.3138,
+    "study": 0.3138
+   },
+   "dev_sharpe": {
+    "diff_study_minus_logged": -7.902353305055954e-08,
+    "kernel_blocked_run": 1.618956920976467,
+    "logged": 1.618957,
+    "study": 1.618956920976467
+   },
+   "direction_changes_dev": {
+    "kernel": 1433,
+    "logged": 1433,
+    "study": 1433
+   },
+   "equity_bit_identical_to_kernel_blocked_run": true,
+   "equity_first_row_differing": null,
+   "equity_max_abs_diff_to_kernel_blocked_run": 0.0,
+   "funding_paid_gross": {
+    "logged": 0.622642,
+    "study": 0.6226416307314233
+   },
+   "funding_received_gross": {
+    "logged": 0.68737,
+    "study": 0.6873703178960935
+   },
+   "inplay_equal_to_kernel": true,
+   "inplay_equal_to_kernel_inplay_matrix": true,
+   "kernel_blocked_run_sharpe_minus_study": 0.0,
+   "pass": true,
+   "rebalances": {
+    "kernel_blocked_run": 636,
+    "logged": 636,
+    "study": 636
+   },
+   "years_sharpe": {
+    "printed": [
+     2.312,
+     1.532,
+     1.025
+    ],
+    "study": [
+     2.312,
+     1.532,
+     1.025
+    ]
+   }
+  },
+  "gen004_t09_gain_chasing": {
+   "avg_gross": {
+    "printed": 0.853,
+    "study": 0.853
+   },
+   "avg_net": {
+    "study": 0.002
+   },
+   "costs": {
+    "printed": 0.1669,
+    "study": 0.1669
+   },
+   "dev_sharpe": {
+    "diff_study_minus_logged": 4.434219433857578e-07,
+    "kernel_blocked_run": 1.1018434434219444,
+    "logged": 1.101843,
+    "study": 1.1018434434219433
+   },
+   "direction_changes_dev": {
+    "kernel": 980,
+    "logged": 980,
+    "study": 980
+   },
+   "equity_bit_identical_to_kernel_blocked_run": false,
+   "equity_first_row_differing": "2021-02-22 13:00:00+00:00",
+   "equity_max_abs_diff_to_kernel_blocked_run": 2.886579864025407e-15,
+   "funding_paid_gross": {
+    "logged": 0.48249,
+    "study": 0.4824900085753662
+   },
+   "funding_received_gross": {
+    "logged": 0.505771,
+    "study": 0.5057708906580228
+   },
+   "inplay_equal_to_kernel": true,
+   "inplay_equal_to_kernel_inplay_matrix": true,
+   "kernel_blocked_run_sharpe_minus_study": 1.1102230246251565e-15,
+   "pass": true,
+   "rebalances": {
+    "kernel_blocked_run": 578,
+    "logged": 578,
+    "study": 578
+   },
+   "years_sharpe": {
+    "printed": [
+     0.743,
+     2.325,
+     -0.926
+    ],
+    "study": [
+     0.743,
+     2.325,
+     -0.926
+    ]
+   }
+  }
+ },
+ "rows_dropped_at_cut": {
+  "funding": 0,
+  "klines": 0,
+  "mark_klines": 0
+ },
+ "seconds": 76.4,
+ "study_files_sha256": {
+  "README.md": "7ae41a6507d1e3488ff3427920b80828a1781f03f7bd4de9987276d493afb679",
+  "g9_counts.py": "bc3eae554ffe464ed0e79198aa00de55ccc713f5e589b937e55c7e054495de80",
+  "g9_eval.py": "accd3ea0ca2d712608199255ab15190c60076faf3f1690ffe3f4521f8f705253",
+  "g9_harness.py": "375df159328831699add711c25fb107773ed983393f6dbf09ce2abf7c4cdcaae",
+  "g9_panel.py": "32e98c496b53e2943fca43c3810746676fb01498670450fc37734502d6557e93",
+  "g9_run.py": "b09f323825322d96c1d6c94cf066e177c445769b3ca4c1a7258d317635998a44",
+  "g9_signals.py": "22c233dd699434b7e840676bf39dba014d84bc5683a45dff37f81297298a33d7",
+  "g9_synthetic_tests.py": "ff857ad3f856b7741ec2ab0b2eb70a1d8a7ada8a73b222b1fc44339d6690945e"
+ },
+ "tolerance_dev_sharpe": 0.1,
+ "versions": {
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "python": "3.12.6"
+ },
+ "what": "KP-036 stage 1 harness check (D3): registered weekly top30 programs, weights from the kernel's interpreter, scored through the study's path"
+}
