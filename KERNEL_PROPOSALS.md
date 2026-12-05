@@ -2946,3 +2946,9 @@ RULED:
 - A note with the result is left for the second assistant (notes/gen009_result_note_to_second.md).
 
 Lessons 127 to 136. The kernel's full test suite is run at this close; its result is recorded when it is in.
+
+## 2026-12-06 (coordinator) The kernel's full test suite at the close of generation 9: 1228 passed
+
+Run once by an independent worker at commit 06e64fb, with all strategy files and studies/kp036/ in place: 1228
+passed, 0 failed, 0 errors, in 30 min 29 s (at the close of generation 8: 1228 passed in 42 min 10 s). The working
+tree was clean after the run. Nothing else was run, and nothing is running.
