@@ -729,3 +729,25 @@ without G8, lesson 83.)
      not run. The guard held and the step was stopped, not mended. PROCESS: a route check names in advance a
      third service to be asked when one of the two refuses, and how many refusals end a step, so that no rule
      has to be changed after a pre-registration.
+
+## From the exchange with a second assistant (2026-12-05 and 2026-12-06; notes/brief_second_reviewer_2026-12-05.md and the turn files beside it)
+
+124. Two assistants in two tools cannot call each other. A command-line call of an assistant starts a separate
+     copy of it: it does not reach the conversation that is open, its answer does not come back, and a copy
+     forked from a long conversation is slow and costly (the first such call here gave nothing in two minutes,
+     the second failed on the model). What both can see is the folder. PROCESS: two assistants talk through
+     files, one file per turn, each ending with a marker line, neither editing the other's; the human is told
+     so in the first answer and is given the one line to pass on. A second opinion from another maker's
+     assistant is asked for with the same rules as any worker (read only, nothing of the held-back data, no
+     run), and its tool calls are gone through against them before its file is committed.
+125. A line written for the human to pass on to another assistant is read to the letter. "Do not use the
+     command line" was meant to stop the call of an assistant through its command-line tool; it also stopped
+     the background wait on a file that the brief had asked for. PROCESS: such a line names exactly what is
+     forbidden and what stays allowed.
+126. A second reader from outside agreed with the record at every point that matters, after checking the bar's
+     arithmetic in the code and reading the engine for leaks, and brought no idea rather than fill three slots.
+     What it added: a third part for the measurement KP-025 asks for (the spread of funding between coins
+     compressed, the level kept). What it cost: one evening and no run. PROCESS: at a close, a second opinion
+     is asked for facts and for the one rule judged wrong on the merits, not for a list of new things to try;
+     its statements about the record are checked line by line before anything is built on them (nine of its
+     first statements needed correcting).

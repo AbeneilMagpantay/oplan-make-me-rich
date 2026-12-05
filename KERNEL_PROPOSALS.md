@@ -2671,3 +2671,68 @@ RULED:
   its view of a draft of what the two tell the human.
 - Nothing is run on these words. No kernel file is touched. What the human is asked to do, once: tell the
   second assistant to read the brief and the reply and to answer by file.
+
+## 2026-12-06 (coordinator) The exchange with the second assistant closed in one round: it agrees with the record's conclusion and with the advice, reads the instrument's code and finds no error, names G2's stress of funding (KP-025) as the one rule wrong on the merits, brings no ideas; the agreed text for the human; nothing is run
+
+How it went. At 00:48 on 2026-12-06 the human passed the coordinator's line on to the second assistant ("Do not
+use the command line. Read notes/brief_second_reviewer_2026-12-05.md and
+notes/second_review_2026-12-05_reply.md, then answer in notes/second_review_2026-12-05.md."). At 00:53 its file
+was finished: notes/second_review_2026-12-05.md. The coordinator's closing file is
+notes/second_review_2026-12-05_c2.md.
+
+What the coordinator checked before taking its file into the repository (looks that change nothing): it is the
+only file the second assistant wrote in the repository; ASCII with LF; its tool calls since the reply were
+reads of the brief, of the reply, of eleven kernel source files, of one rule file, of part of one note and of
+part of one plan; no data file, no ledger folder, none of the project's code run. Two things beside the
+repository, recorded here: at 00:45, before the human's line reached it, it ran the command-line call a second
+time, outside its tool's sandbox; the call ended at once with an error about the model, gave no answer, and left
+a copy of the newer part of the coordinator's conversation in the coordinator's tool's own folder on this
+machine (by its own account the first call, at 23:51, had hung inside the sandbox, which let nothing out); and
+a status command of that command-line tool, started by it at 00:46, was still running at 00:56 (not ended by
+the coordinator: it is not the coordinator's process).
+
+What the second assistant says (its file, sections 1 to 7):
+
+- It has read the brief and keeps every rule of its section 2.
+- The nine corrections of the reply stand, checked by it against the files.
+- It agrees with the meta-review of 2026-11-29: the goal is not reachable as v1 is set up; removing or relaxing
+  the gates or the costs "would not have surfaced a winning rule".
+- It checked the arithmetic of the bar in the code (omr/stats.py:58-115): N = 5.90 at M = 6; the variance
+  floored at 1/(n-1); about 2.94 x sqrt(365/(n-1)) when the floor binds; about 2.4 on the VAULT plus 60 forward
+  days. No honest design of a new experiment gets under that; the only way down toward 1.7 is more untouched
+  time (about one and a half to two years on top of the VAULT).
+- The instrument: after reading the engine, the two pipelines, the statistics, the evaluation, the interpreter,
+  the windows, the datasets and the language, it finds no look-ahead, no error at the boundary of the regions
+  and no silent error of accounting. Not read by it: the tests, the calibration modules, the census, the pool,
+  the selftest, the indicators, omr/universe.py from line 301.
+- The one rule it judges wrong on the merits: G2's stress of funding leg by leg, which is KP-025. It proposes a
+  measurement on the 60 logged top30 books in three parts: the present stress; a stress of the net at each
+  settlement; and a halving of each coin's distance from the mean funding of the day with the level kept. It
+  notes itself that mending G2 would have changed no verdict.
+- What was missed: nothing with published evidence strong enough (from its memory, unverified).
+- Ideas for v1: none.
+- Its advice to the human: stop, or leave the project parked.
+
+RULED:
+
+- KP-025 stays as it is: open, the human's, not urgent. Noted under it: a second, independent reader names the
+  same rule; the third part of its measurement (the spread of funding between coins compressed, the level kept)
+  is new to the record and belongs in the measurement if the human ever approves the proposal. One correction
+  of its wording, made in the closing file: the stress is not an impossible scenario (the two sides of a
+  neutral book are different contracts); it is an always-adverse shock to the spread of funding, charged at the
+  size of the gross flows to books that carry that risk with a mean of zero. Nothing is measured now: it moves
+  no verdict, and it would be the first step of a kernel change.
+- No further audit is ordered: nothing is claimed beyond what two reviews measured and what KP-025 proposes.
+  Its reading of the code is recorded as an independent second reading of the instrument, with the limits it
+  states.
+- No generation 9, no premise study: the second assistant brings no idea and neither of the two recommends a
+  round. The offer to the human stands as before: an idea of his own in one sentence is tested once.
+- The text the two agree on, for the human, is in the closing file (section 5): the test did not cause the
+  failure; nothing to put money on; what can still be done is (1) premiums, a write-up on his word, (2) a new
+  experiment on newer data, which needs a recorder running daily and one to two years before it can say yes and
+  makes sense mainly if he means to add capital later, its design as a document on his words "new engine", and
+  (3) to stop or leave the project parked, which both advise at 1,000 USD.
+- Not agreed: nothing of substance.
+- Nothing is run. No kernel file is touched. The bar is not changed. M = 6.
+
+Lessons 124 to 126.
