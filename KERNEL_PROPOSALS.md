@@ -2812,3 +2812,61 @@ RULED:
   project parked; none of his money in anything tested) stands meanwhile.
 - No exposure beyond the rules' ceiling is proposed by the coordinator, and none of his money goes into
   anything that has not passed.
+
+## 2026-12-06 (coordinator) KP-036: the human's words "continue go test it"; debate 01 closed with one proposal; generation 9, round 1 is ordered: a premise study on DEV only of the corner the kernel leaves out (contracts in their first 90 days; ranks 61 and below); the rules fixed before any look
+
+His words, at about 02:45 on 2026-12-06, in answer to the summary of debate 01, which had named the step and
+its two words ("test it", "stop"). Read as: the order for the one test proposed there. Nothing else is ordered.
+
+Debate 01, as it ended (notes/debate_01_question.md, the two openings, the two answers, the summary):
+
+- Agreed by both: no large outcome from 1,000 USD alone and none in months; a large outcome needs capital
+  added only after a rule has passed every test, which the record holds was his own plan (lines 773 to 775
+  of this file: "money he might add later"); a paid history is not worth it at this stake.
+- Conceded by the coordinator, on facts the second assistant brought and an independent worker confirmed: one
+  corner of the free data was never measured, and its bars are in the store (generations/gen004/REPORT.md:
+  141-143; omr/universe.py:32-35; notes/kp015_build_evidence.md:43-54). The coordinator's sentence that
+  everything untested needs something bought or waited for was wrong.
+- Not agreed: the odds for the whole chain (the second assistant 3 to 8 in 100, the coordinator 1 to 3).
+- Corrected in the second assistant's case by the same check: no name of ranks 61 and below exists before
+  2021; the cost of trading such contracts was never measured; G6 as built leaves out recent entrants
+  (CONSTITUTION.md:541-544), so a pass would need a new gate beside a new unit; the top30 unit took five days,
+  eleven fix passes and two audit rounds; four of its citations do not say what they are cited for.
+- The second assistant stopped waiting after three and a half minutes and has not yet read the coordinator's
+  answer or the summary; its last word (notes/debate_01_gemini_3.md) is outstanding and changes nothing here.
+
+KP-036, what is ordered. A premise study on DEV only, in the form of the playbook's 8b, 8c and 9, as
+generation 9, round 1:
+
+- Arena A: contracts from their 7th to their 90th day after the first active bar. Arena B: contracts that are
+  seasoned and active by the kernel's own rules and ranked 61 or below by the kernel's own ranking.
+- At most six hypotheses in all, at most two of one mechanism class, at most 14 evaluations (one evaluation is
+  one book scored; its readings at both cost rates come from the same weights and count once). Each hypothesis
+  with a source for its direction that does not rest on what happened after 2022-06-30; no book replaced daily
+  or faster; every book within 0.2 of zero net on average.
+- Read: DEV only. Nothing dated after 2022-06-30 23:00 is read by the study's code, which cuts at its loader.
+  Nothing is fetched: the bars are in the store. Membership counts by month (names only) may be taken before
+  the readings, to fix arena B's first month and the tripwire.
+- Scored by the kernel's own engine called from outside. Before the first reading the runner reproduces logged
+  runs of registered weekly programs on the kernel's own unit.
+- Costs: 30 bps per side on the names of the two arenas; a second reading at 60 bps that must stay above
+  zero; funding as stored; a contract-month without funding data takes no position.
+- The screen: S0 to S7 of 8c as they stand, with one adaptation ruled now for arena B, which holds no name
+  before 2021: its three periods are the two halves of 2021 and the first half of 2022, and its floor is 1.5 x
+  sqrt(912 / days from its first month with at least ten members to the end of DEV), so that the evidence
+  asked for is the same. Arena A keeps S3 as it is. A rename is not a listing: the map is fixed from the
+  record before any look.
+- The corner as a whole: if fewer than two hypotheses clear S0 to S6, it is closed for good, and nothing free
+  is left to measure.
+- Stage 1 (the plan, the coordinator's rulings, the code and its synthetic tests, the harness check on the
+  kernel's own unit; no bar of the study read) is pushed before stage 2 (the readings).
+- Who writes the hypotheses: an independent researcher and the second assistant (up to three of its, the
+  brief's promise; notes/gen009_call_for_hypotheses.md), neither seeing the other's; the coordinator verifies
+  the sources and rules on the list before any look. The list is frozen when the plan and the code are ready,
+  and not before 06:00 on 2026-12-06.
+- What a pass would and would not be: a pass of this screen is no rule to trade. A unit, a gate that can
+  credit recent entrants, both calibrations, a counted trial, the forward days and the terms of the archive
+  all lie after it, and each is his decision, with its price told first (decision 26).
+
+No kernel file is touched. M stays 6. The bar is not changed. The advice on record stands until the reading:
+none of his money in anything that has not passed.
