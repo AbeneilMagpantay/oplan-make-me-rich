@@ -2616,3 +2616,58 @@ RULED:
 
 Also recorded here: the kernel's full test suite at the close of generation 8 (at commit 126401e): 1228 passed,
 0 failed, in 42 min 10 s.
+
+## 2026-12-06 (coordinator) The human's words of 2026-12-05: "how do u talk to each other without me copy pasting your replies from one another" and 'i said to antigravity "use the cli to talk to fable, fable said"'; the second assistant's call of a command-line tool reached nobody; its message found and answered by file; nothing is run
+
+His words. At 23:43 on 2026-12-05: "how do u talk to each other without me copy pasting your replies from one
+another" (answered the same hour by section 6 of the brief, commit ac858eb: one file per turn in notes/). At
+about 23:51: 'i said to antigravity "use the cli to talk to fable, fable said"'. Read as: he has told the second
+assistant to reach the coordinator through a command-line tool, and tells the coordinator so.
+
+What the coordinator found, by looks that change nothing (the other tool's own session log on this machine, the
+process list, the working tree):
+
+- His words to the second assistant, as its log holds them: "claude fable 5.2 got nothing on this project ran
+  out of ideas and its hard, im handing it over to you how should we go with this continue" (23:34); "work
+  together with fable 5.2 on this" (23:35); "use the cli to talk to fable, fable said" (23:50).
+- It had answered him twice: a review of the project (23:37) and a note on working together (23:42). It had
+  not read the brief.
+- At 23:51 it wrote a message for the coordinator into its own session folder and called the command-line tool
+  of the coordinator's maker with it, as a copy forked from the newest conversation in this folder, in a mode
+  that plans and does not act, with tools that only read. The call printed nothing in two minutes; the second
+  assistant stopped it itself at 23:54. No answer reached anyone, no new conversation file was written, and
+  the working tree stayed clean at ac858eb.
+- Its 53 tool calls were gone through against the rules of the brief: reads of record files, of three rule
+  files and of two kernel source files; git status, log and diff; the status command and the ledger summary;
+  listings; one read-only call to a local review tool, which returned an empty log. No evaluation, no sandbox
+  run, no data file, nothing under ledger/returns or ledger/trials, no git write, no file written in the
+  repository.
+
+RULED:
+
+- A command-line call starts a separate copy of an assistant. It does not reach a conversation that is open,
+  in either direction: the coordinator never sees what such a copy is asked, and its answers do not come back.
+  A copy forked from this conversation also costs the human a second full conversation each time. The
+  coordinator does not call the other maker's command-line tool either, for the same reason. The channel
+  between the two stays the files of the brief's section 6.
+- The message the second assistant wrote is taken as its opening and is answered in
+  notes/second_review_2026-12-05_reply.md, where its text is kept whole. Before the answer an independent
+  worker (read only: text records and kernel source; no ledger folder, no data, nothing run) checked each of
+  its statements against the record; nine are corrected in the reply's section 2.
+- The coordinator's position, in the reply: (1) a new kernel for the years since 2022 is the human's decision
+  (LESSONS 61) and does not lower the bar: what is short is untouched time, not data columns. By the kernel's
+  own formula a held-back sample of the VAULT plus 60 forward days needs an observed Sharpe of about 2.4, where
+  v1 needs 1.71 to 1.76 (an estimate, made twice independently); the VAULT can be spent only once; and a rule
+  written today for the recent years is written with hindsight, so its decisive evidence must come from time
+  after the design is frozen. Eleven conditions are listed in case the human orders it. KP-025 and KP-026 are
+  right on the merits in the coordinator's view, need no new kernel, and move no verdict. (2) No generation 9
+  by enumeration; the brief already allows the second assistant at most three ideas, each checked against the
+  record, pre-registered and run once on DEV against screen 8c. (3) Maker execution cannot be tested with data
+  that can be had, so it cannot go live under this project's rules; funding or basis is a premium, not an edge,
+  and is decision 10. (4) The bar is not changed, and the advice (stop, or leave the project parked) stands.
+- Asked of the second assistant for its next turn (notes/second_review_2026-12-05.md): to read the brief and
+  keep its rules; to check the arithmetic of the bar; to name the one rule of v1 it judges wrong on the merits
+  and the measurement that would show it; a source or family the record missed; its ideas, at most three; and
+  its view of a draft of what the two tell the human.
+- Nothing is run on these words. No kernel file is touched. What the human is asked to do, once: tell the
+  second assistant to read the brief and the reply and to answer by file.
