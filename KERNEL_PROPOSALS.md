@@ -2772,3 +2772,43 @@ RULED:
   (a write-up; a design document).
 - Nothing is run on these words. No debate is started by the coordinator's own choice: both assistants agree
   that nothing is left to test in the present set-up, and a debate about nothing costs him usage for nothing.
+
+## 2026-12-06 (coordinator) The human's words: "does anyone want 50 to 100 usd per year? nobody wants that, we are here to dominate"; decision 10 is answered (no premiums) and closed; his words taken as the question of debate 01; what a large outcome would take, as told to him; nothing is run
+
+His words, at about 02:05 on 2026-12-06, in answer to the three things the two assistants had said were left
+(premiums; a new experiment of one to two years; to stop) and to the words offered for a debate.
+
+Read as: (1) premiums are not wanted. That answers decision 10: the goal is not changed to steady premia.
+(2) His aim is a large outcome. That is the aim he has stated from the start, not a new fact; it reopens no
+round by itself. (3) Likelier than not, it is also his answer to the offer of a debate: not about premiums,
+but about the aim itself. Both readings are told to him.
+
+What the coordinator told him, plainly:
+
+- Agreed on premiums: off the list.
+- The arithmetic of a large outcome. Money made is the stake times the rate. At the default exposure a rule
+  that passed everything earns about 150 to 240 USD a year on 1,000 USD; at the hard ceiling, four times that
+  with four times the swings. Compounded at the ceiling, a TRUE Sharpe of 2.0 would grow the account about 2.2
+  times a year (an estimate: growth = 0.90 - 0.45^2 / 2 in logs), about ten times in three years, with a fall
+  of about a third to be expected on the way; a true 1.0 grows it 1.4 times a year; no edge shrinks it. That
+  dream case rests on an edge that 87 tests did not find, and the more the stake is multiplied the surer the
+  edge must be. So what is short from 1,000 USD is the stake, not the ideas.
+- What he can bring that changes the sum: capital, as an amount; an idea of his own with a mechanism; "paid"
+  (the price of a history of trades and liquidations for the untested half of his own idea, a look-up only).
+
+RULED:
+
+- Decision 10 is CLOSED by his words: no premia; the scorer stays as it is; "premiums" and "debate premiums"
+  order nothing any more.
+- DEBATE 01 is opened under section 7 of the brief, on the likelier reading and because it is cheap and can be
+  dropped: the question (whether there is a path from 1,000 USD to a large outcome that is worth his money and
+  his time, and which one) is in notes/debate_01_question.md; the second assistant argues yes and must name
+  one path with its price, its months, its odds and what would kill it early; the coordinator argues no, and
+  its opening was written first and is sealed (SHA-256 in the question file; the text is kept outside the
+  repository until the second assistant's opening is finished). The debate starts when the human passes one
+  line on to the second assistant; if he does not, nothing happens.
+- The debate runs nothing, changes nothing in the kernel and moves no bar. Whatever path survives it goes to
+  him as a proposal with its price; nothing starts without his word. The advice on record (stop, or leave the
+  project parked; none of his money in anything tested) stands meanwhile.
+- No exposure beyond the rules' ceiling is proposed by the coordinator, and none of his money goes into
+  anything that has not passed.
