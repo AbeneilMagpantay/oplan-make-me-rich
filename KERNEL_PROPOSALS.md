@@ -2870,3 +2870,38 @@ generation 9, round 1:
 
 No kernel file is touched. M stays 6. The bar is not changed. The advice on record stands until the reading:
 none of his money in anything that has not passed.
+
+## 2026-12-06 (coordinator) KP-036, generation 9, round 1: stage 1 closed and the list frozen at 06:50; five hypotheses; the coordinator's rulings; an independent reading of the code with no blocking finding; stage 2 (the readings) is ordered
+
+Stage 1 ran from 02:55 to the freeze, in three passes by one independent researcher (plan versions 1, 2 and 3;
+version 1 with the second assistant's hypotheses as filed is commit 55fcec1). No bar of the study's arenas was
+read for a reading; the counts KP-036 allowed (names only) and the harness check on the kernel's own top30 unit
+were taken.
+
+- The harness: three logged weekly top30 programs reproduced through the study's path to the sixth decimal
+  (1.557518, 1.618957, 1.101843); the in-play mask equal to the kernel's.
+- The counts: arena B (seasoned, ranked 61 or below) has ten names from 2021-03, so 487 days and a floor of
+  2.053; arena A (days 7 to 90) holds fewer than ten tradable names at 45 percent of its weekly decisions.
+- The coordinator's rulings (plan section 12), from the counts only: a ranking needs ten names, as in the
+  kernel, so no ranking is read in arena A (the researcher's H2 struck; the second assistant's second
+  hypothesis unreadable there, and not filed again for arena B before the freeze); baskets of new contracts
+  against BTC and ETH are read from four names, the whole book times min(1, k/10); the control is read at 12.5
+  bps; hedge legs pay the arena's rate.
+- The list: H1 (arena B: the small-coin basket against BTC and ETH, on the side of their last week), G1 (arena
+  B: the second assistant's "frog in the pan" momentum over 28 days), H3 (arena A: H1's rule with the basket of
+  new contracts), H4 (arena B: one-week momentum by rank), H5 (arena A: new contracts short against BTC and
+  ETH). All sources were looked up by the coordinator; none is struck.
+- An independent reader, who had not written the code, found no blocking finding: no path for future data into
+  any book and no row after the cut reaching study code. Its two requests were met before the freeze: the
+  truncation test now cuts at every weekly decision row and checks the weekly hold row by row (three planted
+  leaks that had escaped the first form are caught), and the runner refuses while section 12 is empty, refuses
+  on a changed file, chains its log and writes its coverage file once. 66 synthetic checks pass.
+- The freeze: 06:50 on 2026-12-06 (not before 06:00, as fixed). Plan sha256
+  1b9cbbe2a44d4d55d6e312a6b88d4eebd51225a4077cef21c0c6aac90fd169b5.
+
+Stage 2 is ordered: the tripwire count, the five first readings in the order H1, G1, H3, H4, H5, then for each
+hypothesis that meets S0 to S3 its control, stale copy and two corners, at most 14 evaluations, nothing run
+twice. Fewer than two hypotheses through S0 to S6 closes the corner for good. Written before any reading: the
+coordinator expects that outcome.
+
+No kernel file is touched. M stays 6. The bar is not changed.

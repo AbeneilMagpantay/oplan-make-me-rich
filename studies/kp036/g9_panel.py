@@ -190,7 +190,9 @@ def membership(store: Store) -> U.Membership:
     UNIVERSE_START to the store's end (omr/upipeline.py, UData.membership as Blocked uses it)."""
     lo = T(C.UNIVERSE_START).value
     hi = T(store.end).value
-    return U.membership(store.acts, list(store.acts), lo, hi)
+    if hi < lo:                                        # a store cut before UNIVERSE_START (the truncation test's first
+        return U.Membership(months=np.zeros(0, dtype=np.int64), known=np.zeros(0, dtype=bool), ranked=[], scores=[])
+    return U.membership(store.acts, list(store.acts), lo, hi)   # decision row): no month is known, as in the full run
 
 
 def band_members(mem: U.Membership, i: int, band: str) -> tuple:

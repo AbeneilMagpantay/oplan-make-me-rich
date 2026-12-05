@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T20:06:35Z",
+ "at": "2026-12-05T20:59:40Z",
  "kernel_combined": "d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07",
  "pass": true,
  "programs": {
@@ -177,16 +177,16 @@
   "klines": 0,
   "mark_klines": 0
  },
- "seconds": 76.4,
+ "seconds": 78.6,
  "study_files_sha256": {
-  "README.md": "7ae41a6507d1e3488ff3427920b80828a1781f03f7bd4de9987276d493afb679",
-  "g9_counts.py": "bc3eae554ffe464ed0e79198aa00de55ccc713f5e589b937e55c7e054495de80",
-  "g9_eval.py": "accd3ea0ca2d712608199255ab15190c60076faf3f1690ffe3f4521f8f705253",
+  "README.md": "8e60b2ed0f6d9f726a803347a00f1af485cfbbd17510a5019769c2d90ef5c121",
+  "g9_counts.py": "132f7ca1e5d0ad69c3b2edc9bc2c09dc0ba9753df64fc45cf37d9cc308fee440",
+  "g9_eval.py": "5ffa522c41e7a01860bac824549956137e6a92f408fab71b599a14af0f245cd1",
   "g9_harness.py": "375df159328831699add711c25fb107773ed983393f6dbf09ce2abf7c4cdcaae",
-  "g9_panel.py": "32e98c496b53e2943fca43c3810746676fb01498670450fc37734502d6557e93",
-  "g9_run.py": "b09f323825322d96c1d6c94cf066e177c445769b3ca4c1a7258d317635998a44",
-  "g9_signals.py": "22c233dd699434b7e840676bf39dba014d84bc5683a45dff37f81297298a33d7",
-  "g9_synthetic_tests.py": "ff857ad3f856b7741ec2ab0b2eb70a1d8a7ada8a73b222b1fc44339d6690945e"
+  "g9_panel.py": "441bf57109e08923e6f5cde690ff22d0c6323eec0565cce6dabb97533f5c2852",
+  "g9_run.py": "034e3becad438fbde60a664583d54cb3b76f644a80d515a286ca77bf667d395f",
+  "g9_signals.py": "a3d35bdb05da9a4bdddab84e50da81dfe5c6dc9e6a64f44940542d125f61ab47",
+  "g9_synthetic_tests.py": "3090f2174b6a25446b8a436f8f111b6d37e7b1421942bec87ae84b304713dfe8"
  },
  "tolerance_dev_sharpe": 0.1,
  "versions": {

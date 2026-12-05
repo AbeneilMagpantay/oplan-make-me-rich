@@ -151,11 +151,20 @@ def main() -> int:
                      "b_tradable_clean168_mean": float(x["b_tradable_clean168"].mean()) if len(x) else None}
     renames = {s: {"predecessor": p, "successor_in_store": s in store.acts, "predecessor_in_store": p in store.acts}
                for s, p in G.RENAMES.items()}
+    # Stage 1b: the tripwire forecast of every registered default under the coordinator's minimums (ruling 1), by the
+    # runner's own count (g9_signals.coverage: membership, usable, fresh funding, clean windows; no value is read).
+    import g9_run as R
+    import g9_signals as SG
+    trip_reg = {r: SG.coverage(store, r, R.span_of(r)) for r in R.DEFAULTS}
+    for r, v in trip_reg.items():
+        print(f"  tripwire forecast {r}: {v['without_cross_section']} of {v['decisions']} decisions without a "
+              f"cross-section ({v['share']:.3f}; minimum {v['min_cs']}; names mean {v['names_mean']:.1f}, "
+              f"min {v['names_min']})")
     out = {"what": "KP-036 stage 1, count-only (R2): membership counts and names; no price, return, funding rate or "
                    "signal read for a reading", "rows_dropped_at_cut": store.dropped,
            "crypto_perpetuals_with_bars": len(store.acts), "months": months, "arena_b_first": bfirst,
            "dev_decisions": int(len(dd)), "first_decision": str(g[dd[0]]), "last_decision": str(g[dd[-1]]),
-           "tripwire_forecast": trip, "per_year": yearly, "arena_a_names_by_half_year": halves,
+           "tripwire_forecast": trip, "tripwire_registered_defaults_stage1b": trip_reg, "per_year": yearly, "arena_a_names_by_half_year": halves,
            "arena_b_names_by_half_year": bnames, "renames": renames, "per_decision": rows,
            "seconds": round(time.time() - t0, 1)}
     OUT.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="ascii", newline="\n")

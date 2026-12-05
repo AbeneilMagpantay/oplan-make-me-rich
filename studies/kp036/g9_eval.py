@@ -218,11 +218,50 @@ def s6_corner(rd_corner: dict) -> dict:
 
 
 # ---------------------------------------------------------------- the study's truncation test (PLAN section 7)
-def truncation_cuts(g: pd.DatetimeIndex, rng) -> list:
+def dev_decision_rows(g: pd.DatetimeIndex) -> np.ndarray:
+    """The weekly decision rows whose week overlaps DEV (executed at d + 1 h <= DEV end, d + 1 h + 7 days > DEV
+    start): 131 on the real grid, 2019-12-29 23:00 to 2022-06-26 23:00."""
+    d = G.decision_rows(g)
+    t = g[d]
+    keep = (t + G.HOUR <= G.T(C.DEV_END)) & (t + G.HOUR + pd.Timedelta(days=7) > G.T(C.DEV_START))
+    return d[np.asarray(keep)]
+
+
+def truncation_cuts(g: pd.DatetimeIndex, rng, decisions: bool = True) -> list:
+    """The 6 fixed cuts, 2 random DEV hours and (stage 1c, FIX 1) EVERY weekly decision row of DEV."""
     pos = [int(g.get_loc(G.T(c))) for c in FIXED_CUTS if G.T(c) in g]
     a, b = int(g.get_loc(G.T(C.DEV_START))), int(g.get_loc(G.T(C.DEV_END))) - 1
     pos += [int(x) for x in rng.choice(np.arange(a, b), size=RANDOM_CUTS, replace=False)]
+    if decisions:
+        pos += [int(x) for x in dev_decision_rows(g) if x < len(g) - 1]
     return sorted(set(pos))
+
+
+def hold_check(targets: np.ndarray, rows: np.ndarray, tradable: np.ndarray, W: np.ndarray, stale_lag: int | None,
+               lo: int) -> dict:
+    """FIX 1, the row-level check of the weekly hold, written apart from g9_signals.hold: for every row t >= lo, the
+    weight is recomputed from the target of the last decision d <= t and the tradability table CUT AT t (a name keeps
+    its target only if it was tradable on every row d .. t); for a stale copy, from that weight 720 rows earlier
+    times tradability at t. Every row must equal the full run's weight bit for bit."""
+    Tn, K = tradable.shape
+    base = np.zeros((Tn, K))
+    nd = np.searchsorted(rows, np.arange(Tn), side="right") - 1          # the last decision at or before each row
+    for t in range(Tn):
+        n = nd[t]
+        if n < 0:
+            continue
+        d = rows[n]
+        tr_cut = tradable[:t + 1]                                          # the table cut at row t
+        base[t] = targets[n] * tr_cut[d:t + 1].all(axis=0)
+    if stale_lag is None:
+        exp = base
+    else:
+        exp = np.zeros_like(base)
+        exp[stale_lag:] = base[:-stale_lag]
+        exp = np.where(tradable, exp, 0.0)
+    bad = np.nonzero(~np.all(exp[lo:] == W[lo:], axis=1))[0]
+    return {"pass": bool(len(bad) == 0), "rows_checked": int(Tn - lo), "rows_differing": int(len(bad)),
+            "first_differing_row": int(lo + bad[0]) if len(bad) else None}
 
 
 def truncation_test(build_weights, store, W_full: np.ndarray, symbols: list, g: pd.DatetimeIndex, cut_rows: list) -> dict:

@@ -1,4 +1,4 @@
-# Generation 9 - PLAN version 1 (round 1: the premise study of the corner the kernel leaves out, KP-036), stage 1, written 2026-12-06 before any bar of the study's arenas is read for a reading
+# Generation 9 - PLAN version 3 (round 1: the premise study of the corner the kernel leaves out, KP-036), stage 1c, written 2026-12-06 before any bar of the study's arenas is read for a reading (version 1: commit 55fcec1)
 
 ## 1. Purpose and order
 
@@ -43,7 +43,9 @@
   taker-buy volume, index or mark close as a signal.
 - Never read: anything dated after 2022-06-30 23:00 UTC; ledger/returns/, ledger/trials/; no call that could write
   to ledger/val_access_log.jsonl (no ceiling other than "dev_end" is named in any study file; a test checks the
-  source text); notes/gen009_hypotheses_gemini.md (the second assistant's hypotheses are written blind; so are mine).
+  source text); notes/gen009_hypotheses_gemini.md (the second assistant's hypotheses are written blind; so are mine)
+  was not read in stage 1; I read it in stage 1b, on the coordinator's word, after my own list was committed
+  (55fcec1), to implement its hypothesis 1 as G1.
 - In stage 1 no return, price or signal value of an arena contract was computed, printed or kept. The membership
   code read every crypto perpetual's activity (trades > 0, quote volume) under the DEV ceiling, through the kernel's
   omr.universe.activity_of, for membership and its counts only (R2's exception); the harness check read the DEV bars
@@ -53,8 +55,14 @@
 
 ### 3.1 Common rules
 
-- The grid: hourly bars from 2019-12-31 00:00 (the kernel's UNIVERSE_START) to 2022-06-30 23:00 UTC. A row's
-  decision is taken at its close and executed at the next open (the kernel's engine).
+- The grid: hourly bars from 2019-09-01 00:00 (before the store's first bar, 2019-09-08; g9_panel.GRID_START) to
+  2022-06-30 23:00 UTC. A row's decision is taken at its close and executed at the next open (the kernel's engine).
+  The kernel's membership (arena B, top30) is still computed from 2019-12-31 00:00 (UNIVERSE_START), exactly as the
+  kernel's base run, so no month before 2020-04 is known and those books are flat before then. The earlier grid
+  start only gives arena A its contracts' first weeks (decision rows exist from 2019-09-01 23:00) and gives the stale
+  copy (W[t - 720 h]) rows to read 30 days before DEV. In practice the stale copy's first month is flat: what it
+  reads, the books of December 2019, is flat (arena B and top30 have no known month; arena A had at most 2 names in
+  2019H2, under its minimum of 4).
 - FIRST ACTIVE BAR: the kernel's own definition (omr.universe.activity_of): the first stored bar of the name that is
   present (not a gap row) and has trades > 0, after the kernel's `until` cut for reused names (none applies in DEV).
 - USABLE BAR (the kernel's S3, omr.universe.usable_of): active, or present with zero trades while the run of
@@ -67,8 +75,10 @@
   whose DEV settlements sit in a folder the kernel does not read (notes/kp015_build_evidence.md 91-92), is never in
   play; TLMUSDT is out in 2022-03.
 - TRADABLE at row t: usable bar at t AND fresh funding at t (the kernel's in-play rule without its unit membership).
-- THE WEEKLY DECISION: every Sunday 23:00 UTC row d from 2019-12-29 23:00 to 2022-06-26 23:00 (131 decisions; the
-  first one is executed at the 2019-12-30 00:00 open, before DEV, and carried into DEV's first bar). This is the
+- THE WEEKLY DECISION: every Sunday 23:00 UTC row d from 2019-12-29 23:00 to 2022-06-26 23:00 (131 decisions whose
+  week overlaps DEV). The engine starts FLAT at 2020-01-01 00:00 with equity 1 and executes there the weight of the
+  row before, 2019-12-31 23:00, which holds the 2019-12-29 decision's target; so the first entry and its cost fall
+  inside DEV (the kernel's own convention: Blocked.run executes W[s - 1] at s = DEV start). This is the
   kernel's own weekly schedule (a weekly series visible at the bar that opens Sunday 23:00, traded at the Monday
   00:00 open; LANGUAGE.md section 10).
 - MEMBERSHIP IS FIXED AT THE DECISION: a name is in a book's cross-section for the week that follows decision d if it
@@ -77,9 +87,17 @@
   from that row and stays at 0 until the next decision (no re-entry inside the week; the kernel's engine closes it at
   its next usable open, or at the frozen last close when its bar stops being usable). Nobody else's weight is changed
   when a name drops: the gross falls below 1 for the rest of the week (question 5).
-- MINIMUM CROSS-SECTION: a decision needs at least 10 names in the cross-section (the kernel's UNIVERSE_MIN_CS and
-  UNIVERSE_MIN_MEMBERS); below 10 the whole book (hedge legs included) is FLAT for that week. The same minimum applies
-  to the basket books (H1, H3, H5), so that no week rests on a handful of contracts (questions 1 and 7).
+- MINIMUM CROSS-SECTION (version 2, the coordinator's ruling 1). RANK books (H4, G1 and the rank controls) need at
+  least 10 names in the cross-section in every arena (the kernel's UNIVERSE_MIN_CS): this study is not looser than
+  the kernel on what a cross-section is. BASKET books need at least 4 names in arena A (H3, H5) and 10 elsewhere (H1,
+  the basket controls). Below its minimum the whole book (hedge legs included) is FLAT for that week. Four is the
+  largest minimum under which arena A's basket books stay under the 10% tripwire (13 of 131 decisions; five would
+  give 15, 11.5%); it was taken from the membership count of section 3.4 and not from any return.
+- THE CONCENTRATION FACTOR (ruling 1b): every basket book, built at gross 1 and passed through the kernel's weight
+  rule, is then multiplied WHOLE (basket legs and hedge legs) by min(1, k / 10), k = the number of arena names in its
+  cross-section at the decision. No contract ever carries more than it would in a basket of ten (0.05 of equity), and
+  a thin week is a small book, not a concentrated one. In arena B and in the controls k is always at least 10, so the
+  factor is 1 there.
 - No liquidity floor beyond the kernel's ACTIVE rule (active on at least 95% of the 720 hours before the month, which
   arena B inherits; arena A has none, since a new contract cannot meet a 30-day rule). Reasons: the account is about
   1,000 USD, so capacity does not bind; cost is answered by the second reading at 60 bps; a floor set now would be
@@ -152,7 +170,8 @@ What follows from it: under the plan's minimum of 10, EVERY arena-A book trips t
 
 ## 4. The evaluator (studies/kp036/g9_eval.py)
 
-- THE ENGINE: the kernel's universe engine, omr.engine.run_u / run_arrays_u (the same numba core the kernel's
+- THE ENGINE: the kernel's universe engine, called as omr.engine.run_block_u (the function behind run_u and
+  run_arrays_u, with the gross funding paid and received; the same numba core the kernel's
   Blocked.run_targets calls block by block), called from outside on whole-span arrays built by the study for the
   book's names: open, close, usable flag av (the kernel's S3 through omr.universe.activity_of), the liquidation
   ratios (omr.datasets.liquidation_ratios: mark low/open and high/open, last-price fallback), and funding_rate (the
@@ -214,17 +233,31 @@ What follows from it: under the plan's minimum of 10, EVERY arena-A book trips t
 ## 6. The tripwire
 
 - Before any evaluation, g9_run.py --coverage counts, for every registered book at its default, the weekly decisions
-  of its arena's span at which the book would have no cross-section (fewer than 10 names that are arena members,
-  tradable and with known inputs at the decision), from masks only (membership, usable, funding fresh, the window of
-  known bars; no value). Above 10% of the span's decisions for any registered default: STOP, every evaluation is
+  of its arena's span at which the book would have no cross-section (fewer names than the book's minimum of 3.1 that
+  are arena members, tradable and with known inputs at the decision: 10 for rank books, 4 for arena A's basket books,
+  10 for the other basket books), from masks only (membership, usable, funding fresh, the window of known bars; no
+  value). Above 10% of the span's decisions for any registered default: STOP, every evaluation is
   refused, and the counts go to the coordinator for a ruling (RESEARCH_PLAYBOOK 9; KP-036).
 - Arena A's span is all of DEV (131 decisions, S3 as it stands); arena B's span starts at its first month with at
   least 10 members (section 3.4).
 - A decision counts as without a cross-section when fewer than the arena's minimum of names are members, tradable and
   (rank books) have a clean window at the decision, or (basket books) BTC or ETH is not tradable or (H1, H3) has no
   clean window. Controls are not registered books and do not set the tripwire.
-- Forecast from the count of section 3.4 (the same masks): arena-B books (H1, H4) 0 of 70; arena-A books (H2, H3,
-  H5) 59 of 131 at a minimum of 10, so as written the tripwire STOPS the study at --coverage. Question 1.
+- Forecast from the count of section 3.4 (version 1, the same masks): arena-B books (H1, H4) 0 of 70; arena-A books
+  (H2, H3, H5) 59 of 131 at a minimum of 10, so as first written the tripwire would STOP the study. Question 1.
+- FORECAST UNDER THE RULED MINIMUMS (version 2; g9_counts.py, by the runner's own count g9_signals.coverage, masks
+  only; studies/kp036/g9_counts_stage1.json, "tripwire_registered_defaults_stage1b"):
+
+  | registered default | arena | minimum | decisions of the span | without a cross-section | share | names mean / min |
+  |---|---|---|---|---|---|---|
+  | H1 b_tier_catchup | B | 10 | 70 | 0 | 0.000 | 50.7 / 16 |
+  | G1 b_frog_in_the_pan | B | 10 | 70 | 0 | 0.000 | 50.7 / 16 |
+  | H3 a_listing_catchup | A | 4 | 131 | 13 | 0.099 | 12.8 / 0 |
+  | H4 b_momentum | B | 10 | 70 | 0 | 0.000 | 50.7 / 16 |
+  | H5 a_listing_short | A | 4 | 131 | 13 | 0.099 | 12.8 / 0 |
+
+  Every registered default is under 10%; the tripwire is expected not to stop the study (stage 2's --coverage makes
+  the binding count).
 
 ## 7. The DEV cut and the tests that prove it
 
@@ -240,27 +273,43 @@ What follows from it: under the plan's minimum of 10, EVERY arena-A book trips t
   after t is altered or removed (synthetic, three cuts).
 - The study's truncation test, run in stage 2 for EVERY evaluation before its reading is trusted (g9_eval.truncation
   _test): at six fixed cuts (decision rows 2020-08-16 23:00, 2021-04-11 23:00, 2021-12-19 23:00; 2020-12-13 22:00, an
-  hour before one; mid-week 2021-08-18 13:00 and 2022-05-10 07:00) and two random DEV hours (seed logged), every
-  table is cut at the cut, membership, tradability, signals and weights are rebuilt, and the weights of every row up
-  to the cut must equal the full run's bit for bit; else the run is VOID (no reading, reported, not mended).
+  hour before one; mid-week 2021-08-18 13:00 and 2022-05-10 07:00), two random DEV hours (seed logged) and (version
+  3, stage 1c) EVERY weekly decision row of DEV (131), every table is cut at the cut, membership, tradability,
+  signals and weights are rebuilt, and the weights of every row up to the cut must equal the full run's bit for bit.
+  Beside it, for every evaluation, THE ROW-LEVEL CHECK OF THE WEEKLY HOLD (g9_eval.hold_check, written apart from the
+  books' code): the weight of every row is recomputed from the last decision's target and the tradability table cut
+  at that row (and, for a stale copy, from that weight 720 rows earlier times tradability at the row), and must equal
+  the full run's. A failure of either makes the run VOID (no reading, reported, not mended). The full form is used:
+  on the made-up world (107 names) it took 50 to 58 s per evaluation (135 cuts, about 0.4 s each; the hold check
+  0.2 s); on the real store the parts of a rebuild that read no price (the cut, the kernel's membership, the
+  tradability masks of 152 names) took 0.15 to 0.41 s per cut, so a whole evaluation's test is estimated at about
+  1.5 to 3 minutes, far under the 15 minutes at which the reduced form would have been used.
+- The first DEV decision row (2019-12-29 23:00) lies before the kernel's UNIVERSE_START; a store cut there has no
+  known month (as the full run has none before 2020-04): g9_panel.membership returns an empty membership for it.
 - The synthetic tests (studies/kp036/g9_synthetic_tests.py; made-up worlds of 109 hourly series from 2019-09-08 to
   2022-07-05, rows after the cut included on purpose, served through the loader's reader argument; no stored table
-  read): 47 of 47 checks pass (section 14 lists them).
+  read): 66 of 66 checks pass at version 3 (47 at version 1, 57 at version 2; section 14 lists them).
 
 ## 8. The hypotheses
 
-Five, not six (question 10). Ranked by my judgement. Classes: L (lead-lag of the less covered behind the most
+THE LIST (version 2, the coordinator's rulings): H1 (B, L), G1 (B, M), H3 (A, L), H4 (B, M), H5 (A, S), in that order
+for the first readings and the follow-ups; G2 (B, its own class) only if the second assistant files it (below). H2 is
+STRUCK. At most two per class: L holds H1 and H3, M holds G1 and H4, S holds H5.
+
+Version 1's text (my five, ranked by my judgement): Classes: L (lead-lag of the less covered behind the most
 covered: H1, H3), M (cross-sectional continuation from slow diffusion: H2, H4), S (short-sale constraints lifted by a
-listing: H5). At most two per class. Every source below is REMEMBERED: no text was read in this stage (no network);
-the coordinator verifies each and strikes what cannot be found. No sign, default or window was chosen from data; the
-lookback of every book is one week, the kernel's own weekly decision interval.
+listing: H5). Every source below is REMEMBERED: no text was read in this stage (no network); the coordinator verifies
+each and strikes what cannot be found. No sign, default or window was chosen from data; the lookback of every one of
+my books is one week, the kernel's own weekly decision interval. G1 is the second assistant's, written blind and
+admitted by the coordinator; its window is its own (28 days).
 
 Shared construction. Decision weekly at the Sunday 23:00 row d (3.1). r_i(L) = ln(close_i[d] / close_i[d - L]), L in
 hours, known only when every bar d - L .. d of the name is usable (the kernel's rule that a window must be clean).
 Rank books: among the k names of the cross-section, z_i = rank_i - (k + 1) / 2 (ranks 1..k, ties by name order),
 w_i = z_i / sum |z|: dollar-neutral, gross 1. Basket books: w = +/- 0.5 / k on each of the k arena names and -/+ 0.25 on
 each of BTCUSDT and ETHUSDT (both must be tradable at d; if either is not, the book is flat that week): net 0, gross
-1. Weights pass the kernel's uweights. The STALE COPY of every book: W_stale[t] = W[t - 720 hours] on the same names,
+1. Weights pass the kernel's uweights; then (version 2, ruling 1b) every basket book is multiplied whole by
+min(1, k / 10); minimums as 3.1 (rank 10; basket 4 in arena A, 10 elsewhere). The STALE COPY of every book: W_stale[t] = W[t - 720 hours] on the same names,
 set to 0 where the name is not tradable at t (S5). The two G5 CORNERS: every declared param at 0.8 x and at 1.2 x its
 default (integers rounded), all inside the declared range (S6).
 
@@ -315,7 +364,12 @@ rule that passed everything would earn about 150 to 240 USD a year on 1,000 USD 
    momentum of the market at a weekly horizon (2020-21 continuation: helps; 2022H1: helps while the fall lasts) and
    loses in V-shaped turns (one week down, the next week the small coins rebound hardest). Expected: fails, at S2.
 
-### H2 kp036_h2_a_listing_momentum (arena A; class M)
+### H2 kp036_h2_a_listing_momentum (arena A; class M) - STRUCK (version 2, ruling 1a)
+
+STRUCK before any reading: a ranking needs at least 10 names (the kernel's UNIVERSE_MIN_CS), and arena A has fewer at
+59 of 131 decisions (45%) and at all but one decision of 2022H1 (section 3.4): no ranking can be read in arena A. Its
+code stays in g9_signals.py (the synthetic tests use it to show a rank book is flat below 10); the runner refuses it.
+Its text, as registered:
 
 1. Arena A.
 2. Rule: among contracts in their 7th to 90th day, long the past week's winners and short its losers by rank;
@@ -407,6 +461,52 @@ rule that passed everything would earn about 150 to 240 USD a year on 1,000 USD 
    exposure: short the alts' excess beta in every week: loses in alt seasons (2021H1), earns in 2022H1. Expected:
    fails, at S2 or S3.
 
+### G1 kp036_g1_b_frog_in_the_pan (arena B; class M) - the second assistant's hypothesis 1 (version 2)
+
+Registered exactly as written in notes/gen009_hypotheses_gemini.md, "Hypothesis 1: Continuous-Information Momentum
+('Frog in the Pan')" (committed in 55fcec1): its rule, signal, direction, default, source (Da, Gurun and Warachka 2014,
+Review of Financial Studies; found by the coordinator), relatives, control and falsifier are that file's, and that
+file is the registration. Admitted by the coordinator as G1, with two changes he ruled: the minimum is 10 names
+(ruling 1a), not the file's "fewer than two"; corners L = 22 and L = 34 days. Code: g9_signals.frog_weights.
+
+- Arena B; decided weekly at the Sunday 23:00 row d; held until the next decision under 3.1's rules; one param L = 28
+  days, range [14, 56] (the file's); corners 22 and 34 days (0.8 and 1.2 x 28, rounded); stale copy W[t - 720 h];
+  control C-G1, the same rule on the kernel's top30 unit (all top30 members, BTC and ETH included, as in C-M).
+- My implementation choices where the file leaves one (the meaning of LANGUAGE.md taken each time):
+  1. THE DAILY BAR. dc = the daily close of LANGUAGE.md's `daily` timeframe: UTC days 00:00 to 23:00, the close of the
+     23:00 bar, known only when the day's bin is complete with every hour known (usable), visible from the 23:00 bar.
+     The file writes `tf_last(close)`; LANGUAGE.md's tf_last takes a dimensionless series only, so its plain meaning,
+     the daily close, is used. The decision at Sunday 23:00 therefore sees that Sunday's daily bar.
+  2. VALID. A name has a valid score at d when it is an arena-B member at d, tradable at d, and all 24 (L + 1) hours of
+     the decision's day and the L days before it are usable (R_L = ret(dc, L) needs dc on rows t - L .. t, and r_d on
+     the same rows: LANGUAGE.md's window rule). At the default the window covers 696 hours (rows d - 695 .. d; 695
+     is the parameter passed to the clean-window test).
+  3. RETURNS. r_d = dc_t / dc_(t-1) - 1 and R_L = dc_t / dc_(t-L) - 1 (LANGUAGE.md's `ret`, simple returns); agree =
+     (number of r_d > 0 minus number of r_d < 0) / L over the last L daily returns (a zero return counts in neither);
+     continuity = max(0, sign(R_L) x agree); sign(0) = 0.
+  4. WHAT cs_rank RETURNS. The file's `(cs_rank(R_L) - 0.5)` is a centred rank on a [0, 1] scale. LANGUAGE.md's
+     cs_rank is the average rank mapped onto [-1, 1] (omr/interp.py: 2 (r - 1) / (k - 1) - 1), which is twice that
+     centred rank. I implement raw = 0.5 x cs_rank(R_L) x continuity = (u - 0.5) x continuity, u = (r - 1) / (k - 1);
+     after cs_scale the factor 0.5 changes nothing. Read literally, LANGUAGE.md's cs_rank minus 0.5 would give a
+     continuous winner below the 75th percentile a negative raw score, against the file's stated direction ("long
+     continuous winners, short continuous losers"); that reading is not used.
+  5. TIES. Average ranks (LANGUAGE.md's "average rank"; pandas method "average", as the kernel).
+  6. cs_demean and cs_scale over the valid names only (the kernel's in-play cross-section), with the kernel's
+     sequential sums in name order. As the file's formula says, a valid name whose continuity is 0 still gets the
+     weight -mean(raw) / sum |demeaned| after the demeaning; it is not forced to 0.
+  7. The book is flat when fewer than 10 names are valid (ruling 1a) or when sum |cs_demean(raw)| = 0 (the file's
+     own condition); the weights then pass the kernel's uweights (gross 1, net 0 at the decision).
+- A note from the synthetic tests (stage 1b, made-up data only): a 28-day window also picks up a name's own average
+  drift where drift persists for months (a level premium); in made-up worlds whose null kept each name's mean, G1 read
+  5.9 and 7.5. On DEV that is what S5's stale copy is there to catch.
+
+### G2 (the second assistant's hypothesis 2, re-filed for arena B) - DOES NOT EXIST
+
+Its hypothesis 2 (a ranking in arena A) is unreadable by ruling 1a; the coordinator allowed it to re-file the same
+signal, direction and default for arena B in notes/gen009_hypotheses_gemini_2.md before the freeze. Checked ONCE, as
+ordered, at the end of stage 1b (2026-12-06 04:24 +08:00): the file did not exist. So G2 does not exist; nothing was
+waited for, and the list is H1, G1, H3, H4, H5.
+
 ### Considered, not registered
 
 - Funding or premium books in either arena (the crowded side pays; the perpetual's premium over its index): the
@@ -443,8 +543,9 @@ Verbatim:
 
 As applied here (KP-036; nothing looser):
 - S0: the book's weights have at least 20 direction changes on DEV (omr.pipeline.direction_changes, the kernel's
-  count) and the 30 bps run is not liquidated; the study's truncation test (section 7) passes (the kernel's stage-1
-  self-checks cannot run on a book that is not a kernel program; the truncation test is their stand-in).
+  count) and the 30 bps run is not liquidated; the study's truncation test and the row-level hold check (section 7)
+  pass (the kernel's stage-1 self-checks cannot run on a book that is not a kernel program; these are their
+  stand-in; a run that fails either is VOID and has no reading).
 - S1: |avg net| <= 0.200 over the arena's span (arena A: DEV; arena B: its span), at 30 bps.
 - S2: the 30 bps DEV Sharpe >= 1.500 (arena A) or >= arena B's floor 1.5 x sqrt(912 / days of its span) (computed
   from the count, section 3.4), AND the 60 bps Sharpe of the same weights > 0.000. Both at three decimals.
@@ -462,22 +563,36 @@ Corners and stale copies, per hypothesis:
 
 | hypothesis | 0.8 corner | 1.2 corner | stale copy |
 |---|---|---|---|
-| H1 b_tier_catchup | L = 134 | L = 202 | W[t - 720 h] |
-| H2 a_listing_momentum | L = 134 | L = 202 | W[t - 720 h] |
-| H3 a_listing_catchup | L = 134 | L = 202 | W[t - 720 h] |
-| H4 b_momentum | L = 134 | L = 202 | W[t - 720 h] |
+| H1 b_tier_catchup | L = 134 h | L = 202 h | W[t - 720 h] |
+| G1 b_frog_in_the_pan | L = 22 days | L = 34 days | W[t - 720 h] |
+| H3 a_listing_catchup | L = 134 h | L = 202 h | W[t - 720 h] |
+| H4 b_momentum | L = 134 h | L = 202 h | W[t - 720 h] |
 | H5 a_listing_short | h = 0.8 | h = 1.2 | W[t - 720 h] |
+| (H2 a_listing_momentum, STRUCK) | (L = 134 h) | (L = 202 h) | - |
+
+Controls (version 2): C-L for H1 and H3, C-G1 for G1, C-M for H4, C-S for H5; S4 reads the control at 12.5 bps
+(ruling 2), over the idea's span. The stale copy of every book is set to 0 where a name is not tradable at t; the
+factor min(1, k / 10) of a basket book is part of its weights and so of its stale copy and corners.
 
 At L = 202 a contract in arena A needs 202 hours of history, so arena A's youngest names (7 to 8.4 days) drop out of
-the corner's cross-section; that is the corner's own cost and is accepted now.
+the corner's cross-section; that is the corner's own cost and is accepted now. (Version 3: this holds only for a
+ranking in arena A, i.e. the struck H2. For H3, a basket book, L sets only the window of BTC's and ETH's returns;
+its arena names need no window, and its corners do not change its cross-section.)
+
+LIQUIDATION (version 3, said plainly): S0's "not liquidated" is read on the default's 30 bps run only, as S0 is
+written; the 60 bps run, the stale copy, the corners and the controls report their liquidation flag in the log, and
+it decides nothing.
 
 ## 10. The evaluation budget (at most 14; g9_run.py enforces it)
 
-- Readings 1 to 5: the five defaults in rank order H1, H2, H3, H4, H5, each scored at 30 and 60 bps from the same
-  weights (one evaluation each). Every default runs, whatever the earlier ones read.
-- Then, only for a hypothesis that met S0 to S3 (S2 and S3 as made exact above), in rank order: its control, its
-  stale copy, its 0.8 corner, its 1.2 corner, stopping at its first failed item. A control shared by two hypotheses
-  (H1 and H3; H2 and H4) is evaluated once and counted once.
+- Readings 1 to 5 (version 2): the five defaults in the order H1, G1, H3, H4, H5 (then G2's, if it exists), each
+  scored at 30 and 60 bps from the same weights (one evaluation each). Every default runs, whatever the earlier ones
+  read. H2 is struck and refused by the runner.
+- Then, only for a hypothesis that met S0 to S3 (S2 and S3 as made exact above), in the same order: its control, its
+  stale copy, its 0.8 corner, its 1.2 corner, stopping at its first failed item. The control C-L shared by H1 and H3
+  is evaluated once and counted once; G1 (C-G1), H4 (C-M) and H5 (C-S) each have their own. S4 reads the control at
+  12.5 bps (ruling 2).
+- In numbers: 5 defaults (6 with G2); at most 4 more per default survivor (3 for H3 once C-L exists).
 - At most 14 evaluations; if the order would need more, g9_run.py stops and the coordinator rules before any further
   evaluation. Nothing is re-run; a sign is never turned; no default, window, rule or item changes after the first
   reading. A void run (truncation test failed) or a fault is reported, not mended, and counts against the cap.
@@ -487,26 +602,126 @@ the corner's cross-section; that is the corner's own cost and is accepted now.
 - In order, from the project root, one at a time, each under the memory floor (section 13):
       .venv\Scripts\python.exe -I studies\kp036\g9_run.py --plan-sha256 <sha256 of this file> --coverage
         (the tripwire of section 6; STOP above 10%)
-      .venv\Scripts\python.exe -I studies\kp036\g9_run.py --plan-sha256 <...> H1   (then H2, H3, H4, H5)
-      then for each default survivor in rank order: <its control>, <hyp> --label stale, <hyp> --label corner08,
-      <hyp> --label corner12, stopping at its first failure (the runner refuses anything out of order)
+      .venv\Scripts\python.exe -I studies\kp036\g9_run.py --plan-sha256 <...> H1   (then G1, H3, H4, H5)
+      then for each default survivor in that order: <its control: C-L, C-G1, C-M or C-S>, <hyp> --label stale,
+      <hyp> --label corner08, <hyp> --label corner12, stopping at its first failure (the runner refuses anything out
+      of order, H2, a repeat, or a 15th evaluation)
       .venv\Scripts\python.exe -I studies\kp036\g9_run.py --plan-sha256 <...> --summary
-- Writes: studies/kp036/g9_coverage.json, studies/kp036/g9_run_log.jsonl (one row per evaluation, written and fsynced
-  before anything is printed: every reading at both rates, the screen items, the truncation cuts and result, the
-  sha256 of this plan and of every study file, the kernel lock's combined hash, versions), studies/kp036/
-  g9_summary.json. Nothing under ledger/, data/ or any kernel file.
+- Writes: studies/kp036/g9_coverage.json (written once; the runner refuses to overwrite it), studies/kp036/
+  g9_run_log.jsonl (one row per evaluation, written and fsynced before anything is printed: every reading at both
+  rates, for a DEFAULT its S0 to S3, the truncation cuts and the hold check with their results and times, the sha256
+  of this plan and of every study file, the kernel lock's combined hash, versions; each row holds the sha256 of the
+  previous row's line, the first row the plan's sha256), studies/kp036/g9_summary.json. Nothing under ledger/,
+  data/ or any kernel file. ONLY the defaults' S0 to S3 are written into the log; S4 (control), S5 (stale copy) and
+  S6 (corners) are computed from the logged readings, by the runner's order check and by --summary, and are never
+  stored as a verdict.
+- Version 3 (stage 1c): before it does anything every call refuses unless the plan's sha256 equals --plan-sha256,
+  section 12 no longer holds its placeholder line, the sha256 of g9_panel.py, g9_signals.py, g9_eval.py and g9_run.py
+  each appears in this plan's text as "<file> <sha256>" (the coordinator lists them in section 12 at the freeze), and
+  the run log's chain verifies; --summary verifies the chain again and prints the number of rows. A broken chain or a
+  changed file is a refusal, reported, not mended.
 - The report (generations/gen009/REPORT.md): the coverage counts; per evaluation the readings at 30 and 60 bps, the
   screen items and the first failed one; the verdict per hypothesis and for the corner (closed for good, or the
   survivors for S7); costs and turnover at both rates as the first measurement of what trading these contracts costs
   on the engine's rule; what is remembered that could colour each verdict.
 - Not tested: spreads or depth of the arena contracts (no such data on DEV: the 30 and 60 bps rates are assumptions,
-  not measurements); any horizon other than a week; any book replaced daily or faster; any input other than the
-  stored klines, funding and mark bars; G6 (as built it leaves out recent entrants), G8, G2's and G4's stresses, the
-  paired reading; VAL, in any form.
+  not measurements); any decision interval other than a week (G1 forms its signal over 28 days and is decided
+  weekly); any book replaced daily or faster; any ranking in arena A (ruling 1a: no cross-section of 10); any input
+  other than the stored klines, funding and mark bars; G6 (as built it leaves out recent entrants), G8, G2's and G4's
+  stresses, the paired reading; VAL, in any form.
 
 ## 12. The coordinator's rulings
 
-(written by the coordinator before stage 2)
+Written by the coordinator on 2026-12-06, between the commit of version 1 (55fcec1, 04:11) and the freeze, before any
+reading of any book of the study. Read for these rulings: this plan (versions 1, 2 and 3), the count file
+studies/kp036/g9_counts_stage1.json (names and counts only), the harness file, studies/kp036/g9_signals.py and the
+loader and engine parts of g9_panel.py and g9_eval.py (read by the coordinator line by line), the second assistant's
+file notes/gen009_hypotheses_gemini.md, the independent reader's report (ruling 20), and KERNEL_PROPOSALS.md, entry
+KP-036.
+
+1. ARENA A IS THIN (question 1). The count shows fewer than ten tradable names at 59 of arena A's 131 weekly decisions
+   (45 percent) and at 25 of the 26 decisions of 2022.
+   a. A ranking needs at least ten names. That is the kernel's own minimum for a cross-section (UNIVERSE_MIN_CS), and
+      this study is not looser than the kernel on what a cross-section is. So no ranking can be read in arena A. H2 is
+      STRUCK as unreadable, and so is the second assistant's second hypothesis as it was written for arena A (ruling
+      10).
+   b. A basket of the new contracts against BTC and ETH is not a ranking. It is read from FOUR names, and the whole
+      book (basket and hedge) is multiplied by min(1, k / 10), k being the number of arena names in it at the
+      decision: no contract carries more than it would among ten, and a thin week is a small book, not a concentrated
+      one. With fewer than four names the book is flat. Said plainly: four is the largest minimum under which these
+      books stay under the tripwire (13 of 131 decisions flat, 9.9 percent; five would give 11.5), and it is taken from
+      the count of names, which KP-036 allowed for this purpose, and from no return. What this costs is written here
+      so that it cannot be forgotten later: arena A is read through two basket books only, on a set that is often
+      small; a pass there is weaker evidence than a pass in arena B, and S7 reads it so.
+   c. The tripwire is counted on the registered defaults under these minimums. Forecast from masks: H1, G1 and H4 0 of
+      70 decisions; H3 and H5 13 of 131 (9.9 percent).
+2. THE CONTROL'S COST RATE in S4 is the control's own unit's rate, 12.5 bps: the stricter reading.
+3. HEDGE LEGS pay the arena's rate (30 and 60 bps). Conservative; accepted.
+4. A RELISTING is not a listing for arena A. Accepted.
+5. MEMBERSHIP IS FIXED AT THE DECISION, as proposed. Accepted.
+6. FUNDING: the kernel's own freshness rule, row by row. Accepted: it is causal, and stricter than a rule by calendar
+   month.
+7. Ten names at least for basket books in arena B and for the controls. Accepted.
+8. ARENA B: its span (2021-03-01 00:00 to the end of DEV, 487 days), its floor 2.053 and its three half-year rows.
+   Accepted; the floor is KP-036's formula on the count.
+9. NO LIQUIDITY FLOOR. Accepted for the reasons given; the reading at 60 bps answers for cost.
+10. THE LIST, frozen with this plan: H1 (arena B, class L), G1 (B, M), H3 (A, L), H4 (B, M), H5 (A, S). Five, not six.
+    H2 is struck (1a). The second assistant filed two hypotheses at 03:47 without sight of this plan, and the
+    researcher's list was committed (55fcec1) before the researcher read them. Its first is G1. Its second, a ranking
+    in arena A, cannot be read (1a); it was told so at 04:11 and offered to file it again for arena B before the
+    freeze (notes/gen009_note_to_second_2.md). No such file was there at the freeze, so nothing takes its place. Order of the first readings and of the follow-ups: H1, G1,
+    H3, H4, H5.
+11. SHARED CONTROLS are evaluated and counted once. Accepted.
+12. THE TRUNCATION TEST stands in for the kernel's stage-1 self-checks under S0. Accepted in its form of version 3
+    (every weekly decision row a cut, and the row-level check of the weekly hold).
+13. THE SIGNALS ARE THE STUDY'S CODE; everything that turns weights into money is the kernel's. Accepted on the
+    strength of the harness check: three logged weekly programs reproduced to the sixth decimal, and the in-play mask
+    equal to the kernel's.
+14. SOURCES, each looked up by the coordinator on 2026-12-06 (found: the paper, where it appeared and what it measured,
+    on the publisher's page, an index's page or an author's own): Lo and MacKinlay 1990 (Review of Financial Studies
+    3(2), 175-205); Chordia and Swaminathan 2000 (Journal of Finance 55(2), 913-935); Hou and Moskowitz 2005 (Review
+    of Financial Studies 18(3), 981-1020); Liu, Tsyvinski and Wu 2022 (Journal of Finance 77(2), 1133-1177);
+    Danielsen and Sorescu 2001 (Journal of Financial and Quantitative Analysis 36(4), 451-484); Hale, Krishnamurthy,
+    Kudlyak and Shultz 2018 (FRBSF Economic Letter 2018-12); Miller 1977 (Journal of Finance 32, 1151-1168; by
+    citation only); Da, Gurun and Warachka, "Frog in the Pan" (found through secondary pages; the journal and the
+    year are as remembered). Not looked up: Hou 2007 (one of three sources for H1 and H3) and Zaremba and others 2021
+    (cited against H4). No source is struck.
+15. H5 IS KEPT; S5 decides whether it is a drift.
+16. MEMORY FLOORS as proposed. The kernel's own preflight is never forced.
+17. G1 AS IMPLEMENTED. The seven choices listed in section 8 are accepted. They take LANGUAGE.md's meaning where the
+    second assistant's text left a choice, and none changes its rule, its direction or its default. Its "fewer than
+    two names" is replaced by the kernel's ten (1a).
+18. THE BUDGET: at most 14 evaluations; one evaluation is one book scored, and its readings at both cost rates count
+    once (KP-036).
+19. NOT CHANGED BY ANY OF THIS: KP-036's rules; the screen S0 to S7; the costs; the rule that fewer than two hypotheses
+    through S0 to S6 close the corner for good.
+20. THE INDEPENDENT READING OF THE CODE before the freeze. A reader who had not written it read every study file and
+    the kernel functions it calls, ran the synthetic tests and its own probes on made-up data, and ran nothing on the
+    arenas. Verdict: no blocking finding. No path for future data into any book; no row after 2022-06-30 23:00 can
+    reach study code; a weight decided at row d first trades at d + 1, as in the kernel; costs on every trade, funding
+    paid and received as stored, the Sharpe by the kernel's function over the right span; G1 true to its source text.
+    Two things it asked for were done in stage 1c: the truncation test was too weak for its role (three planted leaks
+    escaped its eight cuts), so every weekly decision row is now a cut and the weekly hold is checked row by row, and
+    each planted leak is caught in the synthetic tests; and the runner now refuses while this section is empty, refuses
+    unless the four files below are the ones listed here, chains its log and writes its coverage file once. Its notes
+    on places where the plan's text and the code differed were mended in the text. What it did not check: any run on
+    real data, the store's completeness, the rename list against the record, the literature.
+21. THE COORDINATOR'S OWN CHECKS before the freeze: the loader's cut (g9_panel.load_table: the kernel's loader at
+    "dev_end", then the study's own cut, then a refusal if a later row arrived); the hand-off to the engine
+    (g9_eval.run_engine: the target at row j is the weight of row j - 1); the screen's thresholds in
+    g9_eval.screen_default and its three companions against section 9; every book's construction in g9_signals.py
+    against section 8; the count and harness files (names and counts; no price); that no run log, coverage file or
+    summary exists; the ledger's chains and the kernel lock unchanged (the gate at each commit).
+22. THE FILES THE RUNNER CHECKS, as they stand at the freeze:
+    g9_panel.py 441bf57109e08923e6f5cde690ff22d0c6323eec0565cce6dabb97533f5c2852
+    g9_signals.py a3d35bdb05da9a4bdddab84e50da81dfe5c6dc9e6a64f44940542d125f61ab47
+    g9_eval.py 5ffa522c41e7a01860bac824549956137e6a92f408fab71b599a14af0f245cd1
+    g9_run.py 034e3becad438fbde60a664583d54cb3b76f644a80d515a286ca77bf667d395f
+23. THE FREEZE. The list and this plan are frozen at 06:50 on 2026-12-06 (KP-036: not before 06:00). The
+    sha256 of this file as committed is the value every call of stage 2 must pass. After it nothing in this plan or in
+    the four files changes; a fault found later is reported, not mended.
+24. WHAT THE COORDINATOR EXPECTS, written before any reading: that fewer than two hypotheses clear S0 to S6 and the
+    corner closes. The odds given to the human for the whole chain were 1 to 3 in 100 (the second assistant: 3 to 8).
 
 ## 13. Questions to the coordinator (each with a proposal)
 
@@ -527,51 +742,73 @@ the corner's cross-section; that is the corner's own cost and is accepted now.
    contract carries 12.5% of the book's gross, so one listing's jump moves the book by several per cent; that risk
    is the arena's and the screen reads it. If (b) or (c) is ruled, g9_signals.MIN_CS["A"] is set to 4 (and
    g9_run.STRUCK to ("H2",) under (b)) in stage 1b, before any reading; nothing else changes.
+   RULED: rank books need 10 names in every arena, so H2 is struck; arena A's basket books (H3, H5) need 4, and every
+   basket book is multiplied whole by min(1, k / 10); the tripwire is counted on the registered defaults under these
+   minimums (3.1, 6).
 2. THE CONTROL'S COST RATE (S4). PROPOSED: the control is charged its own unit's rate, 12.5 bps (S4 then asks
    whether the corner at 30 bps beats what the kernel's unit already offers at its rate: the stricter reading).
    Alternative: 30 bps, the same rate as the idea, so S4 measures the arena and not the cost difference. The runner
    computes the control at 30, 60 and 12.5 bps in its one evaluation; g9_run.S4_CONTROL_RATE takes the ruling.
+   RULED: 12.5 bps (the stricter reading).
 3. THE HEDGE LEGS' COST RATE. The engine takes one rate per run. PROPOSED: BTC and ETH legs pay the arena rate (30
    bps; 60 at the second reading): conservative by 17.5 bps per side on half the gross of the basket books. An exact
    12.5 bps on the hedge legs would need a per-name rate the kernel's engine does not take.
+   RULED: accepted (hedge legs pay the arena rate).
 4. RELISTINGS. PROPOSED: a relisting (activity back after 7 or more days without an active bar) is NOT a listing for
    arena A (the first life's first active bar stays F), as a rename is not; arena B follows the kernel's B4 rule (the
    seasoning restarts). Alternative: arena A's clock restarts at a relisting, as the kernel's seasoning does.
+   RULED: accepted (relistings are not listings for arena A).
 5. MEMBERSHIP FIXED AT THE DECISION. PROPOSED: a name in the cross-section at decision d keeps its target for the
    week even if it turns 90 days old or leaves the band during the week; a name that stops being tradable goes to 0
    from that row and does not come back before the next decision; nobody else's weight changes. Alternative: exit
    at the row a name leaves its arena (more trading, closer to the kernel's row-level in-play rule).
+   RULED: accepted as proposed (membership fixed at the decision).
 6. FUNDING. PROPOSED: the kernel's own R2 freshness, at the decision and at every row of the week, is the rule for
    "a contract-month without funding data takes no position" (a contract without a settlement in the last 16 hours
    is out, causally); a whole-month exclusion would look ahead inside the month.
+   RULED: accepted (the kernel's own freshness rule, row by row).
 7. THE MINIMUM FOR BASKET BOOKS IN ARENA B AND THE CONTROLS: 10, as written (arena B never falls under 10 in its
    span). Accept.
+   RULED: accepted as proposed.
 8. ARENA B'S SPAN AND ITEMS: the span 2021-03-01 to DEV end (487 days), the floor 2.053, S1's average net over the
    span, S3 on 2021H1 (from 2021-03-01), 2021H2 and 2022H1; the control read over the same span. Accept.
+   RULED: accepted as proposed (arena B's span, floor 2.053 and half-year rows).
 9. NO LIQUIDITY FLOOR beyond the kernel's ACTIVE rule (section 3.1). Accept, or name a floor now (in the kernel's
    own score, the 90-day median daily quote volume) before any reading.
+   RULED: accepted as proposed (no liquidity floor).
 10. FIVE HYPOTHESES, NOT SIX. I found no sixth mechanism with a published sign at a weekly horizon that is not a
     closed class, a level (refused by S5), a premium (decision 10) or a mirror of a known reading (section 8,
     "Considered, not registered"). Accept five. Under question 1 (a) or (b) the list shrinks to two or four.
+    RULED (by the list): H1, G1, H3, H4, H5, and G2 only if the second assistant files it for arena B; H2 struck; at
+    most six, at most two of one mechanism class.
 11. SHARED CONTROLS (C-L for H1 and H3, C-M for H2 and H4) are evaluated once and counted once; their readings are
     kept over both spans. The top30 controls are flat until the kernel's first top30 unit (22 of 131 decisions, to
     2020-05-24); their flat weeks count as zero returns in S4's DEV Sharpe, as the kernel's own unit would. Accept.
+    RULED: accepted as proposed (shared controls counted once; with H2 struck, C-L is the one shared control).
 12. S0'S STAND-IN: the kernel's stage-1 self-checks cannot run on a book that is not a kernel program; the study's
     truncation test (8 cuts, bit for bit, every evaluation) stands in for them, with the kernel's own count of
     direction changes (at least 20) and "not liquidated". Accept.
+    RULED: accepted as proposed.
 13. THE SIGNALS ARE THE STUDY'S CODE, NOT KERNEL PROGRAMS (section 4: arena A's row-level age and arena B's band
     cannot be expressed in the kernel's membership without subclassing it). The engine, the weight rule, activity,
     usable, freshness and membership are the kernel's functions, and the harness shows the path reproduces the
     kernel's top30 runs. Accept.
+    RULED: accepted as proposed.
 14. THE SOURCES are remembered, not read (no network in this stage). If you strike a source, the hypothesis it carries
     is struck with it; nothing is put in its place after the list is frozen.
+    RULED: the coordinator verifies them; proceed as if none is struck; a strike would be told before the freeze.
 15. H5 sits next to a steady drift ("What cannot pass"). PROPOSED: keep it, because its mechanism puts the fall in the
     first weeks after a listing and S5 decides; strike it if you read it as a drift.
+    RULED: H5 is kept; S5 decides.
 16. MEMORY FLOOR: heavy steps 1,000,000 KB physical and 4,000,000 KB commit (as the earlier studies), light steps
     600,000 KB of each. Accept.
+    RULED: accepted as proposed.
 17. STAGE 1B: after your rulings only the three constants named in studies/kp036/README.md are set (MIN_CS["A"],
     STRUCK, S4_CONTROL_RATE), the synthetic tests are run again, and the sha256 of this plan with your rulings is the
     value every stage-2 call must pass. Any other change is an amendment, written and gated before any reading.
+    RULED (by the order of stage 1b, 2026-12-06): the minimums and the factor, STRUCK = ("H2",), S4 at 12.5 bps,
+    G1 (and G2 if filed) with control, corners and stale copy, the runner's order and budget, new synthetic tests,
+    the harness again, the tripwire count, and this version 2; section 12 is the coordinator's.
 
 ## 14. What stage 1 ran (record)
 
@@ -603,3 +840,59 @@ the corner's cross-section; that is the corner's own cost and is accepted now.
   whole stage-2 path on the made-up world into temporary files (a hypothesis and a control evaluated with their
   truncation tests and readings, --coverage writing stop, the entry point refusing a wrong plan hash); no run log or
   coverage file was written under studies/kp036/.
+
+### Stage 1b (version 2, 2026-12-06, after the coordinator's rulings; the paragraphs above are stage 1's record)
+
+- Read: the coordinator's rulings; notes/gen009_hypotheses_gemini.md (permitted once my list was committed);
+  LANGUAGE.md sections 6, 7 and 10 and omr/interp.py's cs_* for G1's meanings. notes/gen009_hypotheses_gemini_2.md
+  checked once at the end (04:24 +08:00): absent, so no G2.
+- Changed: studies/kp036/g9_signals.py (the minimums of ruling 1: rank 10, basket 4 in arena A and 10 elsewhere; the
+  factor min(1, k / 10) on every basket book, applied after the kernel's weight rule; H2 kept in code and listed as
+  struck; G1 = g9_signals.frog_weights with the kernel's cs_rank and sequential cs_demean / cs_scale; the control
+  C-G1; the tripwire count with each book's minimum and G1's window of 24 (L + 1) - 1 hours); studies/kp036/g9_run.py
+  (DEFAULTS = H1, G1, H3, H4, H5; STRUCK = ("H2",); S4 at 12.5 bps, already "r12.5"); studies/kp036/g9_counts.py (the
+  tripwire forecast per registered default, by the runner's own count, masks only); studies/kp036/
+  g9_synthetic_tests.py (new checks T8b2, T8e2, T10a-d, T11a-c; T2b now on G1, H3 and H1's stale copy; T7c and T7f
+  for the factor and G1's corners; T8 for the new order); studies/kp036/README.md; this plan (sections 3.1, 6, 8, 9,
+  10, 11, 13 and 14 only; title version 2). g9_panel.py, g9_eval.py and g9_harness.py are unchanged.
+- One change of a TEST after a synthetic result, said plainly (made-up data only; no DEV number exists): the first
+  null of the shuffled worlds permuted each name's weeks separately, which keeps each name's own average drift; in a
+  persistent made-up world G1 read 5.9 and 7.5 on it (H4 -0.16 and 0.70; G1 -1.46 on a plain random world). That
+  "null" held a level premium, so every shuffled world now permutes all (week, name) cells of the non-BTC/ETH names
+  jointly. Under it: H4 -2.431, H1 0.176, G1 0.979 (all under arena B's floor 2.053); planted: H4 50.2, H1 11.2,
+  G1 63.4.
+- Run: g9_synthetic_tests.py (57 of 57; command and tail in the report); g9_counts.py (the tripwire forecast of
+  section 6: H1, G1, H4 0 of 70; H3, H5 13 of 131, 9.9%; rows after the cut 0); g9_harness.py again (PASS, every
+  number as in section 5: 1.5575183, 1.6189569, 1.1018434 against the logged 1.557518, 1.618957, 1.101843; in-play
+  masks equal; memory 5.2 million KB physical, 10.2 million KB commit free). g9_run.py was NOT run, not even
+  --coverage. No arena book was read.
+
+### Stage 1c (version 3, 2026-12-06, after the independent reader's review; the paragraphs above stay as written)
+
+- The reader found no blocking finding and asked for two fixes and for the plan's text to be made true to the code.
+- FIX 1 (g9_eval.py, g9_run.py, g9_signals.py): the truncation test now cuts at EVERY weekly decision row of DEV
+  besides the 6 fixed cuts and 2 random hours (136 cuts on the made-up world), each a full rebuild with all weights up
+  to the cut compared bit for bit; and every evaluation runs the row-level check of the weekly hold
+  (g9_eval.hold_check, apart from the books' code). Either failing makes the run void. Measured on the made-up world
+  (107 names): 50 to 58 s per evaluation; estimated on the real store from the price-free parts of a rebuild (0.15 to
+  0.41 s per cut for 152 names): about 1.5 to 3 minutes. The FULL form is used (the reduced form was for more than 15
+  minutes). A store cut at the first DEV decision row (2019-12-29 23:00, before UNIVERSE_START) made the kernel's
+  membership fail; g9_panel.membership now returns an empty membership there (no month is known before 2020-04 in
+  the full run either).
+- FIX 2 (g9_run.py): refusals while section 12 holds its placeholder, unless the plan lists the sha256 of
+  g9_panel.py, g9_signals.py, g9_eval.py and g9_run.py, and unless the run log's chain verifies (each row holds the
+  sha256 of the previous row's line, the first the plan's sha256; --summary verifies it and prints the number of
+  rows); --coverage writes its file once and refuses to overwrite it; the plan gate is checked again just before a
+  row is appended.
+- Synthetic tests (made-up data only): 66 of 66 pass. New: T2a2 (the cuts hold every DEV decision row); T2b now with
+  the full cuts and the hold check (G1, H3, H1's stale copy); the reader's three planted leaks, each caught: T2d H1's
+  side from a bar 24 h after the decision (2 of 136 cuts differ, both decision rows), T2e next month's members a day
+  early (3 of 136, decision rows 2020-08-30, 2020-11-29 and 2021-05-30 23:00), T2f a name dropped one row before it
+  stops being tradable (caught by the hold check; the honest book passes); T8k, T8l, T8m, T9e for FIX 2 a to d; T9f.
+  The made-up world gained one listing (TUEUSDT, 2021-02-15, seasoned for the month that starts on Tuesday
+  2021-06-01) so that a "day early" membership leak has a month start where it bites; the planted and shuffled
+  readings of T6 and T11c moved with it (all planted far above, all shuffled below arena B's floor 2.053).
+- Plan text made true to the code (sections 2, 3.1, 4, 7, 9, 11, G1's choice 2, this section; title version 3).
+- Run: g9_synthetic_tests.py (66 of 66), timing scripts in the session's scratch folder (made-up world; on the real
+  store only the cut, the membership and the masks, no price), g9_harness.py again. g9_run.py was NOT run. No arena
+  book was read.

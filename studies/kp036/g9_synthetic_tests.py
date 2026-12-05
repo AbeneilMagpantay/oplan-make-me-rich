@@ -21,9 +21,16 @@ levels, is served to the study's code through its loader's `reader` argument. Ch
       BTC and ETH over arena B (H1), each against the same world with its weeks shuffled.
   T7  the books: rank weights dollar-neutral at gross 1, basket weights net 0, the stale copy is a 720-hour lag, the
       corners are 0.8 x and 1.2 x the defaults inside the ranges, the minimum cross-section makes a book flat.
-  T8  the runner: the plan-hash check refuses a wrong hash; the budget refuses the 15th evaluation, a repeat and an
-      evaluation out of the registered order; a shared control is evaluated once; the summary closes the corner when
-      fewer than two hypotheses clear S0 to S6; the tripwire stops at more than 10%.
+  T8  the runner: the plan-hash check refuses a wrong hash; the budget refuses the 15th evaluation, a repeat, a struck
+      hypothesis (H2) and an evaluation out of the registered order (H1, G1, H3, H4, H5); a shared control is
+      evaluated once; S4 reads the control at 12.5 bps; the summary closes the corner when fewer than two hypotheses
+      clear S0 to S6; the tripwire stops at more than 10%.
+  T9  the whole stage-2 path on the made-up world, into temporary files only.
+  T10 ruling 1: the factor min(1, k/10) exact at k = 4, 7, 10, 12; the minimums (rank 10; basket 4 in arena A, 10
+      elsewhere); an arena-A basket book is k/10 of a full book at 4 to 9 names and flat below 4; a rank book is flat
+      below 10.
+  T11 G1: a hand-computed case; the kernel's cs_rank; planted steady momentum found and the joint-permutation null not.
+  The null of every "shuffled" world permutes all (week, name) cells of the non-BTC/ETH names jointly.
 """
 from __future__ import annotations
 
@@ -75,6 +82,9 @@ def _names():
     out.append(("RELUSDT", G.T("2020-03-01"), None, 3e8))
     out.append(("DELUSDT", RAW_START, G.T("2021-05-31 23:00"), 4e8))
     out.append(("DEL2USDT", RAW_START, G.T("2021-05-31 23:00"), 3.5e8))
+    # stage 1c: seasoned for the month that starts on Tuesday 2021-06-01 (first bar after 2021-01-31, before 2021-03-03)
+    # and liquid, so arena B's set changes at a Tuesday month start (where a "day early" membership leak would bite)
+    out.append(("TUEUSDT", G.T("2021-02-15"), None, 6e8))
     return out
 
 
@@ -83,6 +93,10 @@ def weekly_returns(effect: str, n_names: int, n_weeks: int, rng, big_idx=(0, 1))
     if effect in ("momentum", "momentum_shuffled"):
         for w in range(1, n_weeks):
             R_[w] = 0.6 * R_[w - 1] + rng.normal(0.0, 0.08, size=n_names)
+        R_[:, list(big_idx)] = rng.normal(0.0, 0.05, size=(n_weeks, len(big_idx)))
+    if effect in ("steady", "steady_shuffled"):           # persistent weekly drift: continuous multi-week moves
+        for w in range(1, n_weeks):
+            R_[w] = 0.85 * R_[w - 1] + rng.normal(0.0, 0.04, size=n_names)
         R_[:, list(big_idx)] = rng.normal(0.0, 0.05, size=(n_weeks, len(big_idx)))
     if effect in ("leadlag", "leadlag_shuffled"):
         b = rng.normal(0.0, 0.06, size=n_weeks)
@@ -93,9 +107,12 @@ def weekly_returns(effect: str, n_names: int, n_weeks: int, rng, big_idx=(0, 1))
             if i not in big_idx:
                 R_[:, i] = 0.8 * lag + 1.0 * b + rng.normal(0.0, 0.03, size=n_weeks)
     if effect.endswith("_shuffled"):
-        for i in range(n_names):
-            if i not in big_idx:
-                R_[:, i] = R_[rng.permutation(n_weeks), i]
+        # The null: every (week, name) cell of the non-BTC/ETH names permuted JOINTLY, so neither the autocorrelation
+        # nor a name's own average drift survives (a per-name shuffle keeps each name's mean, which in a persistent
+        # world is a level premium that a 28-day window finds: G1 read 5.9 and 7.5 on such a "null").
+        cols = [i for i in range(n_names) if i not in big_idx]
+        blk = R_[:, cols].ravel()
+        R_[:, cols] = blk[rng.permutation(blk.size)].reshape(n_weeks, len(cols))
     return R_
 
 
@@ -242,17 +259,21 @@ def t2_lookahead(store):
         check(f"T2a membership and tradability up to {cut} unchanged when every later row is altered", ok and changed,
               "later rows did change" if changed else "later rows did NOT change")
     g = G.grid(store.end)
-    cuts = EV.truncation_cuts(g, np.random.default_rng(11))
-    for run, label in (("H2", "default"), ("H1", "stale")):
+    cuts = EV.truncation_cuts(g, np.random.default_rng(11))          # 6 fixed, 2 random, every DEV decision row
+    check("T2a2 the truncation test's cuts hold every weekly decision row of DEV and the 8 others",
+          set(EV.dev_decision_rows(g)) <= set(cuts) and len(EV.dev_decision_rows(g)) == 131 and len(cuts) >= 131 + 5,
+          f"{len(cuts)} cuts")
+    for run, label in (("G1", "default"), ("H3", "default"), ("H1", "stale")):
         W, syms_b, gb, det = SG.build(store, run, label)
 
         def rebuild(st, run=run, label=label):
             Wt, s_t, g_t, _ = SG.build(st, run, label, end=st.end)
             return Wt, s_t, g_t
         tt = EV.truncation_test(rebuild, store, W, syms_b, gb, cuts)
+        hc = EV.hold_check(det["targets"], det["rows"], det["panel"].tradable, W, det["stale_lag"], 0)
         nz = int((W != 0).any(axis=1).sum())
-        check(f"T2b truncation test passes for {run} {label} (8 cuts)", tt["pass"] and nz > 0,
-              f"rows with a position {nz}; cuts {[x['cut'][:16] for x in tt['cuts']]}")
+        check(f"T2b truncation test ({len(cuts)} cuts) and the hold check pass for {run} {label}",
+              tt["pass"] and hc["pass"] and nz > 0, f"rows with a position {nz}; hold rows {hc['rows_checked']}")
     orig = SG._logret
 
     def cheat(close, d, L):
@@ -271,6 +292,64 @@ def t2_lookahead(store):
     finally:
         SG._logret = orig
     check("T2c truncation test FAILS for a book that looks one row ahead", not tt["pass"], str(tt["cuts"]))
+    t2_planted_leaks(store, cuts)
+
+
+def t2_planted_leaks(store, cuts):
+    """Stage 1c: the independent reader's three planted leaks, each must be caught."""
+    orig_lr, orig_mi, orig_hold = SG._logret, G.month_index, SG.hold
+
+    def side_late(close, d, L):                         # H1 takes its side from a bar 24 h after the decision
+        e = min(d + 24, close.shape[0] - 1)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            return np.log(close[e] / close[d - L])
+
+    def month_early(mem, grid_ns):                      # next month's members a day early
+        return np.searchsorted(mem.months, np.asarray(grid_ns, dtype=np.int64) + 25 * G.HOUR_NS, side="right") - 1
+
+    def hold_early(targets, rows, tradable):            # a name dropped one row before it stops being tradable
+        Tn, K = tradable.shape
+        nxt = np.vstack([tradable[1:], tradable[-1:]])
+        W = np.zeros((Tn, K))
+        for n, d in enumerate(rows):
+            e = rows[n + 1] if n + 1 < len(rows) else Tn
+            W[d:e] = targets[n][None, :] * np.logical_and.accumulate(tradable[d:e] & nxt[d:e], axis=0)
+        return W
+
+    def caught_by_truncation(run):
+        W, syms_b, gb, det = SG.build(store, run, "default")
+
+        def rebuild(st):
+            Wt, s_t, g_t, _ = SG.build(st, run, "default", end=st.end)
+            return Wt, s_t, g_t
+        return EV.truncation_test(rebuild, store, W, syms_b, gb, cuts)
+    try:
+        SG._logret = side_late
+        tt = caught_by_truncation("H1")
+    finally:
+        SG._logret = orig_lr
+    n_bad = sum(1 for x in tt["cuts"] if not x["equal"])
+    check("T2d planted leak 1 (H1's side from a bar 24 h after the decision) is caught", not tt["pass"],
+          f"{n_bad} of {len(tt['cuts'])} cuts differ")
+    try:
+        G.month_index = month_early
+        tt = caught_by_truncation("H1")
+    finally:
+        G.month_index = orig_mi
+    n_bad = sum(1 for x in tt["cuts"] if not x["equal"])
+    check("T2e planted leak 2 (next month's members a day early) is caught", not tt["pass"],
+          f"{n_bad} of {len(tt['cuts'])} cuts differ: {[x['cut'][:16] for x in tt['cuts'] if not x['equal']][:3]}")
+    try:
+        SG.hold = hold_early
+        W, syms_b, gb, det = SG.build(store, "C-S", "default")
+    finally:
+        SG.hold = orig_hold
+    hc = EV.hold_check(det["targets"], det["rows"], det["panel"].tradable, W, None, 0)
+    W0, _, _, det0 = SG.build(store, "C-S", "default")
+    hc0 = EV.hold_check(det0["targets"], det0["rows"], det0["panel"].tradable, W0, None, 0)
+    check("T2f planted leak 3 (a name dropped one row before it stops being tradable) is caught by the hold check",
+          (not hc["pass"]) and hc0["pass"], f"{hc['rows_differing']} rows differ, first {hc['first_differing_row']}; "
+          f"honest book passes {hc0['pass']}")
 
 
 def t3_renames(store):
@@ -400,8 +479,10 @@ def t7_books(store):
     dt5 = SG.decision_targets(store, "H5", {"h": 1.2})
     g5 = np.abs(dt5["targets"]).sum(axis=1)
     lv = g5 > 0
-    check("T7c H5 at h = 1.2: gross scaled to 1 by the kernel's weight rule, net about +0.09", lv.any()
-          and np.all(g5[lv] <= 1 + 1e-12) and np.allclose(dt5["targets"].sum(axis=1)[lv], 0.1 / 1.1, atol=1e-9))
+    f5 = np.minimum(1.0, dt5["cs"] / 10.0)
+    check("T7c H5 at h = 1.2: gross scaled to 1 by the kernel's weight rule, then x min(1, k/10); net +0.09 x the factor",
+          lv.any() and np.allclose(g5[lv], f5[lv], atol=1e-12)
+          and np.allclose(dt5["targets"].sum(axis=1)[lv], 0.1 / 1.1 * f5[lv], atol=1e-9))
     cs = dt_["cs"]
     flat = np.array([r == "cross_section" for r in dt_["flat_reason"]])
     check("T7d a decision with fewer than 10 names is flat", np.all(gross[cs < 10] == 0) and flat[cs < 10].all())
@@ -412,10 +493,10 @@ def t7_books(store):
     lag[720:] = W[:-720]
     check("T7e the stale copy is W[t - 720 h], 0 where not tradable", np.array_equal(Ws, np.where(tr, lag, 0.0))
           and (Ws != 0).any())
-    ok = all(SG.params_for(h, "corner08") == ({"L": 134} if "L" in SG.HYPS[h]["params"] else {"h": 0.8})
-             and SG.params_for(h, "corner12") == ({"L": 202} if "L" in SG.HYPS[h]["params"] else {"h": 1.2})
-             for h in SG.HYPS)
-    check("T7f corners: L 134 / 202, h 0.8 / 1.2, inside the declared ranges", ok)
+    want = {"H1": ({"L": 134}, {"L": 202}), "H2": ({"L": 134}, {"L": 202}), "H3": ({"L": 134}, {"L": 202}),
+            "H4": ({"L": 134}, {"L": 202}), "H5": ({"h": 0.8}, {"h": 1.2}), "G1": ({"L": 22}, {"L": 34})}
+    ok = all(SG.params_for(h, "corner08") == want[h][0] and SG.params_for(h, "corner12") == want[h][1] for h in SG.HYPS)
+    check("T7f corners: L 134 / 202 h, h 0.8 / 1.2, G1's L 22 / 34 days, inside the declared ranges", ok)
     pan = det["panel"]
     rows = G.decision_rows(pan.grid)
     seg_ok = True
@@ -442,6 +523,49 @@ def t8_runner():
             ok = True
         check("T8a the plan-hash check refuses a wrong hash and accepts the right one", ok and R.plan_check(h, p) == h)
 
+        def refused(fn, *a):
+            try:
+                fn(*a)
+                return False
+            except R.Refused:
+                return True
+        import hashlib as _h
+        lines = [f"{n} {_h.sha256((HERE / n).read_bytes()).hexdigest()}" for n in R.GATED_FILES]
+        p.write_text("## 12. The coordinator's rulings\n\n" + R.PLACEHOLDER + "\n\n" + "\n".join(lines) + "\n",
+                     encoding="ascii", newline="\n")
+        check("T8k (FIX 2a) refused while section 12 holds its placeholder", refused(R.plan_gate, R.plan_sha256(p), p))
+        p.write_text("## 12. The coordinator's rulings\n\nRULINGS\n" + "\n".join(lines) + "\n", encoding="ascii",
+                     newline="\n")
+        ok_gate = R.plan_gate(R.plan_sha256(p), p) == R.plan_sha256(p)
+        bad = lines[:]
+        bad[1] = bad[1][:-1] + ("0" if bad[1][-1] != "0" else "1")
+        p.write_text("## 12.\n\nRULINGS\n" + "\n".join(bad) + "\n", encoding="ascii", newline="\n")
+        r1 = refused(R.plan_gate, R.plan_sha256(p), p)
+        p.write_text("## 12.\n\nRULINGS\n" + "\n".join(lines[:3]) + "\n", encoding="ascii", newline="\n")
+        r2 = refused(R.plan_gate, R.plan_sha256(p), p)
+        check("T8l (FIX 2b) accepted when the plan lists all four files' sha256; refused for a changed or missing one",
+              ok_gate and r1 and r2)
+        lg = Path(td) / "log.jsonl"
+        ph = "a" * 64
+        for i in range(3):
+            R.append(lg, {"run": "H1", "label": f"x{i}"}, plan_h=ph)
+        n3 = R.verify_chain(lg, ph)
+        first = json.loads(lg.read_text(encoding="ascii").splitlines()[0])["prev_sha256"]
+        good = lg.read_text(encoding="ascii")
+        ls = good.splitlines()
+        ls[1] = ls[1].replace('"x1"', '"x9"')
+        lg.write_text("\n".join(ls) + "\n", encoding="ascii", newline="\n")
+        t_edit = refused(R.verify_chain, lg, ph)
+        lg.write_text("\n".join(good.splitlines()[1:]) + "\n", encoding="ascii", newline="\n")
+        t_drop = refused(R.verify_chain, lg, ph)
+        lg.write_text(good, encoding="ascii", newline="\n")
+        R.append(lg, {"run": "H1", "label": "unchained"})
+        t_unch = refused(R.verify_chain, lg, ph)
+        lg.write_text(good, encoding="ascii", newline="\n")
+        t_plan = refused(R.verify_chain, lg, "b" * 64)
+        check("T8m (FIX 2c) the run log is chained (first row holds the plan's sha256); an edited, dropped or unchained "
+              "row, or another plan, is refused", n3 == 3 and first == ph and t_edit and t_drop and t_unch and t_plan)
+
     def d(run, sharpe, passed):
         return {"run": run, "label": "default", "status": "ok", "readings": {"r30": {"dev_sharpe": sharpe}},
                 "screen": {"pass": passed}}
@@ -453,20 +577,28 @@ def t8_runner():
         except R.Refused:
             return True
     rows = []
-    check("T8b the first evaluation must be H1's default", R.next_expected(rows) == ("H1", "default")
-          and ref(rows, "H2", "default"))
-    rows += [d("H1", 2.5, True), d("H2", 0.1, False), d("H3", 1.0, True), d("H4", -0.3, False), d("H5", 0.2, False)]
+    check("T8b the first evaluation must be H1's default; G1 comes second; H2 is refused (struck)",
+          R.next_expected(rows) == ("H1", "default") and ref(rows, "G1", "default") and ref(rows, "H2", "default")
+          and R.DEFAULTS == ["H1", "G1", "H3", "H4", "H5"] and R.STRUCK == ("H2",))
+    rows.append(d("H1", 2.5, True))
+    check("T8b2 after H1's default the next is G1's default", R.next_expected(rows) == ("G1", "default"))
+    rows += [d("G1", 1.0, True), d("H3", 1.0, True), d("H4", -0.3, False), d("H5", 0.2, False)]
     check("T8c after the defaults the next is H1's control", R.next_expected(rows) == ("C-L", "default")
-          and ref(rows, "H1", "stale"))
+          and ref(rows, "H1", "stale") and ref(rows, "C-G1", "default") and ref(rows, "H2", "default"))
     rows.append({"run": "C-L", "label": "default", "status": "ok",
                  "readings": {"span_A": {"r12.5": {"dev_sharpe": 0.2}}, "span_B": {"r12.5": {"dev_sharpe": 0.5}}}})
-    check("T8d H1 beat its control by 1.0: next is its stale copy", R.next_expected(rows) == ("H1", "stale"))
+    check("T8d H1 beat its control by 1.0 (at 12.5 bps): next is its stale copy", R.next_expected(rows) == ("H1", "stale")
+          and R.S4_CONTROL_RATE == "r12.5")
     rows.append({"run": "H1", "label": "stale", "status": "ok", "readings": {"r30": {"dev_sharpe": 0.5}}})
     rows.append({"run": "H1", "label": "corner08", "status": "ok", "readings": {"r30": {"dev_sharpe": 1.0}}})
     check("T8e then the 1.2 corner", R.next_expected(rows) == ("H1", "corner12"))
     rows.append({"run": "H1", "label": "corner12", "status": "ok", "readings": {"r30": {"dev_sharpe": 0.4}}})
-    check("T8f the shared control is not run again; H3 fails S4 on it (0.8 < 1.0); the order is complete",
-          R.next_expected(rows) is None and ref(rows, "C-L", "default") and ref(rows, "H3", "stale"))
+    check("T8e2 then G1's own control", R.next_expected(rows) == ("C-G1", "default"))
+    rows.append({"run": "C-G1", "label": "default", "status": "ok",
+                 "readings": {"span_A": {"r12.5": {"dev_sharpe": 0.3}}, "span_B": {"r12.5": {"dev_sharpe": 0.1}}}})
+    check("T8f G1 fails S4 (0.9 < 1.0); the shared control C-L is not run again; H3 fails S4 on it (0.8); complete",
+          R.next_expected(rows) is None and ref(rows, "C-L", "default") and ref(rows, "H3", "stale")
+          and ref(rows, "G1", "stale"))
     sm = R.summary(rows)
     check("T8g summary: one hypothesis cleared S0 to S6, so the corner is closed for good",
           sm["cleared_S0_S6"] == ["H1"] and sm["corner_closed_for_good"])
@@ -491,8 +623,66 @@ def t8_runner():
 def t8_tripwire(store):
     cov = {r: SG.coverage(store, r, R.span_of(r)) for r in R.DEFAULTS}
     stop = any(v["share"] > R.TRIPWIRE for v in cov.values())
-    check("T8j the tripwire: arena A books in the made-up world (10 names only in two bursts) stop the study",
-          stop and cov["H2"]["share"] > 0.10, ", ".join(f"{k} {v['share']:.3f}" for k, v in cov.items()))
+    check("T8j the tripwire: arena A basket books in the made-up world (4 names only in two bursts) stop the study",
+          stop and cov["H3"]["share"] > 0.10 and cov["H3"]["min_cs"] == 4 and cov["G1"]["min_cs"] == 10,
+          ", ".join(f"{k} {v['share']:.3f}" for k, v in cov.items()))
+
+
+def t10_minimums(store):
+    K = 16
+    jb, je = 14, 15
+    ok = True
+    det = []
+    for k in (4, 7, 10, 12):
+        sel = np.zeros(K, dtype=bool)
+        sel[:k] = True
+        f = min(1.0, k / 10.0)
+        for kind in ("catchup", "short"):
+            w = SG.basket_weights(K, sel, jb, je, kind, s=1.0, h=1.0)
+            arena_w = 0.5 / k * f
+            ok &= abs(np.abs(w).sum() - f) < 1e-12 and np.allclose(np.abs(w[:k]), arena_w, rtol=0, atol=1e-15)
+            ok &= np.allclose(np.abs(w[[jb, je]]), 0.25 * f, rtol=0, atol=1e-15) and abs(w.sum()) < 1e-12
+            ok &= np.abs(w[:k]).max() <= 0.05 + 1e-15
+        det.append(f"k {k}: gross {f:g}")
+    check("T10a the factor min(1, k/10): exact gross, legs and the cap of a basket of ten at k = 4, 7, 10, 12", bool(ok),
+          "; ".join(det))
+    check("T10b minimums: rank books 10 in every arena, basket books 4 in arena A and 10 elsewhere",
+          SG.min_cs("A", "momentum") == 10 and SG.min_cs("B", "frog") == 10 and SG.min_cs("A", "catchup") == 4
+          and SG.min_cs("A", "short") == 4 and SG.min_cs("B", "catchup") == 10 and SG.min_cs("T30X", "short") == 10
+          and SG.min_cs("T30", "frog") == 10)
+    d3 = SG.decision_targets(store, "H5", {"h": 1.0})
+    d2 = SG.decision_targets(store, "H2", {"L": 168})
+    g3 = np.abs(d3["targets"]).sum(axis=1)
+    cs3 = d3["cs"]
+    live = np.array([r is None for r in d3["flat_reason"]])
+    mid = live & (cs3 >= 4) & (cs3 < 10)
+    ok = mid.any() and np.allclose(g3[mid], cs3[mid] / 10.0, rtol=0, atol=1e-12)
+    ok &= np.all(g3[cs3 < 4] == 0) and np.allclose(g3[live & (cs3 >= 10)], 1.0, atol=1e-12)
+    check("T10c on the made-up world: an arena-A basket book (H5) is k/10 of a full book at 4 to 9 names, flat below 4",
+          bool(ok), f"decisions with 4 to 9 names {int(mid.sum())}, below 4 {int((cs3 < 4).sum())}")
+    g2 = np.abs(d2["targets"]).sum(axis=1)
+    check("T10d an arena-A rank book (H2's code) is flat whenever fewer than 10 names", np.all(g2[d2["cs"] < 10] == 0)
+          and (d2["cs"] < 10).any() and ((d2["cs"] >= 4) & (d2["cs"] < 10)).any())
+
+
+def t11_frog(store):
+    close = np.array([[100.0, 100.0, 100.0], [101.0, 99.0, 110.0], [102.0, 98.0, 101.0]])
+    rows = np.zeros((49, 3))
+    rows[0], rows[24], rows[48] = close
+    w = SG.frog_weights(rows, 48, np.array([True, True, True]), 2)
+    check("T11a G1 by hand: continuous winner long, continuous loser short, a jumpy mover 0 (L = 2, three names)",
+          np.allclose(w, [0.5, -0.5, 0.0], rtol=0, atol=1e-15), str(w))
+    rk = SG.kernel_cs_rank(np.array([3.0, 1.0, 2.0, 2.0]))
+    check("T11b the kernel's cs_rank: average ranks mapped onto [-1, 1]", np.allclose(rk, [1.0, -1.0, 0.0, 0.0]))
+    res = {}
+    for e in ("steady", "steady_shuffled"):
+        st, _ = store_of(e, 31)
+        W, syms, g, det = SG.build(st, "G1", "default")
+        res[e] = EV.reading(W, det["panel"], span_start=R.SPAN_B)["r30"]["dev_sharpe"]
+        del st
+    check("T11c planted steady momentum found by G1, shuffled not", res["steady"] >= 3.0
+          and res["steady_shuffled"] < 2.053,
+          f"planted {res['steady']:.3f}, shuffled {res['steady_shuffled']:.3f} (floor of arena B 2.053)")
 
 
 def t9_stage2_path(store):
@@ -513,8 +703,18 @@ def t9_stage2_path(store):
           and "screen" not in row)
     with tempfile.TemporaryDirectory() as td:
         out = R.do_coverage(store, out=Path(td) / "cov.json")
+        before = (Path(td) / "cov.json").read_bytes()
+        try:
+            R.do_coverage(store, out=Path(td) / "cov.json")
+            again = False
+        except R.Refused:
+            again = True
         check("T9c --coverage writes the counts and sets stop when a default exceeds 10%", out["stop"]
               and (Path(td) / "cov.json").exists())
+        check("T9e (FIX 2d) --coverage refuses to overwrite its file", again
+              and (Path(td) / "cov.json").read_bytes() == before)
+    check("T9f the evaluation row holds the hold check and the truncation test's time", "hold_check" in row
+          and row["hold_check"]["pass"] and "seconds" in row["truncation"])
     try:
         R.main(["--plan-sha256", "0" * 64, "--coverage"])
         ok = False
@@ -539,8 +739,10 @@ def main() -> int:
     t8_tripwire(store)
     t5_costs()
     t8_runner()
+    t10_minimums(store)
     t9_stage2_path(store)
     t6_planted()
+    t11_frog(store)
     n_ok = sum(1 for _, ok in RESULTS if ok)
     print(f"{n_ok} of {len(RESULTS)} checks pass ({time.time() - t0:.0f} s)")
     return 0 if n_ok == len(RESULTS) else 1
