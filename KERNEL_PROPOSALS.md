@@ -2905,3 +2905,44 @@ twice. Fewer than two hypotheses through S0 to S6 closes the corner for good. Wr
 coordinator expects that outcome.
 
 No kernel file is touched. M stays 6. The bar is not changed.
+
+## 2026-12-06 (coordinator) KP-036 closed, generation 9 closed with no pass: all five hypotheses fail the first bar; the corner the kernel leaves out is closed for good; nothing free is left to measure; the search is over as set up
+
+Stage 2 ran from 06:52 to 07:00 on 2026-12-06, after the freeze of 06:50 (plan sha256 1b9cbbe2a44d4d55...; commit
+abf94c8): the tripwire count (not set) and the five registered defaults, each once. Readings, DEV Sharpe after
+costs at 30 bps per side (and at 60), against the floor:
+
+- H1, arena B, the small-coin basket against BTC and ETH on the side of their last week: -0.683 (-1.370); 2.053.
+- G1, arena B, the second assistant's 28-day continuous momentum: -1.698 (-2.448); 2.053.
+- H3, arena A, H1's rule with the basket of new contracts: -0.603 (-1.145); 1.500.
+- H4, arena B, one-week momentum by rank: -2.215 (-3.121); 2.053.
+- H5, arena A, new contracts short against BTC and ETH: -0.304 (-0.609); 1.500.
+
+All five fail S2, and S3 with it; before costs they stand at about zero or below, so the verdict is not a matter
+of cost. No control, stale copy or corner was due: 5 evaluations of 14. No book was liquidated; every truncation
+test (136 cuts) and hold check passed; no row after 2022-06-30 23:00 reached the study.
+
+The coordinator's gate: the plan and the four gated files byte for byte those of the freeze; the run log's five
+rows chained and holding the plan's sha256, its readings equal to the report's; the summary and the coverage file
+in agreement; the worker's own log showing seven executions of the runner, after the freeze, in the registered
+order, each once; the kernel lock and the ledger's chains unchanged. The researcher's tool would not create the
+report file, so the coordinator saved its text as reported (generations/gen009/REPORT.md) and added its own part.
+
+RULED:
+
+- By KP-036's rule, fixed before any look, the corner is CLOSED FOR GOOD: contracts in their first 90 days and
+  seasoned contracts ranked 61 and below are not proposed again for these data, in either arena, in any form
+  (RESEARCH_PLAYBOOK.md section 10). No counted trial follows; M stays 6; KP-036 and generation 9 are closed;
+  nothing is proposed.
+- It was the outcome written into the plan before any reading (section 12, ruling 24). The second assistant had
+  said in debate 01 that it would join "stop" if this test failed. So the advice of both is the one on record:
+  stop, or leave the project parked; none of his money in anything.
+- The search for an edge, as set up, is over: 92 ideas screened or scored, none passing. Unread for want of data,
+  not of will: a ranking of new contracts (too few exist at one time), spreads and depth of small and new
+  contracts on DEV, and the trades and liquidations of the large venues (no free history; decision 20).
+- Told to the human at 07:05 in plain words, in the same turn in which the result arrived. What is still his:
+  to end the project ("stop"); to bring capital as an amount, an idea of his own in one sentence, or the word
+  "paid" (a price look-up only); with no answer the project stays parked. Decision 26 is not due: nothing passed.
+- A note with the result is left for the second assistant (notes/gen009_result_note_to_second.md).
+
+Lessons 127 to 136. The kernel's full test suite is run at this close; its result is recorded when it is in.

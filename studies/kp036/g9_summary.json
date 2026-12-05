@@ -1,0 +1,36 @@
+{
+ "cap": 14,
+ "chain_verified": true,
+ "cleared_S0_S6": [],
+ "corner_closed_for_good": true,
+ "evaluations": 5,
+ "hypotheses": {
+  "G1": {
+   "S0_S3": false,
+   "cleared_S0_S6": false,
+   "first_failed": "S2"
+  },
+  "H1": {
+   "S0_S3": false,
+   "cleared_S0_S6": false,
+   "first_failed": "S2"
+  },
+  "H3": {
+   "S0_S3": false,
+   "cleared_S0_S6": false,
+   "first_failed": "S2"
+  },
+  "H4": {
+   "S0_S3": false,
+   "cleared_S0_S6": false,
+   "first_failed": "S2"
+  },
+  "H5": {
+   "S0_S3": false,
+   "cleared_S0_S6": false,
+   "first_failed": "S2"
+  }
+ },
+ "order_complete": true,
+ "run_log_rows": 5
+}

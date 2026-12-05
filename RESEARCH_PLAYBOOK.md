@@ -458,6 +458,16 @@ a fixed wait is ordered in two parts, the first ending with the decisive reading
 something only the human can give, he is told at once what is missing; a route check names in advance a third
 service to be asked when one of its two refuses, and how many refusals end a step.
 
+Generation 9, round 1 (KP-036; 2026-12-06), on the human's words "continue go test it" after a debate with a second
+assistant: the corner the kernel leaves out by construction (contracts in their 7th to 90th day; seasoned contracts
+ranked 61 and below; the bars were in the store) was measured on DEV with five hypotheses frozen in advance, at 30
+bps per side with a second reading at 60, under the screen of 8c with a floor of 2.053 for the arena that has no
+2020. All five failed S2 (-2.215 to -0.304; about zero or negative before costs); 5 evaluations of 14. By the rule
+fixed in advance the corner is CLOSED FOR GOOD and joins the list of 8c: it is not proposed again for these data, in
+either arena, in any form. What its form adds to section 9: a count of names (no price) before the plan is final; a
+truncation test that cuts at every decision row; a runner that refuses unless the plan carries its rulings and the
+files' hashes and that chains its log; an independent reading of the code before the freeze. The search stays parked.
+
 ## Never
 
 - Never pass a network block or a certificate failure: no tunnel, relay, other name service, mirror or

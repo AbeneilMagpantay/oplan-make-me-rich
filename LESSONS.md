@@ -751,3 +751,48 @@ without G8, lesson 83.)
      is asked for facts and for the one rule judged wrong on the merits, not for a list of new things to try;
      its statements about the record are checked line by line before anything is built on them (nine of its
      first statements needed correcting).
+
+## From generation 9, round 1, the premise study of the corner the kernel leaves out (generations/gen009/REPORT.md; studies/kp036/)
+
+127. The corner the kernel leaves out by construction was measured and closed: five weekly books in the contracts'
+     first 90 days (two baskets against BTC and ETH) and among seasoned contracts ranked 61 and below (two rankings,
+     one basket), each under a screen fixed before any look, at 30 bps per side, all failed S2: Sharpes -2.215 to
+     -0.304, none positive, about zero or negative before costs. By KP-036's rule the corner is closed for good, and
+     the free Binance data hold no unmeasured corner the record knows of. Generation 9 PLAN and REPORT; no trial id.
+     WEAK: DEV only, one default each; RESULT under the rule.
+128. Weekly continuation among seasoned contracts ranked 61 and below lost in every half-year of its span (-2.215; the
+     28-day continuous form -1.698), against the published crypto sign and in the direction of next30's week
+     continuation (-0.314). Round 1, evaluations 2 and 4; no trial id. WEAK; DEV is spent for the mirrors.
+129. Yardstick: under the kernel's rebalance rule, weekly rank books in ranks 61 and below traded 82 to 93 times
+     equity a year and basket books 32 to 69; at 30 bps that is 0.09 to 0.21 of equity a year, and doubling the rate
+     took 0.31 to 0.91 off the Sharpe, inside the bar check's estimates. The rate is assumed, not measured. Round 1,
+     evaluations 1 to 5. WEAK as a number; a design yardstick.
+130. Contracts in their first 90 days are few on DEV: tradable names per weekly decision averaged 15.8 in 2020, 12.9
+     in 2021 and 7.3 in 2022H1, so a ranking of ten could not be read at 45% of decisions. A membership count taken
+     before the plan was final (names and counts only, no price) set the arena's form and spared a study that the
+     tripwire would have stopped. PROCESS: count before the plan is final; and tell the human what a test will cover
+     only after the count (he had been told that the new contracts would be tested, before anyone knew that no
+     ranking of them could be read).
+131. A truncation test must cut where the book can change. A weekly book changes its weights at its decision rows and
+     its membership at month starts; eight cuts let three planted leaks through, and a cut at every decision row
+     caught them, at about a minute per evaluation on real data. PROCESS: plant leaks to test the test; an
+     independent reader who has not written the code reads it before the freeze.
+132. A synthetic null must remove the names' own means, not only their order in time: a per-name shuffle of a
+     persistent world left a level premium that a 28-day window read at 5.9 and 7.5. PROCESS.
+133. A runner that refuses unless the plan carries its rulings, the files are the ones the plan lists and its log is
+     chained made stage 2 mechanical: seven calls, each accepted once, nothing re-run, the call list, the worker's
+     own log and the run log agreeing row for row. PROCESS.
+134. A debate with openings written blind and on opposite sides did what a review had not: the second assistant, made
+     to argue for a path, named a corner the record had never measured, and the coordinator, shown the lines, withdrew
+     a sentence that was wrong ("everything untested needs something bought or waited for"). The same check found four
+     of its citations saying something else than claimed, and one of its two hypotheses could not be read. PROCESS: a
+     second opinion earns its keep where it is made to disagree; every one of its statements about the record is
+     still checked line by line; and the test that follows is run under the same screen as any other.
+135. The session stood still twice in one night (03:03 to 03:34; 05:21 to 06:50). When the machine cannot reach the
+     service, a worker stops, the coordinator cannot be woken, and scheduled checks only queue; they all arrive
+     together when the human next writes. PROCESS: a heartbeat helps only while the session can run; work that must
+     not wait is written so that it can be picked up from files alone (the plan on disk early, a run log, a call
+     list), and the human is told plainly that a night's run can lose an hour to the connection.
+136. A cleanup of the machine's temporary folder removed every file older than seven days, three of the coordinator's
+     small tools among them, in the middle of a stage. PROCESS: tools the coordinator relies on live in a durable
+     folder inside the project (_build/coord_tools, not committed), never only in a temporary one.
