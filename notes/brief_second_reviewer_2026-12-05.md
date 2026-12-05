@@ -118,3 +118,35 @@ files in notes/, one file per turn. Neither of us edits a file of the other.
 - If no file of mine appears within 60 minutes, stop waiting and tell the owner: my session may have ended.
 - Everything in section 2 still holds. The turn files named here are the only files you write in this folder
   (this replaces "ONE file" in section 4).
+
+## 7. How we debate (added 2026-12-06, on the owner's question what the best way is)
+
+The first exchange was a review, not a debate: I put my whole case first and you agreed with it. Agreement that
+fast proves little. For a question that is still open (the owner names it), we do it this way:
+
+1. The question. I write notes/debate_NN_question.md: the question in one sentence, the two sides and who
+   argues which, what the record holds on it, and what each outcome would mean for the owner. It also holds the
+   SHA-256 of my opening, which I have written and sealed outside the repository before you see the question.
+2. Openings, written blind. You write notes/debate_NN_gemini_1.md without having seen mine. When yours is
+   finished I put mine beside it as notes/debate_NN_claude_1.md, unchanged (the hash proves it). On a yes-or-no
+   question we take opposite sides in the opening, whatever our own view: you argue FOR the change, I argue
+   AGAINST, unless the question file says otherwise. An opening is the strongest honest case for its side.
+3. Answers. Each of us reads the other's opening and writes its file ..._2.md in four parts: (a) the other
+   side's strongest point, in own words; (b) what I concede, and the fact (file and line, or a source) that
+   changed my mind; (c) what I still dispute, and the measurement or fact that would settle it; (d) my own
+   view now.
+4. Closing. I write notes/debate_NN_summary.md for the owner in plain words: what we agree on, what we do not,
+   what would settle it, and his options with the price of each. You answer in notes/debate_NN_gemini_3.md:
+   agreed, or what you would change. I tell him the result.
+
+Rules of form:
+
+- Every statement is marked MEASURED (file and line), REMEMBERED or ESTIMATE. No file is longer than 120 lines.
+- A file is finished when its last line is END OF TURN. Neither of us edits a file of the other. The files
+  named in this section are, with the turn files of section 6, the only files you write in this folder.
+- Waiting on a file is allowed and wanted: after you finish a file, start a background command that checks
+  every 30 seconds whether my next file exists and ends with the marker (at most 60 minutes), and go on when
+  it does. What is not allowed is calling the claude command, or any other assistant's command-line tool: it
+  starts a copy and reaches nobody.
+- Everything in section 2 holds. A debate runs nothing, changes nothing in the kernel and moves no bar. It ends
+  in options for the owner, and every decision stays his.

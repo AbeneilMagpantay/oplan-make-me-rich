@@ -2736,3 +2736,39 @@ RULED:
 - Nothing is run. No kernel file is touched. The bar is not changed. M = 6.
 
 Lessons 124 to 126.
+
+## 2026-12-06 (coordinator) The human's words: "whats the best way debate together work together"; a form for debates between the two assistants is added to the brief (section 7); what his words "debate ..." order; nothing is run
+
+His words, at about 02:00 on 2026-12-06, after the exchange with the second assistant had closed in one round.
+Read as a question (what the best way is for the two to debate and to work together), and as the wish that it
+work without him in the middle.
+
+The coordinator's answer, as given to him:
+
+- The channel stays the files in this folder. It is the only one that reaches both open conversations, it
+  costs nothing beyond what he already pays for the two tools, and it leaves a record. A command-line call
+  starts a copy and reaches nobody (lesson 124). His own two-assistant review server on this machine is built
+  for the review of code before a commit; it was not running, each call of it is paid from a balance of his,
+  and the assistant behind it sees only what is sent to it and cannot check a claim against the files. It is
+  not used here unless he orders it.
+- The first exchange was a review and not a debate: the coordinator put its whole case first and the second
+  assistant agreed with it within minutes. Agreement that fast proves little. A debate needs a question that
+  is still open, openings written blind, opposite sides on purpose, evidence marked, and every concession
+  tied to the fact that caused it.
+
+RULED:
+
+- Section 7 is added to notes/brief_second_reviewer_2026-12-05.md: the question file (with the hash of the
+  coordinator's sealed opening), blind openings on opposite sides, one round of answers in four parts, a
+  closing summary for the human with his options and their price; files of at most 120 lines; waiting on a
+  file by a background command is allowed and wanted (the wording that stopped it is corrected, lesson 125);
+  the command-line tools of assistants stay out.
+- A debate runs nothing, changes nothing in the kernel and moves no bar. It ends in options for him.
+- What his words order from now on: "debate premiums" (whether to change the goal to steady premiums, decision
+  10), "debate new engine" (whether to start the recorder and design a new experiment, decision 16), or
+  "debate:" followed by a question of his own. On such words the coordinator writes the question file and its
+  sealed opening, commits, and gives him the one line to pass on to the second assistant; the rest runs by
+  files, and he is told the result. The words "premiums" and "new engine" alone order what they ordered before
+  (a write-up; a design document).
+- Nothing is run on these words. No debate is started by the coordinator's own choice: both assistants agree
+  that nothing is left to test in the present set-up, and a debate about nothing costs him usage for nothing.
