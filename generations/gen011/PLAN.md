@@ -1,10 +1,12 @@
-# Generation 11 - PLAN version 1 (written before any reading) (round 1: the premise study of the human's idea that BTC's move is the signal for trading the alt coins, at horizons under a week, KP-039), 2026-12-06
+# Generation 11 - PLAN version 2 (stage 1b: the coordinator's rulings; the second assistant's two hypotheses coded; written before any reading) (round 1: the premise study of the human's idea that BTC's move is the signal for trading the alt coins, at horizons under a week, KP-039), 2026-12-06
 
-Version 1, stage 1, written before any reading. No score of any rule on real rows has been computed for viewing,
-printed, saved or reported. The only things run on real DEV rows in stage 1 are counts (section 3.4: the arenas'
-days and names, missing or repeated bars, and how often each of my rules' triggers fires, from BTCUSDT's own hourly
-closes only) and the engine check, which prints differences and counts only (section 7.4). Section 12 is empty for the
-coordinator; section 13 holds my questions, each with a proposal.
+Version 2, stage 1b: the coordinator's rulings on version 1 (committed in 962dde9) are written into section 13, one
+line each, and the second assistant's two hypotheses are coded word for word as G1 and G2 (section 5.4); the changes
+from version 1 are listed in section 14.0. Written before any reading: no score of any rule on real rows has been
+computed for viewing, printed, saved or reported. The only things run on real DEV rows in stages 1 and 1b are counts
+(section 3.4: the arenas' days and names, missing or repeated bars, and how often each rule's trigger fires, from
+BTCUSDT's own bars only) and the engine check, which prints differences and counts only (section 7.4). Section 12 is
+empty for the coordinator.
 
 ## 1. Purpose and order
 
@@ -119,6 +121,21 @@ count of BTC's own moves beyond a threshold); no return of any other coin and no
   | H3 corner 1.2 | 52 / 27 / 19 | 38 / 60 | 30 / 21 / 11 | 0.095 | 69 |
 
   So each default trades about 30 to 45 times a year from flat, and holds something about 14% of the hours.
+- Stage 1b, the second assistant's G1 and G2 under their timer, from BTCUSDT's own bars only (G1 its closes, G2 its
+  taker-buy volume and volume), the masks only for the legs (E) or the cross-section of at least 10 (T):
+
+  | book | trigger rows (2020 / 2021 / 2022H1) | of which up / down | positions opened from flat (per year) | share of span hours in a position | longest continuous hours in a position |
+  |---|---|---|---|---|---|
+  | G1 default (E; K 6, tau 0.020, H 24) | 1213 / 2294 / 876 | 2268 / 2115 | 87 / 65 / 39 | 0.752 | 1152 |
+  | G1 corner 0.8 (K 5, tau 0.016, H 19) | 1500 / 2700 / 1037 | 2714 / 2523 | 110 / 76 / 55 | 0.778 | 1136 |
+  | G1 corner 1.2 (K 7, tau 0.024, H 29) | 993 / 1986 / 727 | 1891 / 1815 | 71 / 68 / 42 | 0.719 | 897 |
+  | G2 default (T span; K 6, tau 0.15, H 24) | 78 / 0 / 0 | 44 / 34 | 20 / 0 / 0 | 0.040 | 96 |
+  | G2 corner 0.8 (K 5, tau 0.12, H 19) | 412 / 6 / 4 | 197 / 225 | 61 / 5 / 4 | 0.127 | 189 |
+  | G2 corner 1.2 (K 7, tau 0.18, H 29) | 9 / 0 / 0 | 5 / 4 | 6 / 0 / 0 | 0.011 | 56 |
+
+  G1 is in a position three hours in four and flips with the sign of the latest 6-hour move beyond 2%; G2's default
+  fires only in 2020 (none of BTC's 6-hour imbalances reaches 0.15 in 2021 or 2022H1), so it holds nothing in two of
+  arena T's three calendar-year parts (section 13.2, point 10). The hypotheses stay as filed.
 - Time of the price-free parts of a rebuild on the real store (cut, the kernel's membership, the masks of 75 names):
   0.22 to 0.63 s per cut over four runs, growing with the cut's date (sections 8.2 and 14.6).
 
@@ -146,11 +163,12 @@ count of BTC's own moves beyond a threshold); no return of any other coin and no
 
 ## 5. The hypotheses
 
-THE LIST: H1 (T), H2 (T), H3 (E) are mine, written before any reading, different in kind (H1 time series: the
+THE JOINT LIST (the coordinator's ruling, stage 1b): H1, H2, H3, G1, G2, in that order. H1 (T), H2 (T), H3 (E) are
+mine, written before any reading, different in kind (H1 time series: the
 alts' direction after a BTC shock; H2 cross section: the dispersion of the alts' responses, direction free; H3
 relative: the follower against the leader), none the mirror of another (H1's mirror would be a directional reversal of
 the alts after BTC shocks, H2's a continuation of the shock-hour residual, H3's ETH's overshoot reverting against BTC:
-none is registered), none a rule already run (each point 6). G1 and G2 are the second assistant's empty slots (5.4).
+none is registered), none a rule already run (each point 6). G1 and G2 are the second assistant's, coded word for word (5.4).
 Every source below is REMEMBERED: no text was read in this stage (no network). No sign, threshold, window or horizon
 was chosen from data: all three share k = 4.0, H = 24 hours and W = 720 hours (5.0, why).
 
@@ -303,15 +321,35 @@ was chosen from data: all three share k = 4.0, H = 24 hours and W = 720 hours (5
    RMS over the W hours before; the same pair in the direction of ETH's own hour.
 8. Against it: S2 (its drag of about 0.6), S4 (ETH's own shock says as much), S5. Expected: fails, at S2.
 
-### 5.4 G1 and G2: the second assistant's slots (EMPTY)
+### 5.4 G1 and G2: the second assistant's two hypotheses (stage 1b, coded word for word)
 
-- Filled only by the coordinator's ruling before the freeze (KP-039 rule 4; notes/gen011_call_for_hypotheses.md).
-  Until then g11_signals.SLOT_BUILDERS holds None for G1, G2, C-G1 and C-G2, g11_signals.build raises NotFiled, and the
-  runner logs "not_filed" (not an evaluation). To admit one, stage 1b codes it word for word as a builder
-  function(store, label) -> (W, symbols, grid, detail) with its control (rule 5 unless ruled otherwise), its corners
-  and its late copy, sets HYPS and CONTROLS, adds tests, and the plan lists the new hashes. The store holds the
-  panel names' open, high, low, close, volume, quote volume, taker-buy volume, trades, funding and mark bars; it does
-  NOT load the index bars (index_klines), which a slot that reads them would add in stage 1b.
+- The registration is its file notes/gen011_hypotheses_gemini.md (sha256
+  9511b06862a20acfd075a81560ea44bbc326334a402836c0f56d9cb4f63b97e1, 8009 bytes, commit 962dde9), written blind to
+  this plan and ruled readable by the coordinator in stage 1b; its eight points (rule, signal, parameters, mechanism,
+  direction and sources, relatives, control, falsifier) are that file's. Coded in g11_signals.py (k_return,
+  k_imbalance, basket_imbalance, timer, timer_weights, build_timer); the row-level check of the timer is
+  g11_eval.timer_check (written apart: dir from the last trigger within H rows, the timer's closed form).
+- THE TIMER, as its lines 13 and 29 write it: rem and dir start at 0 and stay 0 before row K (G1) or K - 1 (G2); at
+  each hourly close, if |signal| > tau (strict): dir = sign(signal), rem = H; else if rem > 0: rem -= 1, and dir = 0
+  when rem reaches 0. So a trigger's dir stands on H consecutive rows (the coordinator's ruling), and a later trigger
+  resets the timer with its own sign. The weights are computed on EVERY row from dir and traded at the next open.
+- G1 kp039_g1_e_btc_shock_spread (arena E): signal r_btc(t) = log(close_btc(t) / close_btc(t - K)); weights ETH
+  +0.5 dir, BTC -0.5 dir on every row where both legs may be held (the arena's rule), else 0; K = 6, tau = 0.020,
+  H = 24; corners (K 5, tau 0.016, H 19) and (K 7, tau 0.024, H 29). Control C-G1: the same rule on ETH's own closes.
+  Sources as filed: Lo and MacKinlay 1990; Chordia and Swaminathan 2000; Gatev, Goetzmann and Rouwenhorst 2006.
+- G2 kp039_g2_t_btc_taker_flow (arena T): signal oib_K(t) = 2 T_K / V_K - 1 when V_K > 0, else 0.0, with T_K and V_K
+  the sums of BTCUSDT's hourly taker-buy volume and volume over rows t - K + 1 .. t; weights dir / N_t on the N_t alts
+  in play at that row (the arena's in-play set by this plan's rule, at least 10 names, else 0: the coordinator's
+  rulings); K = 6, tau = 0.15, H = 24; corners (K 5, tau 0.12, H 19) and (K 7, tau 0.18, H 29). Control C-G2: the same
+  rule on the basket's equal-weighted K-hour imbalance, the mean of each in-play alt's own 2 T_K / V_K - 1. Source as
+  filed: Chordia and Subrahmanyam 2004.
+- The late copy, the twice-costs reading, the engine check and the truncation test are the same machinery as for H1
+  to H3 (sections 6 to 8); the late copy of G1 is zeroed as a whole where a leg may not be held, that of G2 name by
+  name where a name is not in play.
+- The points of its text that needed a reading are listed in section 13.2 for the coordinator, each coded in its most
+  literal form. The store holds the panel names' open, high, low, close, volume, quote volume, taker-buy volume,
+  trades, funding and mark bars (taker-buy volume and volume were already in the stage-1 store); index bars are not
+  loaded (no hypothesis reads them).
 
 ### 5.5 Considered, not registered
 
@@ -326,14 +364,17 @@ was chosen from data: all three share k = 4.0, H = 24 hours and W = 720 hours (5
 ## 6. The controls, the late copy and the corners
 
 - CONTROLS (rule 5): C-H1, C-H2 (the basket's own bars) and C-H3 (ETH's own bars), as 5.1 to 5.3, point 7; same k,
-  H, W; read over the hypothesis's span at the hypothesis's cost. The basket exists only inside arena T's span, so
+  H, W; C-G1 (ETH's own closes) and C-G2 (the basket's mean of each alt's own K-hour imbalance) as 5.4; each read over
+  its hypothesis's span at its hypothesis's cost (the arena's own rate: ruling 5). The basket exists only inside arena T's span, so
   C-H1 and C-H2 need 720 hours of the basket before their first trigger: they are flat in about the first 30 days of
   the span (section 13, question 6).
 - THE LATE COPY (S5): W_late[t] = W[t - 720] where the name may be held at t (arena T: in play; arena E: both legs
   tradable, else the whole pair 0), else 0.
 - THE CORNERS (S6): every horizon and threshold times 0.8, and times 1.2: k x f (rounded to 10 decimals), H x f
-  rounded half up and clipped to 1..72, W x f rounded half up. For all three: corner 0.8 = (k 3.2, H 19, W 576),
-  corner 1.2 = (k 4.8, H 29, W 864). The same weights at twice the costs are read from the hypothesis's own row.
+  rounded half up and clipped to 1..72, W x f rounded half up. For H1 to H3: corner 0.8 = (k 3.2, H 19, W 576),
+  corner 1.2 = (k 4.8, H 29, W 864). For G1 and G2 (the coordinator's ruling): K and H by the same rounding, tau times
+  f exactly (to 10 decimals): G1 (K 5, tau 0.016, H 19) and (K 7, tau 0.024, H 29); G2 (K 5, tau 0.12, H 19) and
+  (K 7, tau 0.18, H 29). The same weights at twice the costs are read from the hypothesis's own row.
 
 ## 7. The engine and the scoring (studies/kp039/g11_eval.py)
 
@@ -433,6 +474,16 @@ drives the next hours). Checks:
   the runner on a made-up delay world with the truncation test in its registered form (also the timing of a full run).
 - Some checks run the truncation test with 20 or 50 random cuts instead of 300 (set in that process only); the runner
   refuses that form on real rows.
+- Stage 1b (ruling R14): the made-up worlds carry varying volume and taker-buy volume (g11_panel.flow_of: the volume
+  rises with the square of the standardised hour, the hourly imbalance 0.3 tanh(z / 1.5) plus a persistent flow of the
+  name's own), drawn on separate random streams so that no return of the stage-1 worlds changes; a "flow" world in
+  which the coins drift by 10 x sigma x BTC's last six-hour imbalance, one hour later. Added checks: T0o to T0q (the
+  timer as written, the K-hour imbalance and return on hand-made series, G1's and G2's corners); G1 and G2 in T2 and in
+  T3 (honest books: G1, its late copy, C-G1's 0.8 corner, G2, its 1.2 corner, C-G2; leaks: G1 and G2 with their signal
+  read one row ahead); T4b (the same-hour world: G2's misaligned copy clears S2, the aligned G2 does not); T9 (the flow
+  world: G2 clears S2); T7 and T8 with five first readings; T8o (five hypotheses through the first bar: two followed in
+  full, the third's control the 14th evaluation, then UNRESOLVED_BUDGET, or PASS if one cleared); G1 and G2 on the
+  delay world for information (T1).
 Results: section 14.
 
 ## 9. The screen (rule 6), as functions in g11_eval
@@ -456,7 +507,9 @@ Every number at three decimals, as printed.
 
 ## 10. The budget and the order (g11_run.py enforces both)
 
-- First readings, each once: H1, H2, H3, G1, G2 (a slot not filed is logged "not_filed" and does not count).
+- First readings, each once: H1, H2, H3, G1, G2 (all five filed and coded; a slot not filed would be logged
+  "not_filed" and not counted). With five first readings, at most two hypotheses can be followed in full under the cap
+  (5 + 4 + 4 = 13; a third gets only its control), T8o.
 - Follow-ups: the hypotheses whose default clears S0 to S3, in DESCENDING order of their Sharpe after costs (three
   decimals; ties in the order H1, H2, H3, G1, G2), each in turn: its control (S4), its late copy (S5), the reading at
   twice the costs from its own row (S6, no evaluation), its 0.8 corner, its 1.2 corner (S6), stopping at its first
@@ -491,15 +544,73 @@ Every number at three decimals, as printed.
   and reads DIR/PLAN.md, writes DIR/g11_run_log.jsonl and DIR/g11_summary.json; DIR must lie under _build/kp039.
 - Memory floor: 1,000,000 KB physical and 4,000,000 KB commit available for an evaluation (the floor of the earlier
   premise studies), 600,000 KB of each for the counts and tests.
-- Time on real rows (estimate, sections 8.2 and 14.6): an arena-T evaluation 3 to 7 minutes, an arena-E evaluation
-  under a minute; the three first readings about 10 to 15 minutes; the worst case of 14 evaluations about an hour to
-  an hour and a half.
+- Time on real rows (estimate, sections 8.2 and 14.6; version 2 with five hypotheses): an arena-T evaluation 3 to 7
+  minutes, an arena-E evaluation under a minute (G1's book enters from flat about 190 times, so its test has about
+  550 cuts, each a rebuild of two names); the five first readings (three in T: H1, H2, G2; two in E: H3, G1) about 10
+  to 22 minutes; the worst case of 14 evaluations about an hour to an hour and a half.
 - Not tested: any horizon above 72 hours; any trigger other than a single hour's move; spreads or depth (the costs are
   the kernel's rates); any input other than the stored klines, funding and mark bars; VAL in any form.
 
 ## 12. The coordinator's rulings
 
-## 13. Questions to the coordinator (each with a proposal)
+## 13. Questions to the coordinator, the rulings, and the points of the second assistant's text
+
+### 13.1 The coordinator's rulings on version 1 (stage 1b), one line each
+
+- R1 (Q1): k = 4.0 accepted (chosen from arithmetic and from counts of BTC's own moves, not from any traded coin's return).
+- R2 (Q2): a later trigger replaces the earlier target; accepted.
+- R3 (Q3): "held 1 to 72 hours" bounds the hold of ONE decision; a new trigger is a new decision; for all five hypotheses.
+- R4 (Q4): the kernel's count of direction changes binds S0; strict sign flips are logged beside it.
+- R5 (Q5): S4 is read after costs, hypothesis and control at the arena's own rate.
+- R6 (Q6): the controls' flat first days are accepted as stated.
+- R7 (Q7, Q8): H3 and event books are admissible; KP-039 rules 2 and 3 govern over the playbook's stop items here.
+- R8 (Q9 to Q12): accepted: the extra cuts at entries; the engine check enforced (1e-9 or more is a VOID); the
+  twice-costs check before the corners; the late copy masked by the arena's rule.
+- R9 (Q13, Q14): accepted (H2's extreme fifths; the joining of a short yearly part).
+- R10 (Q15): not checked now; told to the human with the price if a rule passes.
+- R11 (Q18, Q20, Q21): accepted as proposed (memory floor; the stricter gate; scrubbed tracebacks); Q19 noted, recorded.
+- R12 (Q16, Q17): THE JOINT LIST is H1, H2, H3, G1, G2 in that order; the second assistant's file is ruled readable
+  and coded word for word (5.4), with the coordinator's decisions: its "active top30 coins excluding BTCUSDT" is this
+  plan's in-play set, the book needs at least 10 names; the timer exactly as written (a trigger's target decided on H
+  consecutive rows); corners K and H by this plan's rounding, tau times 0.8 and 1.2 exactly.
+- R13: counts for G1 and G2 from BTC's own bars only (3.4), reported even where a trigger almost never fires; the
+  hypotheses stay as filed.
+- R14: tests on made-up worlds extended to G1 and G2 (8.3); R15: this version 2 with section 12 empty.
+
+### 13.2 Points of the second assistant's text (notes/gen011_hypotheses_gemini.md, by its line numbers), each coded in its most literal reading; for the coordinator
+
+1. Lines 12 and 28 do not say what an unknown bar does: r_btc is unknown where close(t) or close(t - K) is not usable,
+   oib_K where any of its K bars is not; an unknown signal is not a trigger and the timer still counts down. Moot on
+   DEV for BTCUSDT and ETHUSDT (no unusable hour; 3.4).
+2. Lines 13 and 29 ("t >= K", "t >= K - 1"): read as row indices on the study's grid (from 2019-09-01); before BTC's
+   first bar the signal is unknown anyway. Moot.
+3. The threshold is strict, |signal| > tau, as written (my rules use >=).
+4. Lines 14 and 30: the weights are computed on EVERY row from dir, as written. So G2's basket is the in-play set of
+   the CURRENT row (N_t at hour t), not the set at the trigger, and G1's pair is held on every row where both legs may
+   be held (else 0 at that row; both legs are tradable on every DEV hour, so moot). My H1 to H3 fix the basket at the
+   decision; the two constructions differ because the texts differ.
+5. The minimum of 10 names (your ruling) applies to G2's book; for C-G2's signal (line 35) I read the basket's mean
+   over the in-play alts whose own K-hour imbalance is known, unknown (no trigger) with fewer than 10, an alt with
+   V_K = 0 counting 0 (the text's rule for BTC, line 28), summed in name order.
+6. The kernel's weight rule (uweights) is applied to the per-row weights (a no-op at gross 1).
+7. Sources (line 17): Chordia and Swaminathan 2000 is filed as Journal of Financial Economics; generation 9's check
+   found it in the Journal of Finance 55(2), 913-935. Gatev, Goetzmann and Rouwenhorst 2006 (pairs trading) is about
+   trading a spread, not about a sign of lead-lag. Line 33, Chordia and Subrahmanyam 2004 (Journal of Financial
+   Economics 72(3), "Order imbalance and individual stock returns"): I remember that lagged imbalance predicts the
+   next day's return positively and that the sign turns once the same day's imbalance is controlled for; the sign as
+   filed is for you to check.
+8. G1 and H3 hold the same book in arena E (ETH +0.5, BTC -0.5 in BTC's direction), with the same mechanism and
+   direction; only the trigger differs (BTC's 6-hour return beyond 2% under the timer, against a one-hour move beyond 4
+   times its RMS). Not mirrors, but close relatives: their readings will be correlated, and a pass of both is less than
+   two passes (for S7).
+9. G2 reads BTC's taker flow; taker-flow books are a class the record closed in top30 (weekly) and generation 8's
+   aggregate of trades failed; admitted by the joint list; noted for S7.
+10. By the counts (3.4; BTC's own bars only): G2's default fires only in 2020 and holds nothing in 2021 and 2022H1, so
+    its 2021 and 2022 parts read 0.000 and S3 fails by construction, whatever 2020 reads; G1 is in a position 75% of
+    the hours, the longest continuous stretch 1152 hours, because its trigger (any 6-hour move beyond 2%) keeps
+    resetting the timer (ruling 3: each trigger is a new decision). Both stay as filed.
+
+### 13.3 The questions of version 1, as written (answered in 13.1)
 
 1. k = 4.0 rather than 3 (5.0). Chosen from the cost arithmetic and a fat-tail prior before the counts; the counts
    then showed 51 to 57 trigger hours a year. PROPOSED: accept k = 4.0, H = 24, W = 720 for all three.
@@ -564,7 +675,20 @@ Every number at three decimals, as printed.
     (and so the user's home folder) are replaced by <root>, <path> or <home> before the row is written (T0n).
     PROPOSED: accept.
 
-## 14. What stage 1 ran (record)
+## 14. What stages 1 and 1b ran (record)
+
+### 14.0 Changes from version 1 (stage 1b; nothing else changed)
+
+- g11_signals.py: G1, G2, C-G1 and C-G2 coded word for word from the second assistant's file (HYPS, CONTROLS,
+  k_return, k_imbalance, basket_imbalance, timer, timer_weights, build_timer); params_for handles K and tau; the
+  empty-slot mechanism (SLOT_BUILDERS) removed; docstring.
+- g11_eval.py: timer_check (the row-level check of a timer book, written apart from the timer), called by hold_check.
+- g11_panel.py: the made-up worlds' volume and taker-buy volume (flow_of, oib_k) and the "flow" kind; docstrings.
+- g11_counts.py: G1 and G2 counted from BTC's own bars (timer_counts); a "stage" field. g11_harness.py: a "stage"
+  field only. g11_synthetic_tests.py: the checks of 8.3's stage-1b item; a "stage" field. README.md: G1 and G2.
+- g11_run.py: unchanged (its order already held G1 and G2).
+- This plan: version 2; the preamble; sections 3.4, 5 (the joint list and 5.4), 6, 8.3, 10, 11, 13 and 14; section 12
+  empty.
 
 ### 14.1 Written
 
@@ -583,6 +707,10 @@ Every number at three decimals, as printed.
       .venv\Scripts\python.exe -I studies\kp039\g11_harness.py     (three times: the second and third at the end of
                                                                   stage 1, for the same reason; differences and counts
                                                                   only, the same each time)
+  Stage 1b, the complete list:
+      .venv\Scripts\python.exe -I studies\kp039\g11_counts.py      (once: the counts of 3.4 with G1 and G2 added, from
+                                                                  BTC's own bars only; the earlier counts unchanged)
+      .venv\Scripts\python.exe -I studies\kp039\g11_harness.py     (once; differences and counts only, unchanged)
   g11_run.py was NOT run on real rows. The synthetic tests call its entry point once with this plan's sha256 as it
   stood at that moment (T0m): it refuses at the gate (section 12 empty) before any row is read, with the data source
   disabled in that test. No score of any rule on real rows (no Sharpe, return, average response of the alts after BTC
@@ -663,3 +791,34 @@ Every number at three decimals, as printed.
   output records the hashes of the files as they now stand (the same counts, PASS with the same differences).
 - No file under studies/kp039 or this plan holds a non-ASCII byte, a CR, an absolute path or the text of a user's
   home folder. No run log, coverage or summary file exists under studies/kp039.
+
+### 14.8 Stage 1b: what ran and what it gave (made-up worlds unless said; none of these numbers is a reading)
+
+- The synthetic test file was run ONCE to completion: 81 of 81 checks pass (1768 s). A first start was stopped after
+  three minutes when T0p failed on its own expectation (with K = 2 the value at row 4 is log(133.1 / 121) = log 1.1,
+  not log 1.21; the code was right); the expectation was corrected and the file started again.
+- G1 and G2: T0o to T0q pass (the timer as written; the imbalance and the K-hour return on hand-made series; the
+  corners). T1, delay world (information): G1 8.638, C-G1 -2.113; G2 9.441, C-G2 -0.506. T2, 20 same worlds: G1 mean
+  -0.044 before costs (sd 0.719), -1.720 after, S2 in 0 of 20; G2 -0.124 (sd 0.496), -1.045 after, 0 of 20. T3: the
+  truncation test and the timer check pass for G1 (313 cuts), its late copy (316), C-G1's 0.8 corner (216), G2 (332),
+  its 1.2 corner (317), C-G2 (345); the planted leaks are caught (G1 205 of 313 cuts differ, G2 222 of 330). T4b, a
+  same world: G2's misaligned copy 6.456 clears S2, the aligned G2 -1.417 does not. T9, the flow world: G2 14.592
+  clears S2 (C-G2 15.192, G1 12.164: in that world BTC's flow also moves with its own price and the coins' own flow).
+  H1 to H3's checks read as in 14.5.
+- T7: two runs of the runner, five rows each (H1, H2, H3, G1, G2, all ok), identical. T8o: with five hypotheses
+  through the first bar, two are followed in full (13 evaluations) and the third's control is the 14th, then
+  UNRESOLVED_BUDGET (or PASS where one cleared). T8n, end to end on the made-up delay world with the registered 300
+  random cuts: H1 5.092, H2 -1.961, H3 5.491, G1 10.077, G2 7.551; follow-ups in the order G1, G2, H3, H1: C-G1 -1.593,
+  G1 late -2.046, corners 12.238 and 8.357, C-G2 -1.384, G2 late -0.843, corners 12.895 and 5.458, C-H3 -0.000 (the
+  14th); the runner stopped at the cap with H3's late copy due; outcome PASS (G1 and G2 on that made-up world); every
+  row the one the order names; 839 s.
+- Timing with five hypotheses (made-up world, registered form): arena-T evaluations 77 to 145 s (G2 and C-G2, whose
+  books enter from flat far more often on the made-up world than on DEV, 110 to 145 s), arena-E evaluations 5 to 9 s.
+  Stage 2 on real rows, estimated: H1, H2 and G2 3 to 7 minutes each (G2's real book enters from flat about 20 times,
+  so its test is about 380 cuts), H3 and G1 under a minute each; the five first readings about 10 to 22 minutes; the
+  worst case of 14 evaluations about an hour to an hour and a half.
+- On real rows in stage 1b: the counts once (3.4: G1 and G2 added; every earlier count unchanged) and the engine check
+  once (PASS, the same 131328 rows and 16195 events, largest difference 1.1e-15). Both record the hashes of the four
+  gated files as they now stand; the hashes of README.md, g11_harness.py and g11_synthetic_tests.py in them are those
+  of the moment each ran (those three files were edited afterwards, before the test run: the README's text on G1 and
+  G2, a "stage" field, the stage-1b checks).

@@ -13,6 +13,9 @@ What it counts (generations/gen011/PLAN.md, sections 3 and 14), and nothing else
            year (by the sign of BTC's hour), how many positions open from flat, and the share of the span's hours in a
            position, the cross-section tested from masks only (in play, usable bars); NO return of any other coin is
            computed, and no return of any book;
+           (stage 1b) G1 and G2 and their corners: from BTCUSDT's own closes (G1) and its own taker-buy volume and
+           volume (G2) ONLY, the trigger rows per year (by sign), the positions opened from flat and the share of hours a
+           book would hold under the second assistant's timer, the masks only for its legs or its cross-section;
   times:   building the stores; the price-free parts of a rebuild at a cut (store cut, the kernel's membership, the
            masks) at five cuts.
 Output: studies/kp039/g11_counts_stage1.json.
@@ -104,6 +107,28 @@ def trigger_counts(btc_close: np.ndarray, grid: pd.DatetimeIndex, sel_ok: np.nda
             "longest_continuous_hours_in_a_position": longest, "span_hours": int(len(held) - lo)}
 
 
+def timer_counts(sig: np.ndarray, grid: pd.DatetimeIndex, ok_rows: np.ndarray, span: pd.Timestamp, p: dict,
+                 start: int) -> dict:
+    """G1, G2 (stage 1b): from BTC's own bars only (closes for G1; taker-buy volume and volume for G2): the trigger rows
+    (|signal| > tau) per year and by sign, and the rows a book would hold under the timer of the second assistant's
+    text where its masks allow (ok_rows: both legs tradable in E; at least 10 alts in play in T); masks only."""
+    d, fire = SG.timer(sig, p["tau"], p["H"], start)
+    held = (d != 0) & ok_rows
+    ns = grid.asi8
+    lo = int(grid.get_loc(span))
+    rows = np.nonzero(fire)[0]
+    ent = np.nonzero(held & ~np.r_[False, held[:-1]])[0]
+    ext = np.nonzero(held & ~np.r_[held[1:], False])[0]
+    sgn = np.where(np.isfinite(sig), np.sign(np.where(np.isfinite(sig), sig, 0.0)), 0.0)
+    return {"params": p, "trigger_rows_per_year": per_year(ns[rows], span),
+            "trigger_rows_up_per_year": per_year(ns[rows[sgn[rows] > 0]], span),
+            "trigger_rows_down_per_year": per_year(ns[rows[sgn[rows] < 0]], span),
+            "positions_opened_from_flat_per_year": per_year(ns[ent], span),
+            "share_of_span_hours_in_a_position": float(held[lo:].mean()),
+            "longest_continuous_hours_in_a_position": int((ext - ent + 1).max()) if len(ent) else 0,
+            "span_hours": int(len(held) - lo)}
+
+
 def main() -> int:
     m = EV.memory_kb()
     print(f"memory: physical {m['phys_kb']} KB, commit {m['commit_kb']} KB")
@@ -112,7 +137,9 @@ def main() -> int:
         return 2
     t0 = time.time()
     out = {"what": "KP-039 stage 1 counts (counts and times only; no return of any coin but BTCUSDT's own trigger "
-                   "series, and no return of any book)", "stage": "1"}
+                   "series, and no return of any book)",
+           "stage": "1b (the coordinator's rulings; the second assistant's G1 and G2 coded and counted from BTC's own "
+                    "bars)"}
     # ---------------- arena T
     ta = time.time()
     sT = G.build_store("T", strict=True, log=print)
@@ -161,6 +188,15 @@ def main() -> int:
             else:                                         # in play, usable on every bar t - W - 1 .. t (masks only)
                 sel_ok = ms["alts"] & G.window_clean(usable, p["W"] + 1)
             trig[f"{run} {label}"] = trigger_counts(btc_close, g, sel_ok, alive, False, span, p)
+    # G2 (stage 1b): BTC's own taker-buy volume and volume only
+    pb = G.Panel(sT, [G.BTC])
+    tbv_b, vol_b = pb.field("taker_buy_volume")[:, 0], pb.field("volume")[:, 0]
+    ok_T = ms["alts"].sum(axis=1) >= SG.MIN_CS
+    for label in ("default", "corner08", "corner12"):
+        p = SG.params_for("G2", label)
+        sig = SG.k_imbalance(tbv_b, vol_b, p["K"])
+        trig[f"G2 {label}"] = timer_counts(sig, g, ok_T, span, p, p["K"] - 1)
+    del pb, tbv_b, vol_b
     # timing of the price-free parts of a rebuild
     cuts = [int(g.get_loc(G.T(x))) for x in ("2020-08-16 23:00", "2021-01-31 23:00", "2021-06-30 12:00",
                                              "2021-12-01 00:00", "2022-05-10 07:00")]
@@ -196,6 +232,9 @@ def main() -> int:
     for label in ("default", "corner08", "corner12"):
         p = SG.params_for("H3", label)
         trig[f"H3 {label}"] = trigger_counts(btcE, gE, mE["alive"], mE["alive"], True, G.DEV_START, p)
+    for label in ("default", "corner08", "corner12"):           # G1 (stage 1b): BTC's own closes only
+        p = SG.params_for("G1", label)
+        trig[f"G1 {label}"] = timer_counts(SG.k_return(btcE, p["K"]), gE, both, G.DEV_START, p, p["K"])
     out["triggers"] = trig
     out["seconds"] = round(time.time() - t0, 1)
     out["kernel_combined"] = json.loads((ROOT / "kernel.lock").read_text(encoding="ascii"))["combined"]
@@ -206,8 +245,10 @@ def main() -> int:
     show = {"arena_T": {k: out["arena_T"][k] for k in ("span_start", "days", "floor_3dp", "parts")},
             "arena_E": {k: out["arena_E"][k] for k in ("days", "floor_3dp", "parts")},
             "bars_T_panel_totals": tot,
-            "triggers": {k: {"fires_per_year": v["fires_per_year"], "share": round(v["share_of_span_hours_in_a_position"], 4)}
-                         for k, v in trig.items()}}
+            "triggers": {k: {"fires_per_year": v.get("fires_per_year", v.get("trigger_rows_per_year")),
+                             "opened": v["positions_opened_from_flat_per_year"],
+                             "share": round(v["share_of_span_hours_in_a_position"], 4),
+                             "longest": v["longest_continuous_hours_in_a_position"]} for k, v in trig.items()}}
     print(json.dumps(show, indent=1, sort_keys=True))
     print(f"wrote {OUT.name} in {out['seconds']} s")
     return 0

@@ -412,7 +412,8 @@ def window_clean(usable: np.ndarray, L: int) -> np.ndarray:
 # ---------------------------------------------------------------- made-up worlds (tests and the runner's test switch)
 SYN_START = "2019-09-08 00:00"
 SYN_END = "2022-07-05 23:00"            # rows after the DEV cut on purpose: the loader must drop them
-SYN_KINDS = ("same", "delay", "own")
+SYN_KINDS = ("same", "delay", "own", "flow")
+FLOW_GAMMA = 10.0                        # the "flow" world: the coins drift by FLOW_GAMMA x sigma x BTC's last 6-hour imbalance
 SYN_N_COINS = 29                         # C01 .. C29, plus BTCUSDT and ETHUSDT: 31 names, top30 = ranks 1..30
 
 
@@ -430,14 +431,40 @@ def _syn_btc(n: int, rng) -> tuple:
     return sig * eps, sig
 
 
+def flow_of(z: np.ndarray, rng) -> tuple:
+    """(relative volume, taker imbalance) of a made-up name from its standardised hourly returns z: the volume rises
+    with z^2 (a big hour is a busy hour); the hourly imbalance 2 x taker-buy / volume - 1 = 0.3 tanh(z / 1.5) plus a
+    persistent flow of its own (AR(1), persistence 0.95, standard deviation 0.05), clipped to [-0.95, 0.95]."""
+    n = len(z)
+    v = (1.0 + z * z) * np.exp(0.2 * rng.standard_normal(n))
+    e = rng.standard_normal(n) * 0.05 * np.sqrt(1.0 - 0.95 ** 2)
+    f = np.zeros(n)
+    for t in range(1, n):
+        f[t] = 0.95 * f[t - 1] + e[t]
+    return v, np.clip(0.3 * np.tanh(z / 1.5) + f, -0.95, 0.95)
+
+
+def oib_k(v: np.ndarray, i: np.ndarray, K: int = 6) -> np.ndarray:
+    """The made-up worlds' own K-hour volume-weighted imbalance (rows t - K + 1 .. t; 0 before row K - 1)."""
+    num = np.convolve(v * i, np.ones(K))[:len(v)]
+    den = np.convolve(v, np.ones(K))[:len(v)]
+    out = np.where(den > 0, num / np.where(den > 0, den, 1.0), 0.0)
+    out[:K - 1] = 0.0
+    return out
+
+
 def synthetic_returns(kind: str, seed: int, n: int, n_coins: int = SYN_N_COINS + 1, own_kappa: float = 0.35,
-                      delay: int = 2) -> tuple:
-    """(r_btc (n), R (n x n_coins), betas) of a made-up world. Column 0 of R is ETHUSDT.
+                      delay: int = 2, flow_gamma: float = FLOW_GAMMA) -> tuple:
+    """(r_btc (n), R (n x n_coins), betas, (BTC's relative volume, BTC's imbalance)) of a made-up world. Column 0 of R
+    is ETHUSDT. BTC's volume and taker flow come from flow_of on a separate random stream (so they change none of the
+    returns of the first three kinds).
       same : r_i(t) = b_i r_btc(t) + e_i(t)                     (everything inside the hour; nothing delayed)
       delay: r_i(t) = b_i r_btc(t - delay) + e_i(t)              (the coins follow BTC two hours late)
       own  : r_i(t) = b_i r_btc(t) + m(t) + c(t) + e_i(t), m(t) = own_kappa x the mean over the last 6 hours of the
              coins' own common move (1.15 r_btc + m + c), c = the coins' own common shocks (fat tailed, as large as
              BTC's): the coins' OWN past move drives the next hours, whatever caused it.
+      flow : r_i(t) = b_i r_btc(t) + flow_gamma x sigma(t) x oib6_btc(t - 1) + e_i(t): the coins follow BTC's
+             one-sided taker flow of the last six hours, one hour later.
     e_i: idiosyncratic noise scaled with BTC's volatility."""
     if kind not in SYN_KINDS:
         raise ValueError(f"unknown made-up world {kind!r}")
@@ -445,8 +472,13 @@ def synthetic_returns(kind: str, seed: int, n: int, n_coins: int = SYN_N_COINS +
     rb, sig = _syn_btc(n, rng)
     betas = np.r_[1.3, rng.uniform(0.8, 1.5, n_coins - 1)]
     idio = sig[:, None] * 0.8 * rng.standard_normal((n, n_coins))
+    vb, ib = flow_of(rb / sig, np.random.default_rng([20261206, 39, int(seed), 77]))
     if kind == "same":
         R = rb[:, None] * betas[None, :] + idio
+    elif kind == "flow":
+        o = oib_k(vb, ib, 6)
+        lagged = np.r_[0.0, o[:-1]]
+        R = rb[:, None] * betas[None, :] + (flow_gamma * sig * lagged)[:, None] + idio
     elif kind == "delay":
         lag = np.r_[np.zeros(delay), rb[:-delay]]
         R = lag[:, None] * betas[None, :] + idio
@@ -459,26 +491,32 @@ def synthetic_returns(kind: str, seed: int, n: int, n_coins: int = SYN_N_COINS +
             m[t] = own_kappa * (tot[lo:t].mean() if t > lo else 0.0)
             tot[t] = 1.15 * rb[t] + m[t] + common[t]
         R = rb[:, None] * betas[None, :] + (m + common)[:, None] + idio
-    return rb, R, betas
+    return rb, R, betas, (vb, ib), sig
 
 
 def synthetic_tables(kind: str = "same", seed: int = 1, start: str = SYN_START, end: str = SYN_END,
                      n_coins: int = SYN_N_COINS, gaps: bool = True, **kw) -> tuple:
     """({(dataset, symbol): frame}, symbols table) of a MADE-UP world in the stored tables' form: klines on a
     complete hourly grid (open = previous close, every stored field, trades 100, constant quote-volume levels so the
-    kernel's ranking is BTC, ETH, C01, C02, ...; C29 is ranked 31 and stays outside top30), funding at 00:00, 08:00 and
+    kernel's ranking is BTC, ETH, C01, C02, ...; C29 is ranked 31 and stays outside top30; volume and taker-buy volume
+    from flow_of, stage 1b), funding at 00:00, 08:00 and
     16:00 UTC (interval 8 h), mark bars equal to the klines' open/high/low; three outage hours (zero trades) on one
     coin. Generated from numpy only; nothing is read."""
     idx = pd.date_range(T(start), T(end), freq="h").as_unit("ns")
     n = len(idx)
-    rb, R, _ = synthetic_returns(kind, seed, n, n_coins + 1, **kw)
+    rb, R, _, (vb, ib), sig = synthetic_returns(kind, seed, n, n_coins + 1, **kw)
     names = [(BTC, rb, 1e10), (ETH, R[:, 0], 5e9)]
     for j in range(n_coins):
         names.append((f"C{j + 1:02d}USDT", R[:, j + 1], 1e9 * 0.95 ** j))
     rng = np.random.default_rng([20261206, 39, int(seed), 99])
+    rngf = np.random.default_rng([20261206, 39, int(seed), 98])        # the coins' own volume and taker flow
     tables, sym = {}, {"symbols": {}}
     fh = idx[np.isin(idx.hour, (0, 8, 16))]
     for s, r, qv in names:
+        if s == BTC:
+            vrel, imb = vb, ib
+        else:
+            vrel, imb = flow_of(r / sig, rngf)
         close = 100.0 * np.exp(np.cumsum(r))
         opn = np.r_[100.0, close[:-1]]
         hi = np.maximum(opn, close) * (1.0 + 0.002 * np.abs(rng.standard_normal(n)))
@@ -486,11 +524,11 @@ def synthetic_tables(kind: str = "same", seed: int = 1, start: str = SYN_START, 
         trades = np.full(n, 100.0)
         if gaps and s == "C05USDT":
             trades[[9000, 15000, 15001]] = 0.0
-        vol = qv / close
-        kl = pd.DataFrame({"open": opn, "high": hi, "low": lo, "close": close, "volume": vol,
+        vol = 1000.0 * vrel                    # quote volume stays at its level (the kernel's ranking); volume and
+        kl = pd.DataFrame({"open": opn, "high": hi, "low": lo, "close": close, "volume": vol,   # taker flow vary
                            "quote_volume": np.where(trades > 0, qv, 0.0), "trades": trades,
-                           "taker_buy_volume": vol / 2.0, "taker_buy_quote_volume": qv / 2.0, "is_gap": False},
-                          index=idx)
+                           "taker_buy_volume": vol * (1.0 + imb) / 2.0, "taker_buy_quote_volume": qv / 2.0,
+                           "is_gap": False}, index=idx)
         kl.index.name = "open_time"
         fu = pd.DataFrame({"rate": 1e-4 + 5e-5 * rng.standard_normal(len(fh)), "interval_hours": 8.0,
                            "offset_ms": 0.0}, index=fh)

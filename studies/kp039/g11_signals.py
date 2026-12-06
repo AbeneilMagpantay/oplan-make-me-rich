@@ -16,12 +16,19 @@ Registered (defaults; the corners move every param to 0.8 x and 1.2 x, H and W r
                                                                                                      k 4.0  H 24  W 720
   H3 kp039_h3_e_eth_catchup         arena E  driver BTC: after a BTC shock, ETH +0.5 and BTC -0.5 in the direction of
                                              BTC's shock hour (ETH against BTC; net 0, gross 1)       k 4.0  H 24  W 720
-  G1, G2                            the second assistant's slots: build() raises NotFiled until the coordinator
-                                    registers a builder (stage 1b).
+  The second assistant's two hypotheses (notes/gen011_hypotheses_gemini.md, sha256 9511b068...b97e1; stage 1b, coded
+  word for word: a TIMER rule: if |signal| > tau then dir = sign(signal), rem = H; else if rem > 0 then rem -= 1 and
+  dir = 0 when rem reaches 0; the weights are computed on every row from dir):
+  G1 kp039_g1_e_btc_shock_spread    arena E  signal BTC's K-hour log return of closes; ETH +0.5 dir, BTC -0.5 dir
+                                                                                                K 6  tau 0.020  H 24
+  G2 kp039_g2_t_btc_taker_flow      arena T  signal BTC's K-hour taker imbalance 2 T_K / V_K - 1; dir / N_t on the
+                                             N_t alts in play at each row (at least 10)          K 6  tau 0.15   H 24
 Controls (rule 5: the same rule with BTC's bars replaced by the traded coins' own past bars):
   C-H1  H1 driven by the basket (the equal-weight mean of the in-play alts' hourly log returns)
   C-H2  H2 driven by the basket (trigger, direction-free ranking on the residual to the basket)
   C-H3  H3 driven by ETH's own bars
+  C-G1  G1 on ETH's own closes (its text)
+  C-G2  G2 on the basket's equal-weighted K-hour imbalance, the mean of each alt's own 2 T_K / V_K - 1 (its text)
 Late copy (S5): W_late[t] = W[t - 720] where the name may be held at t (arena E: both legs), else 0.
 """
 from __future__ import annotations
@@ -57,11 +64,12 @@ HYPS = {
            "control": "C-H2", "params": dict(DEFAULT_PARAMS)},
     "H3": {"name": "kp039_h3_e_eth_catchup", "arena": "E", "kind": "pair", "driver": "btc",
            "control": "C-H3", "params": dict(DEFAULT_PARAMS)},
-    # The second assistant's slots (KP-039 rule 4). Filled by the coordinator's ruling before the freeze, or never.
-    "G1": {"name": "kp039_g1_not_filed", "arena": None, "kind": "slot", "driver": None, "control": "C-G1",
-           "params": {}},
-    "G2": {"name": "kp039_g2_not_filed", "arena": None, "kind": "slot", "driver": None, "control": "C-G2",
-           "params": {}},
+    # The second assistant's two hypotheses (notes/gen011_hypotheses_gemini.md, sha256 9511b068...b97e1), coded word
+    # for word in stage 1b by the coordinator's ruling: the timer rule of its text.
+    "G1": {"name": "kp039_g1_e_btc_shock_spread", "arena": "E", "kind": "timer", "driver": "btc_kret", "book": "pair",
+           "control": "C-G1", "params": {"K": 6, "tau": 0.020, "H": 24}},
+    "G2": {"name": "kp039_g2_t_btc_taker_flow", "arena": "T", "kind": "timer", "driver": "btc_oib", "book": "basket",
+           "control": "C-G2", "params": {"K": 6, "tau": 0.15, "H": 24}},
 }
 CONTROLS = {
     "C-H1": {"name": "kp039_ctl_h1_basket_driven", "arena": "T", "kind": "follow", "driver": "basket",
@@ -70,12 +78,11 @@ CONTROLS = {
              "params": dict(DEFAULT_PARAMS)},
     "C-H3": {"name": "kp039_ctl_h3_eth_driven", "arena": "E", "kind": "pair", "driver": "eth",
              "params": dict(DEFAULT_PARAMS)},
-    "C-G1": {"name": "kp039_ctl_g1_not_filed", "arena": None, "kind": "slot", "driver": None, "params": {}},
-    "C-G2": {"name": "kp039_ctl_g2_not_filed", "arena": None, "kind": "slot", "driver": None, "params": {}},
+    "C-G1": {"name": "kp039_ctl_g1_eth_closes", "arena": "E", "kind": "timer", "driver": "eth_kret", "book": "pair",
+             "params": {"K": 6, "tau": 0.020, "H": 24}},
+    "C-G2": {"name": "kp039_ctl_g2_basket_flow", "arena": "T", "kind": "timer", "driver": "basket_oib",
+             "book": "basket", "params": {"K": 6, "tau": 0.15, "H": 24}},
 }
-# Builders of the second assistant's hypotheses and their controls, registered by the coordinator's ruling (stage 1b):
-# SLOT_BUILDERS[run] = function(store, label) -> (W, symbols, grid, detail). None = not filed.
-SLOT_BUILDERS = {"G1": None, "G2": None, "C-G1": None, "C-G2": None}
 
 
 class NotFiled(RuntimeError):
@@ -99,15 +106,22 @@ def round_half_up(v: float) -> int:
 
 
 def params_for(run: str, label: str) -> dict:
-    """Default params; the corners move every horizon and threshold to 0.8 x or 1.2 x its default: k (a threshold)
-    times f rounded to 10 decimals; H (hours held) times f rounded half up and clipped to 1..72; W (the window of the
-    driver's scale, and of the betas of H2) times f rounded half up."""
+    """Default params; the corners move every horizon and threshold to 0.8 x or 1.2 x its default: a threshold (k,
+    tau) times f rounded to 10 decimals (only binary noise is removed: tau 0.020 -> 0.016 / 0.024); H (hours held)
+    times f rounded half up and clipped to 1..72; a window (W, K) times f rounded half up, at least 1."""
     p = dict(spec(run)["params"])
     if label in ("default", "late"):
         return p
     f = CORNERS[label]
-    return {"k": round(p["k"] * f, 10), "H": int(min(max(round_half_up(p["H"] * f), H_MIN), H_MAX)),
-            "W": round_half_up(p["W"] * f)}
+    out = {}
+    for key, v in p.items():
+        if key in ("k", "tau"):
+            out[key] = round(v * f, 10)
+        elif key == "H":
+            out[key] = int(min(max(round_half_up(v * f), H_MIN), H_MAX))
+        else:
+            out[key] = max(1, round_half_up(v * f))
+    return out
 
 
 # ---------------------------------------------------------------- the driver, the scale, the trigger
@@ -302,16 +316,142 @@ def late_copy(W: np.ndarray, alive: np.ndarray, joint: bool, lag: int = LATE_LAG
     return np.where(alive, L, 0.0)
 
 
+# ---------------------------------------------------------------- the second assistant's timer rules (G1, G2)
+def window_sum_incl(x: np.ndarray, K: int) -> tuple:
+    """(S, ok): S[t] = sum of x[t - K + 1 .. t] (running sums from row 0); ok[t] = every x in it finite, t >= K - 1."""
+    fin = np.isfinite(x)
+    x0 = np.where(fin, x, 0.0)
+    z = np.zeros((1,) + x.shape[1:])
+    c = np.concatenate([z, np.cumsum(x0, axis=0)], axis=0)
+    b = np.concatenate([z, np.cumsum(~fin, axis=0, dtype=np.float64)], axis=0)
+    S = np.full(x.shape, np.nan)
+    ok = np.zeros(x.shape, dtype=bool)
+    if x.shape[0] >= K:
+        S[K - 1:] = c[K:] - c[:-K]
+        ok[K - 1:] = (b[K:] - b[:-K]) == 0
+    return np.where(ok, S, np.nan), ok
+
+
+def k_return(close: np.ndarray, K: int) -> np.ndarray:
+    """G1 (its line 12): r[t] = log(close[t] / close[t - K]); NaN where either close is not known."""
+    r = np.full(close.shape, np.nan)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        r[K:] = np.log(close[K:] / close[:-K])
+    return r
+
+
+def k_imbalance(tbv: np.ndarray, vol: np.ndarray, K: int) -> np.ndarray:
+    """G2 (its line 28): oib_K = 2 T_K / V_K - 1 when V_K > 0 else 0.0, T_K and V_K the sums of taker-buy volume and
+    volume over rows t - K + 1 .. t; NaN where a bar of the window is not known (its text is silent there)."""
+    T_, okt = window_sum_incl(tbv, K)
+    V_, okv = window_sum_incl(vol, K)
+    ok = okt & okv
+    with np.errstate(divide="ignore", invalid="ignore"):
+        o = np.where(V_ > 0, 2.0 * T_ / np.where(V_ > 0, V_, 1.0) - 1.0, 0.0)
+    return np.where(ok, o, np.nan)
+
+
+def basket_imbalance(tbv: np.ndarray, vol: np.ndarray, alts: np.ndarray, K: int) -> np.ndarray:
+    """C-G2 (its line 35): the mean of each alt's own oib_K over the alts in play at t whose oib_K is known, summed
+    SEQUENTIALLY in column order; NaN where fewer than 10 count."""
+    o = k_imbalance(tbv, vol, K)
+    m = alts & np.isfinite(o)
+    x = np.where(m, o, 0.0)
+    n = m.sum(axis=1)
+    tot = np.cumsum(x, axis=1)[:, -1] if x.shape[1] else np.zeros(x.shape[0])
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.where(n >= MIN_CS, tot / np.maximum(n, 1), np.nan)
+
+
+def timer(sig: np.ndarray, tau: float, H: int, start: int) -> tuple:
+    """The timer of its lines 13 and 29, word for word: rem and dir start at 0 and stay 0 before row `start`; at each
+    row, if |sig| > tau: dir = sign(sig), rem = H; else if rem > 0: rem -= 1, and dir = 0 when rem reaches 0. An unknown
+    sig (NaN) is not a trigger. Returns (dir per row, trigger flag per row)."""
+    n = len(sig)
+    d = np.zeros(n)
+    fire = np.zeros(n, dtype=bool)
+    rem, cur = 0, 0.0
+    for t in range(n):
+        if t < start:
+            continue
+        s = sig[t]
+        if s == s and abs(s) > tau:
+            cur = 1.0 if s > 0 else -1.0
+            rem = H
+            fire[t] = True
+        elif rem > 0:
+            rem -= 1
+            if rem == 0:
+                cur = 0.0
+        d[t] = cur
+    return d, fire
+
+
+def timer_signal(ctx: dict, panel, driver: str, K: int) -> np.ndarray:
+    jb, je = ctx["jb"], ctx["je"]
+    n = len(panel.ns)
+    if driver in ("btc_kret", "eth_kret"):
+        j = jb if driver == "btc_kret" else je
+        return k_return(panel.close()[:, j], K) if j is not None else np.full(n, np.nan)
+    tbv, vol = panel.field("taker_buy_volume"), panel.field("volume")
+    if driver == "btc_oib":
+        return k_imbalance(tbv[:, jb], vol[:, jb], K) if jb is not None else np.full(n, np.nan)
+    if driver == "basket_oib":
+        return basket_imbalance(tbv, vol, ctx["alts"], K)
+    raise ValueError(driver)
+
+
+def timer_weights(d: np.ndarray, book: str, alive: np.ndarray, alts: np.ndarray, jb, je) -> np.ndarray:
+    """Per row, from dir (its lines 14 and 30): pair: ETH +0.5 dir, BTC -0.5 dir where both legs may be held at that row
+    (the arena's rule), else 0; basket: dir / N_t on the N_t alts in play at that row when N_t >= 10, else 0."""
+    Tn, K = alive.shape
+    W = np.zeros((Tn, K))
+    on = d != 0
+    if book == "pair":
+        ok = on & alive[:, jb] & alive[:, je]
+        W[ok, je] = 0.5 * d[ok]
+        W[ok, jb] = -0.5 * d[ok]
+    else:
+        N = alts.sum(axis=1)
+        ok = on & (N >= MIN_CS)
+        W = np.where(alts & ok[:, None], (d / np.maximum(N, 1))[:, None], 0.0)
+    return W
+
+
+def build_timer(store: G.Store, run: str, label: str, leak: int = 0) -> tuple:
+    sp = spec(run)
+    p = params_for(run, label)
+    ctx = context(store)
+    pan = ctx["panel"]
+    sig = timer_signal(ctx, pan, sp["driver"], p["K"])
+    if leak:
+        s2 = np.full_like(sig, np.nan)
+        s2[:-leak] = sig[leak:]
+        sig = s2
+    start = p["K"] if sp["driver"] in ("btc_kret", "eth_kret") else p["K"] - 1
+    d, fire = timer(sig, p["tau"], p["H"], start)
+    W = UP.uweights(timer_weights(d, sp["book"], ctx["alive"], ctx["alts"], ctx["jb"], ctx["je"]))
+    joint = sp["book"] == "pair"
+    if label == "late":
+        W = late_copy(W, ctx["alive"], joint)
+    rows = np.nonzero(fire)[0]
+    det = {"params": p, "panel": pan, "rows": rows, "side": d[rows], "alive": ctx["alive"], "alts": ctx["alts"],
+           "timer": True, "book": sp["book"], "jb": ctx["jb"], "je": ctx["je"], "joint": joint, "H": p["H"],
+           "n_fire": int(len(rows)), "late_lag": LATE_LAG_H if label == "late" else None}
+    return W, ctx["symbols"], pan.grid, det
+
+
 # ---------------------------------------------------------------- one evaluation's weights
 def build(store: G.Store, run: str, label: str = "default", leak: int = 0) -> tuple:
     """(W on the panel grid, symbols, grid, detail) of one evaluation: run in HYPS or CONTROLS, label in LABELS.
     leak (TESTS ONLY, never used by the runner): the driver read `leak` rows AHEAD (a planted look-ahead)."""
     sp = spec(run)
-    if sp["kind"] == "slot":
-        b = SLOT_BUILDERS.get(run)
-        if b is None:
-            raise NotFiled(f"{run} is not filed")
-        return b(store, label)
+    if label not in LABELS:
+        raise ValueError(label)
+    if store is None or store.arena != sp["arena"]:
+        raise ValueError(f"{run} needs a store of arena {sp['arena']}")
+    if sp["kind"] == "timer":
+        return build_timer(store, run, label, leak=leak)
     if store.arena != sp["arena"]:
         raise ValueError(f"{run} needs a store of arena {sp['arena']}, not {store.arena}")
     if label not in LABELS:

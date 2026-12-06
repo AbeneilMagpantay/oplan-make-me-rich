@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T14:25:33Z",
+ "at": "2026-12-06T15:10:56Z",
  "checks": [
   {
    "check": "T0a klines: last row kept 2022-06-30 23:00, later rows in the source dropped",
@@ -72,6 +72,21 @@
    "pass": true
   },
   {
+   "check": "T0o the timer of G1 and G2: dir on H rows from a trigger (|sig| > tau, strict), a later trigger resets with its own sign, an unknown signal and |sig| = tau do not trigger",
+   "detail": "fires [np.int64(3), np.int64(10)]",
+   "pass": true
+  },
+  {
+   "check": "T0p G2's K-hour imbalance 2 T_K / V_K - 1 (0 when V_K = 0; unknown when a bar is unknown) and G1's K-hour log return",
+   "detail": "oib [nan, 0.5, 0.6667, 0.75, nan, nan, 0.0], kret [nan, nan, 0.1906, nan, 0.0953]",
+   "pass": true
+  },
+  {
+   "check": "T0q G1 / G2 corners: K 5 / 7, H 19 / 29, tau 0.016 / 0.024 and 0.12 / 0.18",
+   "detail": "{'K': 5, 'tau': 0.016, 'H': 19} {'K': 7, 'tau': 0.024, 'H': 29} {'K': 5, 'tau': 0.12, 'H': 19} {'K': 7, 'tau': 0.18, 'H': 29}",
+   "pass": true
+  },
+  {
    "check": "T1a delay world: H1 clears S2",
    "detail": "H1 4.95 floor 1.611",
    "pass": true
@@ -94,6 +109,16 @@
   {
    "check": "T2 H3: 20 worlds, mean before costs within 0.5 of 0, mean after costs <= 0, S2 in at most 2 of 20",
    "detail": "{'mean_before': -0.001, 'sd_before': 0.614, 'mean_after': -0.682, 'min_after': -1.602, 'max_after': 0.479, 'S2_cleared': 0, 'worlds': 20}",
+   "pass": true
+  },
+  {
+   "check": "T2 G1: 20 worlds, mean before costs within 0.5 of 0, mean after costs <= 0, S2 in at most 2 of 20",
+   "detail": "{'mean_before': -0.044, 'sd_before': 0.719, 'mean_after': -1.72, 'min_after': -2.9, 'max_after': -0.392, 'S2_cleared': 0, 'worlds': 20}",
+   "pass": true
+  },
+  {
+   "check": "T2 G2: 20 worlds, mean before costs within 0.5 of 0, mean after costs <= 0, S2 in at most 2 of 20",
+   "detail": "{'mean_before': -0.124, 'sd_before': 0.496, 'mean_after': -1.045, 'min_after': -1.917, 'max_after': -0.231, 'S2_cleared': 0, 'worlds': 20}",
    "pass": true
   },
   {
@@ -132,6 +157,36 @@
    "pass": true
   },
   {
+   "check": "T3 honest G1 default: truncation test and hold check pass",
+   "detail": "313 cuts (60 monthly, 50 random, 203 entries), 21889 rows held",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G1 late: truncation test and hold check pass",
+   "detail": "316 cuts (60 monthly, 50 random, 207 entries), 21889 rows held",
+   "pass": true
+  },
+  {
+   "check": "T3 honest C-G1 corner08: truncation test and hold check pass",
+   "detail": "216 cuts (60 monthly, 50 random, 107 entries), 21889 rows held",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G2 default: truncation test and hold check pass",
+   "detail": "332 cuts (60 monthly, 50 random, 223 entries), 21889 rows held",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G2 corner12: truncation test and hold check pass",
+   "detail": "317 cuts (60 monthly, 50 random, 209 entries), 21889 rows held",
+   "pass": true
+  },
+  {
+   "check": "T3 honest C-G2 default: truncation test and hold check pass",
+   "detail": "345 cuts (60 monthly, 50 random, 239 entries), 21889 rows held",
+   "pass": true
+  },
+  {
    "check": "T3 leak: H1 with its driver read one row ahead is caught",
    "detail": "100 of 210 cuts differ; first 2020-05-05 04:00:00+00:00",
    "pass": true
@@ -147,6 +202,16 @@
    "pass": true
   },
   {
+   "check": "T3 leak: G1 with its driver read one row ahead is caught",
+   "detail": "205 of 313 cuts differ; first 2020-01-01 12:00:00+00:00",
+   "pass": true
+  },
+  {
+   "check": "T3 leak: G2 with its driver read one row ahead is caught",
+   "detail": "222 of 330 cuts differ; first 2020-05-05 04:00:00+00:00",
+   "pass": true
+  },
+  {
    "check": "T3 leak: H1 with the in-play mask a month early (membership look-ahead) is caught",
    "detail": "193 of 206 cuts differ; first 2020-04-02 00:00:00+00:00",
    "pass": true
@@ -154,6 +219,11 @@
   {
    "check": "T4 same-hour world: the misaligned copy of H1 clears S2 and the correctly aligned H1 does not",
    "detail": "{'H1_aligned': -0.467, 'H1_misaligned': 4.246, 'floor': 1.611}",
+   "pass": true
+  },
+  {
+   "check": "T4b same-hour world (the taker flow moves with BTC inside the hour, nothing planted): the misaligned copy of G2 clears S2 and the correctly aligned G2 does not",
+   "detail": "{'G2_aligned': -1.417, 'G2_misaligned': 6.456}",
    "pass": true
   },
   {
@@ -252,8 +322,13 @@
    "pass": true
   },
   {
+   "check": "T9 flow world (the coins follow BTC's one-sided taker flow of the last six hours): G2 clears S2",
+   "detail": "{'G2': 14.592, 'C-G2': 15.192, 'G1': 12.164, 'floor': 1.611}",
+   "pass": true
+  },
+  {
    "check": "T7 determinism: two runs of the runner on one made-up world give identical logs (time fields aside)",
-   "detail": "5 rows; statuses ['ok', 'ok', 'ok', 'not_filed', 'not_filed']",
+   "detail": "5 rows; statuses ['ok', 'ok', 'ok', 'ok', 'ok']",
    "pass": true
   },
   {
@@ -322,25 +397,34 @@
    "pass": true
   },
   {
+   "check": "T8o five hypotheses through the first bar: two are followed in full (13 evaluations), the third's control is the 14th; nothing cleared -> UNRESOLVED_BUDGET; H1 cleared -> PASS",
+   "detail": "[('C-H1', 'default'), ('H1', 'late'), ('H1', 'corner08'), ('H1', 'corner12'), ('C-H2', 'default'), ('H2', 'late'), ('H2', 'corner08'), ('H2', 'corner12'), ('C-H3', 'default')]; next due ['H3', 'late']",
+   "pass": true
+  },
+  {
    "check": "T8n end to end on a made-up delay world: every row is the one the order names, at most 14 evaluations, the chain verifies, an outcome is given",
-   "detail": "PASS, 11 evaluations, 513.8 s",
+   "detail": "PASS, 14 evaluations, 839.0 s",
    "pass": true
   }
  ],
  "files_sha256": {
-  "README.md": "e44f50f55a4b6959461aafb7c8fbe677063bfc7e3d4b898d5deba32965b7a671",
-  "g11_counts.py": "ef4ac6704cb50d4c8257201fd344816a6b8a1ad6143835fd0762b737e4594997",
-  "g11_eval.py": "fc964ffd94146177b25edae40d6aeec106bc496c3a64e5b0b558c87646862600",
-  "g11_harness.py": "5323798db3066b598edaa67f61c463ecde1590c7af3360eea6019362f8a41e75",
-  "g11_panel.py": "70f83d802e43f0e08e30d852553b5766f2bf45bf9fda976dd1c4cc1005f30289",
+  "README.md": "0e903f8439afc078ad5a3473f902fb1ff8300633b03ae7da447a9832ff30a2d5",
+  "g11_counts.py": "04ca3fc91cd1f93613729849568d121051e0385260534c5b5f17bd82200e3e07",
+  "g11_eval.py": "7448f8d960f672d0b770c51501f7d5e6e905d1affb7e7b5cdd526487eff49e52",
+  "g11_harness.py": "7a7f376e3630709bd2210afd5a26fcad9643d527865ab692a5be686f1d6f28b7",
+  "g11_panel.py": "ce1c306b7c2e02e0382b6036c34de34df6defcbbd8d33a10fb4ce32e09a4c194",
   "g11_run.py": "2e25a639323fde385d51c1a59d622849d45b7df02c1343159deb206984c7a311",
-  "g11_signals.py": "a251b07f92c765ebc0b675b9b4a333b6869cf3a76548ff5a1131b0a188a6e141",
-  "g11_synthetic_tests.py": "247ad3c280987bf170935b9392b086ecba2a24e0e9feb431fdc1708b32442caa"
+  "g11_signals.py": "76d24c10a57bec6c08152c8a66929ee6e6b11fba52b21fe89a5cba34be7ecb47",
+  "g11_synthetic_tests.py": "4aa92400789a6262a85ce826c8ac4e171c64ced55a0531b9de8ac57c925aa690"
  },
  "info_made_up_worlds": {
   "T1": {
+   "C-G1": -2.113,
+   "C-G2": -0.506,
    "C-H1": -1.301,
    "C-H3": -0.551,
+   "G1": 8.638,
+   "G2": 9.441,
    "H1": 4.95,
    "H1_first_bar": true,
    "H2": -1.518,
@@ -350,6 +434,24 @@
    "floor": 1.611
   },
   "T2": {
+   "G1": {
+    "S2_cleared": 0,
+    "max_after": -0.392,
+    "mean_after": -1.72,
+    "mean_before": -0.044,
+    "min_after": -2.9,
+    "sd_before": 0.719,
+    "worlds": 20
+   },
+   "G2": {
+    "S2_cleared": 0,
+    "max_after": -0.231,
+    "mean_after": -1.045,
+    "mean_before": -0.124,
+    "min_after": -1.917,
+    "sd_before": 0.496,
+    "worlds": 20
+   },
    "H1": {
     "S2_cleared": 0,
     "max_after": 0.692,
@@ -379,6 +481,8 @@
    }
   },
   "T4": {
+   "G2_aligned": -1.417,
+   "G2_misaligned": 6.456,
    "H1_aligned": -0.467,
    "H1_misaligned": 4.246,
    "H3_aligned": -1.111,
@@ -425,15 +529,17 @@
   },
   "T8_end_to_end": {
    "cleared": [
-    "H1",
-    "H3"
+    "G1",
+    "G2"
    ],
    "follow_up_order": [
+    "G1",
+    "G2",
     "H3",
     "H1"
    ],
    "outcome": "PASS",
-   "refusal": null,
+   "refusal": "refused: the cap of 14 evaluations is reached before the order is complete; the next would be ('H3', 'late'); the summary's outcome is PASS",
    "rows": [
     [
      "H1",
@@ -441,7 +547,7 @@
      "ok",
      5.092,
      455,
-     80.0
+     76.7
     ],
     [
      "H2",
@@ -449,7 +555,7 @@
      "ok",
      -1.961,
      455,
-     86.4
+     84.3
     ],
     [
      "H3",
@@ -457,23 +563,87 @@
      "ok",
      5.491,
      464,
-     5.3
+     6.9
     ],
     [
      "G1",
      "default",
-     "not_filed",
-     null,
-     null,
-     0.0
+     "ok",
+     10.077,
+     553,
+     8.7
     ],
     [
      "G2",
      "default",
-     "not_filed",
-     null,
-     null,
-     0.0
+     "ok",
+     7.551,
+     570,
+     126.6
+    ],
+    [
+     "C-G1",
+     "default",
+     "ok",
+     -1.593,
+     462,
+     7.2
+    ],
+    [
+     "G1",
+     "late",
+     "ok",
+     -2.046,
+     547,
+     8.6
+    ],
+    [
+     "G1",
+     "corner08",
+     "ok",
+     12.238,
+     595,
+     9.2
+    ],
+    [
+     "G1",
+     "corner12",
+     "ok",
+     8.357,
+     511,
+     7.7
+    ],
+    [
+     "C-G2",
+     "default",
+     "ok",
+     -1.384,
+     578,
+     144.7
+    ],
+    [
+     "G2",
+     "late",
+     "ok",
+     -0.843,
+     559,
+     122.1
+    ],
+    [
+     "G2",
+     "corner08",
+     "ok",
+     12.895,
+     519,
+     110.1
+    ],
+    [
+     "G2",
+     "corner12",
+     "ok",
+     5.458,
+     568,
+     120.7
     ],
     [
      "C-H3",
@@ -481,84 +651,35 @@
      "ok",
      -0.0,
      438,
-     4.8
-    ],
-    [
-     "H3",
-     "late",
-     "ok",
-     -2.114,
-     462,
-     5.5
-    ],
-    [
-     "H3",
-     "corner08",
-     "ok",
-     6.382,
-     532,
-     7.1
-    ],
-    [
-     "H3",
-     "corner12",
-     "ok",
-     4.484,
-     420,
-     4.5
-    ],
-    [
-     "C-H1",
-     "default",
-     "ok",
-     -0.328,
-     444,
-     77.9
-    ],
-    [
-     "H1",
-     "late",
-     "ok",
-     -1.156,
-     453,
-     80.1
-    ],
-    [
-     "H1",
-     "corner08",
-     "ok",
-     6.932,
-     515,
-     91.1
-    ],
-    [
-     "H1",
-     "corner12",
-     "ok",
-     3.866,
-     414,
-     70.7
+     5.0
     ]
    ],
-   "seconds_total": 513.8
+   "seconds_total": 839.0
   },
-  "timing_full_run_made_up_world_seconds": 513.8
+  "T9": {
+   "C-G2": 15.192,
+   "G1": 12.164,
+   "G2": 14.592,
+   "floor": 1.611
+  },
+  "timing_full_run_made_up_world_seconds": 839.0
  },
- "passed": 65,
- "seconds": 922.0,
+ "passed": 81,
+ "seconds": 1767.8,
  "seconds_by_test": {
-  "T0": 1.0,
-  "T1": 4.8,
-  "T2": 36.5,
-  "T3": 225.1,
-  "T4": 1.5,
-  "T5": 6.6,
+  "T0": 2.2,
+  "T1": 8.9,
+  "T2": 64.5,
+  "T3": 558.9,
+  "T4": 2.9,
+  "T5": 11.3,
   "T6": 0.0,
-  "T7": 132.5,
-  "T8": 513.9
+  "T7": 277.3,
+  "T8": 839.1,
+  "T9": 2.7
  },
- "stage": "1",
- "total": 65,
+ "stage": "1b (the coordinator's rulings; the second assistant's G1 and G2 coded; tests extended to them)",
+ "total": 81,
  "versions": {
   "numba": "0.68.1",
   "numpy": "2.5.5",

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T14:26:30Z",
+ "at": "2026-12-06T14:38:36Z",
  "comparisons": {
   "E-A": {
    "liquidation_flags_identical": true,
@@ -56,13 +56,13 @@
  },
  "files_sha256": {
   "README.md": "e44f50f55a4b6959461aafb7c8fbe677063bfc7e3d4b898d5deba32965b7a671",
-  "g11_counts.py": "ef4ac6704cb50d4c8257201fd344816a6b8a1ad6143835fd0762b737e4594997",
-  "g11_eval.py": "fc964ffd94146177b25edae40d6aeec106bc496c3a64e5b0b558c87646862600",
-  "g11_harness.py": "5323798db3066b598edaa67f61c463ecde1590c7af3360eea6019362f8a41e75",
-  "g11_panel.py": "70f83d802e43f0e08e30d852553b5766f2bf45bf9fda976dd1c4cc1005f30289",
+  "g11_counts.py": "04ca3fc91cd1f93613729849568d121051e0385260534c5b5f17bd82200e3e07",
+  "g11_eval.py": "7448f8d960f672d0b770c51501f7d5e6e905d1affb7e7b5cdd526487eff49e52",
+  "g11_harness.py": "7a7f376e3630709bd2210afd5a26fcad9643d527865ab692a5be686f1d6f28b7",
+  "g11_panel.py": "ce1c306b7c2e02e0382b6036c34de34df6defcbbd8d33a10fb4ce32e09a4c194",
   "g11_run.py": "2e25a639323fde385d51c1a59d622849d45b7df02c1343159deb206984c7a311",
-  "g11_signals.py": "a251b07f92c765ebc0b675b9b4a333b6869cf3a76548ff5a1131b0a188a6e141",
-  "g11_synthetic_tests.py": "247ad3c280987bf170935b9392b086ecba2a24e0e9feb431fdc1708b32442caa"
+  "g11_signals.py": "76d24c10a57bec6c08152c8a66929ee6e6b11fba52b21fe89a5cba34be7ecb47",
+  "g11_synthetic_tests.py": "f6fb643ce023a291580dcb2cb7716f1b577701278ca60c6a2b53ac6e2984cc60"
  },
  "inplay_mask_equal_to_kernel_inplay_matrix": true,
  "kernel_call": "g11_eval.run_engine -> omr.engine.run_block_u(op, cl, av, dn, up, fr, W[s-1:e], cost_rate) over grid rows s = DEV start .. e = DEV end, on g11_panel.Panel.engine() arrays",
@@ -72,8 +72,8 @@
  "pass": true,
  "rebalance_events_compared_total": 16195,
  "rows_compared_total": 131328,
- "seconds": 19.3,
- "stage": "1",
+ "seconds": 25.9,
+ "stage": "1b (re-run after the second assistant's G1 and G2 were coded; the engine check's code unchanged)",
  "target": 1e-09,
  "versions": {
   "numba": "0.68.1",

@@ -13,7 +13,7 @@ gate, chain and summary of the runner from g10_run.py, then adapted (each file's
 | file | what |
 |---|---|
 | g11_panel.py | the loader (the kernel's load_raw under "dev_end", then the study's own cut at 2022-06-30 23:00 before anything else touches a frame); the store (arena T: every crypto perpetual for the kernel's membership, the panel tables of the names ever in top30 plus BTC and ETH; arena E: BTC and ETH); the kernel's membership and top30 in-play mask; the Panel (usable, fresh funding, closes, any kline field, the engine arrays); the arenas' masks and arena T's span; made-up worlds for the tests and the runner's test switch |
-| g11_signals.py | the event books: the trigger (BTC's hourly log return at least k times its RMS over the W hours before), the decision rows, the targets of H1 (alts in BTC's direction), H2 (extreme fifths against the shock-hour residual to BTC) and H3 (ETH against BTC in BTC's direction), the hold of H hours, the late copy (720 hours), the corners, the controls driven by the coins' own bars, the slots G1 and G2 (NotFiled until the coordinator registers them) |
+| g11_signals.py | the event books: the trigger (BTC's hourly log return at least k times its RMS over the W hours before), the decision rows, the targets of H1 (alts in BTC's direction), H2 (extreme fifths against the shock-hour residual to BTC) and H3 (ETH against BTC in BTC's direction), the hold of H hours, the late copy (720 hours), the corners, the controls driven by the coins' own bars; the second assistant's timer rules G1 and G2 and their controls (stage 1b) |
 | g11_eval.py | the kernel's universe engine called as kp036 called it, an independent units-and-cash computation of the same book (the engine check), the readings at the arena's cost, twice it and zero, the calendar-year parts, the screen S0 to S6 as functions, the truncation test, the row-level hold check, one evaluation, the memory floor, file hashes |
 | g11_run.py | the stage-2 entry point: the gate (plan hash, at least 200 characters in section 12, the kernel_combined line, the gated files' hashes on lines of their own, the log's chain), the order H1, H2, H3, G1, G2 then the follow-ups in descending order of Sharpe, the cap of 14, the chained run log, the summary (PASS, UNRESOLVED_FAULT, UNRESOLVED_BUDGET, CLOSED); the test switch. NOT run on real rows in stage 1 |
 | g11_counts.py | counts and times only on the real DEV rows (no return of any coin but BTC's own trigger series, no return of any book) -> g11_counts_stage1.json |
@@ -43,9 +43,11 @@ The test switch (made-up worlds only; writes only under _build/kp039):
 
     .venv\Scripts\python.exe -I studies\kp039\g11_run.py --plan-sha256 <sha256 of DIR\PLAN.md> --all --test-world delay:3 --test-dir _build\kp039\<DIR>
 
-## The second assistant's slots
+## The second assistant's hypotheses (stage 1b)
 
-G1 and G2 are in the registered order. Until the coordinator rules them in (stage 1b), g11_signals.SLOT_BUILDERS holds
-None for G1, G2, C-G1 and C-G2 and the runner logs "not_filed" for each (not an evaluation). To admit one, stage 1b
-sets HYPS["G1"] (name, arena, kind, control) and CONTROLS["C-G1"], registers a builder function(store, label) ->
-(W, symbols, grid, detail) in SLOT_BUILDERS for both, adds tests, and the plan lists the new hashes.
+G1 and G2 are the second assistant's two hypotheses (notes/gen011_hypotheses_gemini.md, sha256
+9511b06862a20acfd075a81560ea44bbc326334a402836c0f56d9cb4f63b97e1, 8009 bytes), ruled readable by the coordinator and
+coded word for word in g11_signals.py (k_return, k_imbalance, basket_imbalance, timer, timer_weights, build_timer) with
+their controls C-G1 (ETH's own closes) and C-G2 (the basket's mean of each alt's own imbalance). The row-level check of
+their timer is g11_eval.timer_check. The registered order is H1, H2, H3, G1, G2. Stage 1b's made-up worlds carry
+volume and taker-buy volume (g11_panel.flow_of) and a "flow" kind (the coins follow BTC's one-sided taker flow).

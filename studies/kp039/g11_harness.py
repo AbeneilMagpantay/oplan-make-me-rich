@@ -123,7 +123,8 @@ def main() -> int:
            "largest_abs_difference": worst, "pass": bool(ok),
            "kernel_combined": json.loads((ROOT / "kernel.lock").read_text(encoding="ascii"))["combined"],
            "files_sha256": EV.study_hashes(), "versions": EV.versions(), "seconds": round(time.time() - t0, 1),
-           "at": EV.now_utc(), "stage": "1"}
+           "at": EV.now_utc(),
+           "stage": "1b (re-run after the second assistant's G1 and G2 were coded; the engine check's code unchanged)"}
     OUT.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="ascii", newline="\n")
     print(json.dumps({"comparisons": res, "inplay_equal": inplay_equal, "largest_abs_difference": worst,
                       "rows_compared_total": out["rows_compared_total"],

@@ -450,6 +450,8 @@ def hold_check(det: dict, W: np.ndarray, lo: int) -> dict:
     (a name keeps its target only if it may be held on every row d .. t; a joint book only if every leg with a target
     may); for a late copy, from that weight 720 rows earlier and the alive table at t. Every row must equal the full
     run's weight bit for bit."""
+    if det.get("timer"):
+        return timer_check(det, W, lo)
     if "targets" not in det:
         return {"pass": None, "note": "not applicable (no event targets in the detail)"}
     targets, rows, H, alive, joint = det["targets"], det["rows"], det["H"], det["alive"], det["joint"]
@@ -473,6 +475,49 @@ def hold_check(det: dict, W: np.ndarray, lo: int) -> dict:
         exp[lag:] = base[:-lag]
         for t in range(Tn):
             if joint:
+                if np.any((exp[t] != 0) & ~alive[t]):
+                    exp[t] = 0.0
+            else:
+                exp[t] = np.where(alive[t], exp[t], 0.0)
+    else:
+        exp = base
+    bad = np.nonzero(~np.all(exp[lo:] == W[lo:], axis=1))[0]
+    return {"pass": bool(len(bad) == 0), "rows_checked": int(Tn - lo), "rows_differing": int(len(bad))}
+
+
+def timer_check(det: dict, W: np.ndarray, lo: int) -> dict:
+    """The row-level check of a timer book (G1, G2), written apart from g11_signals.timer: dir at row t is the sign of
+    the LAST trigger row d <= t if t - d < H, else 0 (the timer's closed form); the weights are rebuilt from dir and the
+    masks at each row (pair: ETH +0.5 dir, BTC -0.5 dir where both legs may be held; basket: dir / N_t on the N_t >= 10
+    alts in play), through the kernel's weight rule; for a late copy, 720 rows later under the masks at t. Every row
+    must equal the full run's weight bit for bit."""
+    rows, side, H, alive, alts = det["rows"], det["side"], det["H"], det["alive"], det["alts"]
+    Tn, K = alive.shape
+    d = np.zeros(Tn)
+    nd = np.searchsorted(rows, np.arange(Tn), side="right") - 1
+    for t in range(Tn):
+        n = nd[t]
+        if n >= 0 and t - rows[n] < H:
+            d[t] = side[n]
+    base = np.zeros((Tn, K))
+    jb, je = det["jb"], det["je"]
+    for t in range(Tn):
+        if d[t] == 0:
+            continue
+        if det["book"] == "pair":
+            if alive[t, jb] and alive[t, je]:
+                base[t, je], base[t, jb] = 0.5 * d[t], -0.5 * d[t]
+        else:
+            n_t = int(alts[t].sum())
+            if n_t >= G.MIN_CS:
+                base[t, alts[t]] = d[t] / n_t
+    base = UP.uweights(base)
+    lag = det.get("late_lag")
+    if lag:
+        exp = np.zeros_like(base)
+        exp[lag:] = base[:-lag]
+        for t in range(Tn):
+            if det["joint"]:
                 if np.any((exp[t] != 0) & ~alive[t]):
                     exp[t] = 0.0
             else:

@@ -204,7 +204,7 @@
    "2022-07-01"
   ]
  },
- "at": "2026-12-06T14:26:07Z",
+ "at": "2026-12-06T14:36:20Z",
  "bars_E": {
   "BTCUSDT": {
    "dev_gap_rows": 0,
@@ -1295,27 +1295,191 @@
  },
  "files_sha256": {
   "README.md": "e44f50f55a4b6959461aafb7c8fbe677063bfc7e3d4b898d5deba32965b7a671",
-  "g11_counts.py": "ef4ac6704cb50d4c8257201fd344816a6b8a1ad6143835fd0762b737e4594997",
-  "g11_eval.py": "fc964ffd94146177b25edae40d6aeec106bc496c3a64e5b0b558c87646862600",
+  "g11_counts.py": "04ca3fc91cd1f93613729849568d121051e0385260534c5b5f17bd82200e3e07",
+  "g11_eval.py": "7448f8d960f672d0b770c51501f7d5e6e905d1affb7e7b5cdd526487eff49e52",
   "g11_harness.py": "5323798db3066b598edaa67f61c463ecde1590c7af3360eea6019362f8a41e75",
-  "g11_panel.py": "70f83d802e43f0e08e30d852553b5766f2bf45bf9fda976dd1c4cc1005f30289",
+  "g11_panel.py": "ce1c306b7c2e02e0382b6036c34de34df6defcbbd8d33a10fb4ce32e09a4c194",
   "g11_run.py": "2e25a639323fde385d51c1a59d622849d45b7df02c1343159deb206984c7a311",
-  "g11_signals.py": "a251b07f92c765ebc0b675b9b4a333b6869cf3a76548ff5a1131b0a188a6e141",
+  "g11_signals.py": "76d24c10a57bec6c08152c8a66929ee6e6b11fba52b21fe89a5cba34be7ecb47",
   "g11_synthetic_tests.py": "247ad3c280987bf170935b9392b086ecba2a24e0e9feb431fdc1708b32442caa"
  },
  "kernel_combined": "d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07",
- "seconds": 17.4,
+ "seconds": 18.0,
  "seconds_build_store_E": 0.2,
- "seconds_build_store_T": 14.7,
+ "seconds_build_store_T": 14.9,
  "seconds_price_free_rebuild_T_at_5_cuts": [
-  0.22,
-  0.27,
-  0.39,
-  0.4,
-  0.54
+  0.24,
+  0.32,
+  0.44,
+  0.53,
+  0.61
  ],
- "stage": "1",
+ "stage": "1b (the coordinator's rulings; the second assistant's G1 and G2 coded and counted from BTC's own bars)",
  "triggers": {
+  "G1 corner08": {
+   "longest_continuous_hours_in_a_position": 1136,
+   "params": {
+    "H": 19,
+    "K": 5,
+    "tau": 0.016
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 110,
+    "2021": 76,
+    "2022": 55
+   },
+   "share_of_span_hours_in_a_position": 0.7775036549707602,
+   "span_hours": 21888,
+   "trigger_rows_down_per_year": {
+    "2020": 650,
+    "2021": 1288,
+    "2022": 585
+   },
+   "trigger_rows_per_year": {
+    "2020": 1500,
+    "2021": 2700,
+    "2022": 1037
+   },
+   "trigger_rows_up_per_year": {
+    "2020": 850,
+    "2021": 1412,
+    "2022": 452
+   }
+  },
+  "G1 corner12": {
+   "longest_continuous_hours_in_a_position": 897,
+   "params": {
+    "H": 29,
+    "K": 7,
+    "tau": 0.024
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 71,
+    "2021": 68,
+    "2022": 42
+   },
+   "share_of_span_hours_in_a_position": 0.7185672514619883,
+   "span_hours": 21888,
+   "trigger_rows_down_per_year": {
+    "2020": 426,
+    "2021": 953,
+    "2022": 436
+   },
+   "trigger_rows_per_year": {
+    "2020": 993,
+    "2021": 1986,
+    "2022": 727
+   },
+   "trigger_rows_up_per_year": {
+    "2020": 567,
+    "2021": 1033,
+    "2022": 291
+   }
+  },
+  "G1 default": {
+   "longest_continuous_hours_in_a_position": 1152,
+   "params": {
+    "H": 24,
+    "K": 6,
+    "tau": 0.02
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 87,
+    "2021": 65,
+    "2022": 39
+   },
+   "share_of_span_hours_in_a_position": 0.7519645467836257,
+   "span_hours": 21888,
+   "trigger_rows_down_per_year": {
+    "2020": 518,
+    "2021": 1096,
+    "2022": 501
+   },
+   "trigger_rows_per_year": {
+    "2020": 1213,
+    "2021": 2294,
+    "2022": 876
+   },
+   "trigger_rows_up_per_year": {
+    "2020": 695,
+    "2021": 1198,
+    "2022": 375
+   }
+  },
+  "G2 corner08": {
+   "longest_continuous_hours_in_a_position": 189,
+   "params": {
+    "H": 19,
+    "K": 5,
+    "tau": 0.12
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 61,
+    "2021": 5,
+    "2022": 4
+   },
+   "share_of_span_hours_in_a_position": 0.12721238938053098,
+   "span_hours": 18984,
+   "trigger_rows_down_per_year": {
+    "2020": 217,
+    "2021": 5,
+    "2022": 3
+   },
+   "trigger_rows_per_year": {
+    "2020": 412,
+    "2021": 6,
+    "2022": 4
+   },
+   "trigger_rows_up_per_year": {
+    "2020": 195,
+    "2021": 1,
+    "2022": 1
+   }
+  },
+  "G2 corner12": {
+   "longest_continuous_hours_in_a_position": 56,
+   "params": {
+    "H": 29,
+    "K": 7,
+    "tau": 0.18
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 6
+   },
+   "share_of_span_hours_in_a_position": 0.010798567214496417,
+   "span_hours": 18984,
+   "trigger_rows_down_per_year": {
+    "2020": 4
+   },
+   "trigger_rows_per_year": {
+    "2020": 9
+   },
+   "trigger_rows_up_per_year": {
+    "2020": 5
+   }
+  },
+  "G2 default": {
+   "longest_continuous_hours_in_a_position": 96,
+   "params": {
+    "H": 24,
+    "K": 6,
+    "tau": 0.15
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 20
+   },
+   "share_of_span_hours_in_a_position": 0.04040244416350611,
+   "span_hours": 18984,
+   "trigger_rows_down_per_year": {
+    "2020": 34
+   },
+   "trigger_rows_per_year": {
+    "2020": 78
+   },
+   "trigger_rows_up_per_year": {
+    "2020": 44
+   }
+  },
   "H1 corner08": {
    "fires_down_per_year": {
     "2020": 52,

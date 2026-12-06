@@ -25,6 +25,10 @@ the study's code through its loader's `reader` argument. Checked (generations/ge
       file, a decoy line, a broken chain, the 15th evaluation, out of order, a repeat), the follow-up order on
       hand-made logs, each of the four outcomes, and the whole order end to end through the runner on a made-up world
       (the truncation test in its registered form: this run is also the timing of a full run).
+  Stage 1b (the second assistant's G1 and G2): T0o to T0q (the timer, the K-hour imbalance and return, their corners);
+  G1 and G2 in T2, T3 (honest books and a leak each), T7 and T8 (five first readings; the cap allows at most two
+  hypotheses followed in full, T8o); T4b: G2's misaligned copy wins in the same-hour world; T9: a world in which the
+  coins follow BTC's one-sided taker flow, where G2 clears S2; G1 and G2 on the delay world for information (T1).
 Some checks run the truncation test with fewer random cuts than registered (TRUNC_RANDOM set in this process only; the
 runner refuses that form on real rows); the end-to-end run of T8 uses the registered 300.
 Output: studies/kp039/g11_synthetic_stage1.json.
@@ -207,6 +211,30 @@ def t0_support():
     s = R.scrub(sample)
     check("T0n the runner's traceback scrub leaves no absolute path and no home folder",
           ("Users" not in s) and (str(ROOT) not in s) and s.isascii() and "<root>" in s, s.replace("\n", " | "))
+    # stage 1b: the second assistant's timer, its signals and corners
+    sig = np.full(60, 0.0)
+    sig[3], sig[10], sig[12], sig[40] = 0.03, -0.021, np.nan, 0.020
+    d, fire = SG.timer(sig, 0.020, 5, 2)
+    exp = np.zeros(60)
+    exp[3:8] = 1.0
+    exp[10:15] = -1.0
+    check("T0o the timer of G1 and G2: dir on H rows from a trigger (|sig| > tau, strict), a later trigger resets with "
+          "its own sign, an unknown signal and |sig| = tau do not trigger",
+          np.array_equal(d, exp) and list(np.nonzero(fire)[0]) == [3, 10], f"fires {list(np.nonzero(fire)[0])}")
+    tb = np.array([1.0, 2.0, 3.0, 4.0, np.nan, 1.0, 1.0])
+    vv = np.array([2.0, 2.0, 4.0, 4.0, 1.0, 0.0, 0.0])
+    oi = SG.k_imbalance(tb, vv, 2)
+    kr = SG.k_return(np.array([100.0, 110.0, 121.0, np.nan, 133.1]), 2)
+    check("T0p G2's K-hour imbalance 2 T_K / V_K - 1 (0 when V_K = 0; unknown when a bar is unknown) and G1's K-hour "
+          "log return", np.isnan(oi[0]) and abs(oi[1] - 0.5) < 1e-15 and abs(oi[2] - (2 * 5 / 6 - 1)) < 1e-15
+          and abs(oi[3] - 0.75) < 1e-15 and np.isnan(oi[4]) and np.isnan(oi[5]) and oi[6] == 0.0
+          and abs(kr[2] - np.log(1.21)) < 1e-15 and np.isnan(kr[3]) and abs(kr[4] - np.log(1.1)) < 1e-12,
+          f"oib {[round(float(v), 4) for v in oi]}, kret {[round(float(v), 4) for v in kr]}")
+    g18, g112 = SG.params_for("G1", "corner08"), SG.params_for("G1", "corner12")
+    g28, g212 = SG.params_for("G2", "corner08"), SG.params_for("G2", "corner12")
+    check("T0q G1 / G2 corners: K 5 / 7, H 19 / 29, tau 0.016 / 0.024 and 0.12 / 0.18",
+          g18 == {"K": 5, "tau": 0.016, "H": 19} and g112 == {"K": 7, "tau": 0.024, "H": 29}
+          and g28 == {"K": 5, "tau": 0.12, "H": 19} and g212 == {"K": 7, "tau": 0.18, "H": 29}, f"{g18} {g112} {g28} {g212}")
 
 
 # ---------------------------------------------------------------- T1 a planted delay
@@ -227,16 +255,19 @@ def t1_delay():
                        "H3_S4": EV.s4(r3h, r3c)["margin"]})
     h2, _, _ = read(sT, "H2")
     INFO["T1"]["H2"] = r3(h2["cost"]["sharpe"])
+    for run, st in (("G1", sE), ("C-G1", sE), ("G2", sT), ("C-G2", sT)):     # stage 1b, for information
+        rg, _, _ = read(st, run)
+        INFO["T1"][run] = r3(rg["cost"]["sharpe"])
     print("    T1 info (made-up world):", INFO["T1"], flush=True)
 
 
 # ---------------------------------------------------------------- T2 noise
 def t2_noise():
-    res = {h: {"before": [], "after": []} for h in ("H1", "H2", "H3")}
+    res = {h: {"before": [], "after": []} for h in ("H1", "H2", "H3", "G1", "G2")}
     s2 = {h: 0 for h in res}
     for seed in range(201, 221):
         sT, sE = stores("same", seed)
-        for h, st in (("H1", sT), ("H2", sT), ("H3", sE)):
+        for h, st in (("H1", sT), ("H2", sT), ("H3", sE), ("G1", sE), ("G2", sT)):
             rd, _, _ = read(st, h)
             res[h]["before"].append(rd["cost0"]["sharpe"])
             res[h]["after"].append(rd["cost"]["sharpe"])
@@ -265,12 +296,14 @@ def t3_leaks():
     try:
         sT, sE = stores("same", 31)
         for st, run, label in ((sT, "H1", "default"), (sT, "H1", "late"), (sT, "H2", "corner12"), (sT, "C-H1", "default"),
-                               (sE, "H3", "default"), (sE, "H3", "late"), (sE, "C-H3", "corner08")):
+                               (sE, "H3", "default"), (sE, "H3", "late"), (sE, "C-H3", "corner08"),
+                               (sE, "G1", "default"), (sE, "G1", "late"), (sE, "C-G1", "corner08"),
+                               (sT, "G2", "default"), (sT, "G2", "corner12"), (sT, "C-G2", "default")):
             tt, hc, tc = trunc(st, run, label)
             check(f"T3 honest {run} {label}: truncation test and hold check pass", tt["pass"] and hc["pass"],
                   f"{tt['cuts']} cuts ({tc['monthly']} monthly, {tc['random']} random, {tc['entries']} entries), "
                   f"{hc['rows_checked']} rows held")
-        for st, run in ((sT, "H1"), (sE, "H3"), (sE, "C-H3")):
+        for st, run in ((sT, "H1"), (sE, "H3"), (sE, "C-H3"), (sE, "G1"), (sT, "G2")):
             tt, hc, tc = trunc(st, run, leak=1)
             check(f"T3 leak: {run} with its driver read one row ahead is caught", not tt["pass"],
                   f"{tt['differing']} of {tt['cuts']} cuts differ; first {tt['first_differing']}")
@@ -310,7 +343,27 @@ def t4_alignment():
     W3m[:-1] = W3[1:]
     rm3 = EV.reading(W3m, det3["panel"], "E", G.DEV_START)
     INFO["T4"].update({"H3_aligned": r3(re3["cost"]["sharpe"]), "H3_misaligned": r3(rm3["cost"]["sharpe"])})
+    rg, Wg, detg = read(sT, "G2")
+    Wgm = np.zeros_like(Wg)
+    Wgm[:-1] = Wg[1:]
+    rgm = EV.reading(Wgm, detg["panel"], "T", EV.span_of(sT, "T"))
+    INFO["T4"].update({"G2_aligned": r3(rg["cost"]["sharpe"]), "G2_misaligned": r3(rgm["cost"]["sharpe"])})
+    check("T4b same-hour world (the taker flow moves with BTC inside the hour, nothing planted): the misaligned copy of "
+          "G2 clears S2 and the correctly aligned G2 does not", EV.s2(rgm)["pass"] and not EV.s2(rg)["pass"],
+          {"G2_aligned": INFO["T4"]["G2_aligned"], "G2_misaligned": INFO["T4"]["G2_misaligned"]})
     print("    T4 info (made-up world):", INFO["T4"], flush=True)
+
+
+# ---------------------------------------------------------------- T9 a planted taker flow (stage 1b)
+def t9_flow():
+    sT, sE = stores("flow", 91)
+    rg, _, _ = read(sT, "G2")
+    rc, _, _ = read(sT, "C-G2")
+    rg1, _, _ = read(sE, "G1")
+    INFO["T9"] = {"G2": r3(rg["cost"]["sharpe"]), "C-G2": r3(rc["cost"]["sharpe"]), "G1": r3(rg1["cost"]["sharpe"]),
+                  "floor": r3(rg["floor"])}
+    check("T9 flow world (the coins follow BTC's one-sided taker flow of the last six hours): G2 clears S2",
+          EV.s2(rg)["pass"], INFO["T9"])
 
 
 # ---------------------------------------------------------------- T5 the coins' own move
@@ -565,6 +618,33 @@ def t8_gate_order():
     check("T8m out of order and a repeat are refused",
           ref_budget(closed[:2], "H3", "late") and ref_budget(closed[:2], "H1", "default")
           and ref_budget(closed[:2], "H2", "default"))
+    # stage 1b: five hypotheses through the first bar; at most two can be followed in full under the cap
+    five = [hrow(h, sharpe=s) for h, s in zip(R.ORDER, (3.0, 2.8, 2.6, 2.4, 2.2))]
+
+    def scripted(nxt, c12_h1):
+        if nxt[0].startswith("C-"):
+            return 0.5
+        if nxt[1] == "late":
+            return 0.1
+        if nxt[1] == "corner08":
+            return 0.3
+        return 0.4 if (c12_h1 and nxt[0] == "H1") else -0.2
+    outs = []
+    for c12 in (False, True):
+        rws = list(five)
+        seq5 = []
+        while R.next_expected(rws) is not None and R.n_evaluations(rws) < R.CAP:
+            nxt = R.next_expected(rws)
+            seq5.append(nxt)
+            rws.append(hrow(nxt[0], nxt[1], sharpe=scripted(nxt, c12)))
+        outs.append((seq5, R.summary(rws)))
+    want5 = [("C-H1", "default"), ("H1", "late"), ("H1", "corner08"), ("H1", "corner12"), ("C-H2", "default"),
+             ("H2", "late"), ("H2", "corner08"), ("H2", "corner12"), ("C-H3", "default")]
+    check("T8o five hypotheses through the first bar: two are followed in full (13 evaluations), the third's control is "
+          "the 14th; nothing cleared -> UNRESOLVED_BUDGET; H1 cleared -> PASS",
+          outs[0][0] == want5 and outs[0][1]["outcome"] == "UNRESOLVED_BUDGET" and outs[0][1]["evaluations"] == 14
+          and outs[1][1]["outcome"] == "PASS" and outs[1][1]["cleared_S0_S6"] == ["H1"],
+          f"{outs[0][0]}; next due {outs[0][1]['next_due']}")
     # end to end through the runner, the truncation test in its registered form (also the timing of a full run)
     d2 = BUILD / "t8_end_to_end"
     h2 = test_plan(d2)
@@ -607,7 +687,8 @@ def main() -> int:
     t0 = time.time()
     times = {}
     for name, fn in (("T0", t0_support), ("T1", t1_delay), ("T2", t2_noise), ("T3", t3_leaks), ("T4", t4_alignment),
-                     ("T5", t5_own), ("T6", t6_screen), ("T7", t7_determinism), ("T8", t8_gate_order)):
+                     ("T5", t5_own), ("T6", t6_screen), ("T9", t9_flow), ("T7", t7_determinism),
+                     ("T8", t8_gate_order)):
         t1 = time.time()
         try:
             fn()
@@ -617,7 +698,8 @@ def main() -> int:
         times[name] = round(time.time() - t1, 1)
         print(f"  {name} took {times[name]} s", flush=True)
     n_pass = sum(1 for r in RESULTS if r["pass"])
-    out = {"what": "KP-039 stage 1 synthetic tests (made-up worlds only; no stored table read)", "stage": "1",
+    out = {"what": "KP-039 stage 1 synthetic tests (made-up worlds only; no stored table read)",
+           "stage": "1b (the coordinator's rulings; the second assistant's G1 and G2 coded; tests extended to them)",
            "checks": RESULTS, "passed": n_pass, "total": len(RESULTS), "info_made_up_worlds": INFO,
            "seconds_by_test": times, "seconds": round(time.time() - t0, 1),
            "files_sha256": EV.study_hashes(), "versions": EV.versions(), "at": EV.now_utc()}
