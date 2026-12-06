@@ -3042,3 +3042,89 @@ trial and no live use.
 - If nothing survives: KP-037 is closed at this stage, nothing is proposed, and he is told what would change it.
 - NO build, no kernel change, no counted trial (M stays 6), nothing paid, no account, no key, no login, no
   order. His word "stop" ends it at any point.
+
+## 2026-12-06 (coordinator) Outcome of KP-037's stage of facts: nothing in the human's old project can carry a test (the live recording has 45 days at most; the rest is the free archive the store already holds); KP-037 is closed and nothing is proposed
+
+The stage ran from 14:53 to 15:20 on 2026-12-06, after the rules of commit ffebbc7. One worker counted; the
+coordinator checked the decisive counts by a names-only count of its own (day folders and files; the same
+numbers) and read the name and state of one scheduled task. Counts and programs: `studies/kp037/` (README.md,
+facts.json). Nothing of the folder was changed: three snapshots of it (before, after, and after one follow-up
+question) are equal. None of its programs was run, no network request was made, nobody logged in to the server,
+no file that may hold a key was opened, and no market value was printed, written or kept.
+
+What the old project is, by its own documents and code: a trading bot for the BTC perpetual future that became a
+recorder on a rented server (2026-03-16 to 2026-04-30) and then a series of tests with rules fixed in advance. Its
+code could place orders on two venues (noted; nothing was run).
+
+The counts, by kind:
+
+- K1, the live recording: one market (BTC); a snapshot of 34 fields about five times a second, built from the
+  trade and book feeds of four venues (not the raw trades or books; no forced sales, no open interest). 45 days
+  present by day folders, 2026-03-16 to 2026-04-30; 27 of them not set aside as broken by the old project itself;
+  18 with a usable time field. K2, a list of events derived from it: 8 days.
+- K3, 30-second bars of BTCUSDT built by the old project from the free archive (trades, best quotes, depth): 90
+  days, 2026-03-13 to 2026-06-10.
+- K4, daily klines of 109 Binance USDT perpetuals from the free archive: 2163 days, 2021-01-01 to 2026-12-04
+  (topped up daily by a scheduled task on the human's machine). K5, their funding: 2007 days, to 2026-06-30. K6,
+  BTCUSDT klines of 1 day and of 4 hours: 2343 days, 2020-01-01 to 2026-05-31.
+- K7 and K8: two files of one day each.
+- Beside the folder, by names and sizes only (not opened): 28 files of BTC candles of 15 and of 5 minutes, one of
+  them another venue's spot candles to 2021-04.
+- By the kernel's regions: every day of K1, K2 and K3 lies between 2025-07-01 and 2026-11-18.
+
+RULED, by the closing rules fixed before the look:
+
+1. C1 does not close it: there is market data on this machine.
+2. C2 closes K1, K2, K3, K7 and K8: none has 180 days present. The live recording has a quarter of that at best.
+3. C3 closes K4, K5 and K6: klines of one day and of four hours are sums of the hourly bars the store holds, from
+   the same archive, and funding is in the store. K4's days after the store's end change nothing: no test runs
+   there.
+4. The candles beside the folder are the kind C3 names; bars shorter than an hour were closed as a widening on
+   2026-11-29 (STATE.md, decision 17) and another venue's prices were read in generation 7. They add nothing and
+   are not counted further.
+5. Nothing survives. KP-037 is CLOSED at the stage of facts and nothing is proposed. No premise study is prepared
+   and generation 10 is not opened. Of the two readings of "RSI": the loop has no data of his to run on, and no
+   RSI rule is read on it (as an indicator on the kernel's own bars it was a baseline and lost on DEV and on VAL,
+   LESSONS 3). M stays 6. Ninety-two ideas screened or scored, none passing; the count does not change.
+6. What would change it, said plainly: more days of the same recording would raise the count past C2 but not the
+   coordinator's estimate, for the recording is one market at sub-second spacing, a kind whose edges are smaller
+   than a small account's costs (the old project says the same, below). Whether the server holds days after
+   2026-04-30 the folder cannot tell; a login is the human's alone and none is asked for.
+
+What the old project itself concluded (a follow-up question under F5, from its documents read with every run of
+digits hidden, and from its code). It describes eight tests run on data, with rules fixed in advance, on its own
+recording, on the 30-second bars and on the daily klines and funding: a slow trend on BTC, an intraday impulse
+(two parts), a momentum entry after forced sales, a reversal after exhaustion, a market-neutral residual momentum
+(its backtest, a paper book and a variant on smaller names) and a lead-lag across venues. As its documents state
+them: six failed, one was killed (the paper book) and one was not supported. Two desk reviews (market making;
+predicting order flow) end "not viable for a small account". Its stated reason throughout is that fees and
+slippage at a small size exceed the edge; its lead-lag document says the constraint is "not milliseconds" but
+"basis points" and advises against renting the server. Its last plan (2026-09) leaves this market for one capped
+test on another, which the folder does not show as run. This is recorded as what the documents say; none of it
+was re-run or checked here, and no number of it was read.
+
+Three things found by the look that are the human's and are told to him the same day; none is touched:
+
+- A scheduled task of the old project runs once a day on his machine (state Ready; it last ran on 2026-12-06 and
+  is due again the next morning). It is paper only: no step imports or calls an order client. Its paper book was
+  stopped by the old project's own kill check on 2026-09-08 and a marker file forbids further paper trading; since
+  then the task only downloads daily klines from the venue's free archive and prints a book. Switching it off is
+  his; on his word the coordinator would disable it, which can be undone, and delete nothing.
+- The rented server: the folder cannot tell whether it still runs. If its trial has ended it may cost him money.
+  Only he can look at that account.
+- Three small hidden files at the folder's root, and others inside build output, may hold keys. None was opened.
+  If they are keys of exchange accounts he no longer uses, removing them at the exchange is the safe course.
+
+Incidents, said plainly. (a) One document of the old project quotes prices and account figures in its prose; the
+worker saw them while reading it under F5. They were repeated nowhere and reached no file. (b) The worker's
+masking reader let an account name inside a code host's address through to its console; it reached no file and
+no report. (c) Two later documents hold personal details; they were read with digits hidden and nothing of them
+is in any file. The reader was tightened for the follow-up (LESSONS 139). No key or other secret value was seen.
+
+The second assistant. The human's words were "continue together with gemini". With the source closed there is no
+study to prepare with it; it is given the facts and the rulings and asked to check them
+(`notes/kp037_facts_note_to_second.md`; its answer, if the human asks it, in `notes/kp037_second_1.md`). Nothing
+waits on that answer. It is told not to open the human's folder.
+
+What is the human's now, as before: to end the project ("stop"); capital as an amount, an idea of his own in one
+sentence, or "paid" (a price look-up only), each taken up as before. With no answer the project stays parked.

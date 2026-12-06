@@ -796,3 +796,29 @@ without G8, lesson 83.)
 136. A cleanup of the machine's temporary folder removed every file older than seven days, three of the coordinator's
      small tools among them, in the middle of a stage. PROCESS: tools the coordinator relies on live in a durable
      folder inside the project (_build/coord_tools, not committed), never only in a temporary one.
+
+## From KP-037's stage of facts (the human's own recorded data, an old project of his; studies/kp037/; notes/kp037_facts_note_to_second.md)
+
+137. A source the owner remembered as data recorded live from the exchanges held, by count, 45 days of one market,
+     19 of them set aside as broken by the old project itself and about 10 without a usable time field; every
+     other kind in the folder was the free archive this project already holds. Closing rules fixed before the look
+     (days present; what the store already has) turned the outcome into counting, and the look took half an hour.
+     The estimate before the look (1 in 4 that a kind could carry a test) was too high for a recorder on a trial
+     server: count first, and estimate low.
+138. An old project of the owner's is evidence as well as data. Its own documents list eight tests with rules fixed
+     in advance, on its own recording and on the free archive, each failed, killed or not supported, and two
+     reviews that end "not viable for a small account"; its stated reason is the one found here: costs at a small
+     size exceed the edge. Two efforts that did not know of each other reached one conclusion. PROCESS: ask what
+     the owner of a source already concluded from it before planning a test on it.
+139. Documents carry values. A worker reading the old project's documents saw prices and account figures quoted in
+     prose, and a masking reader let an account name inside a code host's address through to the console (nothing
+     was repeated and nothing reached a file). PROCESS: from the first read, the documents of such a source go
+     through a reader that shows every run of digits as '#' except calendar days, and the masks are tried on
+     addresses first.
+140. A heartbeat for a background worker watches the worker's own log, found by the agent's name in the session's
+     folder. The file named in the launch notice stays empty until the worker ends; a watch on it would have
+     resumed a worker that was alive and working.
+141. A look that changes nothing can still find things the owner should hear the same day: a scheduled task of the
+     old project running daily on his machine three months after its paper book was killed, a rented server whose
+     state the folder cannot tell, files that may hold keys. They are told to him in plain words; none is touched
+     without his word.
