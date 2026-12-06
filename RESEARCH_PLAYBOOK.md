@@ -499,6 +499,16 @@ filers of hypotheses get the same counts of a signal's own moves before the free
 units of the signal's own scale; a study whose names change over time has its masks compared with the kernel's
 own and rebuilt at every cut on real rows before the freeze.
 
+Generation 12, round 1 (KP-040; 2026-12-07). An invention round ordered by the human ("we just need to invent
+something together with gemini"), with his steer toward the most obvious day-trading setup: six new rules for the
+alt coins, three by the researcher and three by the second assistant, blind, the closed families excluded.
+Closed at the first bar: -0.394, 0.967, 0.616, -5.208, -1.843 and 0.980 against floors of 1.611 and 1.500. Both
+"obvious setups" were fades (of a coin's own hourly shock; of a stretch from the two-day mean against BTC) and
+both failed, which also weakens generation 11's near miss; the readings above zero follow a move, as the record
+knew. These six rules join the list of section 8c. Additions to the form: a near miss is called a candidate only
+after its nearest relatives or its control have been read; the independent reader compares each filed rule's
+one-sentence summary with its exact formula; thresholds in units of the signal's own scale.
+
 ## Never
 
 - Never pass a network block or a certificate failure: no tunnel, relay, other name service, mirror or

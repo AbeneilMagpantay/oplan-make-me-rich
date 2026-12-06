@@ -3755,3 +3755,56 @@ kernel_combined d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07
 Stage 2 is ordered: the coordinator itself runs the whole order once (H1, H2, H3, G1, G2, G3, then the follow-ups
 that fall due), then the summary. The runner refuses unless the plan, the four files and the kernel are those
 above. Nothing is re-run. No reading of the study exists at this commit.
+
+## 2026-12-07 (coordinator) KP-040 closed, generation 12 closed with no pass: none of the six inventions clears the first bar (-0.394, 0.967, 0.616, -5.208, -1.843 and 0.980 against floors of 1.611 and 1.500); the invention round is closed; both "most obvious day-trading setups" failed; the search stays over as set up
+
+The readings ran once, from 04:08:22 to 04:28:41 on 2026-12-07, started by the coordinator itself after the freeze
+of 04:07 (commit ed7b751; plan sha256 4b5c151dd8a7ed4ebe3e858aee7b16f0c7686c47e682639f07353efc2c31770d). Six
+evaluations of fourteen. Report: `generations/gen012/REPORT.md`.
+
+DEV Sharpe after costs (before costs; at twice the costs), the floor, and the parts of 2020, 2021 and 2022H1:
+
+- H1, the researcher's day-trading setup (a coin's own hourly shock, net of the other alt coins, faded for a
+  day; built on a reading already seen): -0.394 (0.535; -1.363), floor 1.611; -2.633, 0.198, -0.872.
+- H2 (the alt coins as a group against BTC, a 72-hour move held 72 hours more): 0.967 (1.364; 0.566), floor
+  1.611; 1.537, 0.672, 0.787.
+- H3 (a break of the one-week range on heavy volume, followed for a day): 0.616 (1.924; -0.696), floor 1.611;
+  -0.342, 0.635, 1.310.
+- G1, the second assistant's day-trading setup (a coin stretched from its two-day mean against BTC, faded; built
+  on a reading already seen): -5.208 (-2.148; -8.258), floor 1.611; -6.556, -4.264, -5.629.
+- G2, the second assistant's (ETH's move against BTC as the signal for the other alt coins): -1.843 (-0.649;
+  -2.956), floor 1.611; -3.173, -0.851, -2.492.
+- G3, the second assistant's (a ten-day channel breakout of ETH against BTC): 0.980 (1.286; 0.677), floor 1.500;
+  1.175, 1.435, -0.904.
+
+RULED:
+
+1. No invention clears the first bar: all six fail S2; all but H2 fail S3 as well. S0 and S1 hold for all. No
+   control, late copy or corner was due; the further reading of section 12, ruling 16, did not fall due.
+2. By rule 9 the round is CLOSED and nothing follows. These six rules are not proposed again (RESEARCH_PLAYBOOK
+   10).
+3. What the readings say. The fades failed: a coin's own shock is worth 0.535 before costs and less than
+   nothing after them, and a coin stretched against BTC went on stretching (-2.148 before costs). Generation
+   11's near miss is weakened by this: its nearest relatives do not read like it. What read above zero follows
+   a move (H2 0.967, G3 0.980, H3 1.924 before costs and 0.616 after), which is the family the record already
+   knows from 2020 and 2021 and from four counted trials (-0.531 to 0.830 on the held-back years). A lead from
+   ETH to the other alt coins is not there at the hour.
+4. The human's steer was carried out: each side's "most obvious day-trading setup" was on the list (H1, G1) and
+   both failed. He is told so plainly.
+5. The gate: the plan and the four gated files those of the freeze; the kernel lock's hash the plan's; six rows
+   chained from the plan's hash in the registered order, each once, every status "ok", every truncation test and
+   hold check passed, the independent engine within 3.2e-15 of the kernel's on every row. The runner was started
+   once and was not cut. Run log sha256 2796a4a1e7a4a933473f512db87ac8afa50e6f559e2c2bfa6604d32df228ec1e; last
+   row 929b872d7df3eac49abe6cb5e64f124e4b304012d2584805dc24bc8b9a30f9a6.
+6. No counted trial, no ledger row, M stays 6. One hundred and four ideas screened or scored, none passing.
+
+The second assistant took part as the human had asked: three of the six rules were its own, filed blind and coded
+word for word; none cleared the first bar. It is sent the result (`notes/gen012_result_note_to_second.md`);
+nothing waits on it.
+
+The human is told the same turn, in plain words, including that the reading of this round counts against the
+candidate the coordinator had named to him the night before. What is his now, as before: to end the project
+("stop"); the old project's daily task ("disable the task"); a paper test forward ("paper it", decision 32, now
+with a weaker candidate, said to him); capital as an amount, an idea of his own in one sentence, or "paid" (a
+price look-up only). With no answer the project stays parked. The kernel's full test suite is run at this close
+and its outcome recorded in one line.

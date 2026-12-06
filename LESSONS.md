@@ -902,3 +902,32 @@ without G8, lesson 83.)
      by rules fixed before the look. The form keeps all its parts at that speed when the data is on disk, the
      engine check is exact and the reading itself is short; what it cannot shorten is the independent reading,
      which found a blocking fault in one study and a wasted-reading risk in the other.
+
+## From generation 12, round 1, the invention round for the alt coins (generations/gen012/REPORT.md; studies/kp040/)
+
+158. The most obvious day-trading setups, made exact, did not pay on DEV. "A coin dumped hard on its own bounces"
+     (the hourly shock of a coin net of the other alt coins, faded for a day) earned 0.535 before costs and lost
+     after them; "a coin stretched from its two-day mean against BTC snaps back" lost before costs (-2.148): at
+     that horizon a stretch went on. An obvious setup is one everybody sees; what is left of it after the costs
+     of a small account is the question, and here the answer was nothing.
+159. A near miss must be read through its relatives before it is called a candidate. Generation 11's H2 (1.182)
+     was named to the owner as the best candidate the same night; a day later its two nearest relatives by
+     mechanism read 0.535 before costs and -2.148. A single reading between the floor and zero, with its control
+     unread, is a number and not yet a mechanism. PROCESS: say "near miss, unconfirmed" and name what would
+     confirm it, before naming it a candidate.
+160. What reads above zero among the alt coins on DEV follows a move: the group against BTC over three days
+     (0.967, positive in each part and at twice the costs), a channel breakout of ETH against BTC (0.980), a break
+     of a range on heavy volume (1.924 before costs, 0.616 after). Twelve generations agree on this, and on its
+     limit: it is the continuation of 2020 and 2021, and four counted trials of that kind read -0.531 to 0.830
+     on the held-back years.
+161. An invention round does not change the base rate. Six rules written blind by two assistants with every
+     lesson in hand, the closed families excluded and the owner's own steer followed, gave no pass: the estimate
+     before the look (1 in 8 that one clears the screen) was not too low. Invention is cheap; what is scarce is an
+     effect larger than 25 bps a round trip that also lasts.
+162. A threshold in units of the signal's own scale kept every trigger alive in every year (the fault of
+     generation 11's G2 did not recur), and counts from the signal side before the freeze showed the cost of a
+     rule before it was read: a book in a position 97 percent of the hours and re-scaled hourly (G1) read -7.2 on
+     made-up worlds with nothing in them, and -5.2 on DEV.
+163. When a rule's one-sentence summary and its exact signal disagree (G3: "flat inside the channel" against a
+     timer that runs on), the exact signal governs, and the disagreement is ruled before the freeze, not found
+     after it. PROCESS: the independent reader compares each filed rule's summary with its formula.
