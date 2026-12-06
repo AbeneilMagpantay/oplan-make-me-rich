@@ -1,16 +1,16 @@
 {
- "at": "2026-12-06T11:02:25Z",
+ "at": "2026-12-06T11:33:07Z",
  "files_sha256": {
   "README.md": "b727d6d0be89f0320750d2d3bed2414399c27f2df4f532c41662e92d0cc586b9",
-  "g10_counts.py": "ab1b467b18376feab68dfe4495e25a7e472f03df75dcba58b6161c4883e24aa2",
+  "g10_counts.py": "91a5cbb94bddb9a34642f6f35cbfbbfb0951ea30860e32f920e70c65cde720e7",
   "g10_engine.py": "418890fafcda4fa1688883d9ad3a03360b3ac87a5a757cc2fdea9ccff24e105e",
-  "g10_eval.py": "91fde4fdc025dc3361116be5c4e75ca4d8e627a2eba92fb5f967cc162f55ed98",
-  "g10_harness.py": "4a80ea0c80ed9a26326751723e83ba254f5ece64aa077dc2aea5fd29c98bda26",
-  "g10_make.py": "cd7e0a5c004650de79fc83a04647c1641a863ac15a8a7d88835f8add845b8493",
+  "g10_eval.py": "a84756fc188ee9d7d616e81bd2d4c616136882e222bc5bc273a252eed6bd3b83",
+  "g10_harness.py": "d8f5ff95585964a2e6d16954eaeed064a6655f1ca6f5042f3cb295a00567dda7",
+  "g10_make.py": "f3f8b02820a798c0db382d5e44498b56fa9388f9607e33e032c1a81125e89c70",
   "g10_panel.py": "dc6bd0b58fea435304d694ed86212fcc2667a274038e914049f3b5121c182f80",
   "g10_rules.py": "42f7ec2a8c55e8bea58f43f4beff9c0158a89e369366ae1451f5a9b0306cc494",
-  "g10_run.py": "c69a3bb6adeb507fe1f3ebd5cc6d6ff927eab37145807547d5c77345ccdd663b",
-  "g10_synthetic_tests.py": "582f5538a926917c4fe41000e8a187bf65aceedd0bfc335a8719ac3f2ae87ff9"
+  "g10_run.py": "fd9835382681ec4dc51c33266ce97b0b5a357e7e55b4c1f16b7f33a3b2d7338c",
+  "g10_synthetic_tests.py": "bd6ce7a8aa4051c9cff354f5dc055b613f527a3d8d98f52c53f161bfcb466666"
  },
  "funding": {
   "interval_hours_on_dev": {
@@ -324,6 +324,7 @@
   ]
  },
  "seconds": 0.2,
+ "stage": "1b (re-run after the coordinator's rulings; the counting code is unchanged)",
  "symbol": "BTCUSDT",
  "table_builds": true,
  "unused_tail": {

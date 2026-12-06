@@ -8,9 +8,14 @@
     .venv\\Scripts\\python.exe -I studies\\kp038\\g10_run.py --plan-sha256 <hex> --summary
 
 Before it reads any row, every call refuses unless: the sha256 of generations/gen010/PLAN.md equals --plan-sha256;
-the plan's section 12 (the coordinator's rulings) is not empty; the sha256 of each of g10_panel.py, g10_rules.py,
-g10_make.py, g10_engine.py, g10_eval.py and g10_run.py appears in the plan's text as "<file> <sha256>"; and the run
-log's chain verifies (every row holds the sha256 of the previous row's line, the first row the plan's sha256).
+the plan's section 12 (the coordinator's rulings) holds at least 200 non-space characters; the plan holds a line
+"kernel_combined <hex>" equal to the kernel lock's combined hash now; the sha256 of each of g10_panel.py,
+g10_rules.py, g10_make.py, g10_engine.py, g10_eval.py and g10_run.py stands on a line of its own as
+"<file> <sha256>" (optionally after "- "; never a substring of a longer line); and the run log's chain verifies
+(every row holds the sha256 of the previous row's line, the first row the plan's sha256). (Ruling 10, stage 1b.)
+The summary's outcome: PASS if an arm clears S0 to S6; else UNRESOLVED_FAULT if the default row of any arm that was
+due is a fault or void (ruling 6; B3's not_filed is not a fault); else CLOSED_AT_FIRST_BAR or
+CLOSED_NO_ARM_THROUGH_S0_S6 once the order is complete; else INCOMPLETE.
 The registered order (PLAN section 10): C, H, A, B1, B2, B3, each once; then, for each arm in the order A, B1, B2,
 B3 whose default clears S0 to S3 and S4 (computed from the logged C), its late copy, its 0.8 corner and its 1.2
 corner, stopping at its first failed item. B3 is logged "not_filed" (not an evaluation) while g10_make's hook
@@ -57,6 +62,7 @@ FOLLOW = ("late", "corner08", "corner12")
 COUNTED = ("ok", "void", "fault")
 GATED_FILES = ("g10_panel.py", "g10_rules.py", "g10_make.py", "g10_engine.py", "g10_eval.py", "g10_run.py")
 PLACEHOLDER = "(written by the coordinator before stage 2)"
+SECTION12_MIN = 200                                # ruling 10: "not empty" = at least 200 non-space characters
 TIME_FIELDS = ("at", "seconds", "memory_kb", "prev_sha256")
 
 
@@ -85,20 +91,47 @@ def section12(text: str) -> list:
     return out
 
 
-def plan_gate(given: str | None, path: Path = PLAN, files_dir: Path = HERE) -> str:
-    """The plan's sha256 equals the value given; section 12 is not empty; every gated file's sha256 is in the plan's
-    text as "<file> <sha256>". Returns the plan's sha256."""
+def nonspace_chars(lines: list) -> int:
+    return sum(len("".join(ln.split())) for ln in lines)
+
+
+def plan_has_line(text: str, wanted: str) -> bool:
+    """Ruling 10: a line that is exactly `wanted`, optionally after "- " (surrounding blanks of the line ignored);
+    never a substring of a longer line."""
+    for ln in text.splitlines():
+        s = ln.strip()
+        if s.startswith("- "):
+            s = s[2:].strip()
+        if s == wanted:
+            return True
+    return False
+
+
+def kernel_combined() -> str:
+    """The kernel lock's combined hash, by the call the run log records it with."""
+    return json.loads((ROOT / "kernel.lock").read_text(encoding="ascii"))["combined"]
+
+
+def plan_gate(given: str | None, path: Path = PLAN, files_dir: Path = HERE, kernel: str | None = None) -> str:
+    """The plan's sha256 equals the value given; section 12 holds at least SECTION12_MIN non-space characters; the
+    plan holds a line "kernel_combined <hex>" equal to the kernel lock's combined hash now; every gated file's sha256
+    is on a line of its own as "<file> <sha256>". Returns the plan's sha256."""
     if not Path(path).exists():
         raise Refused(f"refused: {Path(path).name} does not exist")
     h = plan_sha256(path)
     if not given or given.strip().lower() != h:
         raise Refused(f"refused: the sha256 of {Path(path).name} is {h}, not the value passed ({given})")
     text = Path(path).read_text(encoding="ascii")
-    if not section12(text):
-        raise Refused("refused: the plan's section 12 (the coordinator's rulings) is empty")
+    n12 = nonspace_chars(section12(text))
+    if n12 < SECTION12_MIN:
+        raise Refused(f"refused: the plan's section 12 (the coordinator's rulings) holds {n12} non-space characters, "
+                      f"fewer than {SECTION12_MIN}")
+    kc = kernel_combined() if kernel is None else kernel
+    if not plan_has_line(text, f"kernel_combined {kc}"):
+        raise Refused(f"refused: the plan holds no line \"kernel_combined {kc}\" (the kernel lock's combined hash now)")
     for name in GATED_FILES:
         fh = hashlib.sha256((Path(files_dir) / name).read_bytes()).hexdigest()
-        if f"{name} {fh}" not in text:
+        if not plan_has_line(text, f"{name} {fh}"):
             raise Refused(f"refused: {name} (sha256 {fh}) is not the file the plan lists; a changed file is not run")
     return h
 
@@ -258,10 +291,14 @@ def summary(rows: list) -> dict:
                 sa is not None and sb is not None and round(sb - sa, 3) >= EV.S4_MARGIN):
             helps.append(b)
     complete = next_expected(rows) is None
+    unresolved = [arm for arm in EV.ARMS if _row(rows, arm) is not None
+                  and _row(rows, arm).get("status") not in ("ok", "not_filed")]
     out.update({"cleared_first_bar": first_bar, "cleared_S0_S6": cleared, "made_data_helps": helps,
-                "order_complete": complete})
+                "order_complete": complete, "arms_with_fault_or_void": unresolved})
     if cleared:
         out["outcome"] = "PASS"
+    elif unresolved:                                   # ruling 6: a due arm without a reading is never a close
+        out["outcome"] = "UNRESOLVED_FAULT"
     elif complete and not first_bar:
         out["outcome"] = "CLOSED_AT_FIRST_BAR"
     elif complete:
@@ -313,8 +350,7 @@ def step(mode: dict, ph: str, tb: G.Table) -> dict:
         row = {"run": run, "label": label, "status": "fault", "traceback": traceback.format_exc()[-4000:]}
     row.update({"plan_sha256": ph, "files_sha256": EV.study_hashes(), "versions": EV.versions(),
                 "memory_kb": EV.memory_kb(), "test_world": None if not mode["test"] else list(mode["world"]),
-                "kernel_combined": json.loads((ROOT / "kernel.lock").read_text(encoding="ascii"))["combined"],
-                "at": EV.now_utc(), "seconds": round(time.time() - t0, 1)})
+                "kernel_combined": kernel_combined(), "at": EV.now_utc(), "seconds": round(time.time() - t0, 1)})
     plan_gate(ph, mode["plan"])                        # nothing changed while the evaluation ran
     append(mode["log"], row, ph)
     return row

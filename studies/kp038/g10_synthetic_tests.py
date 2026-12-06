@@ -11,19 +11,29 @@ nothing is derived from a stored row. Checked (generations/gen010/PLAN.md, secti
       rows; the daily Sharpe equals omr.engine.daily_returns + omr.stats.sharpe; the rule family against an
       independent numpy implementation; the pieces' geometry.
   T1  a planted persistent signal: arm A's joined out-of-sample series clears S2.
-  T2  twenty worlds of pure noise (changing volatility, no drift): the joined out-of-sample Sharpe of A, B1 and B2
-      averages within +/-0.5 and clears S2 in at most two of twenty (per arm; before costs reported beside).
+  T2  twenty worlds of pure noise (changing volatility, no drift), read by the coordinator's ruling 4 (stage 1b; set
+      after seeing results on made-up worlds only): every arm scored on all 20 worlds; before costs each arm's mean
+      joined Sharpe within +/-0.5 and the mean of (B minus A) within +/-0.5; after costs each arm's mean at most +0.5
+      and S2 cleared in at most two of twenty.
   T3  planted leaks (a rule using row t + 1; a z scaled by the whole window) are caught by the truncation test at
       every piece boundary and 200 random rows; every honest builder passes.
   T4  changing every row after piece i leaves the picks of pieces 1..i and the learning set of piece i unchanged,
       for every arm (and changing a row inside piece i does change its learning set).
-  T5  made paths: every B1 row is a row of its piece; B2 follows its recursion exactly, has the piece's mean and a
-      variance within the stated band; no made path of piece i uses a row outside piece i; B3 is "not filed".
+  T5  made paths: every B1 row is a row of its piece; B2 as ruled (ruling 2) follows its recursions exactly, every
+      path's variance within [1/4, 4] times the piece's and the pooled drift within 1.0 piece standard error of mu,
+      on made-up noise pieces and crash pieces (12 hours at 8 times the volatility); no made path of piece i uses a
+      row outside piece i; B3 is "not filed".
   T6  determinism and common random numbers: two runs of the runner (one in this process, one in a child process)
-      give identical logs (time fields aside); all arms share the starting draws and the mutation draws.
-  T7  the screen's functions, the order and the summary on hand-made readings with known answers.
+      give identical logs (time fields aside); all arms share the starting draws and the mutation draws; the picks of
+      B1 and of B2 each differ from A's on at least one piece (ruling 9).
+  T7  the screen's functions (S4 after AND before costs, ruling 3), the engine self-check's void (ruling 7), the order
+      and the summary (UNRESOLVED_FAULT, ruling 6) on hand-made readings with known answers.
   T8  the gate: refusals with an empty section 12, a changed file, a wrong plan hash, a broken log chain, at the
-      15th evaluation, and for a test directory outside _build/kp038; the real plan (section 12 empty) refuses.
+      15th evaluation, and for a test directory outside _build/kp038; the real plan (section 12 empty) refuses;
+      (ruling 10) a wrong kernel_combined line, a decoy line "old_g10_eval.py <sha256>", a section 12 of "TBD".
+  T9  the walk-forward's alignment (ruling 8): on a world whose planted momentum flips sign every piece, arm A's
+      walk-forward reads at most -1.0 after costs and the same picks traded on their own learning piece at least
+      1.549.
 Writes studies/kp038/g10_synthetic_stage1.json; every runner file goes under _build/kp038.
 """
 from __future__ import annotations
@@ -267,21 +277,29 @@ def t2_noise():
             res0[arm].append(rd["sharpe_before_costs"])
     out = {}
     for arm in res:
-        v = res[arm]
+        v, v0 = res[arm], res0[arm]
         m = float(np.mean(v)) if v else float("nan")
-        m0 = float(np.mean(res0[arm])) if v else float("nan")
+        m0 = float(np.mean(v0)) if v0 else float("nan")
         n2 = int(sum(1 for x in v if round(x, 3) >= round(EV.FLOOR, 3)))
-        ok_m, ok_n = (len(v) == 20 and abs(m) <= 0.5), n2 <= 2
+        ok = len(v) == 20 and abs(m0) <= 0.5 and m <= 0.5 and n2 <= 2
         out[arm] = {"worlds_scored": len(v), "faults_made_path_overflow": faults[arm], "mean_after_costs": r4(m),
                     "mean_before_costs": r4(m0), "sd_after_costs": r4(np.std(v)) if v else None,
-                    "min": r4(min(v)) if v else None, "max": r4(max(v)) if v else None, "clears_S2": n2,
-                    "values_after_costs": [r4(x) for x in v], "values_before_costs": [r4(x) for x in res0[arm]]}
-        check(f"T2 noise ({arm}): average joined Sharpe within +/-0.5 (all 20 worlds scored)", ok_m,
-              f"{len(v)} of 20 scored ({len(faults[arm])} faults: made paths overflow); mean {m:+.3f} after costs, "
-              f"{m0:+.3f} before costs" + (f", range {min(v):+.2f} .. {max(v):+.2f}" if v else ""))
-        check(f"T2 noise ({arm}): clears S2 in at most 2 of 20 worlds", ok_n, f"{n2} of {len(v)} scored")
+                    "min_after_costs": r4(min(v)) if v else None, "max_after_costs": r4(max(v)) if v else None,
+                    "clears_S2": n2, "values_after_costs": [r4(x) for x in v], "values_before_costs": [r4(x) for x in v0]}
+        check(f"T2 noise ({arm}): all 20 worlds scored; before costs mean within +/-0.5; after costs mean at most "
+              f"+0.5 and S2 cleared in at most 2 of 20 (ruling 4)", ok,
+              f"{len(v)} of 20 scored ({len(faults[arm])} faults); before costs mean {m0:+.3f}; after costs mean "
+              f"{m:+.3f}" + (f" (range {min(v):+.2f} .. {max(v):+.2f})" if v else "") + f"; S2 cleared {n2}")
+    for b in ("B1", "B2"):
+        ok_n = len(res0[b]) == 20 and len(res0["A"]) == 20
+        dif = [x - y for x, y in zip(res0[b], res0["A"])] if ok_n else []
+        md = float(np.mean(dif)) if dif else float("nan")
+        out[f"{b}_minus_A_before_costs"] = {"mean": r4(md), "values": [r4(x) for x in dif]}
+        check(f"T2 noise ({b} minus A): before costs the mean of the difference within +/-0.5 over 20 worlds "
+              f"(ruling 4)", ok_n and abs(md) <= 0.5, f"mean {md:+.3f}")
     NUMBERS["T2"] = {"worlds": "noise:201..220", "seconds": round(time.time() - t0, 1), "arms": out,
-                     "yardsticks_informational": yard}
+                     "yardsticks_informational": yard,
+                     "band": "ruling 4 (stage 1b), set after seeing results on made-up worlds only"}
 
 
 # ---------------------------------------------------------------- T3 leaks
@@ -386,11 +404,70 @@ def t4_boundary():
 
 
 # ---------------------------------------------------------------- T5 made paths
+B2_VAR_BAND = (0.25, 4.0)        # every made path's variance within [1/4, 4] times the piece's (stage 1b)
+B2_DRIFT_SE = 1.0                # the pooled mean of the 20 paths within 1.0 piece standard error of mu (stage 1b)
+CRASH_AT = {1: 100, 7: 500, 14: 700, 19: 1000}
+
+
+def crash_piece(pr: dict, c0: int, seed: int) -> dict:
+    """A made-up crash piece: 12 consecutive hours from piece-local row c0 replaced by gap 0 and body
+    8 x sd(r) x N(0,1) - 3 x sd(r) (8 times the volatility, with a fall of about 36 standard deviations)."""
+    q = {k: np.array(v) for k, v in pr.items()}
+    sd = float(np.std(q["gap"] + q["body"], ddof=1))
+    eps = np.random.default_rng([20261206, 503, seed]).standard_normal(12)
+    q["gap"][c0:c0 + 12] = 0.0
+    q["body"][c0:c0 + 12] = 8.0 * sd * eps - 3.0 * sd
+    return q
+
+
+def b2_checks(pr: dict, pre: dict, i: int) -> dict:
+    """B2 on one piece: the model rebuilt independently, the paths rebuilt from the drawn shocks, funding, the
+    variance band of every path and the pooled drift."""
+    r = pr["gap"] + pr["body"]
+    mu_w, v1_w = float(r.mean()), float(r.var(ddof=1))
+    v = np.empty(1080)
+    v[0] = v1_w
+    for t in range(1, 1080):
+        v[t] = 0.03 * (r[t - 1] - mu_w) ** 2 + 0.94 * v[t - 1] + 0.03 * v1_w
+    zw = (r - mu_w) / np.sqrt(v)
+    zw = zw - zw.mean()
+    zw = zw / np.sqrt(np.mean(zw * zw))
+    mu, v1, z = MK.b2_model(pr)
+    try:
+        m2 = MK.make("B2", pr, pre, 20, R.gen(R.P_B2, i, 0))
+        over = False
+    except MK.MadePathOverflow:
+        return {"recursion_exact": False, "funding_ok": False, "drift_ok": False, "variance_ok": False, "ratios": [],
+                "drift_se": None, "ratio_summary": None, "overflow": True}
+    rs = np.log(m2["close"] / np.concatenate([np.ones((20, 1)), m2["close"][:, :-1]], axis=1))
+    vs = np.full(20, v1)
+    rec = np.empty((20, 1272))
+    for t in range(1272):
+        rec[:, t] = mu + np.sqrt(vs) * z[m2["shock_idx"][:, t]]
+        vs = 0.03 * (rec[:, t] - mu) ** 2 + 0.94 * vs + 0.03 * v1
+    exact = (mu == mu_w and v1 == v1_w and float(np.max(np.abs(z - zw))) < 1e-12 and abs(float(z.mean())) < 1e-12
+             and abs(float(np.mean(z * z)) - 1.0) < 1e-12 and float(np.max(np.abs(rec - rs))) < 1e-9
+             and bool(np.all(m2["open"][:, 1:] == m2["close"][:, :-1])) and bool(np.all(m2["open"][:, 0] == 1.0)))
+    fm = MK.b2_funding(pr)
+    hrs = np.arange(1272) % 24
+    want_fr = np.array([fm.get(int(h), 0.0) for h in hrs])
+    fund = (sorted(fm) == [0, 8, 16] and bool(np.all(m2["fr"] == want_fr[None, :])) and
+            bool(np.all(m2["is_fund"] == np.isin(hrs, (0, 8, 16))[None, :])))
+    drift = (float(rs.mean()) - mu) / (math.sqrt(v1) / math.sqrt(1080))
+    ratios = rs.var(axis=1, ddof=1) / v1
+    return {"recursion_exact": bool(exact and not over), "funding_ok": bool(fund),
+            "drift_ok": abs(drift) <= B2_DRIFT_SE,
+            "variance_ok": bool(np.all((ratios >= B2_VAR_BAND[0]) & (ratios <= B2_VAR_BAND[1]))),
+            "ratios": [float(x) for x in ratios], "drift_se": round(drift, 3),
+            "ratio_summary": [round(float(ratios.min()), 3), round(float(np.median(ratios)), 3),
+                              round(float(ratios.max()), 3)], "overflow": over}
+
+
 def t5_made():
     tb = G.synthetic_table("noise", 501)
     detail = {}
     ok_b1, ok_b2r, ok_fund, ok_mean, ok_var = True, True, True, True, True
-    ratios_all = []
+    ratios_all = {}
     for i in (1, 7, 14, 19):
         s, e = G.piece_bounds(i)
         pr, pre = tb.rows(s, e), tb.rows(s - G.WARM, s)
@@ -408,42 +485,36 @@ def t5_made():
                   float(np.max(np.abs(xg - pr["gap"][src]))) < 1e-9 and float(np.max(np.abs(xb - pr["body"][src]))) < 1e-9
                   and np.array_equal(m1["fr"], pr["fr"][src]) and np.array_equal(m1["is_fund"], pr["is_fund"][src])
                   and np.array_equal(m1["hour"], np.tile(np.arange(1272) % 24, (20, 1))))
-        m2 = MK.make_paths_b2(pr, pre, 20, R.gen(R.P_B2, i, 0))
-        mu, v1, z = MK.b2_model(pr)
-        rs = np.log(m2["close"] / np.concatenate([np.ones((20, 1)), m2["close"][:, :-1]], axis=1))
-        vs = np.full(20, v1)
-        rec = np.empty((20, 1272))
-        for t in range(1272):
-            rec[:, t] = mu + np.sqrt(vs) * z[m2["shock_idx"][:, t]]
-            vs = 0.97 * vs + 0.03 * (rec[:, t] - mu) ** 2
-        ok_b2r &= float(np.max(np.abs(rec - rs))) < 1e-9 and bool(np.all(m2["open"][:, 1:] == m2["close"][:, :-1]))
-        fm = MK.b2_funding(pr)
-        hrs = np.arange(1272) % 24
-        want_fr = np.array([fm.get(int(h), 0.0) for h in hrs])
-        ok_fund &= (sorted(fm) == [0, 8, 16] and bool(np.all(m2["fr"] == want_fr[None, :])) and
-                    bool(np.all(m2["is_fund"] == np.isin(hrs, (0, 8, 16))[None, :])))
-        se = math.sqrt(float(rs.var(ddof=1)) / rs.size)
-        zmean = (float(rs.mean()) - mu) / se
-        ratios = rs.var(axis=1, ddof=1) / v1
-        ratios_all += [float(x) for x in ratios]
-        med = float(np.median(ratios))
-        ok_mean &= abs(zmean) <= 4.0
-        ok_var &= (1.0 / 3.0) <= med <= 3.0
-        detail[f"piece {i}"] = {"B2 pooled mean minus mu in standard errors": round(zmean, 2),
-                                "B2 variance ratio min / median / max": [round(float(ratios.min()), 3), round(med, 3),
-                                                                         round(float(ratios.max()), 3)],
-                                "B2 mean square of the piece's shocks": round(float(np.mean(z * z)), 4)}
+        for kind, prx in (("noise", pr), ("crash", crash_piece(pr, CRASH_AT[i], i))):
+            b = b2_checks(prx, pre, i)
+            ok_b2r &= b["recursion_exact"]
+            ok_fund &= b["funding_ok"]
+            ok_mean &= b["drift_ok"]
+            ok_var &= b["variance_ok"]
+            ratios_all.setdefault(kind, []).extend(b["ratios"])
+            detail[f"{kind} piece {i}"] = {"pooled drift in piece standard errors": b["drift_se"],
+                                           "per-path variance ratio min / median / max": b["ratio_summary"],
+                                           "overflow": b["overflow"]}
     check("T5a every B1 row is a row of its piece (gap, body, funding, hour; whole 72-row blocks of 3 days, wrapping)",
           ok_b1)
-    check("T5b B2 follows its recursion exactly (from the drawn shocks) with gap 0", ok_b2r)
+    check("T5b B2 as ruled (ruling 2): the model (mean-reverting variance; shocks centred, unit mean square) and the "
+          "paths follow their recursions exactly from the drawn shocks, gap 0, no overflow (noise and crash pieces)",
+          ok_b2r)
     check("T5b B2 funding: the piece's mean rate at 00:00, 08:00 and 16:00, none elsewhere", ok_fund)
-    check("T5b B2 paths have the piece's mean: pooled mean within mu +/- 4 standard errors (4 pieces)", ok_mean,
-          json.dumps({k: v["B2 pooled mean minus mu in standard errors"] for k, v in detail.items()}))
-    check("T5b B2 variance band: the median over 20 paths of var(r*) / var(r) within [1/3, 3] (4 pieces)", ok_var,
-          json.dumps({k: v["B2 variance ratio min / median / max"] for k, v in detail.items()}))
-    NUMBERS["T5"] = detail
-    NUMBERS["T5_all_ratios"] = {"min": r4(min(ratios_all)), "max": r4(max(ratios_all)),
-                                "share_outside_1/3_to_3": r4(np.mean([(x < 1 / 3) or (x > 3) for x in ratios_all]))}
+    check(f"T5b B2 drift: the pooled mean of the 20 paths within {B2_DRIFT_SE} of the piece's standard errors "
+          f"(sd(r) / sqrt(1080)) of mu, on 4 noise and 4 crash pieces", ok_mean,
+          json.dumps({k: v["pooled drift in piece standard errors"] for k, v in detail.items()}))
+    check(f"T5b B2 variance band: EVERY path's var(r*) / var(r) within [{B2_VAR_BAND[0]}, {B2_VAR_BAND[1]}], on 4 noise "
+          f"and 4 crash pieces (12 hours at 8 times the volatility)", ok_var,
+          json.dumps({k: v["per-path variance ratio min / median / max"] for k, v in detail.items()}))
+    NUMBERS["T5"] = {"pieces": detail, "bands": {"variance_ratio_every_path": list(B2_VAR_BAND),
+                                                 "pooled_drift_piece_standard_errors": B2_DRIFT_SE,
+                                                 "set": "after a scratch probe on other made-up pieces (seeds "
+                                                        "601..610): noise 0.57..1.69, crash 0.42..3.25, drift <= 0.61"},
+                     "crash": "12 consecutive hours of a made-up noise piece replaced by gap 0 and body 8 x sd(r) x "
+                              "N(0,1) - 3 x sd(r), starting at piece-local rows 100 / 500 / 700 / 1000",
+                     "all_ratios": {k: {"min": r4(min(v)), "median": r4(np.median(v)), "max": r4(max(v))}
+                                    for k, v in ratios_all.items()}}
     # no made path of piece i uses a row outside piece i
     i = 9
     s, e = G.piece_bounds(i)
@@ -483,12 +554,19 @@ def t5_made():
 
 
 # ---------------------------------------------------------------- T6 determinism and common random numbers
-def test_plan(path: Path, rulings: str = "test rulings (made-up)", hashes: dict | None = None) -> str:
+RULINGS_TEXT = " ".join(["Made-up rulings of a test plan for the runner's gate (stage 1b synthetic tests only)."] * 4)
+
+
+def test_plan(path: Path, rulings: str = RULINGS_TEXT, hashes: dict | None = None, kernel: str | None = None,
+              decoy_for: str | None = None) -> str:
+    """A made-up plan: the gated files' lines and the kernel line in section 11, the rulings in section 12.
+    decoy_for: that file is listed only as "old_<file> <sha256>" (a substring of the true line, not the line)."""
     h = hashes if hashes is not None else {n: hashlib.sha256((HERE / n).read_bytes()).hexdigest()
                                            for n in RUN.GATED_FILES}
-    body = "\n".join(f"{n} {v}" for n, v in h.items())
-    txt = (f"# test plan (made-up)\n\n## 11. stage 2\n\n{body}\n\n## 12. The coordinator's rulings\n\n"
-           f"{rulings + chr(10) if rulings else ''}\n## 13. Questions\n\nnone\n")
+    body = "\n".join((f"old_{n} {v}" if n == decoy_for else f"- {n} {v}") for n, v in h.items())
+    kc = RUN.kernel_combined() if kernel is None else kernel
+    txt = (f"# test plan (made-up)\n\n## 11. stage 2\n\n{body}\n    kernel_combined {kc}\n\n"
+           f"## 12. The coordinator's rulings\n\n{rulings + chr(10) if rulings else ''}\n## 13. Questions\n\nnone\n")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(txt, encoding="ascii", newline="\n")
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -534,25 +612,30 @@ def t6_determinism():
                                  if r["status"] == "ok"}}
     # common random numbers
     tb = G.synthetic_table("noise", 402)
-    arms = {a: EV.run_arm(tb, a, upto=5) for a in ("A", "B1", "B2")}
+    npc = G.N_PIECES - 1
+    arms = {a: EV.run_arm(tb, a) for a in ("A", "B1", "B2")}
     dg = {a: arms[a]["digests"] for a in arms}
-    same_fresh = all(dg["A"][p]["fresh"] == dg[a][p]["fresh"] for a in arms for p in range(5))
-    same_mut = all(dg["A"][p]["mutation"] == dg[a][p]["mutation"] for a in arms for p in range(5))
+    same_fresh = all(dg["A"][p]["fresh"] == dg[a][p]["fresh"] for a in arms for p in range(npc))
+    same_mut = all(dg["A"][p]["mutation"] == dg[a][p]["mutation"] for a in arms for p in range(npc))
     want_fresh = [R.rules_digest(R.starting_draws(1))] + [R.rules_digest(R.take(R.starting_draws(p), np.arange(24)))
-                                                          for p in range(2, 6)]
-    c_ok = [dg["A"][p]["fresh"] for p in range(5)] == want_fresh
+                                                          for p in range(2, npc + 1)]
+    c_ok = [dg["A"][p]["fresh"] for p in range(npc)] == want_fresh
     shas = {a: EV.draws_sha256(dg[a]) for a in arms}
-    differ = arms["A"]["picks"] != arms["B1"]["picks"] or arms["A"]["picks"] != arms["B2"]["picks"]
     check("T6 common random numbers: every arm uses the same starting draws (C's 32 = piece's draws; the arms' 24 "
-          "fresh = their first 24) and the same mutation draws", same_fresh and same_mut and c_ok and
-          len(set(shas.values())) == 1, f"draws sha256 equal across arms: {len(set(shas.values())) == 1}; "
-          f"picks differ between arms: {differ}")
+          "fresh = their first 24) and the same mutation draws, on all 19 pieces", same_fresh and same_mut and c_ok
+          and len(set(shas.values())) == 1, f"draws sha256 equal across arms: {len(set(shas.values())) == 1}")
+    nd = {b: int(sum(1 for pa, pb in zip(arms["A"]["picks"], arms[b]["picks"]) if pa != pb)) for b in ("B1", "B2")}
+    NUMBERS["T6_picks_differing_from_A"] = {"world": "noise:402", "B1": nd["B1"], "B2": nd["B2"], "of": npc}
+    check("T6 the made paths change what the loop picks: on a noise world the picks of B1 and of B2 each differ from "
+          "A's on at least one piece (ruling 9)", nd["B1"] >= 1 and nd["B2"] >= 1,
+          f"B1 differs on {nd['B1']} of {npc} pieces, B2 on {nd['B2']} of {npc}")
 
 
 # ---------------------------------------------------------------- T7 screen, order, summary
-def fake_reading(sharpe, avg=0.0, nd=30, years=(1.0, 1.0, 1.0)):
+def fake_reading(sharpe, avg=0.0, nd=30, years=(1.0, 1.0, 1.0), before=None):
     ys = {str(y): {"sharpe": v, "n_days": 100, "return": 0.0} for y, v in zip((2020, 2021, 2022), years) if v is not None}
-    return {"sharpe": sharpe, "avg_position": avg, "direction_changes": nd, "years": ys, "piece_sharpe": [0.0] * 19}
+    return {"sharpe": sharpe, "sharpe_before_costs": sharpe if before is None else before, "avg_position": avg,
+            "direction_changes": nd, "years": ys, "piece_sharpe": [0.0] * 19}
 
 
 def t7_screen():
@@ -569,12 +652,21 @@ def t7_screen():
              (EV.s3(fake_reading(1, years=(0.1, 0.2, 0.0004))), False),
              (EV.s3(fake_reading(1, years=(-0.1, 0.2, 0.3))), False),
              (EV.s4(fake_reading(2.0), fake_reading(1.0)), True), (EV.s4(fake_reading(2.0), fake_reading(1.001)), False),
+             (EV.s4(fake_reading(2.0, before=1.5), fake_reading(0.5, before=0.6)), False),
+             (EV.s4(fake_reading(2.0, before=2.6), fake_reading(1.2, before=1.6)), False),
+             (EV.s4(fake_reading(2.0, before=2.6), fake_reading(1.0, before=1.6)), True),
              (EV.s4(fake_reading(2.0), None), False), (EV.s5(fake_reading(2.0), fake_reading(0.999)), True),
              (EV.s5(fake_reading(2.0), fake_reading(1.0)), False), (EV.s6(fake_reading(0.001)), True),
              (EV.s6(fake_reading(0.0004)), False), (EV.s6(fake_reading(-0.5)), False)]
     got = [bool(c["pass"]) == want for c, want in cases]
-    check("T7 S0..S6 on hand-made readings (19 cases with known answers; floor 1.549)", all(got) and
-          round(EV.FLOOR, 3) == 1.549, f"{sum(got)} of {len(got)}")
+    check(f"T7 S0..S6 on hand-made readings ({len(cases)} cases with known answers; floor 1.549; S4 after AND before "
+          f"costs, ruling 3)", all(got) and round(EV.FLOOR, 3) == 1.549, f"{sum(got)} of {len(got)}")
+    ev_cases = [({"engine_check_max_abs_diff": 0.0, "engine_check_events_equal": True}, None),
+                ({"engine_check_max_abs_diff": 1e-17, "engine_check_events_equal": True}, "void"),
+                ({"engine_check_max_abs_diff": 0.0, "engine_check_events_equal": False}, "void"),
+                ({"engine_check_max_abs_diff": None, "engine_check_events_equal": True}, "void")]
+    ok_ev = all((EV.engine_check_void(rd) is None) == (want is None) for rd, want in ev_cases)
+    check("T7 the engine self-check makes an evaluation void on any difference or different events (ruling 7)", ok_ev)
     fb = EV.first_bar(fake_reading(2.0, avg=0.25))
     check("T7 first bar: the first failed item is named", (not fb["pass"]) and fb["first_failed"] == "S1")
     cp = EV.corner([{"L": 2, "d": 1, "theta": 0.3, "k": 1.0, "e": 1}, {"L": 168, "d": -1, "theta": 0.3, "k": 1.0, "e": 24},
@@ -611,6 +703,13 @@ def t7_screen():
     rows5 = [dict(r) for r in rows[:2]] + [dict(badr, run=a, label="default") for a in ("A", "B1", "B2")] + [rows[5]]
     sm5 = RUN.summary(rows5)
     rows6 = [dict(rows[0], reading=fake_reading(2.0))] + rows[1:]
+    rows7 = rows5[:2] + [dict(run="A", label="default", status="fault")] + rows5[3:]
+    rows8 = rows5[:2] + [dict(run="A", label="default", status="void", void_cause="truncation")] + rows5[3:]
+    sm7, sm8 = RUN.summary(rows7), RUN.summary(rows8)
+    check("T7 summary: a fault or a void in a due arm's default gives UNRESOLVED_FAULT, never a close; B3's not_filed "
+          "is not a fault (ruling 6)", sm7["outcome"] == "UNRESOLVED_FAULT" and sm8["outcome"] == "UNRESOLVED_FAULT"
+          and sm5["outcome"] == "CLOSED_AT_FIRST_BAR" and sm7["arms_with_fault_or_void"] == ["A"],
+          f"{sm7['outcome']}, {sm8['outcome']}, {sm5['outcome']}")
     check("T7 order: after the first readings, A (through S0..S4) gets its late copy, then its corners; "
           "not_filed is not an evaluation", n1 == ("A", "late") and n2 == ("A", "corner08") and
           RUN.n_evaluations(rows) == 5 and RUN.next_expected(rows3) is None, f"{n1}, {n2}")
@@ -648,6 +747,19 @@ def t8_gate():
                                                     hashlib.sha256((HERE / n).read_bytes()).hexdigest())
                                                 for n in RUN.GATED_FILES})
     check("T8 refused: the plan lists another hash for a file", refused(lambda: RUN.plan_gate(hw, d / "PLAN_wrong.md")))
+    hk = test_plan(d / "PLAN_kernel.md", kernel="0" * 64)
+    check("T8 refused: a wrong kernel_combined line (ruling 10)", refused(lambda: RUN.plan_gate(hk, d / "PLAN_kernel.md")))
+    hd = test_plan(d / "PLAN_decoy.md", decoy_for="g10_eval.py")
+    sha_eval = hashlib.sha256((HERE / "g10_eval.py").read_bytes()).hexdigest()
+    sub = f"g10_eval.py {sha_eval}" in (d / "PLAN_decoy.md").read_text(encoding="ascii")
+    check("T8 refused: a decoy line \"old_g10_eval.py <sha256>\" does not satisfy the gate, although the true line is a "
+          "substring of it (ruling 10)", sub and refused(lambda: RUN.plan_gate(hd, d / "PLAN_decoy.md")))
+    ht = test_plan(d / "PLAN_tbd.md", rulings="TBD")
+    h199 = test_plan(d / "PLAN_199.md", rulings="x" * 199)
+    h200 = test_plan(d / "PLAN_200.md", rulings="x" * 100 + " " + "x" * 100)
+    check("T8 refused: section 12 holding only \"TBD\", or 199 non-space characters; 200 pass (ruling 10)",
+          refused(lambda: RUN.plan_gate(ht, d / "PLAN_tbd.md")) and refused(lambda: RUN.plan_gate(h199, d / "PLAN_199.md"))
+          and RUN.plan_gate(h200, d / "PLAN_200.md") == h200)
     lg = d / "g10_run_log.jsonl"
     chained_rows(lg, h, 3)
     ok_chain = RUN.verify_chain(lg, h) == 3
@@ -692,6 +804,79 @@ def t8_gate():
         check("T8 refused: the real plan as written (section 12 empty)", False, "generations/gen010/PLAN.md missing")
 
 
+# ---------------------------------------------------------------- T9 the walk-forward's alignment
+def flip_frames(seed: int = 1, beta: float = G.PLANT_BETA, L0: int = G.PLANT_L0) -> dict:
+    """A MADE-UP world whose planted momentum flips sign every piece: the expected hourly return is
+    s x beta x sigma x tanh(z), z the past L0 hours' move over sigma sqrt(L0), s = +1 on odd pieces (and the warm-up and
+    the rows before DEV), -1 on even pieces (pieces on the study's own grid)."""
+    rng = np.random.default_rng([20261206, 78, int(seed)])
+    idx = pd.date_range(G.T(G.SYN_START), G.T(C.DEV_END), freq="h").as_unit("ns")
+    n = len(idx)
+    k = (idx.asi8 - G.DEV_START.value) // G.HOUR_NS
+    piece = np.where(k >= G.WARM, (k - G.WARM) // G.PIECE + 1, 1)
+    sgn = np.where(piece % 2 == 1, 1.0, -1.0)
+    sig = G.SYN_SIGMA
+    eps = rng.standard_normal(n)
+    r = np.zeros(n)
+    x = np.zeros(n + 1)
+    den = sig * math.sqrt(L0)
+    for t in range(n):
+        zz = (x[t] - x[t - L0]) / den if t >= L0 else 0.0
+        r[t] = sgn[t] * beta * sig * math.tanh(zz) + sig * eps[t]
+        x[t + 1] = x[t] + r[t]
+    a = 0.1 * sig * rng.standard_normal(n)
+    close = 20000.0 * np.exp(np.cumsum(r))
+    op = np.r_[20000.0, close[:-1]] * np.exp(a)
+    hi = np.maximum(op, close) * np.exp(0.3 * sig * np.abs(rng.standard_normal(n)))
+    lo = np.minimum(op, close) * np.exp(-0.3 * sig * np.abs(rng.standard_normal(n)))
+    vol = 1000.0 * np.exp(0.3 * rng.standard_normal(n))
+    kl = pd.DataFrame({"open": op, "high": hi, "low": lo, "close": close, "volume": vol, "quote_volume": vol * close,
+                       "trades": np.full(n, 100.0), "taker_buy_volume": vol / 2, "taker_buy_quote_volume": vol * close / 2,
+                       "is_gap": np.zeros(n, dtype=bool)}, index=idx)
+    fh = idx[np.isin(idx.hour, (0, 8, 16))]
+    fu = pd.DataFrame({"rate": 1e-4 + 1e-4 * rng.standard_normal(len(fh)), "interval_hours": np.full(len(fh), 8.0),
+                       "offset_ms": np.zeros(len(fh))}, index=fh)
+    mk = pd.DataFrame({"open": op, "high": hi, "low": lo, "close": close, "samples": np.full(n, 3600.0)}, index=idx)
+    return {"klines": kl, "funding": fu, "mark_klines": mk}
+
+
+def score_rows(P: np.ndarray, tb, lo: int, hi: int) -> dict:
+    """The kernel's core engine and statistics over rows lo..hi (the target at row j = P[j - 1])."""
+    sl = slice(lo, hi + 1)
+    out = {}
+    for key, cost in (("after_costs", C.COST_RATE), ("before_costs", 0.0)):
+        run = E.run(tb.times()[sl], tb.open[sl], tb.dn[sl], tb.up[sl], tb.fr[sl], np.ascontiguousarray(P[lo - 1:hi]),
+                    cost_rate=cost)
+        d = run.daily_returns()
+        out[key] = float(S.sharpe(d))
+        out["n_days"] = int(len(d))
+    return out
+
+
+def t9_flip():
+    tb = G.build_table(reader=G.synthetic_reader(flip_frames(1)), strict=True)
+    ar = EV.run_arm(tb, "A")
+    picks = ar["picks"]
+    wf = EV.score(EV.oos_positions(tb, picks), tb)
+    P = np.zeros(len(tb))
+    for j in range(1, G.N_PIECES):                     # the pick of piece j traded on piece j itself (the planted leak)
+        lo, v = EV.piece_positions(tb, j, picks[j - 1])
+        P[lo:lo + len(v)] = v
+    own = score_rows(P, tb, G.piece_bounds(1)[0], G.piece_bounds(G.N_PIECES - 1)[1] - 1)
+    d_match = int(sum(1 for j, p in enumerate(picks, 1) if p["d"] == (1 if j % 2 == 1 else -1)))
+    NUMBERS["T9"] = {"world": "flip:1 (planted momentum flipping sign every piece; beta 0.12, L0 24)",
+                     "walk_forward_sharpe_after_costs": r4(wf["sharpe"]),
+                     "walk_forward_sharpe_before_costs": r4(wf["sharpe_before_costs"]),
+                     "own_piece_sharpe_after_costs": r4(own["after_costs"]),
+                     "own_piece_sharpe_before_costs": r4(own["before_costs"]), "own_piece_days": own["n_days"],
+                     "picks_whose_d_matches_their_own_piece": d_match}
+    check("T9 alignment: on a world whose planted momentum flips every piece, the correct walk-forward of arm A reads "
+          "at most -1.0 after costs AND the same picks traded on their own learning piece read at least 1.549 "
+          "(ruling 8)", round(wf["sharpe"], 3) <= -1.0 and round(own["after_costs"], 3) >= round(EV.FLOOR, 3),
+          f"walk-forward {wf['sharpe']:+.3f}; own piece {own['after_costs']:+.3f} ({own['n_days']} days); "
+          f"picks whose d matches their own piece: {d_match} of 19")
+
+
 def main() -> int:
     t_all = time.time()
     m = EV.memory_kb()
@@ -701,7 +886,7 @@ def main() -> int:
         return 2
     WORK.mkdir(parents=True, exist_ok=True)
     for fn in (t0_loader, t0_source_scan, t0_engine, t0_family, t0_geometry, t1_planted, t2_noise, t3_leaks,
-               t4_boundary, t5_made, t6_determinism, t7_screen, t8_gate):
+               t4_boundary, t5_made, t6_determinism, t7_screen, t8_gate, t9_flip):
         t0 = time.time()
         try:
             fn()
@@ -710,6 +895,8 @@ def main() -> int:
         NUMBERS.setdefault("seconds", {})[fn.__name__] = round(time.time() - t0, 1)
     n_pass = sum(1 for r in RESULTS if r["pass"])
     out = {"what": "KP-038 stage 1 synthetic tests (made-up worlds only; no stored table read)",
+           "stage": "1b (the coordinator's rulings 1 to 13 applied; T2's reading of ruling 4, T5's B2 bands, T6's "
+                    "picks condition, T7's S4 / engine-void / outcome cases, T8's three gate checks, T9 new)",
            "checks": RESULTS, "passed": n_pass, "total": len(RESULTS), "numbers": NUMBERS,
            "files_sha256": EV.study_hashes(), "versions": EV.versions(), "seconds": round(time.time() - t_all, 1),
            "at": EV.now_utc()}

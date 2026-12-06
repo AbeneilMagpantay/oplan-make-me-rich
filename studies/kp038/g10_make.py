@@ -12,16 +12,17 @@ first row = 1.0. Neither B1 nor B2 reads pre_rows; B3's method may (the call nam
                    the piece's 45 days, the days wrapping from the piece's last day to its first; cut to 1272 rows; a
                    made row takes the gap, body, funding and hour of its source row. Draws (purpose 3, round 0):
                    integers U{0..44} of shape (n_paths, 18).
-  B2 (imitation)   r_t = a_t + b_t on the piece; mu = mean(r); v_1 = sample variance of r (ddof 1);
-                   v_t = 0.97 v_(t-1) + 0.03 (r_(t-1) - mu)^2; z_t = (r_t - mu) / sqrt(v_t). A path: v*_1 = v_1; each
-                   row draws z* uniformly with replacement from the 1080 shocks; r*_t = mu + sqrt(v*_t) z*_t;
-                   v*_(t+1) = 0.97 v*_t + 0.03 (r*_t - mu)^2; gap 0, body r*_t; at each hour of day at which the
-                   piece has a funding row, the funding is the mean rate of the piece's funding rows at that hour,
-                   elsewhere none. Draws (purpose 4, round 0): integers U{0..1079} of shape (n_paths, 1272).
+  B2 (imitation)   (the coordinator's ruling 2, stage 1b) r_t = a_t + b_t on the piece; mu = mean(r); v_1 = sample
+                   variance of r (ddof 1); v_1 first, then v_t = 0.03 (r_(t-1) - mu)^2 + 0.94 v_(t-1) + 0.03 v_1;
+                   z_t = (r_t - mu) / sqrt(v_t); the pool of shocks centred (z <- z - mean(z)) and scaled to unit mean
+                   square (z <- z / sqrt(mean(z^2))). A path: v*_1 = v_1; each row draws z* uniformly with replacement
+                   from the 1080 shocks; r*_t = mu + sqrt(v*_t) z*_t; v*_(t+1) = 0.03 (r*_t - mu)^2 + 0.94 v*_t +
+                   0.03 v_1; gap 0, body r*_t; at each hour of day at which the piece has a funding row, the funding
+                   is the mean rate of the piece's funding rows at that hour, elsewhere none. Draws (purpose 4, round
+                   0): integers U{0..1079} of shape (n_paths, 1272).
   B3               make_paths_b3: raises NotFiled until the coordinator supplies a method (purpose 5, round 0).
 make() checks the output's form and refuses, by name (MadePathOverflow), made paths whose prices leave the
-floating-point range: B2's variance recursion as written has no mean reversion and can explode (generations/gen010/
-PLAN.md, section 13, question 2); the arm's evaluation is then a fault. The recursion is kept as written.
+floating-point range (kept by ruling 2 as a guard); the arm's evaluation is then a fault.
 """
 from __future__ import annotations
 
@@ -32,7 +33,9 @@ N_PATH = 1272
 DAYS = 45
 BLOCK_DAYS = 3
 N_BLOCKS = 18
-LAMBDA = 0.97
+G_ALPHA = 0.03               # B2 (ruling 2): weight of the last squared deviation
+G_BETA = 0.94                # weight of the last variance
+G_OMEGA = 0.03               # weight of the piece's variance v_1 (persistence 0.97, mean-reverting to v_1)
 
 
 class NotFiled(RuntimeError):
@@ -40,7 +43,7 @@ class NotFiled(RuntimeError):
 
 
 class MadePathOverflow(ValueError):
-    """A made path whose price left the floating-point range (B2's variance recursion has no mean reversion)."""
+    """A made path whose price left the floating-point range (a guard; refused by name, the evaluation a fault)."""
 
 
 def _check_piece(piece_rows: dict) -> None:
@@ -85,7 +88,8 @@ def make_paths_b1(piece_rows: dict, pre_rows: dict, n_paths: int, rng) -> dict:
 
 
 def b2_model(piece_rows: dict) -> tuple:
-    """(mu, v_1, shocks z) of B2 on the piece."""
+    """(mu, v_1, shocks z) of B2 on the piece (ruling 2): the mean-reverting variance, the shocks centred and scaled
+    to unit mean square."""
     r = np.asarray(piece_rows["gap"], dtype=np.float64) + np.asarray(piece_rows["body"], dtype=np.float64)
     mu = float(r.mean())
     v1 = float(r.var(ddof=1))
@@ -94,8 +98,11 @@ def b2_model(piece_rows: dict) -> tuple:
     v = np.empty(len(r))
     v[0] = v1
     for t in range(1, len(r)):
-        v[t] = LAMBDA * v[t - 1] + (1.0 - LAMBDA) * (r[t - 1] - mu) ** 2
-    return mu, v1, (r - mu) / np.sqrt(v)
+        v[t] = G_ALPHA * (r[t - 1] - mu) ** 2 + G_BETA * v[t - 1] + G_OMEGA * v1
+    z = (r - mu) / np.sqrt(v)
+    z = z - z.mean()
+    z = z / np.sqrt(np.mean(z * z))
+    return mu, v1, z
 
 
 def b2_funding(piece_rows: dict) -> dict:
@@ -115,7 +122,7 @@ def make_paths_b2(piece_rows: dict, pre_rows: dict, n_paths: int, rng) -> dict:
     vs = np.full(n_paths, v1)
     for t in range(N_PATH):
         rs[:, t] = mu + np.sqrt(vs) * zs[:, t]
-        vs = LAMBDA * vs + (1.0 - LAMBDA) * (rs[:, t] - mu) ** 2
+        vs = G_ALPHA * (rs[:, t] - mu) ** 2 + G_BETA * vs + G_OMEGA * v1
     hour = np.tile(np.arange(N_PATH) % 24, (n_paths, 1))
     fmean = b2_funding(piece_rows)
     rate_by_hour = np.zeros(24)

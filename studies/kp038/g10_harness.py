@@ -13,7 +13,8 @@ A sixth comparison feeds both the joined account's target series (one fixed rule
 piece boundaries, as the study's account switches picks). Written and printed: ONLY the largest absolute per-row
 difference of the net returns (equity[j] / equity[j - 1] - 1) and of the pre-trade returns, whether the rebalance
 events and the liquidation flags are identical, the largest differences of the engine inputs (open, funding, ratios)
-between the kernel's Market and the study's table, and the count of rows compared. No level, return, Sharpe or other
+between the kernel's Market and the study's table, the count of rows compared and (ruling 11, stage 1b) the count of
+rebalance events compared. No level, return, Sharpe or other
 score of any rule is printed or written. Target: below 1e-9.
 Output: studies/kp038/g10_harness_stage1.json.
 """
@@ -66,6 +67,7 @@ def compare(run_k, mine) -> dict:
     return {"rows_compared": int(len(nk)), "max_abs_diff_net_returns": float(np.max(np.abs(nk - nm))),
             "max_abs_diff_pre_trade_returns": float(np.max(np.abs(pk - pm))),
             "rebalance_events_identical": bool(np.array_equal(run_k.ev_idx, mine["ev_idx"])),
+            "rebalance_events_compared": int(len(run_k.ev_idx)),
             "liquidation_flags_identical": bool(run_k.liq_idx == mine["liq_idx"])}
 
 
@@ -115,7 +117,9 @@ def main() -> int:
                           "{BTCUSDT: omr.datasets.liquidation_ratios(klines, mark)}, grid, [BTCUSDT]).run(W, s, e) "
                           "-> omr.engine.run(cost_rate=omr.constants.COST_RATE)",
            "cost_rate": C.COST_RATE, "band": C.REBALANCE_BAND, "target": TARGET, "inputs": inputs, "comparisons": res,
+           "stage": "1b (the coordinator's rulings applied; ruling 11: the count of rebalance events compared)",
            "rows_compared_total": int(sum(v["rows_compared"] for v in res.values())),
+           "rebalance_events_compared_total": int(sum(v["rebalance_events_compared"] for v in res.values())),
            "largest_abs_difference": worst, "pass": bool(ok), "rows_dropped_at_cut": dropped,
            "kernel_combined": json.loads((ROOT / "kernel.lock").read_text(encoding="ascii"))["combined"],
            "files_sha256": EV.study_hashes(), "versions": EV.versions(), "seconds": round(time.time() - t0, 1),
@@ -123,7 +127,9 @@ def main() -> int:
     del tb, kl, fu, mk, frame, liq, mkt
     OUT.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="ascii", newline="\n")
     print(json.dumps({"inputs": inputs, "comparisons": res, "largest_abs_difference": worst,
-                      "rows_compared_total": out["rows_compared_total"], "pass": out["pass"]}, indent=1, sort_keys=True))
+                      "rows_compared_total": out["rows_compared_total"],
+                      "rebalance_events_compared_total": out["rebalance_events_compared_total"], "pass": out["pass"]},
+                     indent=1, sort_keys=True))
     print(f"engine check {'PASS' if ok else 'FAIL'}; wrote {OUT.name} in {out['seconds']} s")
     return 0 if ok else 1
 

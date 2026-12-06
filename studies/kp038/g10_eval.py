@@ -15,8 +15,9 @@
                                  band 0.01, funding as stored) over the 855 scored days as one account, the target at
                                  row j being P[j - 1]; then omr.engine daily returns and omr.stats (Sharpe, years);
                                  before costs = the same at cost 0; the study's array engine is run beside it and the
-                                 largest per-row difference is recorded (a self-check).
-  the screen S0..S6, the truncation test, the memory floor, file hashes.
+                                 largest per-row difference is recorded; a difference other than 0, or different
+                                 rebalance events, makes the evaluation VOID (ruling 7).
+  the screen S0..S6 (S4 after AND before costs, ruling 3), the truncation test, the memory floor, file hashes.
 omr.sandbox and omr.evaluate are never imported.
 """
 from __future__ import annotations
@@ -283,10 +284,17 @@ def first_bar(rd: dict) -> dict:
     return {"items": it, "pass": first is None, "first_failed": first}
 
 
-def s4(rd_arm: dict, rd_c: dict) -> dict:
-    a, c = r3(rd_arm["sharpe"]), r3(rd_c["sharpe"]) if rd_c else None
-    ok = a is not None and c is not None and round(a - c, 3) >= S4_MARGIN
-    return {"pass": bool(ok), "arm": a, "C": c, "margin": None if a is None or c is None else round(a - c, 3)}
+def s4(rd_arm: dict, rd_c: dict | None) -> dict:
+    """S4 (the coordinator's ruling 3): BOTH (a) the arm's Sharpe after costs minus C's after costs >= 1.000 and
+    (b) the arm's Sharpe before costs minus C's before costs >= 1.000. A missing C reading fails."""
+    a, c = r3(rd_arm.get("sharpe")), (r3(rd_c.get("sharpe")) if rd_c else None)
+    a0, c0 = r3(rd_arm.get("sharpe_before_costs")), (r3(rd_c.get("sharpe_before_costs")) if rd_c else None)
+    m = None if a is None or c is None else round(a - c, 3)
+    m0 = None if a0 is None or c0 is None else round(a0 - c0, 3)
+    ok_a = m is not None and m >= S4_MARGIN
+    ok_b = m0 is not None and m0 >= S4_MARGIN
+    return {"pass": bool(ok_a and ok_b), "after_costs": {"pass": bool(ok_a), "arm": a, "C": c, "margin": m},
+            "before_costs": {"pass": bool(ok_b), "arm": a0, "C": c0, "margin": m0}}
 
 
 def s5(rd_arm: dict, rd_late: dict) -> dict:
@@ -325,6 +333,17 @@ def truncation_test(build, tb: G.Table, P_full: np.ndarray, cuts: list) -> dict:
 
 
 # ---------------------------------------------------------------- evaluations
+def engine_check_void(rd: dict):
+    """Ruling 7: the study's array engine beside the kernel's must agree exactly (largest per-row difference 0.0 and
+    the same rebalance events); otherwise the evaluation is VOID. Returns the cause, or None."""
+    d = rd.get("engine_check_max_abs_diff")
+    if not isinstance(d, float) or d != 0.0:
+        return "engine_check: largest per-row difference of net returns is not 0"
+    if rd.get("engine_check_events_equal") is not True:
+        return "engine_check: rebalance events differ"
+    return None
+
+
 def builder(run: str, label: str, picks: list | None):
     """The positions builder of an evaluation (used for the reading and for every cut of the truncation test)."""
     if run == "C":
@@ -361,8 +380,15 @@ def evaluate(tb: G.Table, run: str, label: str, picks: list | None = None, arm_a
     row["truncation"] = tt
     if not tt["pass"]:
         row["status"] = "void"
+        row["void_cause"] = "truncation"
         return row
     rd = score(P, tb)
+    cause = engine_check_void(rd)
+    if cause is not None:                              # ruling 7: no reading is kept from a void evaluation
+        row.update({"status": "void", "void_cause": cause,
+                    "engine_check_max_abs_diff": rd["engine_check_max_abs_diff"],
+                    "engine_check_events_equal": rd["engine_check_events_equal"]})
+        return row
     row["reading"] = rd
     if run in ARMS and label == "default":
         row["first_bar"] = first_bar(rd)
