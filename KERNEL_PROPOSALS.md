@@ -3600,3 +3600,72 @@ demand before a counted submission of a rule that did not clear a premise study'
 answer. The counted trial itself then needs a further word of his, because it changes M. Nothing is started
 without his word. What is his otherwise, as before: "stop"; "disable the task"; capital as an amount; an idea
 of his own in one sentence; "paid" (a price look-up only); with no answer the project stays parked.
+
+## 2026-12-07 (coordinator) The human's words "we just need to invent something together with gemini": an invention round is ordered; KP-040, generation 12, round 1, with its rules fixed before any look
+
+His words, at about 01:19 on 2026-12-07 (the clock read 01:21 at the first step after them), in answer to the
+answer on the alt coins (the entry before this one): "we just need to invent something together with gemini".
+
+Read as an order. He was told that the coordinator has no idea it would expect to pass and makes none up by its
+own choice; he now asks for invention, with the second assistant, and the alt coins are the subject of the
+question he had just put. That is his direction of the search, and it is his to give (STATE.md, decision 17: "no
+front is invented" binds the coordinator's own choice, not his). It is carried out in the one form the project
+has for it: both sides write rules without sight of each other, the joint list is frozen and read once on DEV.
+The other reading, that he wants talk and no test, is told to him with this one; "stop" halts it.
+
+## 2026-12-07 (coordinator, on the human's words) KP-040 An invention round with the second assistant for the alt coins: at most six new rules, three by each side, filed blind, frozen and read once on DEV (generation 12, round 1) (OPEN)
+
+- What it is: new rules for trading the alt coins from the fields the store holds, written by the project's
+  researcher and by the second assistant separately, then screened like every idea before.
+- Reasons against, known before any look: ninety-eight ideas have been screened or scored and none passed; the
+  families with any life on DEV were bound to a period (continuation in 2020 and 2021; funding) or fell short
+  (generation 11's reversal of shock-hour residuals, 1.182 where 1.611 was needed). A rule invented with that
+  last reading in view is invented on a reading already seen, and its DEV reading is partly foreseen. Estimate
+  that a rule clears the screen: about 1 in 8; that it then passes a counted trial: under 1 in 100.
+- The rules, fixed now. The researcher's plan gives the exact formulas inside them; nothing here is changed
+  after the freeze.
+  1. Data: the kernel's store on DEV only (to 2022-06-30 23:00 UTC): the hourly bars with their volume and
+     taker-buy fields, the funding, the mark and the index of BTCUSDT and of the members of the kernel's top30,
+     through the kernel's loader with the DEV cut and the study's own cut. Nothing is fetched.
+  2. Arenas, as in KP-039. T: the members of the kernel's top30 other than BTCUSDT (ETH among them), a hedge leg
+     in BTCUSDT allowed, 12.5 bps per side on every leg. E: ETHUSDT with a leg in BTCUSDT, 7.5 bps per side.
+     Funding as the kernel applies it; gross at most 1.
+  3. The frame: free within the stored fields. Decisions at hourly closes or slower, traded at the next open; a
+     position held from 1 hour to 20 days; the average net position within 0.2 of zero.
+  4. What an invention may NOT be, because it is closed by a rule or by a reading: (a) BTC's own move as the
+     signal or the trigger (KP-039); BTC may appear only as a hedge leg or as the factor a residual is taken
+     against; (b) a weekly rank book on price, volume or flow residuals in top30 (RESEARCH_PLAYBOOK 8b); (c) the
+     funding family; (d) contracts in their first 90 days or ranks 61 and below; (e) other venues, made data, or
+     any data outside the store; (f) one of H1, H2, H3, G1, G2 of generation 11, its mirror, or one of them with
+     only its parameters changed.
+  5. Admissible and marked: a rule that builds on generation 11's reading of H2 by another trigger or another
+     mechanism. Such a rule is named as "built on a reading already seen"; a pass of the screen by it is weaker
+     evidence, and the human is told so with the result.
+  6. The list: at most six, up to three by the researcher and up to three by the second assistant, filed blind
+     to each other. Each is ONE fully specified rule with at most three parameters, each with its registered
+     value. A threshold is given in units of the signal's own past scale (a multiple of its trailing root mean
+     square, or a trailing quantile), so that a trigger cannot fall silent for a whole year (LESSONS 154). The
+     coordinator rules on the joint list before anything is read: no mirror of another on the list; none a rule
+     already run; at most two of one mechanism; a source that cannot be found strikes its hypothesis.
+  7. The control of an invention: the same rule with its claimed ingredient taken out, named by its author; the
+     coordinator rules on it.
+  8. The screen, as in KP-039, the floor scaled to the arena's days (1.5 x sqrt(912 / days)). First bar: S0 at
+     least 20 changes of direction and no liquidation; S1 the average net position within 0.2 of zero; S2 the
+     DEV Sharpe after costs at least the floor; S3 every calendar-year part above zero. Only for a rule through
+     the first bar: S4 at least 1.000 above its control, after costs and before costs; S5 the same positions
+     traded 720 hours late keep less than half; S6 every horizon and threshold times 0.8, and times 1.2, both
+     above zero, and the same weights at twice the costs above zero; S7 the coordinator's reading. At most 14
+     evaluations; the follow-ups go in descending order of the DEV Sharpe; a row without a reading, or a
+     follow-up left due at the cap, gives no outcome.
+  9. The outcome. If no rule clears S0 to S6, the round is closed and nothing follows. If one or more clear, the
+     best by DEV Sharpe is put to the human for ONE counted trial on the held-back years, its price told first
+     (M to 7; the bar to about 1.76), and whether it was built on a reading already seen.
+  10. Stage 1 holds no reading: the plan, the code, counts, the engine check, tests on made-up data, the checks
+     on real rows that compute no score (the kernel's own masks and runs against the study's; the masks rebuilt
+     at every cut), a check of the sources, an independent reading of the code. Then the freeze; then stage 2,
+     the readings, once, run by the coordinator.
+- The second assistant: called for up to three inventions, blind, by file
+  (`notes/gen012_call_for_inventions.md`). Nothing reaches it until the human pastes one line in its window; the
+  freeze does not wait beyond the time the call names.
+- NO kernel change, no counted trial (M stays 6), no ledger row, nothing fetched, nothing paid, no held-back
+  value, no key, no login, no order. His word "stop" ends it at any point.
