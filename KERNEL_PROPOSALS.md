@@ -3573,3 +3573,30 @@ Run once by an independent worker at commit 0cc0bcd, with all strategy files and
 passed, 0 failed, 0 errors, in 32 min 16 s, from 23:51 on 2026-12-06 to 00:24 on 2026-12-07 (at the close of
 generation 10: 1228 passed in 32 min 49 s). The working tree was clean before and after the run. Nothing else ran
 beside it, and nothing is running.
+
+## 2026-12-07 (coordinator) The human's question after generation 11: "any idea on how do we trade alt coins?": a question; answered that the coordinator has no idea it would expect to pass; the one lead named with its price; what one word of his would order
+
+His words, at about 01:10 on 2026-12-07 (the clock read 01:13 when this was filed), after the close of generation
+11 and its test suite: "any idea on how do we trade alt coins?".
+
+A question, which orders nothing. Answered in plain words:
+
+- No: the coordinator has no idea for the alt coins that it would expect to pass, and makes none up to keep the
+  search busy (STATE.md, decision 17).
+- What the ninety-eight ideas have shown about the alt coins, by family: following the winners earned in 2020 and
+  2021 and not after; bets against a week's move lost or earned too little; the funding family belonged to one
+  period; BTC's move as the signal fails at a week and at hours; the small and the new coins do not carry their
+  costs; other venues' prices and trades add nothing. A round trip in unit top30 costs 25 bps, and most of what
+  an alt coin does is BTC's move.
+- The one lead is generation 11's near miss (H2, the reversal of the alt coins' shock-hour moves relative to
+  BTC: 1.182 where 1.611 was needed; its control not read). Its only honest continuation is ONE counted trial of
+  the rule exactly as registered, with no tuning: M to 7, the bar for it and for every later idea to 1.76; the
+  coordinator's estimate that it passes everything is under 1 in 100, and it advises against. By rule 7 of
+  KP-039 the coordinator does not put it to him as a proposal; it is named because he asked what there is.
+
+Defined for him: "test the reversal" orders a stage of facts only (reading, nothing run): whether H2 as registered
+can be written as a program of unit top30 in the kernel's language, and what the constitution and the playbook
+demand before a counted submission of a rule that did not clear a premise study's first bar. He is told the
+answer. The counted trial itself then needs a further word of his, because it changes M. Nothing is started
+without his word. What is his otherwise, as before: "stop"; "disable the task"; capital as an amount; an idea
+of his own in one sentence; "paid" (a price look-up only); with no answer the project stays parked.
