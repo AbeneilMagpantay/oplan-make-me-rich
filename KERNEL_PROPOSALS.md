@@ -2952,3 +2952,93 @@ Lessons 127 to 136. The kernel's full test suite is run at this close; its resul
 Run once by an independent worker at commit 06e64fb, with all strategy files and studies/kp036/ in place: 1228
 passed, 0 failed, 0 errors, in 30 min 29 s (at the close of generation 8: 1228 passed in 42 min 10 s). The working
 tree was clean after the run. Nothing else was run, and nothing is running.
+
+## 2026-12-06 (coordinator) The human's question "so lose hope from the both of you?" and his words about an old project of his that holds data: a source of his own is taken up as before; KP-037 is filed before any look
+
+His question, at about 14:05 on 2026-12-06, after the close of generation 9: "so lose hope from the both of you?".
+A question, which orders nothing. Answered in plain words: on this path, yes (no further idea on the same free
+data is expected to pass; the second assistant has written nothing since the result and its advice on file is the
+same); what is not given up is what is his to bring: an idea of his own, a paid history (a price look-up only),
+or waiting on a recorder; a pass would have earned about 150 to 240 USD a year on 1,000 USD.
+
+His words that followed, the same afternoon, after the path of a folder on his machine (outside this repository;
+the folder is named VEBB-AI; the path is not written in any record): "this is an old project i had, theres data
+here, i deployed this on a vps to get data live on exchanges i think. if we can use that then have RSI with that
+data, continue together with gemini".
+
+Read as a source of his own, which is taken up as before (STATE.md, the owner's block): a stage of facts first,
+its rules filed and pushed before any look. Three points of the reading, ruled now:
+
+- "if we can use that": whether it can be used is exactly what the stage of facts establishes. Nothing of the
+  data is used before that.
+- "RSI" can be read two ways. (a) The method of this project in his own first words, the recursively
+  self-improving loop: hypotheses frozen in advance, a screen, lessons, the next round. (b) The indicator, the
+  relative strength index (`rsi(x, n)` in LANGUAGE.md; as a 4h baseline on the kernel's data it lost on DEV and
+  on VAL, LESSONS 3). RULED: both are served at no extra cost. If the source survives, the loop is run on it
+  (a), and one plain RSI rule is entered on the frozen list as the human's own hypothesis (b), for one
+  evaluation. He is told both readings.
+- "continue together with gemini": the second assistant takes part under sections 6 and 7 of its brief, as in
+  generation 9. Its part begins when the facts are filed in a note, because nothing reaches it until the human
+  pastes one line in its window. It does not open the human's folder: counts are this stage's business, values
+  are nobody's, and files that may hold keys are not for any assistant to read.
+
+It covers reading his own folder on this machine. It covers no login to his server, no request to any exchange,
+no run of any program of that project, no change in that folder, nothing paid, no kernel change, no counted
+trial and no live use.
+
+## 2026-12-06 (coordinator, on the human's words) KP-037 The human's own recorded data (an old project of his, believed to have recorded exchange data live from a server): a stage of facts by counts only (OPEN)
+
+- What it is: a look at one folder of the human's, outside this repository, to establish by counts whether it
+  holds market data that can carry a test. The premise in one sentence: data recorded live may be of a kind
+  whose history is not free (trades, forced sales, the order book, positioning), the kinds this project could
+  never read (STATE.md, decision 20).
+- Reasons against, known before the look: (1) data recorded live exists only for the days the recorder ran, and
+  projects of this kind most often hold weeks or a few months, with gaps; (2) every day after 2022-06-30 lies
+  inside the kernel's held-back periods, so a test on it is not a DEV study and needs its own split in time,
+  fixed before any value is read; (3) a short sample raises every bar (the floor of a premise study scales as
+  1.5 x sqrt(912 / days), as in generation 9; the kernel's bar for a counted trial rises the same way, CON
+  171-176); (4) kinds that pay at very short horizons need speed and size a small account does not have;
+  (5) the data may sit on the server and not on this machine.
+- Estimate, before the look: that the folder holds a history long and complete enough for any test, about 1 in
+  4; that a rule on it then passes everything, under 1 in 100, as for every source so far.
+- The rules of the stage, fixed now:
+  - F1. Read only. Nothing in his folder is created, changed, moved or deleted. No program of that project is
+    run, installed or imported. The only programs run are this stage's own, which only read.
+  - F2. No network: no login to his server, no request to any exchange or other host, nothing installed.
+  - F3. Secrets. A file that by its name or kind may hold a key, a password or a login (environment files, key
+    files, credential or secret files, session files) is never opened. Where a configuration must be read to
+    learn what was recorded, it is read by a program that prints the names of its settings and masks every
+    value. No key, token, password, account name, server address or personal detail goes into any output,
+    report or record, and no path of a user's folder (the gate's scan refuses one).
+  - F4. Counts only. For the data files: names relative to the folder, kinds, sizes, the days of last change;
+    per kind of data the names and types of the fields, the rows, the first and the last day present, the days
+    present, the longest gap, the usual spacing of rows, the count of markets, the count of rows that cannot be
+    read or are repeated. The first and last day are facts about his recorder, not about the market, and are
+    kept. No price, size, volume, rate or other market value is printed, written or looked at, for any day.
+    Markets other than BTC and ETH whose data lie after 2022-06-30 are counted and not named.
+  - F5. What the project is, from its own documents and code read as text: the venues, the streams, the
+    markets, the spacing, where and in what form it wrote; whether it could place orders (noted; nothing of it
+    is run); where the server kept its data and what was copied back; whether the folder can tell if the server
+    still runs (unknown is an answer). Whether it is a repository with a remote (the kind of host only) and the
+    day of its last change.
+  - F6. The days counted against the kernel's regions (on or before 2022-06-30; to 2025-06-30; to 2026-11-18;
+    after), and the floor that the count of days implies by the formulas above. Counted, with no data read.
+  - F7. The venues are noted for the question of terms before any live use (decisions 15, 22); nothing is ruled
+    on terms in this stage.
+  - F8. Where things are written: the stage's programs and the file of counts under `studies/kp037/` (a program
+    takes the folder as an argument and holds no path); working files under the git-ignored `_build/kp037/`.
+- What closes the source at this stage:
+  - C1. No market data on this machine. He is told what only he can do (bring the data here himself).
+  - C2. No kind of data with at least 180 days present. Under that, no split leaves a part to learn on and a
+    part held back (the floor on 180 days alone is already 3.4).
+  - C3. Every kind present is one the kernel's store already holds for the same venue (hourly candles, funding,
+    mark or index of Binance perpetuals): it adds nothing.
+  - C4. A kind survives C1 to C3 only for a premise study whose floors are scaled to its days and whose
+    held-back part is fixed before any value is read; the numbers are told to the human first.
+- If a kind survives: the facts are filed in a note for the second assistant; a premise study (generation 10,
+  round 1) is prepared with it under the form of generation 9 (hypotheses frozen in advance, his RSI rule among
+  them, an independent reading of the code, the freeze, then the readings). What needs his own word is put to
+  him and not done: a login to his server, a kernel change, a counted trial, anything paid, any live use.
+- If nothing survives: KP-037 is closed at this stage, nothing is proposed, and he is told what would change it.
+- NO build, no kernel change, no counted trial (M stays 6), nothing paid, no account, no key, no login, no
+  order. His word "stop" ends it at any point.
