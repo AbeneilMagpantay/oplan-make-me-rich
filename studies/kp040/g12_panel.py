@@ -404,7 +404,10 @@ def window_clean(usable: np.ndarray, L: int) -> np.ndarray:
 # ---------------------------------------------------------------- made-up worlds (CHANGED for generation 12)
 SYN_START = "2019-09-08 00:00"
 SYN_END = "2022-07-05 23:00"            # rows after the DEV cut on purpose: the loader must drop them
-SYN_KINDS = ("same", "idio", "style", "breakout")
+SYN_KINDS = ("same", "idio", "style", "breakout", "ethlead", "ethtrend", "band", "ethsame")
+ETHLEAD_SHARE, ETHLEAD_LEN = 1.0, 6      # "ethlead": the other coins follow this share of ETH's own move over 6 hours
+BAND_PHI = 1.0 - 1.0 / 24.0              # "band": a coin's own price level is pulled back with this persistence an hour
+ETHTREND_KAPPA, ETHTREND_LEN = 0.6, 72   # "ethtrend": ETH's own move drifts by 0.6 x its mean of the last 72 hours
 SYN_N_COINS = 33                         # C01 .. C33, plus BTCUSDT and ETHUSDT: 35 names, top30 = ranks 1..30
 SYN_LATE = "C33USDT"                     # listed late (first bar 2020-09-01): enters the top30 after its seasoning
 SYN_LATE_START = "2020-09-01 00:00"
@@ -463,7 +466,15 @@ def synthetic_returns(kind: str, seed: int, n: int, n_coins: int = SYN_N_COINS +
       style    : f(t) += STYLE_KAPPA x the mean of f over the last STYLE_LEN hours (H2's mechanism: the alt factor
                  beyond BTC continues).
       breakout : a news jump drifts on by NEWS_DRIFT of its size over NEWS_LEN hours; a jump that is not news reverses
-                 by NOISE_REV of its size over 12 hours (H3's mechanism, with heavy volume as its marker)."""
+                 by NOISE_REV of its size over 12 hours (H3's mechanism, with heavy volume as its marker).
+      ethlead  : every coin but ETH follows ETHLEAD_SHARE of ETH's own (idiosyncratic) move over the next 6 hours (G2's
+                 mechanism; stage 1b).
+      ethtrend : ETH's own move drifts by ETHTREND_KAPPA x its mean of the last 72 hours, so ETH against BTC trends
+                 (G3's mechanism; stage 1b).
+      band     : every coin's own price level is pulled back toward its path (an AR(1) level, persistence 1 - 1/24 an
+                 hour), so a coin stretched against BTC returns (G1's mechanism; stage 1b).
+      ethsame  : the other coins move with half of ETH's own move in the same hour, nothing later (the world in which
+                 only a misaligned copy of G2 can win; stage 1b)."""
     if kind not in SYN_KINDS:
         raise ValueError(f"unknown made-up world {kind!r}")
     rng = np.random.default_rng([20261207, 40, int(seed), SYN_KINDS.index(kind)])
@@ -495,7 +506,27 @@ def synthetic_returns(kind: str, seed: int, n: int, n_coins: int = SYN_N_COINS +
                 E[:, i] += _spread(n, rows[nw], NEWS_DRIFT * J[rows[nw], i], NEWS_LEN)
             if (~nw).any():
                 E[:, i] += _spread(n, rows[~nw], -NOISE_REV * J[rows[~nw], i], 12)
+    if kind == "ethtrend":                     # ETH's beta to BTC set to 1: ETH against BTC is ETH's own move and f;
+        betas[0] = 1.0                         # BTC moves 2.5 times as much, so ETH's own price is mostly BTC's
+        rb = 2.5 * rb
+        g = np.zeros(n)
+        for t in range(n):
+            lo = max(0, t - ETHTREND_LEN)
+            g[t] = E[t, 0] + (ETHTREND_KAPPA * g[lo:t].mean() if t > lo else 0.0)
+        E[:, 0] = g
+    if kind == "band":                         # the coin's own level L(t) = BAND_PHI L(t - 1) + e(t); its return dL
+        Lv = np.zeros_like(E)
+        for t in range(1, n):
+            Lv[t] = BAND_PHI * Lv[t - 1] + E[t]
+        E = np.vstack([Lv[:1], Lv[1:] - Lv[:-1]])
     R = rb[:, None] * betas[None, :] + gam[None, :] * f[:, None] + E
+    if kind == "ethlead":
+        lagged = np.zeros(n)
+        for lag in range(1, ETHLEAD_LEN + 1):
+            lagged[lag:] += E[:-lag, 0] * ETHLEAD_SHARE / ETHLEAD_LEN
+        R[:, 1:] += lagged[:, None]
+    if kind == "ethsame":                      # the other coins move with half of ETH's own move IN THE SAME HOUR
+        R[:, 1:] += 0.5 * E[:, :1]
     return {"rb": rb, "R": R, "sig": sig, "jump": jump, "news": news & jump, "f": f, "J": J}
 
 

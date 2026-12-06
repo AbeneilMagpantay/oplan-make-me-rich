@@ -1,11 +1,15 @@
-# Generation 12 - PLAN version 1 (written before any reading) (round 1: the invention round for the alt coins, KP-040), 2026-12-07
+# Generation 12 - PLAN version 2 (stage 1b: the coordinator's rulings; the second assistant's three inventions coded; written before any reading) (round 1: the invention round for the alt coins, KP-040), 2026-12-07
 
-Version 1, stage 1, by the project's researcher. Written before any reading: no score of any rule on real rows has been
-computed for viewing, printed, saved or reported. What ran on real DEV rows in stage 1 is listed in section 14.2:
-counts (the arenas' days and names, missing bars, and how often each rule's trigger fires, from each rule's own signal
-at its own hour), the engine check and the pre-checks, which print differences and counts only. Section 12 is empty
-for the coordinator. The second assistant's slots G1, G2 and G3 are empty ("not filed") until the coordinator supplies
-its rules (stage 1b). Its file has not been opened.
+Version 2, stage 1b. Version 1 (stage 1, committed in bbd8931) is accepted as first written; the coordinator's
+rulings on its questions are written into section 13.0, one line each; the second assistant's three inventions
+(notes/gen012_inventions_gemini.md, sha256 d53c60a7e50c8d132db2ec6af1595508e11edc93831fee05a6ad6d10b5ca1655, 11414
+bytes, commit bbd8931, ruled readable in stage 1b and read only then) are coded word for word as G1, G2, G3 (section
+5.4), and the points of its text that needed a reading are listed in section 13.2. The changes from version 1 are
+listed in section 14.0. Written before any reading: no score of any rule on real rows has been computed for viewing,
+printed, saved or reported. What ran on real DEV rows in stages 1 and 1b is listed in sections 14.2 and 14.7: counts
+(the arenas' days and names, missing bars, and how often each rule's trigger fires, from each rule's own signal at its
+own hour), the engine check and the pre-checks, which print differences and counts only. Section 12 is empty for the
+coordinator.
 
 ## 1. Purpose and order
 
@@ -74,11 +78,11 @@ its rules (stage 1b). Its file has not been opened.
   PARTS: 2020 (245 days), 2021 (365), 2022 (181); none joined. The runner checks on real rows that the span starts at
   2020-05-01 00:00 (g12_run.T_SPAN_START_REAL); otherwise the evaluation is a fault.
 
-### 3.3 Arena E (for the second assistant's slots only)
+### 3.3 Arena E (the second assistant's G3)
 
 - ETHUSDT with a BTCUSDT leg; both legs tradable at the decision and on every held row. Span: all of DEV, 912 days;
   FLOOR 1.500; parts 2020 (366), 2021 (365), 2022 (181). The code of arena E (masks, engine at 7.5 bps, the late copy
-  joint) is generation 11's and is kept for the slots.
+  joint) is generation 11's; G3 and C-G3 trade in it.
 
 ### 3.4 The counts (studies/kp040/g12_counts.py -> g12_counts_stage1.json)
 
@@ -112,7 +116,29 @@ return of any position and no return after any decision is computed.
   | C-H3 (no volume condition) | 7609 / 14409 / 7869 | 14 / 21 / 8 | 0.915 | 15.97 | 0.442 | 1762 |
 
   ("Names held" counts the names with a weight above 0.01 in hours with a position: a hedge leg spread over about 28
-  alts is below that line.) No trigger falls silent in any yearly part, at the defaults or the corners. H1's events take the short side about four times as often
+  alts is below that line.)
+- Stage 1b, the second assistant's books, from their own signals (G1, G2 in arena T from 2020-05; G3 in arena E, all
+  DEV):
+
+  | book | trigger rows (2020 / 2021 / 2022) | entries of the book from flat | share of span hours with a position | longest stretch held (h) |
+  |---|---|---|---|---|
+  | G1 default (W 48, tau 2.0, H 24) | 3457 / 5968 / 2602 (coin triggers 10220 / 17204 / 8606) | 15 / 12 / 10 | 0.973 | 2047 |
+  | G1 corner 0.8 (W 38, tau 1.6, H 19) | 4692 / 7721 / 3656 (coin triggers 20973 / 36186 / 17798) | 6 / 1 / 3 | 0.995 | 5927 |
+  | G1 corner 1.2 (W 58, tau 2.4, H 29) | 2108 / 3823 / 1639 (coin triggers 4738 / 7840 / 4205) | 27 / 28 / 20 | 0.934 | 1209 |
+  | C-G1 (USD price) | 3000 / 4760 / 1702 (coin triggers 10782 / 17737 / 8975) | 24 / 32 / 32 | 0.934 | 1385 |
+  | G2 default (W 168, tau 3.0, H 24) | 105 / 126 / 82 (up 59 / 85 / 37; down 46 / 41 / 45) | 46 / 76 / 39 | 0.268 | 93 |
+  | G2 corner 0.8 (W 134, tau 2.4, H 19) | 225 / 282 / 148 | 76 / 128 / 67 | 0.403 | 113 |
+  | G2 corner 1.2 (W 202, tau 3.6, H 29) | 56 / 68 / 52 | 30 / 46 / 28 | 0.195 | 86 |
+  | C-G2 (minimum-volume leader) | 115 / 135 / 98 | 45 / 75 / 46 | 0.281 | 87 |
+  | G3 default (W 240, q 0.05, H 72) | 2374 / 2668 / 1127 (up 1188 / 1541 / 438; down 1186 / 1127 / 689) | 25 / 24 / 16 | 0.840 | 1017 |
+  | G3 corner 0.8 (W 192, q 0.04, H 58) | 2182 / 2353 / 1005 | 40 / 34 / 20 | 0.804 | 784 |
+  | G3 corner 1.2 (W 288, q 0.06, H 86) | 2701 / 3179 / 1320 | 19 / 14 / 10 | 0.877 | 1757 |
+  | C-G3 (ETH's USD price) | 2100 / 2511 / 1259 | 32 / 29 / 16 | 0.820 | 837 |
+
+  G1 (ruling 6): coins in a position per hour, median 9 over the span's hours (10 over the hours held), maximum 29;
+  hours at full gross 18474 of the span's 18984 (the book holds gross 1 whenever any coin holds a direction; corner 0.8:
+  median 15, 18891 hours; corner 1.2: median 5, 17732 hours). G2 holds the about 28 other alts against BTC 27% of the
+  hours; G3 holds the pair 84% of the hours. No trigger falls silent in any yearly part. No trigger falls silent in any yearly part, at the defaults or the corners. H1's events take the short side about four times as often
   as the long side (residual pumps outnumber residual dumps): a count of the sign of the trigger, no return.
 - Time: the store about 15 s; a build of one book 0.3 to 1.5 s; the price-free parts of a rebuild at a cut 0.23 to
   0.46 s (the pre-checks' 1626 cuts of arena T took 592 s, 0.36 s a cut).
@@ -144,7 +170,12 @@ return of any position and no return after any decision is computed.
 
 ## 5. The inventions
 
-THE LIST OF THIS SIDE: H1, H2, H3, in that order; then the second assistant's G1, G2, G3. Three different mechanisms:
+THE JOINT LIST (the coordinator's ruling 5, stage 1b): H1, H2, H3, G1, G2, G3, in that order. The coordinator's
+mechanisms (ruling 1): reversal after a coin's own stretch (H1, G1); breakout continuation of one instrument (H3, G3);
+rotation of the group against BTC (H2); a lead from ETH to the other alt coins (G2). At most two of one mechanism: all
+six stand. G1, G2, G3 are the second assistant's, coded word for word (section 5.4).
+
+THE LIST OF THIS SIDE: H1, H2, H3, in that order. Three different mechanisms:
 H1 liquidity provision (a coin's own overshoot taken the other side of, per coin, a day); H2 style rotation (the alts
 as a group against BTC, followed, a time series, three days); H3 a break of a well-watched range with stop orders and
 new information behind it (per coin, followed, a day). H2 and H3 both follow a move; they differ in what moves (the
@@ -355,11 +386,49 @@ when it breaks down on heavy volume, short it", here against the other alts.
 9. Against it: S2 (costs: a hedged event per new break, and breaks that fail); S3 (2022H1); S4 (breaks on light volume
    do as well: the volume adds nothing). My estimate that it clears S2: about 1 in 40.
 
-### 5.4 G1, G2, G3: the second assistant's slots
+### 5.4 G1, G2, G3: the second assistant's three inventions (stage 1b, coded word for word)
 
-- Empty. g12_signals raises NotFiled for G1, G2, G3 and their controls C-G1, C-G2, C-G3; the runner logs such a slot
-  "not_filed" (it does not count). The coordinator supplies the second assistant's file and orders its rules coded word
-  for word (stage 1b), as in generations 9 to 11; arena E's code is kept for them.
+- The registration is its file notes/gen012_inventions_gemini.md (sha256
+  d53c60a7e50c8d132db2ec6af1595508e11edc93831fee05a6ad6d10b5ca1655, 11414 bytes, commit bbd8931), written blind to
+  this plan and ruled readable by the coordinator in stage 1b; its nine points (arena, rule, signal, mechanism, sources,
+  relatives, control, built on H2, what counts against) are that file's and are not repeated here. Coded in
+  g12_signals.py (g_timer, band_z, spread_z, quantile_signal, g_signal, g_weights, build_gtimer); the row-level check is
+  g12_eval.timer_check_g, written apart (dir from the last trigger within H rows while the timer was active; the weights
+  rebuilt row by row by its formulas). The coordinator's readings of its text (ruling 5): "active T" is the arena's
+  in-play set; every arena-T book needs at least 10 names in play, else it is flat; an unknown bar is no trigger and a
+  timer keeps counting down; thresholds are strict (>); the weights are computed on every row from the timers'
+  directions by its formulas; windows written as including the current hour include it; quantiles by numpy's default
+  (linear) method. The points that still needed a reading are listed in section 13.2, each coded in its most literal
+  form.
+- THE TIMER of its text (its lines 14, 31, 48), per column: rem and dir start at 0; if |z| > tau: dir = sign (G1: minus
+  the sign of z), rem = H; else if rem > 0: rem -= 1, and dir = 0 when rem reaches 0. A trigger's dir stands on H
+  consecutive rows; a later trigger resets the timer with its own sign. G1's per-coin timer is reset to 0 at every row
+  at which the coin is not in play (its line 14); G2's at every row at which ETHUSDT is not in play (its line 31: "0 when
+  inactive"); C-G2's at every row with no eligible leader.
+- G1 kp040_g1_t_altbtc_band_fade (arena T; its Invention 1; built on a reading already seen, generation 11's H2, as its
+  line 21 says; the second assistant marks it as its most obvious day-trading setup, line 5). Per coin i: rel_i(t) =
+  log(close_i(t) / close_BTC(t)); dev_i(t) = rel_i(t) - mean of rel_i over t - W + 1 .. t; rms_i(t) = sqrt(mean of
+  dev_i^2 over t - W + 1 .. t); z_i = dev_i / rms_i where rms_i > 0, else 0. The timer with dir = -sign(z_i) on |z_i| >
+  tau. Weights of every row: raw_i = dir_i on the in-play alts, raw_BTC = -sum raw_i, all divided by G = sum |raw_i| +
+  |raw_BTC| (gross 1 whenever any coin holds a direction; net 0 on every hour). W = 48, tau = 2.0, H = 24; corners (W
+  38, tau 1.6, H 19) and (W 58, tau 2.4, H 29). Control C-G1 (its line 20): the same with rel_i replaced by
+  log(close_i), the BTC leg kept. Sources as filed: Lehmann 1990; Jegadeesh 1990; Nagel 2012.
+- G2 kp040_g2_t_eth_bellwether (arena T; its Invention 2; not built on H2, line 38). e(t) = log return of ETHUSDT minus
+  log return of BTCUSDT in hour t; rms(t) = sqrt(mean of e^2 over t - W + 1 .. t); z = e / rms where rms > 0, else 0.
+  The timer with dir = sign(z) on |z| > tau. Weights of every row: +0.5 dir / N_t on each of the N_t in-play alts other
+  than ETHUSDT, ETHUSDT 0, BTCUSDT -0.5 dir (gross 1, net 0); flat when N_t < 10. W = 168, tau = 3.0, H = 24; corners
+  (W 134, tau 2.4, H 19) and (W 202, tau 3.6, H 29). Control C-G2 (its line 37): ETHUSDT replaced at each hour by the
+  in-play alt with the minimum trailing W-hour quote volume (section 13.2, point 8), the remaining in-play alts traded
+  against BTCUSDT. Sources as filed: Hou 2007; Chordia and Swaminathan 2000.
+- G3 kp040_g3_e_ethbtc_quantile_breakout (arena E; its Invention 3; not built on H2, line 55). rel(t) = log(close_ETH(t)
+  / close_BTC(t)); over rel(t - W + 1 .. t): q_hi = quantile(1 - q), q_lo = quantile(q). The timer with dir = +1 when
+  rel(t) > q_hi, -1 when rel(t) < q_lo. Weights of every row: ETHUSDT +0.5 dir, BTCUSDT -0.5 dir where both legs may
+  be held (the arena's rule). W = 240, q = 0.05, H = 72; corners (W 192, q 0.04, H 58) and (W 288, q 0.06, H 86).
+  Control C-G3 (its line 54): rel replaced by log(close_ETH), the same pair. Sources as filed: Brock, Lakonishok and
+  LeBaron 1992; Sullivan, Timmermann and White 1999.
+- The late copy, the twice-costs reading, the engine check and the truncation test are the same machinery as for H1
+  to H3; the late copies of G1 and G2 are masked name by name (in play at t), that of G3 as a whole where a leg may not
+  be held.
 
 ### 5.5 Considered, not registered
 
@@ -377,12 +446,17 @@ when it breaks down on heavy volume, short it", here against the other alts.
 
 - CONTROLS (rule 7): C-H1 (the raw hourly return instead of the residual), C-H2 (the raw basket's move instead of the
   move net of BTC), C-H3 (no volume condition); each with its hypothesis's parameters, read over arena T's span at
-  12.5 bps.
-- THE LATE COPY (S5): W_late[t] = W[t - 720] where the name may be held at t (in play; BTCUSDT tradable), else 0.
+  12.5 bps. C-G1 (the coin's USD price instead of its price against BTC), C-G2 (the minimum-volume coin in ETH's place),
+  C-G3 (ETH's USD price instead of ETH against BTC): the controls the second assistant's text names (section 5.4), at
+  their arena's rate.
+- THE LATE COPY (S5): W_late[t] = W[t - 720] where the name may be held at t (in play; BTCUSDT tradable), else 0; in
+  arena E (G3) the whole pair 0 where a leg may not be held.
 - THE CORNERS (S6): every horizon and threshold times 0.8 and times 1.2: k times f rounded to 10 decimals; H times f
   rounded half up and clipped to 1..480; W and L times f rounded half up. H1: (k 4.0, H 19, W 576) and (6.0, 29, 864);
-  H2: (k 1.6, H 58, W 576) and (2.4, 86, 864); H3: (k 2.4, L 134, H 19) and (3.6, 202, 29). The same weights at twice
-  the costs are read from the hypothesis's own row.
+  H2: (k 1.6, H 58, W 576) and (2.4, 86, 864); H3: (k 2.4, L 134, H 19) and (3.6, 202, 29). The second assistant's (the
+  coordinator's ruling 5): W and H by the same rounding, tau and q times f exactly: G1 (W 38, tau 1.6, H 19) and (58,
+  2.4, 29); G2 (W 134, tau 2.4, H 19) and (202, 3.6, 29); G3 (W 192, q 0.04, H 58) and (288, 0.06, 86). The same weights
+  at twice the costs are read from the hypothesis's own row.
 
 ## 7. The engine and the scoring (studies/kp040/g12_eval.py; copied from g11_eval)
 
@@ -425,8 +499,12 @@ when it breaks down on heavy volume, short it", here against the other alts.
   test); one coin listed in September 2020 and one delisted in September 2021; rows after the DEV cut on purpose. Kinds:
   "same" (nothing planted), "idio" (every jump reverses by 60% of its size over 12 hours: H1's mechanism), "style" (the
   alt factor drifts by 0.6 times its mean of the last 72 hours: H2's), "breakout" (a news jump drifts on by 160% of its
-  size over 24 hours, another jump reverses by half over 12 hours: H3's). Checks T0 to T8 as the file's docstring lists
-  them. Results: section 14.
+  size over 24 hours, another jump reverses by half over 12 hours: H3's); stage 1b: "band" (every coin's own price
+  level is pulled back, an AR(1) level with persistence 1 - 1/24 an hour: G1's mechanism), "ethlead" (every coin but ETH
+  follows ETH's own move over the next 6 hours: G2's), "ethtrend" (ETH's own move drifts by 0.6 times its mean of the
+  last 72 hours, ETH's beta to BTC 1 and BTC moving 2.5 times as much: G3's), "ethsame" (the other coins move with half
+  of ETH's own move in the same hour, nothing later: the world in which only a misaligned copy of G2 can win). Checks T0
+  to T9 as the file's docstring lists them. Results: section 14.
 
 ## 9. The screen (KP-040 rule 8), as functions in g12_eval
 
@@ -446,7 +524,8 @@ Every number at three decimals, as printed.
 
 ## 10. The budget and the order (g12_run.py enforces both)
 
-- First readings, each once: H1, H2, H3, G1, G2, G3 (a slot not filed is logged "not_filed" and not counted).
+- First readings, each once: H1, H2, H3, G1, G2, G3 (all six filed and coded in stage 1b; the runner would log a slot
+  that is not filed "not_filed" and not count it).
 - Follow-ups: the hypotheses whose default clears S0 to S3, in DESCENDING order of their Sharpe after costs (three
   decimals; ties in the order H1, H2, H3, G1, G2, G3), each in turn: its control (S4), its late copy (S5), the reading
   at twice the costs from its own row (S6, no evaluation), its 0.8 corner, its 1.2 corner (S6), stopping at its first
@@ -488,7 +567,30 @@ Every number at three decimals, as printed.
 
 (written by the coordinator before stage 2)
 
-## 13. Questions to the coordinator, with proposals
+## 13. Questions to the coordinator, the rulings, and the points of the second assistant's text
+
+### 13.0 The coordinator's rulings on version 1 (stage 1b), one line each
+
+- R1 (Q1): mechanisms on the joint list: reversal after a coin's own stretch (H1, G1); breakout continuation of one
+  instrument (H3, G3); rotation of the group against BTC (H2); a lead from ETH to the other alt coins (G2); all six
+  stand; H2 and H3 are not one mechanism.
+- R2 (Q4, Q5, Q3): the hedged H1 and H3's values (k 3, L 168) accepted (changed after counts of the signal's own sides
+  and made-up results, after no return); the event size 0.05 is a constant, not a parameter.
+- R3 (Q2): H1 and H3 may fire on the same coin and hour with opposite sides: admissible; noted for S7.
+- R4 (Q9): the check for a __pycache__ folder under omr/ and tests/ is the coordinator's before the freeze.
+- R5: THE JOINT LIST is H1, H2, H3, G1, G2, G3 in that order; the second assistant's file is ruled readable and coded
+  word for word (section 5.4), with the coordinator's readings of its text (in-play set; at least 10 names; unknown bar
+  no trigger, timer counting down; strict thresholds; weights every row by its formulas; windows including the hour as
+  written; numpy's linear quantile; corners W, H by this plan's rounding, tau and q times 0.8 and 1.2 exactly); points
+  of its text that need a reading are coded literally and listed in 13.2.
+- R6: counts for G1, G2, G3, their controls and corners from their own signals (section 3.4).
+- R7: pre-check B re-run over every cut the truncation tests of ALL books of the joint list can use, and A as before
+  (section 14.7).
+- R8: tests on made-up worlds extended to G1, G2, G3 (planted worlds, twenty null worlds, a leak, a misaligned copy,
+  determinism, the order and the cap with six filed); the whole file run once at the end (section 14.7).
+- R9: this version 2 with section 12 empty.
+
+### 13.1 The questions of version 1, as written (answered in 13.0)
 
 1. H2 and H3 both follow a move (section 5). PROPOSED: two mechanisms (style rotation of the alt complex against BTC
    over days; stop orders and information behind one coin's heavy-volume break). If you count them as one, and the
@@ -525,7 +627,72 @@ Every number at three decimals, as printed.
 11. The six slots and the cap: with H1 to H3 filed and G1 to G3 filed, at most two hypotheses are followed in full
    (T8n). PROPOSED: as KP-040 rule 8 states.
 
-## 14. What stage 1 ran (record)
+### 13.2 Points of the second assistant's text (notes/gen012_inventions_gemini.md, by its line numbers), each coded in its most literal reading; for the coordinator
+
+1. G1, lines 10, 13, 14 ("t >= W - 1", "t >= 2 * W - 2", "fixed at 0 for t < 2 * W - 2"): read per coin: dev needs W
+   known values of rel, rms needs W known values of dev, so z is known only after 2W - 1 consecutive known hours of the
+   coin's own closes (and BTC's); an unknown z is no trigger. On the grid this is never before row 2W - 2.
+2. G1, line 13 ("For each active i in T, set rel_i[t] = ..."): rel is computed from the coin's own usable closes at
+   every hour, so the windows look back over hours before the coin entered the arena; only a coin in play at t can
+   trigger or hold (its timer is reset at every hour it is not in play, line 14). The other reading (rel defined only
+   while the coin is in play, so that a coin needs 2W - 1 hours in the arena before its first trigger) is not coded.
+3. G1, line 14 ("reset to 0 whenever coin i leaves active T"): coded as rem = dir = 0 at every row at which the coin is
+   not in play (the arena's in-play set: a member with a usable bar and fresh funding), so an hour with an unusable bar
+   also resets it.
+4. G1, line 15: gross 1 whenever ANY coin holds a direction: a single coin with a direction holds 0.5 of equity and
+   BTC -0.5. The book is flat with fewer than 10 alts in play or BTCUSDT not tradable (ruling 5). Its net is 0 on every
+   hour, as line 10 says.
+5. G1, line 13: the two means are computed from running sums from row 0 (deterministic under the truncation test);
+   they equal a direct mean to about 1e-12 (T0r), so only a z within that distance of tau could differ from a direct
+   computation.
+6. G2, line 30: the RMS window includes e[t] itself, as written, so |z| <= sqrt(W) (12.96 at W = 168) and a spike damps
+   its own z; coded literally.
+7. G2, lines 27, 31, 32: "0 when inactive" coded as a reset at every row at which ETHUSDT is not in play; S_t = the
+   in-play alts other than ETHUSDT; flat when N_t < 10 (ruling 5) or BTCUSDT not tradable; ETHUSDT itself holds 0.
+8. C-G2, line 37 ("replacing ETHUSDT at each t with the active T coin having the minimum trailing W-hour quote_volume
+   (trading remaining T peers vs BTCUSDT)"), coded: at each hour t, among the alts in play at t whose quote volume is
+   known on every hour t - W + 1 .. t (the window including the hour, as its other windows), the one with the smallest
+   SUM of quote volume (ties by name order); e_c(t) = its hourly log return minus BTC's; z = e_c(t) over the RMS of THAT
+   coin's spread over t - W + 1 .. t; the timer runs on this series of z and does not reset when the leader changes (it
+   resets only at an hour with no eligible coin); the peers of hour t are the in-play alts other than that hour's
+   leader, ETHUSDT among them. Not settled by the text: a sum or a mean (the same ranking); whether the window includes
+   the hour; whether the RMS is of the chosen coin's own history (coded) or of the series of the leaders' spreads;
+   whether the timer resets when the leader changes (not coded); whether ETHUSDT is excluded from the control's peers
+   (not coded). The leader can change from hour to hour, so the control's traded basket changes with it.
+9. G3, lines 44, 47, 48: the quantile window includes rel[t], as written, so rel[t] > q_hi means that rel[t] is in the
+   top 5% of a window that contains it; known only where all W values are known (none before row W - 1).
+10. G3, line 49: the pair is held where both legs may be held (the arena's rule), else 0.
+11. G1, G2, G3 thresholds strict (>), as written and ruled. G1's control keeps the BTC leg (line 20), so it trades the
+   same structure on a USD band; G3's control keeps the pair (line 54).
+12. Sources (lines 18, 35, 52), as filed: Lehmann 1990, Jegadeesh 1990, Nagel 2012 (G1); Hou 2007, Chordia and
+   Swaminathan 2000 (G2; the Journal of Finance, as generation 11's check found); Brock, Lakonishok and LeBaron 1992,
+   Sullivan, Timmermann and White 1999 (G3). As I remember Sullivan, Timmermann and White, they found that the best
+   technical rules' significance does not survive a correction for data snooping in the later data; whether it gives
+   G3 a sign is for your check.
+13. Relatives: G1 and H1 both fade a coin's own stretch (against BTC over 48 hours; against the other alts in one hour):
+   two of one mechanism (ruling 1). G3 is a channel breakout of ETH against BTC; generation 1's relative momentum of the
+   pair ("flipped sign at a neighbouring lookback", LESSONS 10) and generation 0's donchian rule (BTC and ETH, unit core)
+   are its nearest relatives in the record; their exact forms are not in what I read. G2's signal subtracts BTC's hourly
+   return from ETH's (a residual at beta 1), which rule 4(a) allows ("the factor a residual is taken against").
+
+## 14. What stages 1 and 1b ran (record)
+
+### 14.0 Changes from version 1 (stage 1b; nothing else changed)
+
+- g12_signals.py: G1, G2, G3 and C-G1, C-G2, C-G3 coded word for word from the second assistant's file (HYPS,
+  CONTROLS, g_timer, band_z, spread_z, quantile_signal, g_signal, g_weights, build_gtimer); params_for moves tau and q
+  as thresholds; context handles arena E; docstring. The books H1, H2, H3 and their controls are unchanged.
+- g12_eval.py: timer_check_g (the row-level check of the second assistant's timers, written apart), called by
+  hold_check; docstring.
+- g12_panel.py: four made-up kinds ("ethlead", "ethtrend", "band", "ethsame"; appended, so that no earlier world
+  changes); docstrings.
+- g12_counts.py: G1, G2 (arena T) and G3 (arena E) counted with their controls and corners; G1's coins in a position
+  and hours at full gross; a "stage" field. g12_precheck.py: the books of G1, G2 (arena T) and G3 (arena E) added to the
+  cuts of check B; a "stage" field. g12_synthetic_tests.py: the checks of R8 (T0o, T0r new; G1 to G3 in T1 to T4, T7,
+  T9). README.md: the second assistant's three.
+- g12_run.py and g12_harness.py: unchanged (the order already held G1 to G3).
+- This plan: version 2; the preamble; sections 3.3, 3.4, 5 (the joint list and 5.4), 6, 8, 10, 13 (13.0 and 13.2) and
+  14 (14.0, 14.7 and 14.8); section 12 empty.
 
 ### 14.1 Written
 
@@ -652,15 +819,70 @@ T0, T1 and T4 twice; T2 once; their failures and changes are in 14.3 and below).
   whole build of a book 0.6 to 1.5 s (the counts), so a cut of a real evaluation should take about 0.6 to 1.0 s. With
   about 570 cuts for H1 (90 monthly and month-end rows, 300 random rows, about 186 entries), 440 for H2 (46 entries),
   540 for H3 (153 entries) and 430 for C-H3 (43 entries; its row-level check of about 30,000 events adds a minute or
-  two), an evaluation should take about 5 to 10 minutes; the three first readings of this side about 20 to 30 minutes
-  (the slots G1 to G3 depend on the second assistant's rules); the worst case of 14 evaluations about 1.5 to 2.5 hours.
+  two), an evaluation should take about 5 to 10 minutes. Stage 1b, with six hypotheses: G1 about 430 cuts (37 entries)
+  at about 1 s a cut (its build 1.1 s on the whole store), about 7 minutes; G2 about 550 cuts (161 entries), about 5 to
+  6 minutes; G3 in arena E about 455 cuts at about 0.1 s, about a minute. The six first readings about 35 to 45
+  minutes; the worst case of 14 evaluations (six first readings and two hypotheses followed in full) about 1.5 to 2.5
+  hours.
   A coordinator who runs stage 2 in the background with a watch, as in generation 11, should allow for that.
 
-### 14.7 The final state of stage 1
+### 14.7 Stage 1b: what ran and what it gave
 
-- The counts, the engine check, the pre-checks and the synthetic tests were each run last on the files as they now
-  stand, and record their hashes. No gated file was changed after them.
+- Read in stage 1b, by the coordinator's ruling 5: notes/gen012_inventions_gemini.md (that file only; its sha256
+  checked equal to the ruled d53c60a7...1ca1655 before it was opened).
+- On real DEV rows, the complete list (counts, differences and counts only; no score):
+      .venv\Scripts\python.exe -I studies\kp040\g12_counts.py      (once: G1, G2, G3, their controls and corners added;
+                                                                  every earlier count unchanged; section 3.4)
+      .venv\Scripts\python.exe -I studies\kp040\g12_precheck.py    (once: check B over the books of the whole joint list)
+      .venv\Scripts\python.exe -I studies\kp040\g12_harness.py     (once, at the end, so that its file records the final
+                                                                  code; unchanged code, the same differences)
+      .venv\Scripts\python.exe -I _build\kp040\show_counts2.py     (prints fields of g12_counts_stage1.json; reads no row)
+- The pre-checks: PASS. A1 and A2 as before (1,643,400 cells, 0 differ; largest difference 0.0 on 131,328 rows, 16,195
+  events identical). B over every cut the registered truncation tests of the thirty books of the joint list can use
+  (the six hypotheses, their controls, late copies and corners): arena T 2288 distinct cuts (the 390 registered rows
+  and the union of the entries of the twenty arena-T books), arena E 678 (the 390 registered rows and the entries of
+  G3's five books): 0 cells differ. 899 s (check B in arena T 850 s).
+- The synthetic tests (made-up worlds only; none of these numbers is a reading): the whole file was run ONCE at the end
+  of stage 1b: 84 of 84 checks pass, 1642 s. Single groups were run while the code was written (T0, T1, T4, T8; T4
+  again; T2), and three made-up worlds were changed after made-up results, said plainly: "ethlead" (the coins first
+  followed 0.6 of ETH's own move: G2 read 1.698 against the floor 1.611 at a first seed; then 1.0); "ethtrend" (G3's
+  control read as well as G3 at a first seed, because ETH's USD price carried the same trend: ETH's beta to BTC set to
+  1 and BTC made 2.5 times as large, so that ETH's own price is mostly BTC's; the drift tried at 0.4 and kept at 0.6);
+  T4's world for G2 ("ethsame", added after G2's misaligned copy read 1.211 in the world with nothing planted, where
+  the coins do not move with ETH's own move in its hour). H1 to H3's checks read as in stage 1 (section 14.5).
+  - T0o, T0r pass: the second assistant's books filed (arenas T, T, E) with their corners (G1 W 38 / 58, tau 1.6 / 2.4,
+    H 19 / 29; G2 W 134 / 202, tau 2.4 / 3.6, H 19 / 29; G3 W 192 / 288, q 0.04 / 0.06, H 58 / 86); its timer on a
+    hand-made series (strict; a fade signs -z; an unknown z keeps counting down; a coin leaving the arena resets its
+    timer), the 48-hour band z, the spread z and the quantile channel equal direct computations.
+  - T1 pass: G1 in the "band" world (seed 14): 9.263 after costs, 14.983 before; C-G1 4.304 and 9.384; S4 margins 4.959
+    and 5.599. G2 in the "ethlead" world (seed 15): 4.634 and 5.433; C-G2 -0.178 and 1.115; margins 4.812 and 4.318. G3
+    in the "ethtrend" world (seed 16): 4.054 and 4.347 (floor 1.500); C-G3 2.960 and 3.288; margins 1.094 and 1.059 (the
+    narrowest of the six; at two other seeds tried while the world was made, 4.11 and 1.31).
+  - T2 pass (20 worlds with nothing planted): G1 mean before costs -0.133 (sd 0.769), after -7.163 (from -9.316 to
+    -5.648), S2 in 0 of 20; G2 -0.034 (sd 0.877), after -2.208 (from -3.852 to -0.661), 0 of 20; G3 -0.114 (sd 0.727),
+    after -0.391 (from -1.746 to 0.785), 0 of 20.
+  - T3 pass (seed 31; 20 random cuts): the truncation test and the timer check pass for G1 (121 cuts: 90 monthly and
+    month-end, 20 random, 12 entries), its late copy (122), G2 (247), C-G2 (243), G3 (177), its late copy (178), C-G3's
+    0.8 corner (191); the planted leaks are caught on the first 60 cuts: every close read one row ahead for G1 (15 of 60
+    cuts differ), G2 (24 of 60), G3 (23 of 60).
+  - T4 pass: G3's misaligned copy (one row early) 2.019 against the aligned 1.213 (floor 1.500), in the world with
+    nothing planted; G2's 4.512 against -0.310 in the "ethsame" world; G1's misaligned copy -20.189 against the aligned
+    -6.066 (a book that takes the other side of a move loses when it holds the hour of the move).
+  - T7 passes: two runs of the runner, six rows each (H1, H2, H3, G1, G2, G3, all ok), identical.
+  - T8 passes as in stage 1 (the order and the cap with six filed: two followed in full, 14 evaluations, the 15th
+    refused).
+  - T9 passes: end to end through the runner on the made-up "ethtrend" world (seed 3) with the registered 300 random
+    cuts: H1 -3.829 (522 cuts, 152 s), H2 -1.313 (428, 84 s), H3 -2.768 (604, 173 s), G1 -6.288 (404, 102 s), G2 -1.713
+    (531, 104 s), G3 3.446 (439, 34 s; through the first bar), then G3's control C-G3 3.107 (443, 34 s): S4 fails, so
+    the order is complete; 7 evaluations, every row the one the order names, the chain verified, outcome CLOSED; 683 s.
+- Timing with six hypotheses (made-up worlds, registered form): arena-T evaluations 84 to 173 s, arena-E evaluations 34
+  s. On real rows: section 14.6.
+
+### 14.8 The final state of stages 1 and 1b
+
+- The counts, the engine check, the pre-checks and the synthetic tests were each run last (stage 1b) on the files as
+  they now stand, and record their hashes. No study file was changed after them.
 - No file under studies/kp040 or this plan holds a non-ASCII byte, a CR, an absolute path or the text of a user's home
   folder (ascii_check.py and a search for "Users" followed by a slash). No run log or summary exists under
-  studies/kp040. tests/test_structure.py was run once, with PYTHONDONTWRITEBYTECODE set in its process so that no
-  bytecode folder appears under tests/ (which would change the kernel's recomputed hash, question 9).
+  studies/kp040. tests/test_structure.py was run once in each stage, with PYTHONDONTWRITEBYTECODE set in its process so
+  that no bytecode folder appears under tests/ (which would change the kernel's recomputed hash, question 9).

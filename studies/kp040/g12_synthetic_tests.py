@@ -72,7 +72,12 @@ def check(name: str, ok: bool, detail="") -> None:
 
 def read(store, run, label="default", W=None):
     Wb, syms, g, det = SG.build(store, run, label)
-    return EV.reading(Wb if W is None else W, det["panel"], "T", EV.span_of(store, "T")), Wb, det
+    ar = SG.arena_of(run)
+    return EV.reading(Wb if W is None else W, det["panel"], ar, EV.span_of(store, ar)), Wb, det
+
+
+def stores(kind, seed):
+    return {"T": G.synthetic_store("T", kind, seed), "E": G.synthetic_store("E", kind, seed)}
 
 
 def r3(x):
@@ -237,8 +242,41 @@ def t0_support():
     s = R.scrub(sample)
     check("T0n the runner's traceback scrub leaves no absolute path and no home folder",
           ("Users" not in s) and (str(ROOT) not in s) and s.isascii() and "<root>" in s, s.replace("\n", " | "))
-    nf = all(EV.evaluate(None, g, "default")["status"] == "not_filed" for g in ("G1", "G2", "G3"))
-    check("T0o the slots G1, G2, G3 are 'not filed' until the coordinator supplies them", nf)
+    cg = {g: (SG.params_for(g, "corner08"), SG.params_for(g, "corner12")) for g in ("G1", "G2", "G3")}
+    wantg = {"G1": ({"W": 38, "tau": 1.6, "H": 19}, {"W": 58, "tau": 2.4, "H": 29}),
+             "G2": ({"W": 134, "tau": 2.4, "H": 19}, {"W": 202, "tau": 3.6, "H": 29}),
+             "G3": ({"W": 192, "q": 0.04, "H": 58}, {"W": 288, "q": 0.06, "H": 86})}
+    check("T0o stage 1b: G1, G2, G3 filed (arenas T, T, E) with their controls; corners W and H by the plan's rounding, "
+          "tau times 0.8 and 1.2 exactly, G3's q 0.04 and 0.06",
+          cg == wantg and [SG.arena_of(g) for g in ("G1", "G2", "G3", "C-G1", "C-G2", "C-G3")] == list("TTETTE"),
+          f"{cg}")
+    # the second assistant's timer, band, spread and quantile on hand-made series
+    z = np.full((12, 2), 0.0)
+    z[2, 0], z[5, 0], z[3, 1] = 2.5, np.nan, -3.0
+    act = np.ones((12, 2), dtype=bool)
+    act[6, 1] = False                                   # coin 1 leaves at row 6: its timer resets
+    d, fire = SG.g_timer(z, act, 2.0, 4, -1.0, True)
+    exp_d = np.zeros((12, 2))
+    exp_d[2:6, 0] = -1.0                                 # a fade: -sign(z); an unknown z keeps the countdown
+    exp_d[3:6, 1] = 1.0
+    x = np.cumsum(np.random.default_rng(3).standard_normal(200)) * 0.01
+    bz = SG.band_z(x, 10)
+    t = 150
+    dev = [x[u] - np.mean(x[u - 9:u + 1]) for u in range(t - 9, t + 1)]
+    zd = dev[-1] / np.sqrt(np.mean(np.square(dev)))
+    e = np.random.default_rng(4).standard_normal(300) * 0.01
+    sz = SG.spread_z(e, 20)
+    zs = e[250] / np.sqrt(np.mean(e[231:251] ** 2))
+    qs = SG.quantile_signal(x, 30, 0.05)
+    hi, lo_ = np.quantile(x[121:151], 0.95), np.quantile(x[121:151], 0.05)
+    qd = 1.0 if x[150] > hi else (-1.0 if x[150] < lo_ else 0.0)
+    check("T0r the second assistant's timer (strict, a fade signs -z, an unknown z keeps counting down, a coin leaving "
+          "the arena resets its timer), the 48-hour band z, the spread z (the window includes the hour) and the "
+          "quantile channel (numpy's linear quantile on the window that includes the hour) equal direct computations",
+          np.array_equal(d, exp_d) and list(zip(*np.nonzero(fire))) == [(2, 0), (3, 1)] and abs(bz[t] - zd) < 1e-9
+          and np.isnan(bz[17]) and not np.isnan(bz[18]) and abs(sz[250] - zs) < 1e-12 and qs[150] == qd
+          and np.isnan(qs[28]) and not np.isnan(qs[29]),
+          f"band z {bz[t]:.6f} / {zd:.6f}; spread z {sz[250]:.6f} / {zs:.6f}; channel {qs[150]} / {qd}")
     # H3's break on a hand-made series
     ctx = {"close": None, "alts": None, "panel": None}
     Tn3, K3 = 30, 12
@@ -293,8 +331,9 @@ def t0_support():
 # ---------------------------------------------------------------- T1 planted worlds
 def t1_planted():
     INFO["T1"] = {}
-    for h, kind, seed in (("H1", "idio", 11), ("H2", "style", 12), ("H3", "breakout", 13)):
-        st = G.synthetic_store("T", kind, seed)
+    for h, kind, seed in (("H1", "idio", 11), ("H2", "style", 12), ("H3", "breakout", 13), ("G1", "band", 14),
+                          ("G2", "ethlead", 15), ("G3", "ethtrend", 16)):
+        st = G.synthetic_store(SG.arena_of(h), kind, seed)
         rh, _, _ = read(st, h)
         rc, _, _ = read(st, SG.HYPS[h]["control"])
         fb = EV.first_bar(rh)
@@ -309,12 +348,12 @@ def t1_planted():
 
 # ---------------------------------------------------------------- T2 noise
 def t2_noise():
-    res = {h: {"before": [], "after": []} for h in ("H1", "H2", "H3")}
+    res = {h: {"before": [], "after": []} for h in ("H1", "H2", "H3", "G1", "G2", "G3")}
     s2 = {h: 0 for h in res}
     for seed in range(201, 221):
-        st = G.synthetic_store("T", "same", seed)
+        st = stores("same", seed)
         for h in res:
-            rd, _, _ = read(st, h)
+            rd, _, _ = read(st[SG.arena_of(h)], h)
             res[h]["before"].append(rd["cost0"]["sharpe"])
             res[h]["after"].append(rd["cost"]["sharpe"])
             s2[h] += int(EV.s2(rd)["pass"])
@@ -341,16 +380,19 @@ def trunc(store, run, label="default", leak=0, max_cuts=None):
 def t3_leaks():
     EV.TRUNC_RANDOM = 20
     try:
-        st = G.synthetic_store("T", "same", 31)
+        sts = stores("same", 31)
+        st = sts["T"]
         for run, label in (("H1", "default"), ("H1", "late"), ("C-H1", "default"), ("H2", "default"),
-                           ("C-H2", "corner08"), ("H3", "default"), ("H3", "corner12")):
+                           ("C-H2", "corner08"), ("H3", "default"), ("H3", "corner12"), ("G1", "default"),
+                           ("G1", "late"), ("G2", "default"), ("C-G2", "default"), ("G3", "default"), ("G3", "late"),
+                           ("C-G3", "corner08")):
             t1 = time.time()
-            tt, hc, tc = trunc(st, run, label)
+            tt, hc, tc = trunc(sts[SG.arena_of(run)], run, label)
             check(f"T3 honest {run} {label}: truncation test and hold check pass", tt["pass"] and hc["pass"],
                   f"{tt['cuts']} cuts ({tc['monthly']} monthly and month-end, {tc['random']} random, {tc['entries']} "
                   f"entries), {hc['rows_checked']} rows held, {round(time.time() - t1, 1)} s")
-        for run in ("H1", "H2", "H3"):
-            tt, hc, tc = trunc(st, run, leak=1, max_cuts=60)
+        for run in ("H1", "H2", "H3", "G1", "G2", "G3"):
+            tt, hc, tc = trunc(sts[SG.arena_of(run)], run, leak=1, max_cuts=60)
             check(f"T3 leak: {run} with every close (and quote volume) read one row ahead is caught", not tt["pass"],
                   f"{tt['differing']} of {tt['cuts']} cuts differ; first {tt['first_differing']}")
         orig = G.arena_masks
@@ -376,23 +418,27 @@ def t3_leaks():
 
 # ---------------------------------------------------------------- T4 alignment
 def t4_alignment():
-    st = G.synthetic_store("T", "same", 41)
+    sts = stores("same", 41)
+    sts["T_ethsame"] = G.synthetic_store("T", "ethsame", 41)
     INFO["T4"] = {}
     ok = {}
-    for h in ("H1", "H2", "H3"):
+    for h in ("H1", "H2", "H3", "G1", "G2", "G3"):
+        ar = SG.arena_of(h)
+        st = sts["T_ethsame"] if h == "G2" else sts[ar]  # G2: the coins move with ETH's own move in the same hour
         rd, W, det = read(st, h)
         sh = 1 if h != "H2" else int(det["H"])         # H2 (72-hour holds): held over the 72 hours its signal measured
         Wm = np.zeros_like(W)
         Wm[:-sh] = W[sh:]                              # the decision of hour t held DURING hour t (one row early)
-        rm = EV.reading(Wm, det["panel"], "T", EV.span_of(st, "T"))
+        rm = EV.reading(Wm, det["panel"], ar, EV.span_of(st, ar))
         INFO["T4"][h] = {"aligned": r3(rd["cost"]["sharpe"]), "misaligned": r3(rm["cost"]["sharpe"]), "floor": r3(rd["floor"])}
-        ok[h] = (EV.s2(rm)["pass"] and not EV.s2(rd)["pass"]) if h != "H1" else \
+        ok[h] = (EV.s2(rm)["pass"] and not EV.s2(rd)["pass"]) if h not in ("H1", "G1") else \
             (rm["cost"]["sharpe"] < rd["cost"]["sharpe"] - 3.0)
-    check("T4 a world with nothing planted: the misaligned copies of H3 (one row early) and H2 (72 rows early: held "
-          "over the hours its signal measured) clear S2 and the aligned books do not",
-          ok["H2"] and ok["H3"], {k: INFO["T4"][k] for k in ("H2", "H3")})
-    check("T4b H1 (which takes the other side of the hour's move): its misaligned copy reads more than 3 below the "
-          "aligned book", ok["H1"], INFO["T4"]["H1"])
+    check("T4 a world with nothing planted (for G2: the coins move with ETH's own move in the same hour, nothing "
+          "later): the misaligned copies of H3, G2, G3 (one row early) and H2 (72 rows early: held over the hours its "
+          "signal measured) clear S2 and the aligned books do not",
+          ok["H2"] and ok["H3"] and ok["G2"] and ok["G3"], {k: INFO["T4"][k] for k in ("H2", "H3", "G2", "G3")})
+    check("T4b H1 and G1 (which take the other side of a move): their misaligned copies read more than 3 below the "
+          "aligned books", ok["H1"] and ok["G1"], {k: INFO["T4"][k] for k in ("H1", "G1")})
 
 
 # ---------------------------------------------------------------- T6 the screen's functions
@@ -667,7 +713,7 @@ def t9_end_to_end():
     h2 = test_plan(d2)
     t0 = time.time()
     try:
-        R.main(["--plan-sha256", h2, "--all", "--test-world", "idio:3", "--test-dir", str(d2), "--quiet"])
+        R.main(["--plan-sha256", h2, "--all", "--test-world", "ethtrend:3", "--test-dir", str(d2), "--quiet"])
         out_ref = None
     except R.Refused as e:
         out_ref = str(e)
@@ -682,7 +728,7 @@ def t9_end_to_end():
                              "follow_up_order": summ["follow_up_order"], "seconds_total": round(secs, 1),
                              "refusal": out_ref}
     print("    T8 end to end (made-up world):", INFO["T8_end_to_end"], flush=True)
-    check("T9 end to end on a made-up world (H1's mechanism planted): every row is the one the order names, at most "
+    check("T9 end to end on a made-up world (G3's mechanism planted; six hypotheses filed): every row is the one the order names, at most "
           "14 evaluations, the chain verifies, the truncation test in its registered form, an outcome is given",
           order_ok and R.n_evaluations(lg) <= 14 and summ["chain_verified"] and summ["outcome"] in
           ("PASS", "CLOSED", "UNRESOLVED_FAULT", "UNRESOLVED_BUDGET") and all(

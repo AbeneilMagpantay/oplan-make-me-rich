@@ -18,8 +18,9 @@ CHECK A, the engine path against the kernel's OWN data path (as g11_precheck):
       liquidation flags are identical. Never a level.
 CHECK B, the masks at the truncation cuts: for every cut row the registered truncation test will use (the first and
   last row of every DEV month, 22:00 and 23:00 of the last day of every DEV month, the 300 random rows of the
-  registered seed, and the rows at which each book the registered order can evaluate enters from flat: H1, H2, H3, their
-  controls, late copies and corners, built from each rule's signal at its own hour), the store is cut at that row
+  registered seed, and the rows at which each book the registered order can evaluate enters from flat: in arena T H1,
+  H2, H3, G1, G2, in arena E G3 (stage 1b), their controls, late copies and corners, built from each rule's signal at
+  its own hour), the store is cut at that row
   exactly as g12_eval.truncation_test cuts it (Store.cut), the kernel's membership and the masks are rebuilt, and the
   masks a book reads (alts, alive, in play, the unit's known rows; the usable and fresh flags of the cut panel's
   names) on the rows up to the cut must equal the full store's, by name.
@@ -56,7 +57,10 @@ OUT = HERE / "g12_precheck_stage1.json"
 TOL = EV.ENGINE_TOL
 BOOKS = [("H1", "default"), ("H1", "late"), ("H1", "corner08"), ("H1", "corner12"), ("C-H1", "default"),
          ("H2", "default"), ("H2", "late"), ("H2", "corner08"), ("H2", "corner12"), ("C-H2", "default"),
-         ("H3", "default"), ("H3", "late"), ("H3", "corner08"), ("H3", "corner12"), ("C-H3", "default")]
+         ("H3", "default"), ("H3", "late"), ("H3", "corner08"), ("H3", "corner12"), ("C-H3", "default"),
+         ("G1", "default"), ("G1", "late"), ("G1", "corner08"), ("G1", "corner12"), ("C-G1", "default"),
+         ("G2", "default"), ("G2", "late"), ("G2", "corner08"), ("G2", "corner12"), ("C-G2", "default")]
+BOOKS_E = [("G3", "default"), ("G3", "late"), ("G3", "corner08"), ("G3", "corner12"), ("C-G3", "default")]
 
 
 def masked_names(names: list) -> dict:
@@ -187,12 +191,12 @@ def masks_of(store):
             "grid": pan.grid}
 
 
-def book_entries(store, full: dict) -> dict:
+def book_entries(store, full: dict, books: list) -> dict:
     """The rows at which each book of the registered order enters from flat (weights from each rule's own signal)."""
     g = full["grid"]
     s, e = int(g.get_loc(G.DEV_START)), int(g.get_loc(G.DEV_CUT))
     out = {}
-    for run, label in BOOKS:
+    for run, label in books:
         W, syms, gb, det = SG.build(store, run, label)
         out[f"{run} {label}"] = EV.entry_rows(W, s, e)
         del W, det
@@ -249,7 +253,7 @@ def check_b(sT, sE, log) -> dict:
         full = masks_of(store)
         g = full["grid"]
         mk = masked_names(full["symbols"])
-        ent = book_entries(store, full) if arena == "T" else {}
+        ent = book_entries(store, full, BOOKS if arena == "T" else BOOKS_E)
         reg = EV.truncation_cuts(g, np.zeros((len(g), 1)), EV.TRUNC_RANDOM)
         base = set(reg["cuts"])
         allent = sorted(set().union(*[set(v) for v in ent.values()])) if ent else []
@@ -288,7 +292,7 @@ def main() -> int:
     b = check_b(sT, sE, print)
     b_secs = round(time.time() - tb, 1)
     out = {"what": "KP-040 stage 1 pre-checks on real DEV rows (differences and counts only; no score, no return of a "
-                   "book or of any position)", "stage": "1", "A": a, "B": b,
+                   "book or of any position)", "stage": "1b", "A": a, "B": b,
            "seconds": {"A": a_secs, "B": b_secs, "total": round(time.time() - t0, 1)},
            "pass": bool(a["A1"]["pass"] and a["A2"]["pass"] and b["pass"]),
            "rows_dropped_at_cut": {"T": sT.dropped, "E": sE.dropped},

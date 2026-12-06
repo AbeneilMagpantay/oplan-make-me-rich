@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T18:44:07Z",
+ "at": "2026-12-06T19:55:18Z",
  "checks": [
   {
    "check": "T0a klines: last row kept 2022-06-30 23:00, later rows in the source dropped",
@@ -72,8 +72,13 @@
    "pass": true
   },
   {
-   "check": "T0o the slots G1, G2, G3 are 'not filed' until the coordinator supplies them",
-   "detail": "",
+   "check": "T0o stage 1b: G1, G2, G3 filed (arenas T, T, E) with their controls; corners W and H by the plan's rounding, tau times 0.8 and 1.2 exactly, G3's q 0.04 and 0.06",
+   "detail": "{'G1': ({'W': 38, 'tau': 1.6, 'H': 19}, {'W': 58, 'tau': 2.4, 'H': 29}), 'G2': ({'W': 134, 'tau': 2.4, 'H': 19}, {'W': 202, 'tau': 3.6, 'H': 29}), 'G3': ({'W': 192, 'q': 0.04, 'H': 58}, {'W': 288, 'q': 0.06, 'H': 86})}",
+   "pass": true
+  },
+  {
+   "check": "T0r the second assistant's timer (strict, a fade signs -z, an unknown z keeps counting down, a coin leaving the arena resets its timer), the 48-hour band z, the spread z (the window includes the hour) and the quantile channel (numpy's linear quantile on the window that includes the hour) equal direct computations",
+   "detail": "band z 0.116644 / 0.116644; spread z 0.938409 / 0.938409; channel 0.0 / 0.0",
    "pass": true
   },
   {
@@ -102,6 +107,21 @@
    "pass": true
   },
   {
+   "check": "T1 G1 in the band world: clears S2 and beats its control by 1.000 after AND before costs",
+   "detail": "{'world': 'band:14', 'hyp': 9.263, 'hyp_before': 14.983, 'control': 4.304, 'control_before': 9.384, 'floor': 1.611, 'first_bar': True, 'S4': 4.959, 'S4_before': 5.599}",
+   "pass": true
+  },
+  {
+   "check": "T1 G2 in the ethlead world: clears S2 and beats its control by 1.000 after AND before costs",
+   "detail": "{'world': 'ethlead:15', 'hyp': 4.634, 'hyp_before': 5.433, 'control': -0.178, 'control_before': 1.115, 'floor': 1.611, 'first_bar': True, 'S4': 4.812, 'S4_before': 4.318}",
+   "pass": true
+  },
+  {
+   "check": "T1 G3 in the ethtrend world: clears S2 and beats its control by 1.000 after AND before costs",
+   "detail": "{'world': 'ethtrend:16', 'hyp': 4.054, 'hyp_before': 4.347, 'control': 2.96, 'control_before': 3.288, 'floor': 1.5, 'first_bar': True, 'S4': 1.094, 'S4_before': 1.059}",
+   "pass": true
+  },
+  {
    "check": "T2 H1: 20 worlds, mean before costs within 0.5 of 0, mean after costs <= 0, S2 in at most 2 of 20",
    "detail": "{'mean_before': -0.129, 'sd_before': 0.682, 'mean_after': -3.742, 'min_after': -4.946, 'max_after': -2.626, 'S2_cleared': 0, 'worlds': 20}",
    "pass": true
@@ -117,38 +137,88 @@
    "pass": true
   },
   {
+   "check": "T2 G1: 20 worlds, mean before costs within 0.5 of 0, mean after costs <= 0, S2 in at most 2 of 20",
+   "detail": "{'mean_before': -0.133, 'sd_before': 0.769, 'mean_after': -7.163, 'min_after': -9.316, 'max_after': -5.648, 'S2_cleared': 0, 'worlds': 20}",
+   "pass": true
+  },
+  {
+   "check": "T2 G2: 20 worlds, mean before costs within 0.5 of 0, mean after costs <= 0, S2 in at most 2 of 20",
+   "detail": "{'mean_before': -0.034, 'sd_before': 0.877, 'mean_after': -2.208, 'min_after': -3.852, 'max_after': -0.661, 'S2_cleared': 0, 'worlds': 20}",
+   "pass": true
+  },
+  {
+   "check": "T2 G3: 20 worlds, mean before costs within 0.5 of 0, mean after costs <= 0, S2 in at most 2 of 20",
+   "detail": "{'mean_before': -0.114, 'sd_before': 0.727, 'mean_after': -0.391, 'min_after': -1.746, 'max_after': 0.785, 'S2_cleared': 0, 'worlds': 20}",
+   "pass": true
+  },
+  {
    "check": "T3 honest H1 default: truncation test and hold check pass",
-   "detail": "267 cuts (90 monthly and month-end, 20 random, 159 entries), 21889 rows held, 76.9 s",
+   "detail": "267 cuts (90 monthly and month-end, 20 random, 159 entries), 21889 rows held, 77.7 s",
    "pass": true
   },
   {
    "check": "T3 honest H1 late: truncation test and hold check pass",
-   "detail": "262 cuts (90 monthly and month-end, 20 random, 152 entries), 21889 rows held, 77.1 s",
+   "detail": "262 cuts (90 monthly and month-end, 20 random, 152 entries), 21889 rows held, 81.8 s",
    "pass": true
   },
   {
    "check": "T3 honest C-H1 default: truncation test and hold check pass",
-   "detail": "260 cuts (90 monthly and month-end, 20 random, 151 entries), 21889 rows held, 78.7 s",
+   "detail": "260 cuts (90 monthly and month-end, 20 random, 151 entries), 21889 rows held, 78.8 s",
    "pass": true
   },
   {
    "check": "T3 honest H2 default: truncation test and hold check pass",
-   "detail": "145 cuts (90 monthly and month-end, 20 random, 35 entries), 21889 rows held, 27.7 s",
+   "detail": "145 cuts (90 monthly and month-end, 20 random, 35 entries), 21889 rows held, 28.0 s",
    "pass": true
   },
   {
    "check": "T3 honest C-H2 corner08: truncation test and hold check pass",
-   "detail": "176 cuts (90 monthly and month-end, 20 random, 66 entries), 21889 rows held, 35.6 s",
+   "detail": "176 cuts (90 monthly and month-end, 20 random, 66 entries), 21889 rows held, 37.1 s",
    "pass": true
   },
   {
    "check": "T3 honest H3 default: truncation test and hold check pass",
-   "detail": "369 cuts (90 monthly and month-end, 20 random, 263 entries), 21889 rows held, 111.7 s",
+   "detail": "369 cuts (90 monthly and month-end, 20 random, 263 entries), 21889 rows held, 109.5 s",
    "pass": true
   },
   {
    "check": "T3 honest H3 corner12: truncation test and hold check pass",
-   "detail": "349 cuts (90 monthly and month-end, 20 random, 241 entries), 21889 rows held, 99.1 s",
+   "detail": "349 cuts (90 monthly and month-end, 20 random, 241 entries), 21889 rows held, 102.1 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G1 default: truncation test and hold check pass",
+   "detail": "121 cuts (90 monthly and month-end, 20 random, 12 entries), 21889 rows held, 30.5 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G1 late: truncation test and hold check pass",
+   "detail": "122 cuts (90 monthly and month-end, 20 random, 12 entries), 21889 rows held, 31.2 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G2 default: truncation test and hold check pass",
+   "detail": "247 cuts (90 monthly and month-end, 20 random, 138 entries), 21889 rows held, 48.7 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest C-G2 default: truncation test and hold check pass",
+   "detail": "243 cuts (90 monthly and month-end, 20 random, 133 entries), 21889 rows held, 64.8 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G3 default: truncation test and hold check pass",
+   "detail": "177 cuts (90 monthly and month-end, 20 random, 68 entries), 21889 rows held, 14.0 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G3 late: truncation test and hold check pass",
+   "detail": "178 cuts (90 monthly and month-end, 20 random, 68 entries), 21889 rows held, 14.1 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest C-G3 corner08: truncation test and hold check pass",
+   "detail": "191 cuts (90 monthly and month-end, 20 random, 81 entries), 21889 rows held, 12.8 s",
    "pass": true
   },
   {
@@ -167,18 +237,33 @@
    "pass": true
   },
   {
+   "check": "T3 leak: G1 with every close (and quote volume) read one row ahead is caught",
+   "detail": "15 of 60 cuts differ; first 2020-04-30 23:00:00+00:00",
+   "pass": true
+  },
+  {
+   "check": "T3 leak: G2 with every close (and quote volume) read one row ahead is caught",
+   "detail": "24 of 60 cuts differ; first 2020-05-05 06:00:00+00:00",
+   "pass": true
+  },
+  {
+   "check": "T3 leak: G3 with every close (and quote volume) read one row ahead is caught",
+   "detail": "23 of 60 cuts differ; first 2020-01-05 09:00:00+00:00",
+   "pass": true
+  },
+  {
    "check": "T3 leak: H1 with the in-play mask a month early (membership look-ahead) is caught",
    "detail": "44 of 60 cuts differ; first 2020-05-01 05:00:00+00:00",
    "pass": true
   },
   {
-   "check": "T4 a world with nothing planted: the misaligned copies of H3 (one row early) and H2 (72 rows early: held over the hours its signal measured) clear S2 and the aligned books do not",
-   "detail": "{'H2': {'aligned': -0.653, 'misaligned': 6.064, 'floor': 1.611}, 'H3': {'aligned': -3.235, 'misaligned': 6.365, 'floor': 1.611}}",
+   "check": "T4 a world with nothing planted (for G2: the coins move with ETH's own move in the same hour, nothing later): the misaligned copies of H3, G2, G3 (one row early) and H2 (72 rows early: held over the hours its signal measured) clear S2 and the aligned books do not",
+   "detail": "{'H2': {'aligned': -0.653, 'misaligned': 6.064, 'floor': 1.611}, 'H3': {'aligned': -3.235, 'misaligned': 6.365, 'floor': 1.611}, 'G2': {'aligned': -0.31, 'misaligned': 4.512, 'floor': 1.611}, 'G3': {'aligned': 1.213, 'misaligned': 2.019, 'floor': 1.5}}",
    "pass": true
   },
   {
-   "check": "T4b H1 (which takes the other side of the hour's move): its misaligned copy reads more than 3 below the aligned book",
-   "detail": "{'aligned': -4.291, 'misaligned': -16.68, 'floor': 1.611}",
+   "check": "T4b H1 and G1 (which take the other side of a move): their misaligned copies read more than 3 below the aligned books",
+   "detail": "{'H1': {'aligned': -4.291, 'misaligned': -16.68, 'floor': 1.611}, 'G1': {'aligned': -6.066, 'misaligned': -20.189, 'floor': 1.611}}",
    "pass": true
   },
   {
@@ -248,7 +333,7 @@
   },
   {
    "check": "T7 determinism: two runs of the runner on one made-up world give identical logs (time fields aside)",
-   "detail": "6 rows; statuses ['ok', 'ok', 'ok', 'not_filed', 'not_filed', 'not_filed']",
+   "detail": "6 rows; statuses ['ok', 'ok', 'ok', 'ok', 'ok', 'ok']",
    "pass": true
   },
   {
@@ -332,24 +417,57 @@
    "pass": true
   },
   {
-   "check": "T9 end to end on a made-up world (H1's mechanism planted): every row is the one the order names, at most 14 evaluations, the chain verifies, the truncation test in its registered form, an outcome is given",
-   "detail": "PASS, 7 evaluations, 1047.8 s",
+   "check": "T9 end to end on a made-up world (G3's mechanism planted; six hypotheses filed): every row is the one the order names, at most 14 evaluations, the chain verifies, the truncation test in its registered form, an outcome is given",
+   "detail": "CLOSED, 7 evaluations, 682.9 s",
    "pass": true
   }
  ],
  "files_sha256": {
-  "README.md": "6ad202142f266a5b9841724c408306412c66bcb4ac3eedf440101ded00371562",
-  "g12_counts.py": "c39dbc127ac8f048f2046c2d449fe52a5be07b5241a96452ee636eff516baf0c",
-  "g12_eval.py": "cd2fb2a9d23472354e0d15be4c37c6e24a9cfaf882a6fb230ee23fe542c35ab7",
+  "README.md": "ffe2836dc1e4c907bb134f32522cf7e243178cef8c3cdcb4b134b7c84119fe39",
+  "g12_counts.py": "b87563eda0efe303125635557fb117ca3fdf3c126f33d4c758b96cb01eaab706",
+  "g12_eval.py": "d92b7786489ccecf9f0c37f6d1fd39bf49599c83efe7ff3d841658f8babec9e7",
   "g12_harness.py": "6dace2041ab652c8b39d6a087fe872db2b1bfde8040d347b8144717edd5915f4",
-  "g12_panel.py": "b0c20d33c8bbfa5a7ce2c320a58576d6797e85cea8769fc3ef77a8acf8b9ed16",
-  "g12_precheck.py": "558a64e22ddfed50c85d9b9224ee3b96d0313fa7df1586a1f359d7697596846d",
+  "g12_panel.py": "e1b61af83e2ecd08f5544c25103c2ab77eaa995415777cb1dd6736c79e9c8cde",
+  "g12_precheck.py": "baf7528ce22a8c1a788b8988225e289086cd86ebf9a3bde1fd9d6e053a677cf1",
   "g12_run.py": "0142dd714404d63e5617f3365c4311fed62e4c0edbee519321113bbdcc5e1840",
-  "g12_signals.py": "23ae3abe63b877ea4d077a2639f61140f072442bd9ff4d6b435e38558695348f",
-  "g12_synthetic_tests.py": "1c8d51b3f733254b35507e294036caabab3a1c6969dd713c7d3d1e4afe6b8376"
+  "g12_signals.py": "b460df5e4545c8e20a48c5789630c517270991c3d520a0bb8ddd9d602ab0165f",
+  "g12_synthetic_tests.py": "2e0c9ec4051477987f097f314ba7e2df16f6d5c100d3a92d0b4b85f383cbf17b"
  },
  "info_made_up_worlds": {
   "T1": {
+   "G1": {
+    "S4": 4.959,
+    "S4_before": 5.599,
+    "control": 4.304,
+    "control_before": 9.384,
+    "first_bar": true,
+    "floor": 1.611,
+    "hyp": 9.263,
+    "hyp_before": 14.983,
+    "world": "band:14"
+   },
+   "G2": {
+    "S4": 4.812,
+    "S4_before": 4.318,
+    "control": -0.178,
+    "control_before": 1.115,
+    "first_bar": true,
+    "floor": 1.611,
+    "hyp": 4.634,
+    "hyp_before": 5.433,
+    "world": "ethlead:15"
+   },
+   "G3": {
+    "S4": 1.094,
+    "S4_before": 1.059,
+    "control": 2.96,
+    "control_before": 3.288,
+    "first_bar": true,
+    "floor": 1.5,
+    "hyp": 4.054,
+    "hyp_before": 4.347,
+    "world": "ethtrend:16"
+   },
    "H1": {
     "S4": 6.362,
     "S4_before": 6.954,
@@ -385,6 +503,33 @@
    }
   },
   "T2": {
+   "G1": {
+    "S2_cleared": 0,
+    "max_after": -5.648,
+    "mean_after": -7.163,
+    "mean_before": -0.133,
+    "min_after": -9.316,
+    "sd_before": 0.769,
+    "worlds": 20
+   },
+   "G2": {
+    "S2_cleared": 0,
+    "max_after": -0.661,
+    "mean_after": -2.208,
+    "mean_before": -0.034,
+    "min_after": -3.852,
+    "sd_before": 0.877,
+    "worlds": 20
+   },
+   "G3": {
+    "S2_cleared": 0,
+    "max_after": 0.785,
+    "mean_after": -0.391,
+    "mean_before": -0.114,
+    "min_after": -1.746,
+    "sd_before": 0.727,
+    "worlds": 20
+   },
    "H1": {
     "S2_cleared": 0,
     "max_after": -2.626,
@@ -414,6 +559,21 @@
    }
   },
   "T4": {
+   "G1": {
+    "aligned": -6.066,
+    "floor": 1.611,
+    "misaligned": -20.189
+   },
+   "G2": {
+    "aligned": -0.31,
+    "floor": 1.611,
+    "misaligned": 4.512
+   },
+   "G3": {
+    "aligned": 1.213,
+    "floor": 1.5,
+    "misaligned": 2.019
+   },
    "H1": {
     "aligned": -4.291,
     "floor": 1.611,
@@ -431,115 +591,89 @@
    }
   },
   "T8_end_to_end": {
-   "cleared": [
-    "H1"
-   ],
+   "cleared": [],
    "follow_up_order": [
-    "H1"
+    "G3"
    ],
-   "outcome": "PASS",
+   "outcome": "CLOSED",
    "refusal": null,
    "rows": [
     [
      "H1",
      "default",
      "ok",
-     11.067,
-     544,
-     153.3
+     -3.829,
+     522,
+     151.7
     ],
     [
      "H2",
      "default",
      "ok",
-     -1.671,
-     427,
-     84.7
+     -1.313,
+     428,
+     84.0
     ],
     [
      "H3",
      "default",
      "ok",
-     -8.383,
-     626,
-     180.6
+     -2.768,
+     604,
+     172.5
     ],
     [
      "G1",
      "default",
-     "not_filed",
-     null,
-     null,
-     0.0
+     "ok",
+     -6.288,
+     404,
+     102.1
     ],
     [
      "G2",
      "default",
-     "not_filed",
-     null,
-     null,
-     0.0
+     "ok",
+     -1.713,
+     531,
+     104.1
     ],
     [
      "G3",
      "default",
-     "not_filed",
-     null,
-     null,
-     0.0
+     "ok",
+     3.446,
+     439,
+     34.1
     ],
     [
-     "C-H1",
+     "C-G3",
      "default",
      "ok",
-     4.53,
-     535,
-     152.5
-    ],
-    [
-     "H1",
-     "late",
-     "ok",
-     -3.78,
-     541,
-     157.7
-    ],
-    [
-     "H1",
-     "corner08",
-     "ok",
-     11.804,
-     585,
-     171.1
-    ],
-    [
-     "H1",
-     "corner12",
-     "ok",
-     9.681,
-     509,
-     147.3
+     3.107,
+     443,
+     34.0
     ]
    ],
-   "seconds_total": 1047.8
+   "seconds_total": 682.9
   },
-  "timing_full_run_made_up_world_seconds": 1047.8
+  "timing_full_run_made_up_world_seconds": 682.9
  },
- "passed": 67,
- "seconds": 1692.5,
+ "passed": 84,
+ "seconds": 1641.8,
  "seconds_by_test": {
-  "T0": 2.6,
-  "T1": 9.7,
-  "T2": 65.7,
-  "T3": 545.4,
-  "T4": 4.3,
+  "T0": 4.3,
+  "T1": 15.8,
+  "T2": 110.3,
+  "T3": 791.4,
+  "T4": 7.8,
   "T6": 0.0,
-  "T7": 16.5,
-  "T8": 0.3,
-  "T9": 1047.8
+  "T7": 28.8,
+  "T8": 0.4,
+  "T9": 683.0
  },
  "stage": "1",
- "total": 67,
+ "total": 84,
  "versions": {
   "numba": "0.68.1",
   "numpy": "2.5.5",

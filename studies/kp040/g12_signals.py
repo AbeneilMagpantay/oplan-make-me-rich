@@ -20,12 +20,26 @@ Registered (defaults; the corners move every horizon and threshold to 0.8 x and 
                                             L hours before, on a quote volume at least k times its RMS over those L hours:
                                             follow the break, EVENT_SIZE of equity, hedged with as much of the other alts,
                                             equally, for H hours.                                    k 3.0  L 168 H 24
-  G1, G2, G3                       slots for the second assistant's hypotheses: NOT FILED (raise NotFiled) until the
-                                   coordinator supplies them (stage 1b).
+  The second assistant's three (notes/gen012_inventions_gemini.md, sha256 d53c60a7...1ca1655; stage 1b, coded word
+  for word with the coordinator's readings: a per-column TIMER: if |z| > tau then dir = sign, rem = H; else if rem > 0
+  then rem -= 1 and dir = 0 when rem reaches 0; an unknown z is no trigger; the weights on every row from dir):
+  G1 kp040_g1_t_altbtc_band_fade   arena T  per coin: z = the coin's log price against BTC minus its W-hour mean, over
+                                            its W-hour RMS (both windows include the hour); |z| > tau: dir = -sign(z)
+                                            for H hours (reset when the coin leaves the arena); raw_i = dir_i, BTC
+                                            -sum raw_i, all divided by the gross.                    W 48  tau 2.0  H 24
+  G2 kp040_g2_t_eth_bellwether     arena T  z = ETH's hourly log return minus BTC's, over that spread's W-hour RMS
+                                            (the window includes the hour); |z| > tau: dir = sign(z) for H hours;
+                                            +0.5 dir / N_t on the other alts in play, -0.5 dir BTC.  W 168 tau 3.0  H 24
+  G3 kp040_g3_e_ethbtc_quantile_breakout  arena E  log(ETH / BTC) above its W-hour (1 - q) quantile: dir = +1, below
+                                            its q quantile: dir = -1, for H hours; ETH +0.5 dir, BTC -0.5 dir.
+                                                                                                     W 240  q 0.05  H 72
 Controls (rule 7: the same rule with its claimed ingredient taken out):
   C-H1  H1 triggered and signed by the alt's RAW hourly return in units of its own RMS (the residual taken out)
   C-H2  H2 signalled by the RAW alt basket's H-hour return (BTC's part not taken out); the same hedged position
   C-H3  H3 without the volume condition (every break of the L-hour range)
+  C-G1  G1 on the coin's nominal USD log price (its text)
+  C-G2  G2 with ETH replaced at each hour by the in-play alt of minimum trailing W-hour quote volume (its text)
+  C-G3  G3 on ETH's nominal USD log price (its text)
 Late copy (S5): W_late[t] = W[t - 720] where the name may be held at t, else 0.
 
 THE EVENT BOOK (H1, H3 and their controls). An event (name i, decision row d, side s) holds s x EVENT_SIZE in i and
@@ -70,9 +84,14 @@ HYPS = {
            "control": "C-H2", "params": {"k": 2.0, "H": 72, "W": 720}},
     "H3": {"name": "kp040_h3_t_volume_breakout", "arena": "T", "kind": "event", "trigger": "breakout_volume",
            "control": "C-H3", "params": {"k": 3.0, "L": 168, "H": 24}},
-    "G1": {"name": None, "arena": None, "kind": "slot", "control": "C-G1", "params": {}},
-    "G2": {"name": None, "arena": None, "kind": "slot", "control": "C-G2", "params": {}},
-    "G3": {"name": None, "arena": None, "kind": "slot", "control": "C-G3", "params": {}},
+    # The second assistant's three inventions (notes/gen012_inventions_gemini.md, sha256 d53c60a7...1ca1655, commit
+    # bbd8931), coded word for word in stage 1b by the coordinator's ruling 5 (section 5.4 of the plan).
+    "G1": {"name": "kp040_g1_t_altbtc_band_fade", "arena": "T", "kind": "gtimer", "sig": "altbtc_band",
+           "control": "C-G1", "params": {"W": 48, "tau": 2.0, "H": 24}},
+    "G2": {"name": "kp040_g2_t_eth_bellwether", "arena": "T", "kind": "gtimer", "sig": "eth_spread",
+           "control": "C-G2", "params": {"W": 168, "tau": 3.0, "H": 24}},
+    "G3": {"name": "kp040_g3_e_ethbtc_quantile_breakout", "arena": "E", "kind": "gtimer", "sig": "ethbtc_quantile",
+           "control": "C-G3", "params": {"W": 240, "q": 0.05, "H": 72}},
 }
 CONTROLS = {
     "C-H1": {"name": "kp040_ctl_h1_raw_return", "arena": "T", "kind": "event", "trigger": "raw",
@@ -81,9 +100,12 @@ CONTROLS = {
              "params": {"k": 2.0, "H": 72, "W": 720}},
     "C-H3": {"name": "kp040_ctl_h3_no_volume", "arena": "T", "kind": "event", "trigger": "breakout",
              "params": {"k": 3.0, "L": 168, "H": 24}},
-    "C-G1": {"name": None, "arena": None, "kind": "slot", "params": {}},
-    "C-G2": {"name": None, "arena": None, "kind": "slot", "params": {}},
-    "C-G3": {"name": None, "arena": None, "kind": "slot", "params": {}},
+    "C-G1": {"name": "kp040_ctl_g1_usd_band", "arena": "T", "kind": "gtimer", "sig": "usd_band",
+             "params": {"W": 48, "tau": 2.0, "H": 24}},
+    "C-G2": {"name": "kp040_ctl_g2_min_volume_leader", "arena": "T", "kind": "gtimer", "sig": "minvol_spread",
+             "params": {"W": 168, "tau": 3.0, "H": 24}},
+    "C-G3": {"name": "kp040_ctl_g3_ethusd_quantile", "arena": "E", "kind": "gtimer", "sig": "ethusd_quantile",
+             "params": {"W": 240, "q": 0.05, "H": 72}},
 }
 
 
@@ -117,7 +139,7 @@ def params_for(run: str, label: str) -> dict:
     f = CORNERS[label]
     out = {}
     for key, v in p.items():
-        if key == "k":
+        if key in ("k", "tau", "q"):                   # thresholds (G1, G2: tau; G3: the quantile level q)
             out[key] = round(v * f, 10)
         elif key == "H":
             out[key] = int(min(max(round_half_up(v * f), H_MIN), H_MAX))
@@ -234,8 +256,8 @@ def shift_ahead(a: np.ndarray, k: int) -> np.ndarray:
 
 # ---------------------------------------------------------------- the context
 def context(store: G.Store, leak: int = 0) -> dict:
-    """Everything a book of arena T needs: the panel, the masks, closes and hourly log returns (leak: TESTS ONLY)."""
-    mem = G.membership(store)
+    """Everything a book needs: the panel, the masks, closes and hourly log returns (leak: TESTS ONLY)."""
+    mem = G.membership(store) if store.arena == "T" else None
     syms = G.arena_symbols(store, mem)
     pan = G.Panel(store, syms)
     ms = G.arena_masks(store, pan, mem)
@@ -243,7 +265,8 @@ def context(store: G.Store, leak: int = 0) -> dict:
     if leak:
         close = shift_ahead(close, leak)
     return {"panel": pan, "symbols": syms, "alive": ms["alive"], "alts": ms["alts"], "close": close,
-            "r": logret(close), "jb": pan.col.get(BTC), "mem": mem, "arena": store.arena, "leak": leak}
+            "r": logret(close), "jb": pan.col.get(BTC), "je": pan.col.get(ETH), "mem": mem, "arena": store.arena,
+            "leak": leak}
 
 
 # ---------------------------------------------------------------- the per-name event book (H1, H3, controls)
@@ -442,6 +465,192 @@ def build_style(store: G.Store, run: str, label: str, leak: int = 0) -> tuple:
     return W, ctx["symbols"], ctx["panel"].grid, det
 
 
+# ---------------------------------------------------------------- the second assistant's G1, G2, G3 (word for word)
+def _timer_impl(z, active, tau, H, sign_mult, reset_inactive):
+    """The timer of its text, per column: rem and dir start at 0; where reset_inactive and the column is not active,
+    rem = dir = 0 (G1: "reset to 0 whenever coin i leaves active T"; G2: "0 when inactive"); else if |z| > tau
+    (strict): dir = sign_mult x sign(z), rem = H; else if rem > 0: rem -= 1, and dir = 0 when rem reaches 0. An unknown
+    z (NaN) is no trigger and the timer keeps counting down (the coordinator's ruling)."""
+    T, K = z.shape
+    d = np.zeros((T, K))
+    fire = np.zeros((T, K), dtype=np.bool_)
+    for k in range(K):
+        rem = 0
+        cur = 0.0
+        for t in range(T):
+            if reset_inactive and not active[t, k]:
+                rem = 0
+                cur = 0.0
+                continue
+            s = z[t, k]
+            if s == s and abs(s) > tau:
+                cur = sign_mult * (1.0 if s > 0 else -1.0)
+                rem = H
+                fire[t, k] = True
+            elif rem > 0:
+                rem -= 1
+                if rem == 0:
+                    cur = 0.0
+            d[t, k] = cur
+    return d, fire
+
+
+try:
+    import numba as _nb
+    _timer_fast = _nb.njit(cache=False, nogil=True)(_timer_impl)
+except Exception:  # pragma: no cover
+    _timer_fast = _timer_impl
+
+
+def g_timer(z: np.ndarray, active: np.ndarray, tau: float, H: int, sign_mult: float, reset_inactive: bool) -> tuple:
+    z2 = np.ascontiguousarray(z.reshape(z.shape[0], -1), dtype=np.float64)
+    a2 = np.ascontiguousarray(active.reshape(active.shape[0], -1), dtype=np.bool_)
+    d, fire = _timer_fast(z2, a2, float(tau), int(H), float(sign_mult), bool(reset_inactive))
+    return d.reshape(z.shape), fire.reshape(z.shape)
+
+
+def band_z(x: np.ndarray, W: int) -> np.ndarray:
+    """G1 (its line 13): dev[t] = x[t] - mean(x[t - W + 1 : t + 1]); rms[t] = sqrt(mean(dev[t - W + 1 : t + 1] ** 2));
+    z = dev / rms where rms > 0, else 0.0; unknown (NaN) where a value of either window is unknown. Running sums from
+    row 0 (the windows include the current hour, as written)."""
+    S, ok = window_sum_incl(x, W)
+    dev = np.where(ok, x - S / float(W), np.nan)
+    with np.errstate(invalid="ignore"):
+        S2, ok2 = window_sum_incl(dev * dev, W)
+        rms = np.sqrt(np.maximum(np.where(ok2, S2, 0.0), 0.0) / float(W))
+        z = np.where(rms > 0, dev / np.where(rms > 0, rms, 1.0), 0.0)
+    return np.where(ok2, z, np.nan)
+
+
+def spread_z(e: np.ndarray, W: int) -> np.ndarray:
+    """G2 (its line 30): rms[t] = sqrt(mean(e[t - W + 1 : t + 1] ** 2)); z = e / rms where rms > 0, else 0.0; unknown
+    where a value of the window is unknown."""
+    with np.errstate(invalid="ignore"):
+        S2, ok = window_sum_incl(e * e, W)
+        rms = np.sqrt(np.maximum(np.where(ok, S2, 0.0), 0.0) / float(W))
+        z = np.where(rms > 0, e / np.where(rms > 0, rms, 1.0), 0.0)
+    return np.where(ok & np.isfinite(e), z, np.nan)
+
+
+def quantile_signal(x: np.ndarray, W: int, q: float) -> np.ndarray:
+    """G3 (its lines 47-48): over x[t - W + 1 : t + 1], q_hi = quantile(window, 1 - q), q_lo = quantile(window, q)
+    (numpy's default, linear); +1 where x[t] > q_hi, -1 where x[t] < q_lo, 0 inside; NaN where a value of the window is
+    unknown (no trigger)."""
+    n = len(x)
+    out = np.full(n, np.nan)
+    if n < W:
+        return out
+    win = np.lib.stride_tricks.sliding_window_view(x, W)
+    ok = np.all(np.isfinite(win), axis=1)
+    qh = np.full(len(win), np.nan)
+    ql = np.full(len(win), np.nan)
+    if ok.any():
+        qh[ok] = np.quantile(win[ok], 1.0 - q, axis=1)
+        ql[ok] = np.quantile(win[ok], q, axis=1)
+    xv = x[W - 1:]
+    s = np.where(xv > qh, 1.0, np.where(xv < ql, -1.0, 0.0))
+    out[W - 1:] = np.where(ok, s, np.nan)
+    return out
+
+
+def g_signal(ctx: dict, sig: str, p: dict) -> dict:
+    """The signal and the timer of G1, G2, G3 and their controls (its text, word for word; section 5.4)."""
+    close, r, alts, alive, jb, je = ctx["close"], ctx["r"], ctx["alts"], ctx["alive"], ctx["jb"], ctx["je"]
+    n = close.shape[0]
+    btc = close[:, jb] if jb is not None else np.full(n, np.nan)
+    if sig in ("altbtc_band", "usd_band"):                       # G1, C-G1
+        with np.errstate(divide="ignore", invalid="ignore"):
+            x = np.log(close / btc[:, None]) if sig == "altbtc_band" else np.log(close)
+        z = band_z(x, int(p["W"]))
+        d, fire = g_timer(z, alts, p["tau"], int(p["H"]), -1.0, True)
+        return {"dir": d, "fire": fire, "per_coin": True}
+    if sig in ("eth_spread", "minvol_spread"):                   # G2, C-G2
+        rb = r[:, jb] if jb is not None else np.full(n, np.nan)
+        W = int(p["W"])
+        if sig == "eth_spread":
+            e = (r[:, je] - rb) if je is not None else np.full(n, np.nan)
+            z = spread_z(e, W)
+            act = alts[:, je] if je is not None else np.zeros(n, dtype=bool)
+            leader = np.full(n, -1 if je is None else je, dtype=np.int64)
+        else:
+            qv = ctx["panel"].field("quote_volume")
+            if ctx.get("leak"):
+                qv = shift_ahead(qv, ctx["leak"])
+            Sq, okq = window_sum_incl(qv, W)
+            elig = alts & okq
+            score = np.where(elig, Sq, np.inf)
+            leader = np.where(elig.any(axis=1), np.argmin(score, axis=1), -1).astype(np.int64)
+            E = r - rb[:, None]
+            zall = spread_z(E, W)
+            z = np.where(leader >= 0, zall[np.arange(n), np.maximum(leader, 0)], np.nan)
+            act = leader >= 0
+        d, fire = g_timer(z, act, p["tau"], int(p["H"]), 1.0, True)
+        return {"dir": d, "fire": fire, "per_coin": False, "leader": leader}
+    if sig in ("ethbtc_quantile", "ethusd_quantile"):            # G3, C-G3
+        with np.errstate(divide="ignore", invalid="ignore"):
+            x = np.log(close[:, je] / btc) if sig == "ethbtc_quantile" else np.log(close[:, je])
+        s = quantile_signal(x, int(p["W"]), float(p["q"]))
+        d, fire = g_timer(s, np.ones(n, dtype=bool), 0.5, int(p["H"]), 1.0, False)
+        return {"dir": d, "fire": fire, "per_coin": False}
+    raise ValueError(sig)
+
+
+def g_weights(sp: dict, sg: dict, ctx: dict) -> np.ndarray:
+    """The weights of every row from the timers' directions, by its formulas: G1 (line 15): raw_i = dir_i on the
+    in-play alts, raw_btc = -sum raw_i, all divided by G = sum |raw_i| + |raw_btc|; G2 (line 32): +0.5 dir / N_t on the
+    N_t in-play alts other than the leader (ETHUSDT; for C-G2 the minimum-volume coin), -0.5 dir in BTCUSDT; G3 (line
+    49): +0.5 dir in ETHUSDT, -0.5 dir in BTCUSDT where both legs may be held (the arena's rule). An arena-T book with
+    fewer than 10 names in play, or with BTCUSDT not tradable, is flat (the coordinator's ruling)."""
+    alts, alive, jb, je = ctx["alts"], ctx["alive"], ctx["jb"], ctx["je"]
+    Tn, K = alive.shape
+    W = np.zeros((Tn, K))
+    d = sg["dir"]
+    if sp["arena"] == "E":
+        ok = (d != 0) & alive[:, jb] & alive[:, je]
+        W[ok, je] = 0.5 * d[ok]
+        W[ok, jb] = -0.5 * d[ok]
+        return W
+    n_in = alts.sum(axis=1)
+    btc_ok = alive[:, jb] if jb is not None else np.zeros(Tn, dtype=bool)
+    if sg["per_coin"]:
+        raw = np.where(alts, d, 0.0)
+        tot = np.cumsum(raw, axis=1)[:, -1]
+        gsum = np.cumsum(np.abs(raw), axis=1)[:, -1] + np.abs(tot)
+        ok = (gsum > 0) & (n_in >= MIN_CS) & btc_ok
+        with np.errstate(invalid="ignore", divide="ignore"):
+            W = np.where(ok[:, None], raw / np.where(gsum > 0, gsum, 1.0)[:, None], 0.0)
+            W[:, jb] = np.where(ok, -tot / np.where(gsum > 0, gsum, 1.0), 0.0)
+        return W
+    lead = sg["leader"]
+    S = alts.copy()
+    has = lead >= 0
+    S[np.nonzero(has)[0], lead[has]] = False
+    N = S.sum(axis=1)
+    dd = d.reshape(-1)
+    ok = (dd != 0) & (N >= MIN_CS) & btc_ok & (n_in >= MIN_CS)
+    W = np.where(S & ok[:, None], (0.5 * dd / np.maximum(N, 1))[:, None], 0.0)
+    W[:, jb] = np.where(ok, -0.5 * dd, 0.0)
+    return W
+
+
+def build_gtimer(store: G.Store, run: str, label: str, leak: int = 0) -> tuple:
+    sp = spec(run)
+    p = params_for(run, label)
+    ctx = context(store, leak=leak)
+    sg = g_signal(ctx, sp["sig"], p)
+    W = UP.uweights(g_weights(sp, sg, ctx))
+    joint = sp["arena"] == "E"
+    if label == "late":
+        W = late_copy(W, ctx["alive"], joint)
+    fire = sg["fire"]
+    rows = np.nonzero(fire.any(axis=1) if fire.ndim == 2 else fire)[0]
+    det = {"params": p, "panel": ctx["panel"], "rows": rows, "gtimer": True, "sig": sp["sig"], "arena": sp["arena"],
+           "fire": fire, "z_dir": sg["dir"], "per_coin": sg["per_coin"], "leader": sg.get("leader"),
+           "alive": ctx["alive"], "alts": ctx["alts"], "jb": ctx["jb"], "je": ctx["je"], "H": p["H"],
+           "joint": joint, "n_fire": int(np.sum(fire)), "late_lag": LATE_LAG_H if label == "late" else None}
+    return W, ctx["symbols"], ctx["panel"].grid, det
+
+
 # ---------------------------------------------------------------- one evaluation's weights
 def build(store: G.Store, run: str, label: str = "default", leak: int = 0) -> tuple:
     """(W on the panel grid, symbols, grid, detail) of one evaluation: run in HYPS or CONTROLS, label in LABELS.
@@ -457,4 +666,6 @@ def build(store: G.Store, run: str, label: str = "default", leak: int = 0) -> tu
         return build_event(store, run, label, leak=leak)
     if sp["kind"] == "style":
         return build_style(store, run, label, leak=leak)
+    if sp["kind"] == "gtimer":
+        return build_gtimer(store, run, label, leak=leak)
     raise ValueError(sp["kind"])

@@ -10,12 +10,13 @@ Adapted from studies/kp039/g11_counts.py (not imported). What it counts (generat
   arena E: the same for DEV (ETHUSDT and BTCUSDT tradable hours), for the second assistant's slots;
   bars:    repeated hours, hours missing inside the stored span, gap rows and unusable hours on DEV, repeated funding
            settlements (totals over the panel names; BTCUSDT and ETHUSDT apart);
-  books:   for H1, H2, H3 and their controls, defaults and corners, from the books' WEIGHTS only (built from each rule's
-           signal at its own hour; no return of any position, no return after a decision is computed): the trigger rows
+  books:   for H1, H2, H3, G1, G2 (arena T), G3 (arena E; stage 1b) and their controls, defaults and corners, from
+           the books' WEIGHTS only (built from each rule's signal at its own hour; no return of any position, no
+           return after a decision is computed): the trigger rows
            per year (events per year for the per-name books, by side), the rows with at least one trigger, the entries
            of the book from flat per year, the share of the span's hours with any position, the average number of names
            with a position of more than 0.01 when held, the average gross of the weights over the span, the longest
-           continuous stretch in a position;
+           continuous stretch in a position; for G1 the coins in a position per hour and its hours at full gross;
   times:   building the store; one build of each book; the price-free parts of a rebuild at five cuts.
 Output: studies/kp040/g12_counts_stage1.json.
 """
@@ -103,6 +104,22 @@ def book_counts(store: G.Store, run: str, label: str, span: pd.Timestamp) -> dic
                                        "short": per_year(r[ev["side"] < 0], g, lo)}
         out["events_flat_for_cross_section"] = int(np.sum(ev["flat"] & (r >= lo)))
         out["distinct_names_with_an_event"] = int(len(np.unique(ev["cols"][r >= lo])))
+    elif det.get("gtimer"):
+        f2 = det["fire"].reshape(len(g), -1)
+        trig = np.repeat(np.arange(len(g)), f2.sum(axis=1))
+        out["coin_or_signal_triggers_per_year"] = per_year(trig, g, lo)
+        d = det["z_dir"].reshape(len(g), -1)
+        out["trigger_rows_by_side"] = {"up": per_year(np.nonzero((f2 & (d > 0)).any(axis=1))[0], g, lo),
+                                       "down": per_year(np.nonzero((f2 & (d < 0)).any(axis=1))[0], g, lo)}
+        if det["per_coin"]:
+            jb = det["jb"]
+            coins = (np.abs(np.delete(W, jb, axis=1)) > 0).sum(axis=1)[lo:]
+            hl = held[lo:]
+            out["coins_in_a_position_per_hour"] = {
+                "median_over_span_hours": float(np.median(coins)),
+                "median_over_hours_held": float(np.median(coins[hl])) if hl.any() else 0.0,
+                "max": int(coins.max())}
+            out["hours_at_full_gross"] = int(np.sum(np.abs(W[lo:]).sum(axis=1) >= 0.999))
     else:
         out["decisions_flat"] = int(sum(1 for x in det["flat_reason"] if x))
         out["decision_rows_by_side"] = {"up": per_year(det["rows"][det["side"] > 0], g, lo),
@@ -119,7 +136,7 @@ def main() -> int:
     t0 = time.time()
     out = {"what": "KP-040 stage 1 counts (counts and times only; no return of any position and no return after any "
                    "decision; the books' trigger rows and weights from each rule's signal at its own hour)",
-           "stage": "1"}
+           "stage": "1b (the second assistant's G1, G2, G3 coded and counted from their own signals)"}
     ta = time.time()
     sT = G.build_store("T", strict=True, log=print)
     out["seconds_build_store_T"] = round(time.time() - ta, 1)
@@ -155,7 +172,7 @@ def main() -> int:
     out["bars_T_panel"] = bar_totals(sT, syms)
     del pan, ms
     books = {}
-    for run in ("H1", "C-H1", "H2", "C-H2", "H3", "C-H3"):
+    for run in ("H1", "C-H1", "H2", "C-H2", "H3", "C-H3", "G1", "C-G1", "G2", "C-G2"):
         for label in ("default", "corner08", "corner12"):
             if run.startswith("C-") and label != "default":
                 continue
@@ -190,6 +207,15 @@ def main() -> int:
                       "parts": [{"part": a, "days": b} for a, b in EV.part_plan(G.DEV_START)],
                       "hours_both_legs_tradable": int(both[loE:].sum()), "dev_hours": int(len(both) - loE),
                       "rows_dropped_at_cut": sE.dropped}
+    for run in ("G3", "C-G3"):                                   # stage 1b: the second assistant's arena-E book
+        for label in ("default", "corner08", "corner12"):
+            if run.startswith("C-") and label != "default":
+                continue
+            books[f"{run} {label}"] = book_counts(sE, run, label, G.DEV_START)
+            b = books[f"{run} {label}"]
+            print(f"{run} {label}: triggers {b['trigger_rows_per_year']}, entries {b['entries_from_flat_per_year']}, "
+                  f"share held {round(b['share_of_span_hours_in_a_position'], 4)}", flush=True)
+    out["books"] = books
     out["seconds"] = round(time.time() - t0, 1)
     out["kernel_combined"] = json.loads((ROOT / "kernel.lock").read_text(encoding="ascii"))["combined"]
     out["files_sha256"] = EV.study_hashes()

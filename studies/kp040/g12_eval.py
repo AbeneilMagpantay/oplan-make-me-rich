@@ -9,6 +9,7 @@ whole-book target, the memory floor, file hashes. CHANGED for generation 12:
   - the truncation cuts gain 22:00 and 23:00 UTC of the last day of every DEV month, and a seed of their own;
   - event_check: the row-level check of the per-name event books (H1, H3, their controls), written apart from
     g12_signals.event_book (spans from a reverse scan, masks from running counts of rows that may not be held);
+  - timer_check_g (stage 1b): the row-level check of the second assistant's timer books G1, G2, G3, written apart;
   - STUDY_FILES are the g12 files.
 omr.sandbox and omr.evaluate are never imported.
 """
@@ -466,6 +467,8 @@ def hold_check(det: dict, W: np.ndarray, lo: int) -> dict:
     and the alive table cut at t (a name keeps its target only if it may be held on every row d .. t)."""
     if "events" in det:
         return event_check(det, W, lo)
+    if det.get("gtimer"):
+        return timer_check_g(det, W, lo)
     if "targets" not in det:
         return {"pass": None, "note": "not applicable (no targets in the detail)"}
     targets, rows, H, alive = det["targets"], det["rows"], det["H"], det["alive"]
@@ -521,6 +524,80 @@ def event_check(det: dict, W: np.ndarray, lo: int) -> dict:
     bad = np.nonzero(~np.all(exp[lo:] == W[lo:], axis=1))[0]
     return {"pass": bool(len(bad) == 0), "rows_checked": int(Tn - lo), "rows_differing": int(len(bad)),
             "events": int(len(rows))}
+
+
+def timer_check_g(det: dict, W: np.ndarray, lo: int) -> dict:
+    """The row-level check of the second assistant's timer books (G1, G2, G3, controls), written apart from
+    g12_signals._timer_impl and g_weights: dir at row t is the side of the LAST trigger row d <= t (of the coin, for G1)
+    if t - d < H and the timer was active on every row d .. t (G1: the coin in play; G2: ETHUSDT in play; C-G2: a
+    leader exists; G3: always), else 0 (the timer's closed form); the weights are rebuilt row by row from dir by the
+    text's formulas (G1: raw_i = dir_i, the BTC leg -sum, divided by the gross; G2: +0.5 dir / N_t on the other alts in
+    play, -0.5 dir BTC; G3: the pair where both legs may be held; an arena-T book flat with fewer than 10 names in play
+    or BTCUSDT not tradable), through the kernel's weight rule; a late copy 720 rows later under the masks at t."""
+    fire, dirs, H, alive, alts = det["fire"], det["z_dir"], int(det["H"]), det["alive"], det["alts"]
+    jb, je, sig = det["jb"], det["je"], det["sig"]
+    Tn, K = alive.shape
+    f2 = fire.reshape(Tn, -1)
+    d2 = dirs.reshape(Tn, -1)
+    if sig in ("altbtc_band", "usd_band"):
+        act = alts
+    elif sig == "eth_spread":
+        act = alts[:, [je]]
+    elif sig == "minvol_spread":
+        act = (det["leader"] >= 0)[:, None]
+    else:
+        act = np.ones((Tn, 1), dtype=bool)
+    dd = np.zeros_like(d2)
+    for k in range(f2.shape[1]):
+        last, side = -1, 0.0
+        for t in range(Tn):
+            if not act[t, k]:
+                last = -1
+                continue
+            if f2[t, k]:
+                last, side = t, d2[t, k]
+            if last >= 0 and t - last < H:
+                dd[t, k] = side
+    base = np.zeros((Tn, K))
+    for t in range(Tn):
+        if det["arena"] == "E":
+            if dd[t, 0] != 0 and alive[t, jb] and alive[t, je]:
+                base[t, je], base[t, jb] = 0.5 * dd[t, 0], -0.5 * dd[t, 0]
+            continue
+        cols = np.nonzero(alts[t])[0]
+        if len(cols) < G.MIN_CS or not alive[t, jb]:
+            continue
+        if det["per_coin"]:
+            raw = dd[t, cols]
+            tot = 0.0
+            g = 0.0
+            for v in raw:
+                tot += v
+                g += abs(v)
+            g += abs(tot)
+            if g > 0:
+                base[t, cols] = raw / g
+                base[t, jb] = -tot / g
+        else:
+            ld = det["leader"][t]
+            others = [c for c in cols if c != ld]
+            if dd[t, 0] != 0 and len(others) >= G.MIN_CS:
+                base[t, others] = 0.5 * dd[t, 0] / len(others)
+                base[t, jb] = -0.5 * dd[t, 0]
+    base = UP.uweights(base)
+    lag = det.get("late_lag")
+    if lag:
+        exp = np.zeros_like(base)
+        exp[lag:] = base[:-lag]
+        if det["joint"]:
+            bad = ((exp != 0) & ~alive).any(axis=1)
+            exp[bad] = 0.0
+        else:
+            exp = np.where(alive, exp, 0.0)
+    else:
+        exp = base
+    bad = np.nonzero(~np.all(exp[lo:] == W[lo:], axis=1))[0]
+    return {"pass": bool(len(bad) == 0), "rows_checked": int(Tn - lo), "rows_differing": int(len(bad))}
 
 
 # ---------------------------------------------------------------- one evaluation (as g11_eval.py)

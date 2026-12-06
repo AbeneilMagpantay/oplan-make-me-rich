@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T18:44:40Z",
+ "at": "2026-12-06T19:55:41Z",
  "comparisons": {
   "E-A": {
    "liquidation_flags_identical": true,
@@ -55,15 +55,15 @@
   "T": 0.00125
  },
  "files_sha256": {
-  "README.md": "6ad202142f266a5b9841724c408306412c66bcb4ac3eedf440101ded00371562",
-  "g12_counts.py": "c39dbc127ac8f048f2046c2d449fe52a5be07b5241a96452ee636eff516baf0c",
-  "g12_eval.py": "cd2fb2a9d23472354e0d15be4c37c6e24a9cfaf882a6fb230ee23fe542c35ab7",
+  "README.md": "ffe2836dc1e4c907bb134f32522cf7e243178cef8c3cdcb4b134b7c84119fe39",
+  "g12_counts.py": "b87563eda0efe303125635557fb117ca3fdf3c126f33d4c758b96cb01eaab706",
+  "g12_eval.py": "d92b7786489ccecf9f0c37f6d1fd39bf49599c83efe7ff3d841658f8babec9e7",
   "g12_harness.py": "6dace2041ab652c8b39d6a087fe872db2b1bfde8040d347b8144717edd5915f4",
-  "g12_panel.py": "b0c20d33c8bbfa5a7ce2c320a58576d6797e85cea8769fc3ef77a8acf8b9ed16",
-  "g12_precheck.py": "558a64e22ddfed50c85d9b9224ee3b96d0313fa7df1586a1f359d7697596846d",
+  "g12_panel.py": "e1b61af83e2ecd08f5544c25103c2ab77eaa995415777cb1dd6736c79e9c8cde",
+  "g12_precheck.py": "baf7528ce22a8c1a788b8988225e289086cd86ebf9a3bde1fd9d6e053a677cf1",
   "g12_run.py": "0142dd714404d63e5617f3365c4311fed62e4c0edbee519321113bbdcc5e1840",
-  "g12_signals.py": "23ae3abe63b877ea4d077a2639f61140f072442bd9ff4d6b435e38558695348f",
-  "g12_synthetic_tests.py": "1c8d51b3f733254b35507e294036caabab3a1c6969dd713c7d3d1e4afe6b8376"
+  "g12_signals.py": "b460df5e4545c8e20a48c5789630c517270991c3d520a0bb8ddd9d602ab0165f",
+  "g12_synthetic_tests.py": "2e0c9ec4051477987f097f314ba7e2df16f6d5c100d3a92d0b4b85f383cbf17b"
  },
  "inplay_mask_equal_to_kernel_inplay_matrix": true,
  "kernel_call": "g12_eval.run_engine -> omr.engine.run_block_u(op, cl, av, dn, up, fr, W[s-1:e], cost_rate) over grid rows s = DEV start .. e = DEV end, on g12_panel.Panel.engine() arrays",
@@ -73,7 +73,7 @@
  "pass": true,
  "rebalance_events_compared_total": 16195,
  "rows_compared_total": 131328,
- "seconds": 18.7,
+ "seconds": 19.7,
  "stage": "1",
  "target": 1e-09,
  "versions": {

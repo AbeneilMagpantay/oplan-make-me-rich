@@ -43,7 +43,12 @@ The test switch (made-up worlds only; writes only under _build/kp040):
 
     .venv\Scripts\python.exe -I studies\kp040\g12_run.py --plan-sha256 <sha256 of DIR\PLAN.md> --all --test-world idio:3 --test-dir _build\kp040\<DIR>
 
-## The second assistant's slots
+## The second assistant's three (stage 1b)
 
-G1, G2 and G3 raise "not filed" (g12_signals.NotFiled) and are logged "not_filed" by the runner until the coordinator
-supplies the second assistant's rules and orders them coded (stage 1b), with their controls C-G1 to C-G3.
+G1, G2 and G3 are the second assistant's three inventions (notes/gen012_inventions_gemini.md, sha256
+d53c60a7e50c8d132db2ec6af1595508e11edc93831fee05a6ad6d10b5ca1655, 11414 bytes), ruled readable by the coordinator and
+coded word for word in g12_signals.py (g_timer, band_z, spread_z, quantile_signal, g_signal, g_weights, build_gtimer)
+with the controls its text names: C-G1 (the coin's USD price), C-G2 (the minimum-volume coin in ETH's place), C-G3
+(ETH's USD price). G1 and G2 trade in arena T, G3 in arena E (ETH against BTC). The row-level check of their timers is
+g12_eval.timer_check_g. Made-up worlds for them: "band" (G1), "ethlead" (G2), "ethtrend" (G3). The registered order is
+H1, H2, H3, G1, G2, G3.
