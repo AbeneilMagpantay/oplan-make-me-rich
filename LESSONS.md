@@ -837,3 +837,36 @@ without G8, lesson 83.)
 144. A line given to the owner to paste is an instruction to the second assistant and is read to the letter: "Do
      not open any other folder" kept it out of the file of counts it had been pointed to (as in LESSONS 125).
      PROCESS: the line names what may be read ("read only the files this note names") rather than what may not.
+
+## From generation 10, round 1, the premise study of the human's idea that 45 days are enough because more data can be made from them (generations/gen010/REPORT.md; studies/kp038/)
+
+145. A loop that improves itself on 45 days learns the 45 days. Choosing among some 200 rules on each piece, its
+     picks scored 6.27 on the piece they learned from and 0.36 on the next 45 real days (BTC hourly, 19 pieces,
+     2020 to mid-2022); joined over 855 days they read 0.124 after costs against a floor of 1.549. The gap between
+     the two numbers is the price of choosing on a short sample.
+146. Data made from a sample did not stand in for days. With 20 made paths beside the real piece the same loop
+     read -0.736 (reshuffled blocks), -0.089 (a drift and volatility model) and -0.829 (phase-randomised
+     surrogates, the second assistant's method): below the real piece alone in all three kinds, and the two kinds
+     that keep the piece's sample correlations traded more and lost more. On a made-up world with a planted
+     lasting signal two of the kinds read ABOVE the real piece alone. Made data can sharpen a choice where
+     something lasting exists; it cannot supply the lasting thing.
+147. The coordinator's own formulas need the same reading as a researcher's. Arm B2's recursion as the brief wrote
+     it had no pull to a level and an uncentred pool of shocks; an independent reader found it with made-up crash
+     pieces. One test's band and one item of the screen (S4 against a yardstick that is mostly its own costs)
+     were also the coordinator's and also wrong. PROCESS: a formula the coordinator writes into a brief is named
+     as such and is on the independent reader's list.
+148. A check of the tool that cannot fail teaches nothing. The planted world of the first test could not see a
+     misaligned walk-forward; the reader's world whose planted direction flips at every piece could (-5.10 for
+     the right alignment, +5.93 for the wrong one). PROCESS: for every alignment a study depends on, one made-up
+     world in which the wrong alignment wins and the right one loses.
+149. A premise study of a method can be planned, read independently twice, frozen and read in about two hours
+     when the reading itself takes seconds: the coordinator then runs the readings itself, once, and the question
+     of re-runs does not arise. A row without a reading decides nothing (a fault or a void is never a close).
+150. The second assistant's part worked when it was asked for one thing in an exact form (one method, its input
+     and output named, codable from its text alone): its file came two minutes after the human pasted the line,
+     blind to the plan and the code, and was coded word for word. PROCESS: a call to it names the form of the
+     answer exactly and a deadline by the clock; the freeze waits for a file that is on its way.
+151. The human's word after an answer he did not want was "continue". It was read as the go-ahead for the one
+     step on offer, both readings were told to him the same turn, and the step was on DEV only, free and
+     stoppable by one word. PROCESS: before ending a turn that leaves him a choice, the words that order each
+     thing are defined; a word that is none of them is read toward the cheap, reversible step, and said so.

@@ -3326,3 +3326,46 @@ kernel_combined d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07
 Stage 2 is ordered: the coordinator itself runs the whole order once (C, H, A, B1, B2, B3, then the follow-ups
 that fall due), then the summary. The runner refuses unless the plan, the six files and the kernel lock's hash
 are those above. Nothing is re-run. No reading of the study exists at this commit.
+
+## 2026-12-06 (coordinator) KP-038 closed, generation 10 closed with no pass: no arm clears the first bar (the real piece alone 0.124; with made data -0.736, -0.089 and -0.829; floor 1.549); the human's idea that 45 days are enough because more data can be made from them is closed; the search stays over as set up
+
+The readings ran once, from 20:25:52 to 20:26:17 on 2026-12-06, started by the coordinator itself after the freeze
+of 20:25 (commit 55f401e; plan sha256 7c05210cd3bb4778da52dd6652cf6a24003f4af5bf88ede9b1b361dbda819194). Six
+evaluations of fourteen. Report: `generations/gen010/REPORT.md`.
+
+The joined out-of-sample account of each arm over 855 real days of BTC (19 pieces of 45 days, each traded by the
+rule the loop had picked on the piece before), Sharpe after costs of 7.5 bps per side (before costs), and the
+parts of 2020, 2021 and 2022:
+
+- A, learning on the real piece alone: 0.124 (0.477); -0.054, 0.576, 0.022.
+- B1, with 20 paths of reshuffled blocks: -0.736 (-0.024); -0.075, -0.761, -1.839.
+- B2, with 20 paths of a drift and volatility model: -0.089 (0.101); 0.106, -0.396, 0.390.
+- B3, with 20 paths by the second assistant's method: -0.829 (-0.377); 0.377, -1.838, -2.101.
+- The yardsticks: no loop -1.125 (0.110); holding BTC 0.589.
+
+RULED:
+
+1. No arm clears the first bar: all four fail S2 (floor 1.549) and S3 (a year at or below zero). S0 and S1 hold
+   for all. No late copy and no corner was due.
+2. By rule 9 the idea is CLOSED at the first bar. Nothing follows: the method is not applied to the human's
+   recording, which stays unopened. "Made data helps" is said of no arm: on the same days B1, B2 and B3 read
+   0.860, 0.213 and 0.953 below A.
+3. What the reading says in one line: the loop's picks scored 6.273 on the 45 days they learned from and 0.363 on
+   the next 45 (A); with made data 3.767 and -1.073, 1.907 and 0.081, 3.009 and -1.898. A loop that improves
+   itself on 45 days learns the 45 days, and data made from them holds nothing else.
+4. The gate: the plan and the six gated files those of the freeze; the kernel lock's hash the plan's; six rows
+   chained from the plan's hash in the registered order, each once, every status "ok", every truncation test
+   passed, the two engines equal on every row. The runner was started once. Run log sha256
+   bf643cb357bc7a686c071c2d779da06b3565149d09d25fe4313f062cd434750c; last row
+   0ecd793ca2fe2b63c8e7f1fb79e6387ef5a38776d7a9220aa7080de8a543bb2a.
+5. No counted trial, no ledger row, M stays 6. Ninety-three ideas screened or scored, none passing.
+6. The idea joins the list of RESEARCH_PLAYBOOK 8c: data made from a sample is not proposed again as a stand-in
+   for days. What the reading does not show is said in the report (other markets, spacings, families, loops).
+
+The second assistant took part as the human had asked: its method was the fourth arm, coded word for word, and
+read lowest of the four. It is sent the result (`notes/gen010_result_note_to_second.md`); nothing waits on it.
+
+The human is told the same turn, in plain words. What is his now, as before: to end the project ("stop"); to
+have the old project's daily task switched off ("disable the task"); capital as an amount, an idea of his own in
+one sentence, or "paid" (a price look-up only), each taken up as before. With no answer the project stays
+parked. The kernel's full test suite is run at this close and its outcome recorded in one line.

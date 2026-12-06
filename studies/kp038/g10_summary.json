@@ -1,0 +1,70 @@
+{
+ "arms": {
+  "A": {
+   "cleared_S0_S6": false,
+   "first_bar": false,
+   "first_failed": "S2",
+   "sharpe": 0.12398852943373762,
+   "status": "ok"
+  },
+  "B1": {
+   "cleared_S0_S6": false,
+   "first_bar": false,
+   "first_failed": "S2",
+   "sharpe": -0.7358253536652809,
+   "status": "ok",
+   "vs_A": {
+    "pieces": 19,
+    "pieces_better_than_A": 8,
+    "sharpe_minus_A": -0.8598138830990185
+   }
+  },
+  "B2": {
+   "cleared_S0_S6": false,
+   "first_bar": false,
+   "first_failed": "S2",
+   "sharpe": -0.08937927900874718,
+   "status": "ok",
+   "vs_A": {
+    "pieces": 19,
+    "pieces_better_than_A": 9,
+    "sharpe_minus_A": -0.2133678084424848
+   }
+  },
+  "B3": {
+   "cleared_S0_S6": false,
+   "first_bar": false,
+   "first_failed": "S2",
+   "sharpe": -0.8290525492490207,
+   "status": "ok",
+   "vs_A": {
+    "pieces": 19,
+    "pieces_better_than_A": 7,
+    "sharpe_minus_A": -0.9530410786827583
+   }
+  }
+ },
+ "arms_with_fault_or_void": [],
+ "cap": 14,
+ "cap_reached_with_evaluation_due": false,
+ "chain_verified": true,
+ "cleared_S0_S6": [],
+ "cleared_first_bar": [],
+ "evaluations": 6,
+ "follow_up_order": [],
+ "made_data_helps": [],
+ "next_due": null,
+ "order_complete": true,
+ "outcome": "CLOSED_AT_FIRST_BAR",
+ "run_log_rows": 6,
+ "yardsticks": {
+  "C": {
+   "sharpe": -1.1254512942310115,
+   "status": "ok"
+  },
+  "H": {
+   "sharpe": 0.5894311426527036,
+   "status": "ok"
+  }
+ }
+}

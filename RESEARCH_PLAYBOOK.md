@@ -477,6 +477,16 @@ either arena, in any form. What its form adds to section 9: a count of names (no
 truncation test that cuts at every decision row; a runner that refuses unless the plan carries its rulings and the
 files' hashes and that chains its log; an independent reading of the code before the freeze. The search stays parked.
 
+Generation 10, round 1 (KP-038; 2026-12-06). The human's idea that a short sample is enough because more data can be
+made from it, with a self-improving loop run on it, was tested on DEV as a method: 20 pieces of 45 days of BTC
+hourly rows; one loop; the real piece alone and three kinds of made data, one of them the second assistant's;
+every pick scored on the real 45 days that follow. Closed at the first bar: 0.124, -0.736, -0.089 and -0.829
+against a floor of 1.549, the made data below the real piece alone in all three kinds. It joins the list of
+section 8c: data made from a sample is not proposed again as a stand-in for days. Additions to the form: a
+formula the coordinator writes into a brief is on the independent reader's list; for every alignment a study
+depends on, one made-up world in which the wrong alignment wins; a row without a reading decides nothing; where
+the readings take seconds the coordinator runs them itself, once.
+
 ## Never
 
 - Never pass a network block or a certificate failure: no tunnel, relay, other name service, mirror or
