@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T11:37:50Z",
+ "at": "2026-12-06T12:18:14Z",
  "checks": [
   {
    "check": "T0a strict loader refuses rows after the cut (klines)",
@@ -42,7 +42,7 @@
    "pass": true
   },
   {
-   "check": "T0b source scan: no other ceiling, no sandbox / evaluator / access / ledger import, no method file",
+   "check": "T0b source scan: no other ceiling, no sandbox / evaluator / access / ledger import (the method file may be named since stage 1c)",
    "detail": "",
    "pass": true
   },
@@ -78,7 +78,7 @@
   },
   {
    "check": "T1 planted signal: arm A's joined out-of-sample series clears S2",
-   "detail": "A 4.350 (before costs 5.058) vs floor 1.549; oracle rule 5.937; picks with d = +1: 17 of 19",
+   "detail": "A 4.350 (before costs 5.058) vs floor 1.549; oracle rule 5.937; picks with d = +1: 17 of 19; for information B3 5.353",
    "pass": true
   },
   {
@@ -97,6 +97,11 @@
    "pass": true
   },
   {
+   "check": "T2 noise (B3): all 20 worlds scored; before costs mean within +/-0.5; after costs mean at most +0.5 and S2 cleared in at most 2 of 20 (ruling 4)",
+   "detail": "20 of 20 scored (0 faults); before costs mean +0.109; after costs mean -0.472 (range -1.67 .. +0.46); S2 cleared 0",
+   "pass": true
+  },
+  {
    "check": "T2 noise (B1 minus A): before costs the mean of the difference within +/-0.5 over 20 worlds (ruling 4)",
    "detail": "mean +0.151",
    "pass": true
@@ -104,6 +109,11 @@
   {
    "check": "T2 noise (B2 minus A): before costs the mean of the difference within +/-0.5 over 20 worlds (ruling 4)",
    "detail": "mean +0.075",
+   "pass": true
+  },
+  {
+   "check": "T2 noise (B3 minus A): before costs the mean of the difference within +/-0.5 over 20 worlds (ruling 4)",
+   "detail": "mean +0.148",
    "pass": true
   },
   {
@@ -127,8 +137,8 @@
    "pass": true
   },
   {
-   "check": "T4 changing every row after piece i leaves the picks 1..i and the learning set of piece i unchanged (A, B1, B2; i = 2, 11)",
-   "detail": "{'A piece 2': True, 'A piece 11': True, 'B1 piece 2': True, 'B1 piece 11': True, 'B2 piece 2': True, 'B2 piece 11': True}",
+   "check": "T4 changing every row after piece i leaves the picks 1..i and the learning set of piece i unchanged (A, B1, B2, B3; i = 2, 11)",
+   "detail": "{'A piece 2': True, 'A piece 11': True, 'B1 piece 2': True, 'B1 piece 11': True, 'B2 piece 2': True, 'B2 piece 11': True, 'B3 piece 2': True, 'B3 piece 11': True}",
    "pass": true
   },
   {
@@ -167,13 +177,48 @@
    "pass": true
   },
   {
-   "check": "T5d B3's hook raises 'not filed' and its evaluation is logged not_filed",
+   "check": "T5e B3 form: open, high, low, close, volume, fr, is_fund, hour of shape (20, 1272), x (20, 1080), d_shift in 0..44, high >= max(open, close) >= min(open, close) >= low > 0, the made part opens at close[191], volumes taken from rows of the same hour",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T5e B3 determinism: the same paths twice, and with another rng argument (its own seed 38000; ruling 14a)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T5e B3: in every path the 1080 standardized values x are exactly a rearrangement of z",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T5e B3 amplitude spectrum: every path's ||abs(rfft(x)) - amp|| / ||amp|| <= 0.05",
+   "detail": "worst 0.0067; a plain permutation of z reads 0.620 .. 0.705",
+   "pass": true
+  },
+  {
+   "check": "T5e B3 reconstruction: the made log returns equal x times sigma rolled by 24 x d_shift (step 3)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T5e B3 warm-up rows equal the real 192 rows (every field)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T5e B3 funding: the made part's funding rows fall on the piece's funding hours (00, 08, 16), as many as the piece's, the rates rolled with the flag; hours are the real hours",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T5e B3: changing every row after the piece cannot change the paths (4 pieces); a row inside changes them",
    "detail": "",
    "pass": true
   },
   {
    "check": "T6 two runs of the runner give identical logs (time fields aside) and identical summaries",
-   "detail": "rows 6 = 6: [('C', 'default', 'ok'), ('H', 'default', 'ok'), ('A', 'default', 'ok'), ('B1', 'default', 'ok'), ('B2', 'default', 'ok'), ('B3', 'default', 'not_filed')]; child exit 0",
+   "detail": "rows 6 = 6: [('C', 'default', 'ok'), ('H', 'default', 'ok'), ('A', 'default', 'ok'), ('B1', 'default', 'ok'), ('B2', 'default', 'ok'), ('B3', 'default', 'ok')]; child exit 0",
    "pass": true
   },
   {
@@ -187,8 +232,8 @@
    "pass": true
   },
   {
-   "check": "T6 the made paths change what the loop picks: on a noise world the picks of B1 and of B2 each differ from A's on at least one piece (ruling 9)",
-   "detail": "B1 differs on 19 of 19 pieces, B2 on 19 of 19",
+   "check": "T6 the made paths change what the loop picks: on a noise world the picks of B1, B2 and B3 each differ from A's on at least one piece (rulings 9, 15)",
+   "detail": "B1 differs on 19 of 19 pieces, B2 on 19, B3 on 19",
    "pass": true
   },
   {
@@ -312,22 +357,37 @@
    "pass": true
   },
   {
+   "check": "T8 four arms through S4 (hand-made log): follow-ups in descending order of Sharpe (B1, B2, B3, A), each stopping at its first failure; the cap stops at 14 with B3's 1.2 corner due; outcome UNRESOLVED_BUDGET (ruling 16)",
+   "detail": "follow-up order ['B1', 'B2', 'B3', 'A']; 8 follow-ups; outcome UNRESOLVED_BUDGET",
+   "pass": true
+  },
+  {
+   "check": "T8 the cap reached with a follow-up due but an arm through S0..S6 is a PASS; ties at three decimals go in the order A, B1, B2, B3",
+   "detail": "PASS; tie order ['A', 'B1', 'B2', 'B3']",
+   "pass": true
+  },
+  {
+   "check": "T8 end to end on a made-up planted world with four arms: at least three arms through S4; every row in the order the runner names; follow-ups in descending order of Sharpe; at most 14 evaluations, the runner stopping at the cap with an evaluation due; the outcome never CLOSED while one is due",
+   "detail": "arms through S4 ['B1', 'B3', 'A'] (Sharpes {'A': 4.3497, 'B1': 5.4296, 'B2': 0.9781, 'B3': 5.3533}); 14 evaluations; next due ('A', 'corner12'); outcome PASS; 19 s",
+   "pass": true
+  },
+  {
    "check": "T9 alignment: on a world whose planted momentum flips every piece, the correct walk-forward of arm A reads at most -1.0 after costs AND the same picks traded on their own learning piece read at least 1.549 (ruling 8)",
    "detail": "walk-forward -5.095; own piece +5.928 (855 days); picks whose d matches their own piece: 18 of 19",
    "pass": true
   }
  ],
  "files_sha256": {
-  "README.md": "b727d6d0be89f0320750d2d3bed2414399c27f2df4f532c41662e92d0cc586b9",
-  "g10_counts.py": "91a5cbb94bddb9a34642f6f35cbfbbfb0951ea30860e32f920e70c65cde720e7",
+  "README.md": "3eece05c16187665b0fb27152e55227a9122b76b2618847f2c545d012670cb4e",
+  "g10_counts.py": "9d942efc33c75e0f05374f6dc16383845ff88a5a0da859d6aa88f25bba1c8241",
   "g10_engine.py": "418890fafcda4fa1688883d9ad3a03360b3ac87a5a757cc2fdea9ccff24e105e",
   "g10_eval.py": "a84756fc188ee9d7d616e81bd2d4c616136882e222bc5bc273a252eed6bd3b83",
-  "g10_harness.py": "d8f5ff95585964a2e6d16954eaeed064a6655f1ca6f5042f3cb295a00567dda7",
-  "g10_make.py": "f3f8b02820a798c0db382d5e44498b56fa9388f9607e33e032c1a81125e89c70",
+  "g10_harness.py": "b0710a48039414ff6878d1f5b27e76de758a281d51403a0152930365294cbc25",
+  "g10_make.py": "134a63b6d413cf4c3b3b3f9c98cf276bff3c86a2e30b5c2d0e149b28e19b1002",
   "g10_panel.py": "dc6bd0b58fea435304d694ed86212fcc2667a274038e914049f3b5121c182f80",
   "g10_rules.py": "42f7ec2a8c55e8bea58f43f4beff9c0158a89e369366ae1451f5a9b0306cc494",
-  "g10_run.py": "fd9835382681ec4dc51c33266ce97b0b5a357e7e55b4c1f16b7f33a3b2d7338c",
-  "g10_synthetic_tests.py": "bd6ce7a8aa4051c9cff354f5dc055b613f527a3d8d98f52c53f161bfcb466666"
+  "g10_run.py": "768780d9b5f2339d81b90965ab481175a9988d09f52c817e37e23d3697c8dff9",
+  "g10_synthetic_tests.py": "56747a8d67a1cc7ab69db1dbb548090e8b3b2b33be976381aabf2003bc7d2d8c"
  },
  "numbers": {
   "T1": {
@@ -343,6 +403,10 @@
    "oracle_rule_sharpe": 5.9366,
    "picks_with_d_plus": 17,
    "world": "planted:1"
+  },
+  "T1_B3_for_information": {
+   "B3_sharpe": 5.3533,
+   "B3_sharpe_before_costs": 6.0117
   },
   "T2": {
    "arms": {
@@ -557,10 +621,89 @@
       -0.5057,
       -0.602
      ]
+    },
+    "B3": {
+     "clears_S2": 0,
+     "faults_made_path_overflow": [],
+     "max_after_costs": 0.4559,
+     "mean_after_costs": -0.4725,
+     "mean_before_costs": 0.1092,
+     "min_after_costs": -1.6724,
+     "sd_after_costs": 0.5909,
+     "values_after_costs": [
+      -0.8732,
+      -0.7301,
+      -0.9031,
+      -1.6724,
+      0.0488,
+      0.445,
+      -0.1122,
+      0.2325,
+      0.3556,
+      0.4559,
+      -0.3218,
+      -0.5486,
+      -0.7355,
+      -0.9705,
+      -1.4275,
+      -0.4165,
+      -0.2017,
+      -0.7226,
+      -1.102,
+      -0.2494
+     ],
+     "values_before_costs": [
+      -0.1936,
+      -0.213,
+      -0.4896,
+      -0.9505,
+      0.4766,
+      1.0419,
+      0.4731,
+      0.8838,
+      0.9027,
+      0.8274,
+      0.2502,
+      -0.0291,
+      -0.1243,
+      -0.2357,
+      -0.8572,
+      0.3174,
+      0.2435,
+      0.0372,
+      -0.4776,
+      0.3015
+     ],
+     "worlds_scored": 20
+    },
+    "B3_minus_A_before_costs": {
+     "mean": 0.148,
+     "values": [
+      0.034,
+      -0.2187,
+      0.1608,
+      -0.7237,
+      1.7416,
+      0.6772,
+      0.0929,
+      1.1688,
+      0.3292,
+      -0.4964,
+      -0.6738,
+      -0.1098,
+      1.0146,
+      -0.0666,
+      0.1032,
+      -0.0723,
+      -0.2825,
+      -0.2571,
+      -0.0189,
+      0.557
+     ]
     }
    },
    "band": "ruling 4 (stage 1b), set after seeing results on made-up worlds only",
-   "seconds": 93.0,
+   "seconds": 243.7,
    "worlds": "noise:201..220",
    "yardsticks_informational": {
     "C_after_costs": [
@@ -728,6 +871,15 @@
     }
    }
   },
+  "T5_B3": {
+   "band": 0.05,
+   "band_set": "after a scratch probe on other made-up pieces (seeds 611..615): 0.0030..0.0088",
+   "plain_permutation_contrast": [
+    0.6203,
+    0.705
+   ],
+   "spectral_error_worst": 0.0067
+  },
   "T6": {
    "outcome": "CLOSED_AT_FIRST_BAR",
    "rows": [
@@ -759,15 +911,16 @@
     [
      "B3",
      "default",
-     "not_filed"
+     "ok"
     ]
    ],
-   "seconds_full_run_child_process": 15.3,
-   "seconds_full_run_in_process": 7.7,
+   "seconds_full_run_child_process": 23.9,
+   "seconds_full_run_in_process": 15.8,
    "sharpes": {
     "A default": -0.3861,
     "B1 default": -0.8042,
     "B2 default": -1.5721,
+    "B3 default": -1.3022,
     "C default": -3.6705,
     "H default": -0.9121
    },
@@ -776,8 +929,107 @@
   "T6_picks_differing_from_A": {
    "B1": 19,
    "B2": 19,
+   "B3": 19,
    "of": 19,
    "world": "noise:402"
+  },
+  "T8_four_arms_end_to_end": {
+   "arms_through_S4": [
+    "B1",
+    "B3",
+    "A"
+   ],
+   "cleared_S0_S6": [
+    "B1",
+    "B3"
+   ],
+   "evaluations": 14,
+   "next_due": [
+    "A",
+    "corner12"
+   ],
+   "outcome": "PASS",
+   "rows": [
+    [
+     "C",
+     "default",
+     "ok"
+    ],
+    [
+     "H",
+     "default",
+     "ok"
+    ],
+    [
+     "A",
+     "default",
+     "ok"
+    ],
+    [
+     "B1",
+     "default",
+     "ok"
+    ],
+    [
+     "B2",
+     "default",
+     "ok"
+    ],
+    [
+     "B3",
+     "default",
+     "ok"
+    ],
+    [
+     "B1",
+     "late",
+     "ok"
+    ],
+    [
+     "B1",
+     "corner08",
+     "ok"
+    ],
+    [
+     "B1",
+     "corner12",
+     "ok"
+    ],
+    [
+     "B3",
+     "late",
+     "ok"
+    ],
+    [
+     "B3",
+     "corner08",
+     "ok"
+    ],
+    [
+     "B3",
+     "corner12",
+     "ok"
+    ],
+    [
+     "A",
+     "late",
+     "ok"
+    ],
+    [
+     "A",
+     "corner08",
+     "ok"
+    ]
+   ],
+   "runner_stopped": "refused: the cap of 14 evaluations is reached before the order is complete; the next would be ('A', 'corner12'); the summary's outcome is PASS",
+   "seconds": 18.8,
+   "sharpes": {
+    "A": 4.3497,
+    "B1": 5.4296,
+    "B2": 0.9781,
+    "B3": 5.3533
+   },
+   "world": "planted:1"
   },
   "T9": {
    "own_piece_days": 855,
@@ -788,27 +1040,32 @@
    "walk_forward_sharpe_before_costs": -4.1728,
    "world": "flip:1 (planted momentum flipping sign every piece; beta 0.12, L0 24)"
   },
+  "T9_B3_for_information": {
+   "own_piece_sharpe_after_costs": 6.0798,
+   "walk_forward_sharpe_after_costs": -5.6276
+  },
   "seconds": {
-   "t0_engine": 2.9,
-   "t0_family": 0.5,
-   "t0_geometry": 1.2,
+   "t0_engine": 2.3,
+   "t0_family": 0.6,
+   "t0_geometry": 1.9,
    "t0_loader": 0.2,
    "t0_source_scan": 0.1,
-   "t1_planted": 1.0,
-   "t2_noise": 93.0,
-   "t3_leaks": 5.5,
-   "t4_boundary": 6.9,
-   "t5_made": 0.3,
-   "t6_determinism": 27.6,
+   "t1_planted": 9.1,
+   "t2_noise": 243.7,
+   "t3_leaks": 6.0,
+   "t4_boundary": 17.4,
+   "t5_made": 3.8,
+   "t6_determinism": 52.2,
    "t7_screen": 0.0,
+   "t8_four_arms": 18.9,
    "t8_gate": 0.3,
-   "t9_flip": 0.3
+   "t9_flip": 9.2
   }
  },
- "passed": 63,
- "seconds": 139.9,
- "stage": "1b (the coordinator's rulings 1 to 13 applied; T2's reading of ruling 4, T5's B2 bands, T6's picks condition, T7's S4 / engine-void / outcome cases, T8's three gate checks, T9 new)",
- "total": 63,
+ "passed": 75,
+ "seconds": 365.6,
+ "stage": "1c (arm B3 coded from the second assistant's text, ruling 14; its tests, ruling 15: T5e, T4, T2, T6, T1 and T9 for information; the order with four arms and UNRESOLVED_BUDGET, ruling 16: T8; stage 1b's rulings 1 to 13 kept)",
+ "total": 75,
  "versions": {
   "numba": "0.68.1",
   "numpy": "2.5.5",

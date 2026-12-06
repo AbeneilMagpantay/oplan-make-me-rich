@@ -52,7 +52,7 @@ def main() -> int:
     di = idx[dev]
     grid = G.dev_grid()
     out = {"what": "KP-038 stage 1 counts on the real DEV rows of BTCUSDT (counts and times only)",
-           "stage": "1b (re-run after the coordinator's rulings; the counting code is unchanged)",
+           "stage": "1c (re-run after arm B3 was coded; the counting code is unchanged since stage 1)",
            "symbol": G.SYMBOL, "rows_dropped_at_cut": dropped,
            "klines": {"rows_stored_up_to_dev_end": int(len(idx)), "first_stored_row": str(idx[0]),
                       "rows_on_dev": int(dev.sum()), "rows_expected_on_dev": G.N_DEV,

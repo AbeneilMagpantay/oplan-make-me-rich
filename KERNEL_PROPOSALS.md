@@ -3264,3 +3264,65 @@ data", with the recursively self-improving loop run on it. The coordinator's adv
   in its window; the freeze does not wait for it beyond the time the call names.
 - NO kernel change, no counted trial (M stays 6), no ledger row, nothing fetched, nothing paid, no held-back
   value, no key, no login, no order. His word "stop" ends it at any point.
+
+## 2026-12-06 (coordinator) KP-038, generation 10, round 1: stage 1 closed and the plan and the code frozen at 20:25; four arms, the fourth by the second assistant's method; the coordinator's rulings; an independent reading in two passes; stage 2 (the readings) is ordered
+
+Stage 1 (about 18:27 to 19:05, one researcher): the plan (version 1, commit 8f43677), the code, the counts, the
+engine check and the tests on made-up data. The independent reading, first pass (about 19:06 to 19:22, one worker
+that had not written the code). Stage 1b (about 19:23 to 19:38, the same researcher): the coordinator's rulings
+applied; plan version 2 (commit 1bf21c4). Stage 1c (about 19:59 to 20:20): arm B3 coded from the second
+assistant's method; plan version 3. The independent reading, second pass (about 20:20 to 20:26). No score of any rule
+on real rows was computed, printed or saved in any of them; on real rows only the counts and the engine check
+ran, the check showing differences only.
+
+- The counts: 21,888 hourly rows of BTCUSDT on DEV, none missing or repeated; 192 warm-up rows, then 20 pieces of
+  1080 rows from 2020-01-09 to 2022-06-26; 19 scored pieces, 855 days (313 in 2020, 365 in 2021, 177 in 2022).
+- The engine check: the study's array engine against the kernel's own on real DEV rows: 0.0 on 129,955 rows and
+  62,734 rebalance events.
+- The independent reading, first pass: no look-ahead, no leak, no error in the walk-forward; the loop, the seeds
+  and the fitness as planned; the engine check reproduced. ONE blocking finding: arm B2's made paths as the
+  coordinator's brief specified them had no pull to a level and an uncentred pool of shocks, so single paths
+  drifted far from the piece they were made from (one made-up world overflowed, which would have left the arm
+  unread). Seven should-fix items. Second pass, on arm B3 and the order with four arms: nothing blocking; arm B3
+  coded as its text says (equal bit for bit to the reader's own transcription on made-up pieces); no leak; the
+  order and the cap correct; one should-fix (the summary could say CLOSED where the row of C or of a follow-up is
+  a void or a fault), ruled without a change of the tested code: such a row makes the outcome UNRESOLVED_FAULT
+  whatever the summary says. Its judgment: a fair test of rules 1 to 10 for all four arms.
+- The rulings, in full in the plan's section 12: the formulas of version 3 accepted; S0 counts a position within
+  0.01 of zero as zero; B2 corrected inside rule 5's words, the coordinator's own error in a formula, mended
+  before any reading; S4 must hold after costs AND before costs; one test's band corrected after results on
+  made-up worlds only; a fault or a void gives no outcome; the engine self-check voids an evaluation; tests
+  added; the gate checks the kernel lock's hash and exact lines; with four arms the follow-ups go in descending
+  order of the joined Sharpe and the cap of 14 stays; the readings are run once, by the coordinator itself.
+- The second assistant ("continue together with gemini"). At 19:52 the human pasted the line in its window; at
+  19:54, before the freeze, it filed one method (`notes/gen010_method_gemini.md`, commit 1bf21c4). By its own log
+  it read the call and the entries of KP-038 in this file, wrote its one file, used no command line and opened
+  nothing of the plan or the code. The method: the piece's hourly returns divided by a trailing volatility, their
+  phases redrawn in the frequency domain while their spectrum and their values are kept, the volatility shifted
+  by whole days, and a path rebuilt from the last real close. RULED readable: one method, different in kind from
+  B1 and B2, codable from its text with numpy alone. Coded word for word as arm B3; its random numbers are its
+  own; its high, low and volume are computed and read by nothing. Arm B3 is read.
+- What the tests on made-up data showed about the TOOL (not a reading of the study): on a world with a planted
+  signal the joined out-of-sample series read A 4.350, B1 5.430, B2 0.978, B3 5.353 (floor 1.549); on twenty
+  worlds of pure noise the arms averaged about zero before costs (A -0.039, B1 +0.112, B2 +0.036, B3 +0.109) and
+  below zero after (-0.697, -0.691, -0.220, -0.472), none clearing the floor in any world; on a world whose
+  planted direction flips at every piece the walk-forward lost (-5.095) while the same picks traded on their own
+  piece won (+5.928). 75 of 75 checks pass in version 3 (54 of 57 in version 1, the three failures being one
+  test's band as the brief had written it).
+- The coordinator's own check: g10_rules.py, g10_make.py and g10_eval.py read in full, the changes of stage 1b
+  line by line, and the code of arm B3 against the second assistant's text line by line.
+
+THE FREEZE, at 20:25 on 2026-12-06. generations/gen010/PLAN.md (version 3 with section 12): sha256
+7c05210cd3bb4778da52dd6652cf6a24003f4af5bf88ede9b1b361dbda819194. The gated files and the kernel, as the plan lists them:
+
+g10_panel.py dc6bd0b58fea435304d694ed86212fcc2667a274038e914049f3b5121c182f80
+g10_rules.py 42f7ec2a8c55e8bea58f43f4beff9c0158a89e369366ae1451f5a9b0306cc494
+g10_make.py 134a63b6d413cf4c3b3b3f9c98cf276bff3c86a2e30b5c2d0e149b28e19b1002
+g10_engine.py 418890fafcda4fa1688883d9ad3a03360b3ac87a5a757cc2fdea9ccff24e105e
+g10_eval.py a84756fc188ee9d7d616e81bd2d4c616136882e222bc5bc273a252eed6bd3b83
+g10_run.py 768780d9b5f2339d81b90965ab481175a9988d09f52c817e37e23d3697c8dff9
+kernel_combined d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07
+
+Stage 2 is ordered: the coordinator itself runs the whole order once (C, H, A, B1, B2, B3, then the follow-ups
+that fall due), then the summary. The runner refuses unless the plan, the six files and the kernel lock's hash
+are those above. Nothing is re-run. No reading of the study exists at this commit.

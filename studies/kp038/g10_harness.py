@@ -117,7 +117,8 @@ def main() -> int:
                           "{BTCUSDT: omr.datasets.liquidation_ratios(klines, mark)}, grid, [BTCUSDT]).run(W, s, e) "
                           "-> omr.engine.run(cost_rate=omr.constants.COST_RATE)",
            "cost_rate": C.COST_RATE, "band": C.REBALANCE_BAND, "target": TARGET, "inputs": inputs, "comparisons": res,
-           "stage": "1b (the coordinator's rulings applied; ruling 11: the count of rebalance events compared)",
+           "stage": "1c (re-run after arm B3 was coded; the engine check's code unchanged since stage 1b, which added "
+                    "the count of rebalance events compared, ruling 11)",
            "rows_compared_total": int(sum(v["rows_compared"] for v in res.values())),
            "rebalance_events_compared_total": int(sum(v["rebalance_events_compared"] for v in res.values())),
            "largest_abs_difference": worst, "pass": bool(ok), "rows_dropped_at_cut": dropped,

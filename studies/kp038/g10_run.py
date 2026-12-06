@@ -14,12 +14,16 @@ g10_rules.py, g10_make.py, g10_engine.py, g10_eval.py and g10_run.py stands on a
 "<file> <sha256>" (optionally after "- "; never a substring of a longer line); and the run log's chain verifies
 (every row holds the sha256 of the previous row's line, the first row the plan's sha256). (Ruling 10, stage 1b.)
 The summary's outcome: PASS if an arm clears S0 to S6; else UNRESOLVED_FAULT if the default row of any arm that was
-due is a fault or void (ruling 6; B3's not_filed is not a fault); else CLOSED_AT_FIRST_BAR or
-CLOSED_NO_ARM_THROUGH_S0_S6 once the order is complete; else INCOMPLETE.
-The registered order (PLAN section 10): C, H, A, B1, B2, B3, each once; then, for each arm in the order A, B1, B2,
-B3 whose default clears S0 to S3 and S4 (computed from the logged C), its late copy, its 0.8 corner and its 1.2
-corner, stopping at its first failed item. B3 is logged "not_filed" (not an evaluation) while g10_make's hook
-raises. At most 14 evaluations (rows with status ok, void or fault): the 15th is refused. Nothing is re-run.
+due is a fault or void (ruling 6; not_filed is not a fault); else UNRESOLVED_BUDGET if the cap is reached while an
+evaluation is due (ruling 16); else CLOSED_AT_FIRST_BAR or CLOSED_NO_ARM_THROUGH_S0_S6 once the order is complete;
+else INCOMPLETE.
+The registered order (PLAN section 10; ruling 16, stage 1c): C, H, A, B1, B2, B3, each once; then the arms whose
+default clears S0 to S3 and S4 (computed from the logged C), in DESCENDING order of their joined Sharpe after costs
+at three decimals (ties in the order A, B1, B2, B3), each with its late copy, its 0.8 corner and its 1.2 corner,
+stopping at its first failed item. A method that is not filed is logged "not_filed" (not an evaluation). At most 14
+evaluations (rows with status ok, void or fault): the 15th is refused; if the cap is reached while an evaluation is
+still due, the runner stops and the summary's outcome is UNRESOLVED_BUDGET (unless an arm has cleared S0 to S6:
+PASS). Nothing is re-run.
 Each evaluation: the memory floor; the table (BTCUSDT through the study's loader, DEV cut); for an arm the loop on
 pieces 1..19; the positions; the truncation test (every piece boundary and 200 random rows, all positions rebuilt
 from the table cut there, bit for bit); a failure makes it VOID (no reading); the reading through the kernel's core
@@ -212,17 +216,26 @@ def follow_item(rows: list, arm: str, label: str):
     return (bool(x["pass"]), x)
 
 
-def next_expected(rows: list):
-    """The one evaluation the registered order allows next, or None when the order is complete."""
-    for run in ORDER:
-        if _row(rows, run) is None:
-            return (run, "default")
-    for arm in EV.ARMS:
+def follow_up_arms(rows: list) -> list:
+    """Ruling 16: the arms whose default clears S0 to S3 and S4, in DESCENDING order of their joined Sharpe after
+    costs at three decimals (as printed); ties in the order A, B1, B2, B3."""
+    due = []
+    for i, arm in enumerate(EV.ARMS):
         d = _row(rows, arm)
         if not _ok(d) or not d.get("first_bar", {}).get("pass"):
             continue
         if not s4_of(rows, arm)["pass"]:
             continue
+        due.append((-(EV.r3(d["reading"]["sharpe"]) or 0.0), i, arm))
+    return [arm for _, _, arm in sorted(due)]
+
+
+def next_expected(rows: list):
+    """The one evaluation the registered order allows next, or None when the order is complete."""
+    for run in ORDER:
+        if _row(rows, run) is None:
+            return (run, "default")
+    for arm in follow_up_arms(rows):
         for label in FOLLOW:
             res = follow_item(rows, arm, label)
             if res is None:
@@ -290,15 +303,21 @@ def summary(rows: list) -> dict:
         if (rb["first_bar"]["pass"] and not a["first_bar"]["pass"]) or (
                 sa is not None and sb is not None and round(sb - sa, 3) >= EV.S4_MARGIN):
             helps.append(b)
-    complete = next_expected(rows) is None
+    nxt = next_expected(rows)
+    complete = nxt is None
     unresolved = [arm for arm in EV.ARMS if _row(rows, arm) is not None
                   and _row(rows, arm).get("status") not in ("ok", "not_filed")]
+    budget_blocked = (not complete) and n_evaluations(rows) >= CAP
     out.update({"cleared_first_bar": first_bar, "cleared_S0_S6": cleared, "made_data_helps": helps,
-                "order_complete": complete, "arms_with_fault_or_void": unresolved})
+                "order_complete": complete, "arms_with_fault_or_void": unresolved,
+                "follow_up_order": follow_up_arms(rows), "cap_reached_with_evaluation_due": budget_blocked,
+                "next_due": None if nxt is None else list(nxt)})
     if cleared:
         out["outcome"] = "PASS"
     elif unresolved:                                   # ruling 6: a due arm without a reading is never a close
         out["outcome"] = "UNRESOLVED_FAULT"
+    elif budget_blocked:                               # ruling 16: never CLOSED while a follow-up is due
+        out["outcome"] = "UNRESOLVED_BUDGET"
     elif complete and not first_bar:
         out["outcome"] = "CLOSED_AT_FIRST_BAR"
     elif complete:
@@ -409,9 +428,10 @@ def main(argv=None) -> int:
         if a.next or next_expected(read_log(mode["log"])) is None:
             break
         if n_evaluations(read_log(mode["log"])) >= CAP:
-            write_summary(mode, ph)
+            summ = write_summary(mode, ph)
             raise Refused(f"refused: the cap of {CAP} evaluations is reached before the order is complete; "
-                          f"the next would be {next_expected(read_log(mode['log']))}")
+                          f"the next would be {next_expected(read_log(mode['log']))}; the summary's outcome is "
+                          f"{summ['outcome']}")
     if a.all:
         summ = write_summary(mode, ph)
         say(json.dumps({k: summ[k] for k in ("outcome", "cleared_first_bar", "cleared_S0_S6", "made_data_helps",

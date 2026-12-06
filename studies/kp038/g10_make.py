@@ -20,9 +20,14 @@ first row = 1.0. Neither B1 nor B2 reads pre_rows; B3's method may (the call nam
                    0.03 v_1; gap 0, body r*_t; at each hour of day at which the piece has a funding row, the funding
                    is the mean rate of the piece's funding rows at that hour, elsewhere none. Draws (purpose 4, round
                    0): integers U{0..1079} of shape (n_paths, 1272).
-  B3               make_paths_b3: raises NotFiled until the coordinator supplies a method (purpose 5, round 0).
+  B3               (ruling 14, stage 1c) the second assistant's method, coded word for word from
+                   notes/gen010_method_gemini.md section 1 (a volatility-normalised IAAFT surrogate with UTC-matched
+                   bars): its own numpy.random.default_rng(38000) at each piece (the hook's rng, purpose 5, is not
+                   used); its 1272-row input is pre_rows followed by piece_rows; its paths keep the 192 real warm-up
+                   rows and continue from close[191]. See make_paths_b3.
 make() checks the output's form and refuses, by name (MadePathOverflow), made paths whose prices leave the
-floating-point range (kept by ruling 2 as a guard); the arm's evaluation is then a fault.
+floating-point range (kept by ruling 2 as a guard); the arm's evaluation is then a fault. NotFiled is kept for a
+method that is not filed (no maker raises it now).
 """
 from __future__ import annotations
 
@@ -135,9 +140,105 @@ def make_paths_b2(piece_rows: dict, pre_rows: dict, n_paths: int, rng) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- B3 (the second assistant's method; ruling 14)
+# Coded word for word from notes/gen010_method_gemini.md (sha256 56b8fc4a8607e319f78e352047d6b64b5ca76cded9f24b6aa03d5ed577bbcb6f),
+# section 1: "Volatility-Normalized IAAFT Surrogate with UTC-Matched Bars". Its fixed parameters (its line 8):
+B3_N_W, B3_N_P, B3_M, B3_W, B3_EPS, B3_K_ITER, B3_D_HRS, B3_D_DAYS = 192, 1080, 20, 24, 1e-12, 15, 24, 45
+B3_SEED = 38000              # its own generator, created anew at each piece (ruling 14a); the hook's rng is not used
+
+
+def b3_input(piece_rows: dict, pre_rows: dict) -> dict:
+    """Its 1272-row input (ruling 14b): pre_rows (192) followed by piece_rows (1080); open, high, low, close, volume;
+    funding = the row's rate where the row is a funding row, else 0; the funding flag and the hour beside them."""
+    def cat(k, dt=np.float64):
+        return np.concatenate([np.asarray(pre_rows[k], dtype=dt), np.asarray(piece_rows[k], dtype=dt)])
+    is_f = cat("is_fund", bool)
+    return {"open": cat("open"), "high": cat("high"), "low": cat("low"), "close": cat("close"),
+            "volume": cat("volume"), "funding": np.where(is_f, cat("fr"), 0.0), "is_fund": is_f,
+            "hour": cat("hour", np.int64)}
+
+
+def b3_precompute(inp: dict) -> dict:
+    """Its precomputation steps 1 to 4 (its lines 10 to 13)."""
+    N_p, eps = B3_N_P, B3_EPS
+    open_, high, low, close = inp["open"], inp["high"], inp["low"], inp["close"]
+    r_all = np.log(close[1:] / close[:-1])                                         # step 1 (length 1271)
+    r_piece = r_all[191:1271]                                                      # (length 1080)
+    sigma = np.empty(N_p, dtype=float)                                             # step 2
+    for k in range(N_p):
+        sigma[k] = np.sqrt(np.mean(r_all[167 + k:191 + k] ** 2) + eps)
+    z = r_piece / sigma                                                            # step 3
+    z_sorted = np.sort(z)
+    amp = np.abs(np.fft.rfft(z))
+    b_hi = np.maximum(open_[192:1272], close[192:1272])                            # step 4
+    b_lo = np.minimum(open_[192:1272], close[192:1272])
+    wick_up = np.log(np.maximum(high[192:1272], b_hi) / b_hi)
+    wick_dn = np.log(b_lo / np.minimum(low[192:1272], b_lo))
+    return {"r_all": r_all, "r_piece": r_piece, "sigma": sigma, "z": z, "z_sorted": z_sorted, "amp": amp,
+            "wick_up": wick_up, "wick_dn": wick_dn}
+
+
 def make_paths_b3(piece_rows: dict, pre_rows: dict, n_paths: int, rng) -> dict:
-    """The second assistant's method, when the coordinator supplies it (KP-038 rule 5). Until then: not filed."""
-    raise NotFiled("not filed")
+    """Arm B3 (ruling 14): its path generation steps 1 to 5 (its lines 15 to 22), for p = 0..19, with its own
+    numpy.random.default_rng(38000) created here, at each piece; in this order per path: d_shift =
+    int(rng.integers(0, 45)), then x = rng.permutation(z). Output (ruling 14c): the 192 real warm-up rows unchanged,
+    then its 1080 made rows; open, close, fr (fund_syn), is_fund (the flag rolled exactly as the rate), hour (the real
+    hours), and high, low, volume as its step 4 computes them (read by no rule and no engine on made paths); plus
+    x and d_shift of every path (for the tests)."""
+    _check_piece(piece_rows)
+    if len(pre_rows["close"]) != B3_N_W:
+        raise ValueError(f"B3 needs {B3_N_W} warm-up rows")
+    if n_paths != B3_M:
+        raise ValueError(f"B3 makes M = {B3_M} paths")
+    N_w, N_p, D_hrs, D_days = B3_N_W, B3_N_P, B3_D_HRS, B3_D_DAYS
+    inp = b3_input(piece_rows, pre_rows)
+    pc = b3_precompute(inp)
+    sigma, z, z_sorted, amp, wick_up, wick_dn = (pc[k] for k in ("sigma", "z", "z_sorted", "amp", "wick_up",
+                                                                  "wick_dn"))
+    open_, high, low, close, volume, funding = (inp[k] for k in ("open", "high", "low", "close", "volume", "funding"))
+    g = np.random.default_rng(B3_SEED)                                             # line 8: one per piece
+    out = {k: np.empty((n_paths, N_w + N_p)) for k in ("open", "high", "low", "close", "volume", "fr")}
+    out["is_fund"] = np.empty((n_paths, N_w + N_p), dtype=bool)
+    out["hour"] = np.tile(inp["hour"], (n_paths, 1))
+    out["x"] = np.empty((n_paths, N_p))
+    out["d_shift"] = np.empty(n_paths, dtype=np.int64)
+    for p in range(n_paths):
+        d_shift = int(g.integers(0, D_days))                                       # step 1
+        s = D_hrs * d_shift
+        sigma_s = np.roll(sigma, s)
+        fund_syn = np.roll(funding[192:1272], s)
+        flag_syn = np.roll(inp["is_fund"][192:1272], s)                            # ruling 14b: rolled as the rate
+        x = g.permutation(z)                                                       # step 2
+        for _ in range(B3_K_ITER):
+            F = np.fft.rfft(x)
+            abs_F = np.abs(F)
+            phase = np.where(abs_F > 0.0, F / np.where(abs_F > 0.0, abs_F, 1.0), 1.0 + 0j)
+            y = np.fft.irfft(amp * phase, n=N_p)
+            x = z_sorted[np.argsort(np.argsort(y))]
+        r_syn = x * sigma_s                                                        # step 3
+        close_syn = close[191] * np.exp(np.cumsum(r_syn))
+        open_syn = np.empty(N_p, dtype=float)
+        vol_syn = np.empty(N_p, dtype=float)
+        high_syn = np.empty(N_p, dtype=float)
+        low_syn = np.empty(N_p, dtype=float)
+        open_syn[0] = close[191]
+        open_syn[1:N_p] = close_syn[:-1]
+        for k in range(N_p):                                                       # step 4
+            idx = np.arange(k % D_hrs, N_p, D_hrs)
+            j = idx[np.argmin(np.abs(z[idx] - x[k]))]
+            vol_syn[k] = volume[192 + j]
+            high_syn[k] = np.maximum(open_syn[k], close_syn[k]) * np.exp(wick_up[j])
+            low_syn[k] = np.minimum(open_syn[k], close_syn[k]) * np.exp(-wick_dn[j])
+        for key, warm, made in (("open", open_, open_syn), ("high", high, high_syn), ("low", low, low_syn),
+                                ("close", close, close_syn), ("volume", volume, vol_syn),
+                                ("fr", funding, fund_syn)):                        # step 5: prepend rows 0:192
+            out[key][p, :N_w] = warm[:N_w]
+            out[key][p, N_w:] = made
+        out["is_fund"][p, :N_w] = inp["is_fund"][:N_w]
+        out["is_fund"][p, N_w:] = flag_syn
+        out["x"][p] = x
+        out["d_shift"][p] = d_shift
+    return out
 
 
 MAKERS = {"B1": make_paths_b1, "B2": make_paths_b2, "B3": make_paths_b3}
