@@ -1,0 +1,182 @@
+{
+ "A": {
+  "A1": {
+   "cells_compared": {
+    "alts": 1643400,
+    "btc_alive_on_unit_rows": 18985,
+    "inplay": 1643400
+   },
+   "cells_differing": {
+    "alts": 0,
+    "btc_alive_on_unit_rows": 0,
+    "inplay": 0
+   },
+   "first_difference": null,
+   "first_row": "2019-12-31 00:00:00+00:00",
+   "kernel_call": "omr.upipeline.Blocked(omr.upipeline.load_udata('dev_end'), 'top30').inplay()",
+   "kernel_symbols": 75,
+   "last_row": "2022-06-30 23:00:00+00:00",
+   "pass": true,
+   "rows": 21912,
+   "study_symbols": 75,
+   "symbols_only_kernel": [],
+   "symbols_only_study": []
+  },
+  "A2": {
+   "comparisons": {
+    "E-A": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 2499,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "E-B": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 3573,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "E-C": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 5681,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "T-A": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 270,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "T-B": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 959,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "T-C": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 3213,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    }
+   },
+   "kernel_call_E": "omr.pipeline.Market({s: omr.datasets.load_frame(s, (), upto='dev_end')}, omr.datasets.load_liqs(symbols, upto='dev_end'), core_grid, symbols).run(W, s, e) (omr.engine.run, cost C.COST_RATE)",
+   "kernel_call_T": "Blocked.run(W, s, e) (omr.upipeline; block by block, its own engine columns, cost C.UNIVERSE_COST_RATE)",
+   "largest_abs_difference": 0.0,
+   "pass": true,
+   "rebalance_events_compared_total": 16195,
+   "rows_compared_total": 131328
+  }
+ },
+ "B": {
+  "E": {
+   "registered_cuts": {
+    "entries_by_book": {},
+    "entries_union": 0,
+    "monthly_and_month_end": 90,
+    "random": 300,
+    "result": {
+     "cells_compared": 59859272,
+     "cells_differing": 0,
+     "cuts": 389,
+     "differing_by_mask": {},
+     "first_differing": null
+    },
+    "total_distinct": 389
+   },
+   "seconds": 3.1
+  },
+  "T": {
+   "registered_cuts": {
+    "entries_by_book": {
+     "C-H1 default": 196,
+     "C-H2 default": 42,
+     "C-H3 default": 43,
+     "H1 corner08": 188,
+     "H1 corner12": 174,
+     "H1 default": 186,
+     "H1 late": 178,
+     "H2 corner08": 67,
+     "H2 corner12": 23,
+     "H2 default": 46,
+     "H2 late": 45,
+     "H3 corner08": 179,
+     "H3 corner12": 140,
+     "H3 default": 153,
+     "H3 late": 147
+    },
+    "entries_union": 1263,
+    "monthly_and_month_end": 90,
+    "random": 300,
+    "result": {
+     "cells_compared": 8678228164,
+     "cells_differing": 0,
+     "cuts": 1626,
+     "differing_by_mask": {},
+     "first_differing": null
+    },
+    "total_distinct": 1626
+   },
+   "seconds": 592.4
+  },
+  "pass": true
+ },
+ "at": "2026-12-06T18:55:26Z",
+ "files_sha256": {
+  "README.md": "6ad202142f266a5b9841724c408306412c66bcb4ac3eedf440101ded00371562",
+  "g12_counts.py": "c39dbc127ac8f048f2046c2d449fe52a5be07b5241a96452ee636eff516baf0c",
+  "g12_eval.py": "cd2fb2a9d23472354e0d15be4c37c6e24a9cfaf882a6fb230ee23fe542c35ab7",
+  "g12_harness.py": "6dace2041ab652c8b39d6a087fe872db2b1bfde8040d347b8144717edd5915f4",
+  "g12_panel.py": "b0c20d33c8bbfa5a7ce2c320a58576d6797e85cea8769fc3ef77a8acf8b9ed16",
+  "g12_precheck.py": "558a64e22ddfed50c85d9b9224ee3b96d0313fa7df1586a1f359d7697596846d",
+  "g12_run.py": "0142dd714404d63e5617f3365c4311fed62e4c0edbee519321113bbdcc5e1840",
+  "g12_signals.py": "23ae3abe63b877ea4d077a2639f61140f072442bd9ff4d6b435e38558695348f",
+  "g12_synthetic_tests.py": "1c8d51b3f733254b35507e294036caabab3a1c6969dd713c7d3d1e4afe6b8376"
+ },
+ "kernel_combined": "d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07",
+ "pass": true,
+ "rows_dropped_at_cut": {
+  "E": {
+   "funding": 0,
+   "klines": 0,
+   "mark_klines": 0
+  },
+  "T": {
+   "funding": 0,
+   "klines": 0,
+   "mark_klines": 0
+  }
+ },
+ "seconds": {
+  "A": 32.1,
+  "B": 595.5,
+  "total": 641.9
+ },
+ "stage": "1",
+ "versions": {
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "python": "3.12.6"
+ },
+ "what": "KP-040 stage 1 pre-checks on real DEV rows (differences and counts only; no score, no return of a book or of any position)"
+}

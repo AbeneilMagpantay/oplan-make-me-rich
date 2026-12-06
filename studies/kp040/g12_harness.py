@@ -1,0 +1,137 @@
+"""KP-040, generation 12, round 1, stage 1: THE ENGINE CHECK on real DEV rows (differences only).
+
+    .venv\\Scripts\\python.exe -I studies\\kp040\\g12_harness.py
+
+COPIED from studies/kp039/g11_harness.py (not imported), unchanged but for the names. The study's way of calling the
+kernel's engine (g12_eval.run_engine: omr.engine.run_block_u over grid rows DEV start .. DEV end on the study's engine
+arrays, the target at row j being W[j - 1], at the arena's cost: 12.5 bps per side in arena T, 7.5 bps in arena E)
+against a SECOND, INDEPENDENT computation of the same book's per-row returns (g12_eval.indep_engine: units and cash),
+for three fixed weight series per arena that are NOT hypotheses of the study and read no price:
+  T-A  +1/k on every alt in play (k = their number, at least 10)
+  T-B  the alts in play in name order, +1/k and -1/k alternating by position, the whole sign flipped every 24 rows
+  T-C  ((column + floor(row / 6)) mod 3 - 1) / k on every alt in play (+1/k, 0, -1/k rotating every 6 rows)
+  E-A  ETHUSDT +0.5, BTCUSDT -0.5 where both are tradable
+  E-B  the same, the sign flipped every 24 rows
+  E-C  ETHUSDT +1 for 12 rows, then BTCUSDT -1 for 12 rows, and so on (where tradable)
+Also: the study's arena-T in-play mask against the kernel's omr.universe.inplay_matrix (equality).
+Written and printed: ONLY the largest absolute per-row difference of the net returns and of the pre-trade returns,
+whether the rebalance events and liquidation flags are identical, the rows and rebalance events compared. No level,
+return, Sharpe or other score is printed or written. Target: below 1e-9.
+Output: studies/kp040/g12_harness_stage1.json.
+"""
+from __future__ import annotations
+
+import json
+import sys
+import time
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+for p in (str(ROOT), str(HERE)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+import numpy as np  # noqa: E402
+
+from omr import universe as U  # noqa: E402
+
+import g12_eval as EV  # noqa: E402
+import g12_panel as G  # noqa: E402
+
+OUT = HERE / "g12_harness_stage1.json"
+TARGET = EV.ENGINE_TOL
+
+
+def t_patterns(alts: np.ndarray) -> dict:
+    Tn, K = alts.shape
+    k = alts.sum(axis=1)
+    ok = k >= G.MIN_CS
+    inv = np.where(ok, 1.0 / np.maximum(k, 1), 0.0)
+    rows = np.arange(Tn)
+    A = np.where(alts, inv[:, None], 0.0)
+    pos = np.cumsum(alts, axis=1) - 1                          # position of each alt in name order at the row
+    sgn_row = np.where((rows // 24) % 2 == 0, 1.0, -1.0)
+    B = np.where(alts, np.where(pos % 2 == 0, 1.0, -1.0) * sgn_row[:, None] * inv[:, None], 0.0)
+    cols = np.arange(K)
+    Cw = np.where(alts, (((cols[None, :] + (rows[:, None] // 6)) % 3) - 1.0) * inv[:, None], 0.0)
+    return {"T-A": A, "T-B": B, "T-C": Cw}
+
+
+def e_patterns(alive: np.ndarray, jb: int, je: int) -> dict:
+    Tn, K = alive.shape
+    rows = np.arange(Tn)
+    both = alive[:, jb] & alive[:, je]
+    A = np.zeros((Tn, K))
+    A[both, je], A[both, jb] = 0.5, -0.5
+    s = np.where((rows // 24) % 2 == 0, 1.0, -1.0)
+    B = A * s[:, None]
+    Cw = np.zeros((Tn, K))
+    first = (rows // 12) % 2 == 0
+    Cw[first & alive[:, je], je] = 1.0
+    Cw[~first & alive[:, jb], jb] = -1.0
+    return {"E-A": A, "E-B": B, "E-C": Cw}
+
+
+def compare_all(pan, pats: dict, cost: float) -> dict:
+    g = pan.grid
+    s, e = int(g.get_loc(G.DEV_START)), int(g.get_loc(G.DEV_CUT))
+    eng = dict(pan.engine())
+    eng["index"] = g
+    out = {}
+    for name, W in pats.items():
+        run_k = EV.run_engine(W, eng, s, e, cost)
+        mine = EV.indep_engine(W, eng, s, e, cost)
+        out[name] = EV.engine_compare(run_k, mine)
+        del run_k, mine
+    return out
+
+
+def main() -> int:
+    m = EV.memory_kb()
+    print(f"memory: physical {m['phys_kb']} KB, commit {m['commit_kb']} KB")
+    if not EV.memory_ok(m):
+        print("STOP: under the heavy-step memory floor")
+        return 2
+    t0 = time.time()
+    sT = G.build_store("T", strict=True, log=print)
+    mem = G.membership(sT)
+    pan = G.Panel(sT, G.arena_symbols(sT, mem))
+    ms = G.arena_masks(sT, pan, mem)
+    kin, _ = U.inplay_matrix(mem, "top30", pan.ns, pan.symbols, pan.tradable)
+    inplay_equal = bool(np.array_equal(kin, ms["inplay"]))
+    resT = compare_all(pan, t_patterns(ms["alts"]), EV.COST["T"])
+    nT = len(pan.symbols)
+    del pan, ms, sT, kin
+    sE = G.build_store("E", strict=True, log=print)
+    panE = G.Panel(sE, G.arena_symbols(sE))
+    mE = G.arena_masks(sE, panE)
+    resE = compare_all(panE, e_patterns(mE["alive"], panE.col[G.BTC], panE.col[G.ETH]), EV.COST["E"])
+    res = dict(resT, **resE)
+    worst = max(max(v["max_abs_diff_net_returns"], v["max_abs_diff_pre_trade_returns"]) for v in res.values())
+    ok = (worst < TARGET and inplay_equal and all(v["rebalance_events_identical"] and v["liquidation_flags_identical"]
+                                                  for v in res.values()))
+    out = {"what": "KP-040 stage 1 engine check: the study's call of the kernel's universe engine against an independent "
+                   "units-and-cash computation of the same book, on every real DEV row (differences and counts only)",
+           "kernel_call": "g12_eval.run_engine -> omr.engine.run_block_u(op, cl, av, dn, up, fr, W[s-1:e], cost_rate) "
+                          "over grid rows s = DEV start .. e = DEV end, on g12_panel.Panel.engine() arrays",
+           "costs": {"T": EV.COST["T"], "E": EV.COST["E"]}, "target": TARGET, "panel_names_T": nT,
+           "inplay_mask_equal_to_kernel_inplay_matrix": inplay_equal, "comparisons": res,
+           "rows_compared_total": int(sum(v["rows_compared"] for v in res.values())),
+           "rebalance_events_compared_total": int(sum(v["rebalance_events_compared"] for v in res.values())),
+           "largest_abs_difference": worst, "pass": bool(ok),
+           "kernel_combined": json.loads((ROOT / "kernel.lock").read_text(encoding="ascii"))["combined"],
+           "files_sha256": EV.study_hashes(), "versions": EV.versions(), "seconds": round(time.time() - t0, 1),
+           "at": EV.now_utc(), "stage": "1"}
+    OUT.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="ascii", newline="\n")
+    print(json.dumps({"comparisons": res, "inplay_equal": inplay_equal, "largest_abs_difference": worst,
+                      "rows_compared_total": out["rows_compared_total"],
+                      "rebalance_events_compared_total": out["rebalance_events_compared_total"], "pass": ok},
+                     indent=1, sort_keys=True))
+    print(f"engine check {'PASS' if ok else 'FAIL'}; wrote {OUT.name} in {out['seconds']} s")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

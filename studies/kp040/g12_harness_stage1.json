@@ -1,0 +1,86 @@
+{
+ "at": "2026-12-06T18:44:40Z",
+ "comparisons": {
+  "E-A": {
+   "liquidation_flags_identical": true,
+   "max_abs_diff_net_returns": 6.661338147750939e-16,
+   "max_abs_diff_pre_trade_returns": 6.661338147750939e-16,
+   "rebalance_events_compared": 2499,
+   "rebalance_events_identical": true,
+   "rows_compared": 21888
+  },
+  "E-B": {
+   "liquidation_flags_identical": true,
+   "max_abs_diff_net_returns": 4.440892098500626e-16,
+   "max_abs_diff_pre_trade_returns": 4.440892098500626e-16,
+   "rebalance_events_compared": 3573,
+   "rebalance_events_identical": true,
+   "rows_compared": 21888
+  },
+  "E-C": {
+   "liquidation_flags_identical": true,
+   "max_abs_diff_net_returns": 4.440892098500626e-16,
+   "max_abs_diff_pre_trade_returns": 4.440892098500626e-16,
+   "rebalance_events_compared": 5681,
+   "rebalance_events_identical": true,
+   "rows_compared": 21888
+  },
+  "T-A": {
+   "liquidation_flags_identical": true,
+   "max_abs_diff_net_returns": 1.1102230246251565e-15,
+   "max_abs_diff_pre_trade_returns": 1.1102230246251565e-15,
+   "rebalance_events_compared": 270,
+   "rebalance_events_identical": true,
+   "rows_compared": 21888
+  },
+  "T-B": {
+   "liquidation_flags_identical": true,
+   "max_abs_diff_net_returns": 4.440892098500626e-16,
+   "max_abs_diff_pre_trade_returns": 3.3306690738754696e-16,
+   "rebalance_events_compared": 959,
+   "rebalance_events_identical": true,
+   "rows_compared": 21888
+  },
+  "T-C": {
+   "liquidation_flags_identical": true,
+   "max_abs_diff_net_returns": 7.771561172376096e-16,
+   "max_abs_diff_pre_trade_returns": 7.771561172376096e-16,
+   "rebalance_events_compared": 3213,
+   "rebalance_events_identical": true,
+   "rows_compared": 21888
+  }
+ },
+ "costs": {
+  "E": 0.00075,
+  "T": 0.00125
+ },
+ "files_sha256": {
+  "README.md": "6ad202142f266a5b9841724c408306412c66bcb4ac3eedf440101ded00371562",
+  "g12_counts.py": "c39dbc127ac8f048f2046c2d449fe52a5be07b5241a96452ee636eff516baf0c",
+  "g12_eval.py": "cd2fb2a9d23472354e0d15be4c37c6e24a9cfaf882a6fb230ee23fe542c35ab7",
+  "g12_harness.py": "6dace2041ab652c8b39d6a087fe872db2b1bfde8040d347b8144717edd5915f4",
+  "g12_panel.py": "b0c20d33c8bbfa5a7ce2c320a58576d6797e85cea8769fc3ef77a8acf8b9ed16",
+  "g12_precheck.py": "558a64e22ddfed50c85d9b9224ee3b96d0313fa7df1586a1f359d7697596846d",
+  "g12_run.py": "0142dd714404d63e5617f3365c4311fed62e4c0edbee519321113bbdcc5e1840",
+  "g12_signals.py": "23ae3abe63b877ea4d077a2639f61140f072442bd9ff4d6b435e38558695348f",
+  "g12_synthetic_tests.py": "1c8d51b3f733254b35507e294036caabab3a1c6969dd713c7d3d1e4afe6b8376"
+ },
+ "inplay_mask_equal_to_kernel_inplay_matrix": true,
+ "kernel_call": "g12_eval.run_engine -> omr.engine.run_block_u(op, cl, av, dn, up, fr, W[s-1:e], cost_rate) over grid rows s = DEV start .. e = DEV end, on g12_panel.Panel.engine() arrays",
+ "kernel_combined": "d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07",
+ "largest_abs_difference": 1.1102230246251565e-15,
+ "panel_names_T": 75,
+ "pass": true,
+ "rebalance_events_compared_total": 16195,
+ "rows_compared_total": 131328,
+ "seconds": 18.7,
+ "stage": "1",
+ "target": 1e-09,
+ "versions": {
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "python": "3.12.6"
+ },
+ "what": "KP-040 stage 1 engine check: the study's call of the kernel's universe engine against an independent units-and-cash computation of the same book, on every real DEV row (differences and counts only)"
+}
