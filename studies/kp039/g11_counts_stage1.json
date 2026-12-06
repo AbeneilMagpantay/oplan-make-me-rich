@@ -1,0 +1,1615 @@
+{
+ "arena_E": {
+  "days": 912,
+  "dev_hours": 21888,
+  "first_day": "2020-01-01",
+  "floor": 1.5,
+  "floor_3dp": 1.5,
+  "hours_both_legs_tradable": 21888,
+  "last_day": "2022-06-30",
+  "names": [
+   "BTCUSDT",
+   "ETHUSDT"
+  ],
+  "parts": [
+   {
+    "days": 366,
+    "part": "2020"
+   },
+   {
+    "days": 365,
+    "part": "2021"
+   },
+   {
+    "days": 181,
+    "part": "2022"
+   }
+  ],
+  "rows_dropped_at_cut": {
+   "funding": 0,
+   "klines": 0,
+   "mark_klines": 0
+  },
+  "span_end": "2022-06-30 23:00:00+00:00",
+  "span_start": "2020-01-01 00:00:00+00:00"
+ },
+ "arena_T": {
+  "alts_in_play_per_hour": {
+   "by_month": {
+    "2020-05": {
+     "median": 10.0,
+     "min": 10
+    },
+    "2020-06": {
+     "median": 23.0,
+     "min": 23
+    },
+    "2020-07": {
+     "median": 23.0,
+     "min": 23
+    },
+    "2020-08": {
+     "median": 23.0,
+     "min": 23
+    },
+    "2020-09": {
+     "median": 24.0,
+     "min": 24
+    },
+    "2020-10": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2020-11": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2020-12": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2021-01": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2021-02": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2021-03": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2021-04": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2021-05": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2021-06": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2021-07": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2021-08": {
+     "median": 29.0,
+     "min": 28
+    },
+    "2021-09": {
+     "median": 28.0,
+     "min": 28
+    },
+    "2021-10": {
+     "median": 28.0,
+     "min": 28
+    },
+    "2021-11": {
+     "median": 28.0,
+     "min": 28
+    },
+    "2021-12": {
+     "median": 28.0,
+     "min": 28
+    },
+    "2022-01": {
+     "median": 28.0,
+     "min": 28
+    },
+    "2022-02": {
+     "median": 28.0,
+     "min": 28
+    },
+    "2022-03": {
+     "median": 28.0,
+     "min": 28
+    },
+    "2022-04": {
+     "median": 28.0,
+     "min": 28
+    },
+    "2022-05": {
+     "median": 28.0,
+     "min": 28
+    },
+    "2022-06": {
+     "median": 29.0,
+     "min": 29
+    }
+   },
+   "hours_under_10": 0,
+   "span_max": 29,
+   "span_median": 28.0,
+   "span_min": 10
+  },
+  "crypto_perpetuals_with_an_active_bar": 152,
+  "days": 791,
+  "first_day": "2020-05-01",
+  "floor": 1.6106472538968493,
+  "floor_3dp": 1.611,
+  "last_day": "2022-06-30",
+  "panel_names": 75,
+  "parts": [
+   {
+    "days": 245,
+    "part": "2020"
+   },
+   {
+    "days": 365,
+    "part": "2021"
+   },
+   {
+    "days": 181,
+    "part": "2022"
+   }
+  ],
+  "rows_dropped_at_cut": {
+   "funding": 0,
+   "klines": 0,
+   "mark_klines": 0
+  },
+  "span_end": "2022-06-30 23:00:00+00:00",
+  "span_start": "2020-05-01 00:00:00+00:00",
+  "top30_unit_months": [
+   "2020-05-01",
+   "2020-06-01",
+   "2020-07-01",
+   "2020-08-01",
+   "2020-09-01",
+   "2020-10-01",
+   "2020-11-01",
+   "2020-12-01",
+   "2021-01-01",
+   "2021-02-01",
+   "2021-03-01",
+   "2021-04-01",
+   "2021-05-01",
+   "2021-06-01",
+   "2021-07-01",
+   "2021-08-01",
+   "2021-09-01",
+   "2021-10-01",
+   "2021-11-01",
+   "2021-12-01",
+   "2022-01-01",
+   "2022-02-01",
+   "2022-03-01",
+   "2022-04-01",
+   "2022-05-01",
+   "2022-06-01",
+   "2022-07-01"
+  ]
+ },
+ "at": "2026-12-06T14:26:07Z",
+ "bars_E": {
+  "BTCUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21888,
+   "dev_rows": 21888,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 3074,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 24631
+  },
+  "ETHUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21888,
+   "dev_rows": 21888,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2840,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 22721
+  }
+ },
+ "bars_T_panel": {
+  "1000SHIBUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 9991,
+   "dev_rows": 9991,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1249,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 9991
+  },
+  "1INCHUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 13262,
+   "dev_rows": 13262,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1657,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 13262
+  },
+  "AAVEUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 14945,
+   "dev_rows": 14945,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1868,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 14945
+  },
+  "ADAUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21160,
+   "dev_rows": 21160,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2680,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 21160
+  },
+  "ALGOUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 17871,
+   "dev_rows": 17871,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2280,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 17871
+  },
+  "ALICEUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 11325,
+   "dev_rows": 11325,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1417,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 11325
+  },
+  "ALPHAUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 14033,
+   "dev_rows": 14033,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1754,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 14033
+  },
+  "APEUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 2529,
+   "dev_rows": 2529,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 316,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 2529
+  },
+  "ATOMUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 20988,
+   "dev_rows": 20988,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2626,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 20988
+  },
+  "AVAXUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 15497,
+   "dev_rows": 15497,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1939,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 15497
+  },
+  "AXSUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 14105,
+   "dev_rows": 14105,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1763,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 14105
+  },
+  "BANDUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 16841,
+   "dev_rows": 16841,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2105,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 16841
+  },
+  "BATUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 20848,
+   "dev_rows": 20848,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2606,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 20848
+  },
+  "BCHUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21888,
+   "dev_rows": 21888,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2736,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 21888
+  },
+  "BNBUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 20920,
+   "dev_rows": 20920,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2615,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 20920
+  },
+  "BTCUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21888,
+   "dev_rows": 21888,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 3074,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 24631
+  },
+  "CHZUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 12617,
+   "dev_rows": 12617,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1638,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 12617
+  },
+  "COMPUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 17535,
+   "dev_rows": 17535,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2192,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 17535
+  },
+  "CRVUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 16025,
+   "dev_rows": 16025,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2003,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 16025
+  },
+  "DASHUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21064,
+   "dev_rows": 21064,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2633,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 21064
+  },
+  "DOGEUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 17295,
+   "dev_rows": 17295,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2162,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 17295
+  },
+  "DOTUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 16265,
+   "dev_rows": 16265,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2039,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 16265
+  },
+  "DYDXUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 7053,
+   "dev_rows": 7053,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 883,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 7053
+  },
+  "EGLDUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 15713,
+   "dev_rows": 15713,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1966,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 15713
+  },
+  "ENJUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 15353,
+   "dev_rows": 15353,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1919,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 15353
+  },
+  "EOSUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21712,
+   "dev_rows": 21712,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2714,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 21712
+  },
+  "ETCUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21520,
+   "dev_rows": 21520,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2690,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 21520
+  },
+  "ETHUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21888,
+   "dev_rows": 21888,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2840,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 22721
+  },
+  "FILUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 14946,
+   "dev_rows": 14946,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1868,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 14946
+  },
+  "FTMUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 15473,
+   "dev_rows": 15473,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1936,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 15473
+  },
+  "GALAUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 6861,
+   "dev_rows": 6861,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 859,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 6861
+  },
+  "GMTUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 2588,
+   "dev_rows": 2588,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 325,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 2588
+  },
+  "GRTUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 13409,
+   "dev_rows": 13409,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1676,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 13409
+  },
+  "ICPUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 9981,
+   "dev_rows": 9981,
+   "dev_unusable_hours_after_first_active_bar": 470,
+   "funding_intervals": [],
+   "funding_repeated": 0,
+   "funding_settlements": 0,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 9981
+  },
+  "IOSTUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 20656,
+   "dev_rows": 20656,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2582,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 20656
+  },
+  "IOTAUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 20872,
+   "dev_rows": 20872,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2609,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 20872
+  },
+  "KAVAUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 16865,
+   "dev_rows": 16865,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2108,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 16865
+  },
+  "KNCUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 17728,
+   "dev_rows": 17728,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2216,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 17728
+  },
+  "KSMUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 14993,
+   "dev_rows": 14993,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1874,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 14993
+  },
+  "LINKUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21496,
+   "dev_rows": 21496,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2687,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 21496
+  },
+  "LRCUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 14873,
+   "dev_rows": 14873,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1859,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 14873
+  },
+  "LTCUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21688,
+   "dev_rows": 21688,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2711,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 21688
+  },
+  "LUNAUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 12449,
+   "dev_rows": 11280,
+   "dev_unusable_hours_after_first_active_bar": 1169,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1410,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 11280
+  },
+  "MANAUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 11345,
+   "dev_rows": 11345,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1418,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 11345
+  },
+  "MATICUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 14801,
+   "dev_rows": 14801,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1850,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 14801
+  },
+  "MKRUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 16481,
+   "dev_rows": 16481,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2060,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 16481
+  },
+  "NEARUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 14968,
+   "dev_rows": 14968,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1873,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 14968
+  },
+  "NEOUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 20752,
+   "dev_rows": 20752,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2594,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 20752
+  },
+  "OMGUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 17487,
+   "dev_rows": 17487,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    2.0,
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2194,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 17487
+  },
+  "ONEUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 11273,
+   "dev_rows": 11273,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1409,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 11273
+  },
+  "ONTUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 20896,
+   "dev_rows": 20896,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2612,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 20896
+  },
+  "PEOPLEUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 4532,
+   "dev_rows": 4532,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 568,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 4532
+  },
+  "QTUMUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 20680,
+   "dev_rows": 20680,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2556,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 20680
+  },
+  "RLCUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 16793,
+   "dev_rows": 16793,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2099,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 16793
+  },
+  "RUNEUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 15953,
+   "dev_rows": 15953,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1994,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 15953
+  },
+  "SANDUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 12521,
+   "dev_rows": 12521,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1565,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 12521
+  },
+  "SNXUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 16457,
+   "dev_rows": 16457,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2057,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 16457
+  },
+  "SOLUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 15713,
+   "dev_rows": 15713,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1966,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 15713
+  },
+  "SUSHIUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 15953,
+   "dev_rows": 15953,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1994,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 15953
+  },
+  "SXPUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 17031,
+   "dev_rows": 17031,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2129,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 17031
+  },
+  "THETAUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 18352,
+   "dev_rows": 18352,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2296,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 18352
+  },
+  "TRBUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 15977,
+   "dev_rows": 15977,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1997,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 15977
+  },
+  "TRXUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21544,
+   "dev_rows": 21544,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2693,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 21544
+  },
+  "UNIUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 15617,
+   "dev_rows": 15617,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1955,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 15617
+  },
+  "VETUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 20824,
+   "dev_rows": 20824,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2603,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 20824
+  },
+  "WAVESUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 16505,
+   "dev_rows": 16505,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2063,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 16505
+  },
+  "XLMUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21424,
+   "dev_rows": 21424,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2680,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 21424
+  },
+  "XMRUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21088,
+   "dev_rows": 21088,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2643,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 21088
+  },
+  "XRPUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21760,
+   "dev_rows": 21760,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2720,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 21760
+  },
+  "XTZUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21016,
+   "dev_rows": 21016,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2633,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 21016
+  },
+  "YFIIUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 15977,
+   "dev_rows": 14067,
+   "dev_unusable_hours_after_first_active_bar": 1910,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 1759,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 14067
+  },
+  "YFIUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 16049,
+   "dev_rows": 16049,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2006,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 16049
+  },
+  "ZECUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 21040,
+   "dev_rows": 21040,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2633,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 21040
+  },
+  "ZILUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 17823,
+   "dev_rows": 17823,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2231,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 17823
+  },
+  "ZRXUSDT": {
+   "dev_gap_rows": 0,
+   "dev_hours_after_first_active_bar": 17679,
+   "dev_rows": 17679,
+   "dev_unusable_hours_after_first_active_bar": 0,
+   "funding_intervals": [
+    8.0
+   ],
+   "funding_repeated": 0,
+   "funding_settlements": 2210,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0,
+   "rows_stored": 17679
+  }
+ },
+ "bars_T_panel_totals": {
+  "dev_gap_rows": 0,
+  "dev_unusable_hours_after_first_active_bar": 3549,
+  "funding_repeated": 0,
+  "missing_hours_inside_stored_span": 0,
+  "repeated_hours": 0
+ },
+ "files_sha256": {
+  "README.md": "e44f50f55a4b6959461aafb7c8fbe677063bfc7e3d4b898d5deba32965b7a671",
+  "g11_counts.py": "ef4ac6704cb50d4c8257201fd344816a6b8a1ad6143835fd0762b737e4594997",
+  "g11_eval.py": "fc964ffd94146177b25edae40d6aeec106bc496c3a64e5b0b558c87646862600",
+  "g11_harness.py": "5323798db3066b598edaa67f61c463ecde1590c7af3360eea6019362f8a41e75",
+  "g11_panel.py": "70f83d802e43f0e08e30d852553b5766f2bf45bf9fda976dd1c4cc1005f30289",
+  "g11_run.py": "2e25a639323fde385d51c1a59d622849d45b7df02c1343159deb206984c7a311",
+  "g11_signals.py": "a251b07f92c765ebc0b675b9b4a333b6869cf3a76548ff5a1131b0a188a6e141",
+  "g11_synthetic_tests.py": "247ad3c280987bf170935b9392b086ecba2a24e0e9feb431fdc1708b32442caa"
+ },
+ "kernel_combined": "d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07",
+ "seconds": 17.4,
+ "seconds_build_store_E": 0.2,
+ "seconds_build_store_T": 14.7,
+ "seconds_price_free_rebuild_T_at_5_cuts": [
+  0.22,
+  0.27,
+  0.39,
+  0.4,
+  0.54
+ ],
+ "stage": "1",
+ "triggers": {
+  "H1 corner08": {
+   "fires_down_per_year": {
+    "2020": 52,
+    "2021": 60,
+    "2022": 54
+   },
+   "fires_flat_for_cross_section_or_legs": 87,
+   "fires_in_span": 318,
+   "fires_per_year": {
+    "2020": 98,
+    "2021": 123,
+    "2022": 97
+   },
+   "fires_up_per_year": {
+    "2020": 46,
+    "2021": 63,
+    "2022": 43
+   },
+   "longest_continuous_hours_in_a_position": 98,
+   "params": {
+    "H": 19,
+    "W": 576,
+    "k": 3.2
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 51,
+    "2021": 65,
+    "2022": 40
+   },
+   "share_of_span_hours_in_a_position": 0.20675305520438264,
+   "span_hours": 18984
+  },
+  "H1 corner12": {
+   "fires_down_per_year": {
+    "2020": 18,
+    "2021": 17,
+    "2022": 11
+   },
+   "fires_flat_for_cross_section_or_legs": 33,
+   "fires_in_span": 75,
+   "fires_per_year": {
+    "2020": 29,
+    "2021": 27,
+    "2022": 19
+   },
+   "fires_up_per_year": {
+    "2020": 11,
+    "2021": 10,
+    "2022": 8
+   },
+   "longest_continuous_hours_in_a_position": 69,
+   "params": {
+    "H": 29,
+    "W": 864,
+    "k": 4.8
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 17,
+    "2021": 21,
+    "2022": 11
+   },
+   "share_of_span_hours_in_a_position": 0.0865992414664981,
+   "span_hours": 18984
+  },
+  "H1 default": {
+   "fires_down_per_year": {
+    "2020": 29,
+    "2021": 28,
+    "2022": 30
+   },
+   "fires_flat_for_cross_section_or_legs": 47,
+   "fires_in_span": 161,
+   "fires_per_year": {
+    "2020": 53,
+    "2021": 57,
+    "2022": 51
+   },
+   "fires_up_per_year": {
+    "2020": 24,
+    "2021": 29,
+    "2022": 21
+   },
+   "longest_continuous_hours_in_a_position": 103,
+   "params": {
+    "H": 24,
+    "W": 720,
+    "k": 4.0
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 29,
+    "2021": 38,
+    "2022": 21
+   },
+   "share_of_span_hours_in_a_position": 0.13959123472397808,
+   "span_hours": 18984
+  },
+  "H2 corner08": {
+   "fires_down_per_year": {
+    "2020": 52,
+    "2021": 60,
+    "2022": 54
+   },
+   "fires_flat_for_cross_section_or_legs": 87,
+   "fires_in_span": 318,
+   "fires_per_year": {
+    "2020": 98,
+    "2021": 123,
+    "2022": 97
+   },
+   "fires_up_per_year": {
+    "2020": 46,
+    "2021": 63,
+    "2022": 43
+   },
+   "longest_continuous_hours_in_a_position": 98,
+   "params": {
+    "H": 19,
+    "W": 576,
+    "k": 3.2
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 51,
+    "2021": 65,
+    "2022": 40
+   },
+   "share_of_span_hours_in_a_position": 0.20675305520438264,
+   "span_hours": 18984
+  },
+  "H2 corner12": {
+   "fires_down_per_year": {
+    "2020": 18,
+    "2021": 17,
+    "2022": 11
+   },
+   "fires_flat_for_cross_section_or_legs": 33,
+   "fires_in_span": 75,
+   "fires_per_year": {
+    "2020": 29,
+    "2021": 27,
+    "2022": 19
+   },
+   "fires_up_per_year": {
+    "2020": 11,
+    "2021": 10,
+    "2022": 8
+   },
+   "longest_continuous_hours_in_a_position": 69,
+   "params": {
+    "H": 29,
+    "W": 864,
+    "k": 4.8
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 17,
+    "2021": 21,
+    "2022": 11
+   },
+   "share_of_span_hours_in_a_position": 0.0865992414664981,
+   "span_hours": 18984
+  },
+  "H2 default": {
+   "fires_down_per_year": {
+    "2020": 29,
+    "2021": 28,
+    "2022": 30
+   },
+   "fires_flat_for_cross_section_or_legs": 47,
+   "fires_in_span": 161,
+   "fires_per_year": {
+    "2020": 53,
+    "2021": 57,
+    "2022": 51
+   },
+   "fires_up_per_year": {
+    "2020": 24,
+    "2021": 29,
+    "2022": 21
+   },
+   "longest_continuous_hours_in_a_position": 103,
+   "params": {
+    "H": 24,
+    "W": 720,
+    "k": 4.0
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 29,
+    "2021": 38,
+    "2022": 21
+   },
+   "share_of_span_hours_in_a_position": 0.13959123472397808,
+   "span_hours": 18984
+  },
+  "H3 corner08": {
+   "fires_down_per_year": {
+    "2020": 76,
+    "2021": 60,
+    "2022": 54
+   },
+   "fires_flat_for_cross_section_or_legs": 19,
+   "fires_in_span": 371,
+   "fires_per_year": {
+    "2020": 151,
+    "2021": 123,
+    "2022": 97
+   },
+   "fires_up_per_year": {
+    "2020": 75,
+    "2021": 63,
+    "2022": 43
+   },
+   "longest_continuous_hours_in_a_position": 98,
+   "params": {
+    "H": 19,
+    "W": 576,
+    "k": 3.2
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 75,
+    "2021": 65,
+    "2022": 40
+   },
+   "share_of_span_hours_in_a_position": 0.20687134502923976,
+   "span_hours": 21888
+  },
+  "H3 corner12": {
+   "fires_down_per_year": {
+    "2020": 32,
+    "2021": 17,
+    "2022": 11
+   },
+   "fires_flat_for_cross_section_or_legs": 7,
+   "fires_in_span": 98,
+   "fires_per_year": {
+    "2020": 52,
+    "2021": 27,
+    "2022": 19
+   },
+   "fires_up_per_year": {
+    "2020": 20,
+    "2021": 10,
+    "2022": 8
+   },
+   "longest_continuous_hours_in_a_position": 69,
+   "params": {
+    "H": 29,
+    "W": 864,
+    "k": 4.8
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 30,
+    "2021": 21,
+    "2022": 11
+   },
+   "share_of_span_hours_in_a_position": 0.0947094298245614,
+   "span_hours": 21888
+  },
+  "H3 default": {
+   "fires_down_per_year": {
+    "2020": 48,
+    "2021": 28,
+    "2022": 30
+   },
+   "fires_flat_for_cross_section_or_legs": 9,
+   "fires_in_span": 193,
+   "fires_per_year": {
+    "2020": 85,
+    "2021": 57,
+    "2022": 51
+   },
+   "fires_up_per_year": {
+    "2020": 37,
+    "2021": 29,
+    "2022": 21
+   },
+   "longest_continuous_hours_in_a_position": 103,
+   "params": {
+    "H": 24,
+    "W": 720,
+    "k": 4.0
+   },
+   "positions_opened_from_flat_per_year": {
+    "2020": 45,
+    "2021": 38,
+    "2022": 21
+   },
+   "share_of_span_hours_in_a_position": 0.14341191520467836,
+   "span_hours": 21888
+  }
+ },
+ "versions": {
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "python": "3.12.6"
+ },
+ "what": "KP-039 stage 1 counts (counts and times only; no return of any coin but BTCUSDT's own trigger series, and no return of any book)"
+}

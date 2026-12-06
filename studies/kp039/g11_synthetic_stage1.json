@@ -1,0 +1,569 @@
+{
+ "at": "2026-12-06T14:25:33Z",
+ "checks": [
+  {
+   "check": "T0a klines: last row kept 2022-06-30 23:00, later rows in the source dropped",
+   "detail": "120 later rows",
+   "pass": true
+  },
+  {
+   "check": "T0b funding: 2022-06-30 16:00 kept, 2022-07-01 00:00 dropped",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0c mark: last row 2022-06-30 23:00",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0d the strict loader refuses rows after the cut",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0e the store holds nothing after the cut",
+   "detail": "dropped {'klines': 3720, 'funding': 465, 'mark_klines': 3600}",
+   "pass": true
+  },
+  {
+   "check": "T0f no study file names another ceiling, a ValHandle, the sandbox, the evaluator or the access log",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0g corners: k 3.2 / 4.8, H 19 / 29, W 576 / 864 (half up)",
+   "detail": "{'k': 3.2, 'H': 19, 'W': 576} {'k': 4.8, 'H': 29, 'W': 864}",
+   "pass": true
+  },
+  {
+   "check": "T0h corners clip H to 1..72",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0i hold: H rows from each decision, a later decision replaces, a name that drops stays 0, a joint book drops whole",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0j late copy: 720 rows late, 0 where a name may not be held (joint: the whole book)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0k trigger: |x| >= k x RMS of the W hours before t (RMS 0.01: 0.0399 does not fire, -0.05 does; then the window holds both, RMS about 0.0104, so 0.0405 does not and 0.05 does)",
+   "detail": "fires [np.int64(761), np.int64(770)]",
+   "pass": true
+  },
+  {
+   "check": "T0l made-up arena T: the span starts 2020-05-01; 29 alts in play (top30 minus BTC; C29 ranked 31 out); none before 2020-04-30 23:00, whose decision (the month containing t + 1 hour) is May's",
+   "detail": "median 29.0, before 0, at the last April hour 29",
+   "pass": true
+  },
+  {
+   "check": "T0m the runner refuses on the real plan before any row is read (section 12 empty or no plan)",
+   "detail": "refused: the plan's section 12 (the coordinator's rulings) holds 0 non-space characters, fewer than 200",
+   "pass": true
+  },
+  {
+   "check": "T0n the runner's traceback scrub leaves no absolute path and no home folder",
+   "detail": "File \"<root>\\x.py\", line 1 |   File \"<path>\", line 2 | Error: /mnt<home>/z q",
+   "pass": true
+  },
+  {
+   "check": "T1a delay world: H1 clears S2",
+   "detail": "H1 4.95 floor 1.611",
+   "pass": true
+  },
+  {
+   "check": "T1b delay world: its control (the basket's own bars) does not explain it (S4)",
+   "detail": "control -1.301 margin 6.251",
+   "pass": true
+  },
+  {
+   "check": "T2 H1: 20 worlds, mean before costs within 0.5 of 0, mean after costs <= 0, S2 in at most 2 of 20",
+   "detail": "{'mean_before': -0.118, 'sd_before': 0.879, 'mean_after': -0.508, 'min_after': -2.247, 'max_after': 0.692, 'S2_cleared': 0, 'worlds': 20}",
+   "pass": true
+  },
+  {
+   "check": "T2 H2: 20 worlds, mean before costs within 0.5 of 0, mean after costs <= 0, S2 in at most 2 of 20",
+   "detail": "{'mean_before': -0.186, 'sd_before': 0.644, 'mean_after': -2.096, 'min_after': -3.481, 'max_after': -1.195, 'S2_cleared': 0, 'worlds': 20}",
+   "pass": true
+  },
+  {
+   "check": "T2 H3: 20 worlds, mean before costs within 0.5 of 0, mean after costs <= 0, S2 in at most 2 of 20",
+   "detail": "{'mean_before': -0.001, 'sd_before': 0.614, 'mean_after': -0.682, 'min_after': -1.602, 'max_after': 0.479, 'S2_cleared': 0, 'worlds': 20}",
+   "pass": true
+  },
+  {
+   "check": "T3 honest H1 default: truncation test and hold check pass",
+   "detail": "210 cuts (60 monthly, 50 random, 100 entries), 21889 rows held",
+   "pass": true
+  },
+  {
+   "check": "T3 honest H1 late: truncation test and hold check pass",
+   "detail": "204 cuts (60 monthly, 50 random, 94 entries), 21889 rows held",
+   "pass": true
+  },
+  {
+   "check": "T3 honest H2 corner12: truncation test and hold check pass",
+   "detail": "164 cuts (60 monthly, 50 random, 54 entries), 21889 rows held",
+   "pass": true
+  },
+  {
+   "check": "T3 honest C-H1 default: truncation test and hold check pass",
+   "detail": "204 cuts (60 monthly, 50 random, 94 entries), 21889 rows held",
+   "pass": true
+  },
+  {
+   "check": "T3 honest H3 default: truncation test and hold check pass",
+   "detail": "221 cuts (60 monthly, 50 random, 111 entries), 21889 rows held",
+   "pass": true
+  },
+  {
+   "check": "T3 honest H3 late: truncation test and hold check pass",
+   "detail": "220 cuts (60 monthly, 50 random, 110 entries), 21889 rows held",
+   "pass": true
+  },
+  {
+   "check": "T3 honest C-H3 corner08: truncation test and hold check pass",
+   "detail": "277 cuts (60 monthly, 50 random, 168 entries), 21889 rows held",
+   "pass": true
+  },
+  {
+   "check": "T3 leak: H1 with its driver read one row ahead is caught",
+   "detail": "100 of 210 cuts differ; first 2020-05-05 04:00:00+00:00",
+   "pass": true
+  },
+  {
+   "check": "T3 leak: H3 with its driver read one row ahead is caught",
+   "detail": "111 of 221 cuts differ; first 2020-01-16 18:00:00+00:00",
+   "pass": true
+  },
+  {
+   "check": "T3 leak: C-H3 with its driver read one row ahead is caught",
+   "detail": "83 of 193 cuts differ; first 2020-01-01 12:00:00+00:00",
+   "pass": true
+  },
+  {
+   "check": "T3 leak: H1 with the in-play mask a month early (membership look-ahead) is caught",
+   "detail": "193 of 206 cuts differ; first 2020-04-02 00:00:00+00:00",
+   "pass": true
+  },
+  {
+   "check": "T4 same-hour world: the misaligned copy of H1 clears S2 and the correctly aligned H1 does not",
+   "detail": "{'H1_aligned': -0.467, 'H1_misaligned': 4.246, 'floor': 1.611}",
+   "pass": true
+  },
+  {
+   "check": "T5 own-move world seed 51: H1 clears S2 -> S4 fails",
+   "detail": "{'hyp': 2.322, 'control': 1.952, 'S2': True, 'S4_margin': 0.37}",
+   "pass": true
+  },
+  {
+   "check": "T5 own-move world seed 51: H2 clears S2 -> S4 fails",
+   "detail": "{'hyp': -1.554, 'control': -1.467, 'S2': False, 'S4_margin': -0.087}",
+   "pass": true
+  },
+  {
+   "check": "T5 own-move world seed 51: H3 clears S2 -> S4 fails",
+   "detail": "{'hyp': 2.785, 'control': 2.72, 'S2': True, 'S4_margin': 0.065}",
+   "pass": true
+  },
+  {
+   "check": "T5 own-move world seed 52: H1 clears S2 -> S4 fails",
+   "detail": "{'hyp': 1.755, 'control': 1.991, 'S2': True, 'S4_margin': -0.236}",
+   "pass": true
+  },
+  {
+   "check": "T5 own-move world seed 52: H2 clears S2 -> S4 fails",
+   "detail": "{'hyp': -2.675, 'control': -1.378, 'S2': False, 'S4_margin': -1.297}",
+   "pass": true
+  },
+  {
+   "check": "T5 own-move world seed 52: H3 clears S2 -> S4 fails",
+   "detail": "{'hyp': 2.651, 'control': 2.018, 'S2': True, 'S4_margin': 0.633}",
+   "pass": true
+  },
+  {
+   "check": "T5 the test bites: at least one hypothesis clears S2 in the own-move worlds",
+   "detail": "4 clear S2",
+   "pass": true
+  },
+  {
+   "check": "T6a floors: 912 days 1.500, 791 days 1.611, 487 days 2.053",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T6b parts: DEV 366/365/181; from 2020-05-01 245/365/181; from 2020-09-15 the 108-day 2020 joined to 2021 (473); from 2022-03-01 one part of 122 days",
+   "detail": "[('2020+2021', 473), ('2022', 181)] [('2022', 122)]",
+   "pass": true
+  },
+  {
+   "check": "T6c parts_of: the joined part's Sharpe is the kernel's Sharpe of its days",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T6d S0: 20 direction changes pass, 19 fail; a liquidation fails",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T6e S1: avg net 0.2004 (0.200) passes, 0.2006 (0.201) fails, -0.2 passes",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T6f S2: a Sharpe equal to the floor at three decimals passes, 0.001 under fails",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T6g S3: every part > 0 passes; a part at 0.000 fails; a missing part fails; a part with fewer days fails",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T6h first bar: the first failed item is named",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T6i S4: margin 1.000 passes, 0.999 fails, a missing control fails",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T6j S5: the late copy at half the Sharpe fails, just under passes",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T6k S6: twice the costs at 0.000 fails, 0.001 passes; a corner at -0.001 fails, 0.001 passes",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T6l direction changes: the kernel's count (entries, exits, flips) and the strict flips",
+   "detail": "strict 1, kernel 5",
+   "pass": true
+  },
+  {
+   "check": "T7 determinism: two runs of the runner on one made-up world give identical logs (time fields aside)",
+   "detail": "5 rows; statuses ['ok', 'ok', 'ok', 'not_filed', 'not_filed']",
+   "pass": true
+  },
+  {
+   "check": "T8a a complete test plan passes the gate",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8b a wrong plan hash is refused",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8c a section 12 that holds only the hash lines (no rulings) is refused",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8d 199 non-space characters of rulings in section 12 are refused, 200 pass (the hash lines not counted)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8e a wrong kernel_combined line is refused",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8f a changed file (its line does not match) is refused",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8g a decoy line old_g11_eval.py <sha256> does not count",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8h the chain verifies, and a broken chain is refused",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8i the follow-ups go in descending order of Sharpe (H2 2.5, H1 2.0, H3 1.8), each stopping at its first failed item; not_filed rows do not count",
+   "detail": "[('C-H2', 'default'), ('H2', 'late'), ('H2', 'corner08'), ('C-H1', 'default'), ('H1', 'late'), ('H1', 'corner08'), ('H1', 'corner12'), ('C-H3', 'default')]",
+   "pass": true
+  },
+  {
+   "check": "T8j twice the costs at or below 0 ends a hypothesis before its corners (no evaluation)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8k the cap: 14 evaluations with an item due is UNRESOLVED_BUDGET and the 15th is refused",
+   "detail": "next ['H3', 'corner12']",
+   "pass": true
+  },
+  {
+   "check": "T8l the four outcomes: CLOSED, UNRESOLVED_FAULT (a default void; a control fault), UNRESOLVED_BUDGET, PASS",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8m out of order and a repeat are refused",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8n end to end on a made-up delay world: every row is the one the order names, at most 14 evaluations, the chain verifies, an outcome is given",
+   "detail": "PASS, 11 evaluations, 513.8 s",
+   "pass": true
+  }
+ ],
+ "files_sha256": {
+  "README.md": "e44f50f55a4b6959461aafb7c8fbe677063bfc7e3d4b898d5deba32965b7a671",
+  "g11_counts.py": "ef4ac6704cb50d4c8257201fd344816a6b8a1ad6143835fd0762b737e4594997",
+  "g11_eval.py": "fc964ffd94146177b25edae40d6aeec106bc496c3a64e5b0b558c87646862600",
+  "g11_harness.py": "5323798db3066b598edaa67f61c463ecde1590c7af3360eea6019362f8a41e75",
+  "g11_panel.py": "70f83d802e43f0e08e30d852553b5766f2bf45bf9fda976dd1c4cc1005f30289",
+  "g11_run.py": "2e25a639323fde385d51c1a59d622849d45b7df02c1343159deb206984c7a311",
+  "g11_signals.py": "a251b07f92c765ebc0b675b9b4a333b6869cf3a76548ff5a1131b0a188a6e141",
+  "g11_synthetic_tests.py": "247ad3c280987bf170935b9392b086ecba2a24e0e9feb431fdc1708b32442caa"
+ },
+ "info_made_up_worlds": {
+  "T1": {
+   "C-H1": -1.301,
+   "C-H3": -0.551,
+   "H1": 4.95,
+   "H1_first_bar": true,
+   "H2": -1.518,
+   "H3": 4.82,
+   "H3_S4": 5.371,
+   "S4_margin": 6.251,
+   "floor": 1.611
+  },
+  "T2": {
+   "H1": {
+    "S2_cleared": 0,
+    "max_after": 0.692,
+    "mean_after": -0.508,
+    "mean_before": -0.118,
+    "min_after": -2.247,
+    "sd_before": 0.879,
+    "worlds": 20
+   },
+   "H2": {
+    "S2_cleared": 0,
+    "max_after": -1.195,
+    "mean_after": -2.096,
+    "mean_before": -0.186,
+    "min_after": -3.481,
+    "sd_before": 0.644,
+    "worlds": 20
+   },
+   "H3": {
+    "S2_cleared": 0,
+    "max_after": 0.479,
+    "mean_after": -0.682,
+    "mean_before": -0.001,
+    "min_after": -1.602,
+    "sd_before": 0.614,
+    "worlds": 20
+   }
+  },
+  "T4": {
+   "H1_aligned": -0.467,
+   "H1_misaligned": 4.246,
+   "H3_aligned": -1.111,
+   "H3_misaligned": 1.564,
+   "floor": 1.611
+  },
+  "T5": {
+   "H1 seed 51": {
+    "S2": true,
+    "S4_margin": 0.37,
+    "control": 1.952,
+    "hyp": 2.322
+   },
+   "H1 seed 52": {
+    "S2": true,
+    "S4_margin": -0.236,
+    "control": 1.991,
+    "hyp": 1.755
+   },
+   "H2 seed 51": {
+    "S2": false,
+    "S4_margin": -0.087,
+    "control": -1.467,
+    "hyp": -1.554
+   },
+   "H2 seed 52": {
+    "S2": false,
+    "S4_margin": -1.297,
+    "control": -1.378,
+    "hyp": -2.675
+   },
+   "H3 seed 51": {
+    "S2": true,
+    "S4_margin": 0.065,
+    "control": 2.72,
+    "hyp": 2.785
+   },
+   "H3 seed 52": {
+    "S2": true,
+    "S4_margin": 0.633,
+    "control": 2.018,
+    "hyp": 2.651
+   }
+  },
+  "T8_end_to_end": {
+   "cleared": [
+    "H1",
+    "H3"
+   ],
+   "follow_up_order": [
+    "H3",
+    "H1"
+   ],
+   "outcome": "PASS",
+   "refusal": null,
+   "rows": [
+    [
+     "H1",
+     "default",
+     "ok",
+     5.092,
+     455,
+     80.0
+    ],
+    [
+     "H2",
+     "default",
+     "ok",
+     -1.961,
+     455,
+     86.4
+    ],
+    [
+     "H3",
+     "default",
+     "ok",
+     5.491,
+     464,
+     5.3
+    ],
+    [
+     "G1",
+     "default",
+     "not_filed",
+     null,
+     null,
+     0.0
+    ],
+    [
+     "G2",
+     "default",
+     "not_filed",
+     null,
+     null,
+     0.0
+    ],
+    [
+     "C-H3",
+     "default",
+     "ok",
+     -0.0,
+     438,
+     4.8
+    ],
+    [
+     "H3",
+     "late",
+     "ok",
+     -2.114,
+     462,
+     5.5
+    ],
+    [
+     "H3",
+     "corner08",
+     "ok",
+     6.382,
+     532,
+     7.1
+    ],
+    [
+     "H3",
+     "corner12",
+     "ok",
+     4.484,
+     420,
+     4.5
+    ],
+    [
+     "C-H1",
+     "default",
+     "ok",
+     -0.328,
+     444,
+     77.9
+    ],
+    [
+     "H1",
+     "late",
+     "ok",
+     -1.156,
+     453,
+     80.1
+    ],
+    [
+     "H1",
+     "corner08",
+     "ok",
+     6.932,
+     515,
+     91.1
+    ],
+    [
+     "H1",
+     "corner12",
+     "ok",
+     3.866,
+     414,
+     70.7
+    ]
+   ],
+   "seconds_total": 513.8
+  },
+  "timing_full_run_made_up_world_seconds": 513.8
+ },
+ "passed": 65,
+ "seconds": 922.0,
+ "seconds_by_test": {
+  "T0": 1.0,
+  "T1": 4.8,
+  "T2": 36.5,
+  "T3": 225.1,
+  "T4": 1.5,
+  "T5": 6.6,
+  "T6": 0.0,
+  "T7": 132.5,
+  "T8": 513.9
+ },
+ "stage": "1",
+ "total": 65,
+ "versions": {
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "python": "3.12.6"
+ },
+ "what": "KP-039 stage 1 synthetic tests (made-up worlds only; no stored table read)"
+}
