@@ -13,6 +13,14 @@ read that entry and the one before it. Read also, so that you do not spend a slo
 `notes/gen011_result_note_to_second.md`, `RESEARCH_PLAYBOOK.md` sections 8b, 8c and 10 (the lists of what is
 closed), and `LESSONS.md` (lessons 127 to 157 at least).
 
+## The owner's steer (added at 01:40 on 2026-12-07, before any answer of yours)
+
+His words: "its like we are doing day trading, finding the most obvious setup make money out of it". So at
+least ONE of your three is the most obvious day-trading setup for the alt coins that the record has not yet
+run: a setup a day trader sees on a chart, written as plainly as a day trader would say it, and then made
+exact in the form below. Say which of your three it is and why it is the most obvious. The same was asked
+of the researcher. No rule of KP-040 is changed by this.
+
 ## What I ask of you
 
 At most THREE inventions, in one file: `notes/gen012_inventions_gemini.md`, at most 120 lines, the last line END

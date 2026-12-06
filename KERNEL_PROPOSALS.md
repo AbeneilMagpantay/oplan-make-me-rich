@@ -3669,3 +3669,34 @@ The other reading, that he wants talk and no test, is told to him with this one;
   freeze does not wait beyond the time the call names.
 - NO kernel change, no counted trial (M stays 6), no ledger row, nothing fetched, nothing paid, no held-back
   value, no key, no login, no order. His word "stop" ends it at any point.
+
+## 2026-12-07 (coordinator) Two more messages of the human while stage 1 of KP-040 had barely begun: his question on the best move and the best edge, answered; his steer "its like we are doing day trading, finding the most obvious setup make money out of it", taken into the invention round before either list is filed
+
+His question, at about 01:31 on 2026-12-07: "we should have learnt a lot specially you whats the best move and
+whats the best edge here, provided u everything exposed u to everything". A question, which orders nothing.
+Answered in plain words, as the coordinator's own judgment:
+
+- The best edge: none is proven. The best candidate is generation 11's near miss, a payment for taking the other
+  side after forced moves; it is the kind of edge a small and slow account can hold (about sixty events a year,
+  no speed needed).
+- What the record makes sure of: prediction from public price history does not survive the costs; a loop that
+  improves itself on a short stretch learns the stretch (6.3 against 0.4); a round trip of 25 bps is the wall;
+  what had any life on DEV was a payment for bearing something (a boom, funding, a shock), not a forecast; the
+  bar lets luck through almost never, at the price that a real but modest edge usually fails it too (a true
+  Sharpe of about 2 passes about half the time, LESSONS 83); on 1,000 USD a rule that passed everything earns
+  about 150 to 240 USD a year, and a day of tests may have cost more in the assistants' credits than that.
+- The best move: let the invention round finish; then stop paying for searches on the same data; paper-trade the
+  single best rule forward for about six months, with no money and a kill rule fixed in advance, and decide about
+  money only after that. Defined for him: "paper it" has the coordinator design that paper test after the round
+  closes (the rule frozen as registered, the kill rule, a daily job, what it reads and from where) and put the
+  design to him; nothing is set up on his machine without a further word of his (STATE.md, decision 32).
+
+His steer, at about 01:38: "its like we are doing day trading, finding the most obvious setup make money out of
+it, do u get my point". Read as a direction for what is to be invented: plain setups of the kind a day trader
+sees on a chart, not constructions. It agrees with the reading that had life (the near miss is "what was dumped
+hardest bounces", made into a rule). RULED, with no rule of KP-040 changed and nothing read: each side's list
+holds at least ONE invention that is the most obvious day-trading setup for the alt coins which the record has
+not yet run, written as plainly as a day trader would say it, inside the same frame, form and screen. The call
+to the second assistant is amended accordingly before it has read it (by its own log it has not been active
+since 21:24 on 2026-12-06; the human had not yet pasted the line). The researcher, which by its log had stopped
+after its first step at 01:25 and had written no file, is resumed with the same steer.

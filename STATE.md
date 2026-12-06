@@ -10,7 +10,14 @@
   list (six at most) is frozen, checked independently and read once on 2020 to mid-2022 after costs, against
   the same pass mark as every idea before. If one passes, the next step (one test on the held-back years) is
   put to you first. If none passes, the round is closed. No money. "stop" halts it. If you meant talk and no
-  test, say "stop" and nothing is lost.
+  test, say "stop" and nothing is lost. Your point of about 01:38 ("its like we are doing day trading, finding
+  the most obvious setup make money out of it") is taken in: each side must include at least one plain,
+  obvious day-trading setup for alt coins that has not been tested yet.
+- Your question of about 01:31 ("whats the best move and whats the best edge here"): no edge is proven; the
+  best candidate is the near miss (buy what was dumped hardest after a shock, sell what spiked, hold a day);
+  the best move is to let this round finish, then stop paying for searches and paper-trade the single best rule
+  forward for about six months with no money and a kill rule fixed in advance. "paper it" makes me design that
+  paper test and show you the design; nothing is set up on your machine without one more word from you.
 - Your question of 2026-12-07 (about 01:10), "any idea on how do we trade alt coins?": my honest answer is no,
   I have none that I would expect to pass, and I make none up. The one lead is the near miss just below (the
   coins that over-react to a BTC shock drift back). The honest way to pursue it is one test on the three
@@ -1593,4 +1600,12 @@ closed. No ledger row, M stays 6, nothing fetched. Files: `generations/gen012/`,
    reading. If no rule clears the screen: the round is closed and nothing follows. If one or more clear, this
    becomes his, its price told first: ONE counted trial of the best rule on the held-back years (M to 7, the
    bar to about 1.76), with the plain word whether the rule was built on a reading already seen. His word
-   "stop" halts it at any point.
+   "stop" halts it at any point. HIS STEER (about 01:38): "its like we are doing day trading, finding the most
+   obvious setup make money out of it": each side's list holds at least one invention that is the most obvious
+   day-trading setup for the alt coins not yet run, said plainly; no rule of KP-040 changed.
+32. A PAPER TEST FORWARD (from his question of 2026-12-07, about 01:31: "whats the best move and whats the best
+   edge here"). Answered: no edge is proven; the best candidate is generation 11's near miss; the best move is
+   to let the invention round finish, then to stop paying for searches on the same data and to paper-trade the
+   single best rule forward for about six months, with no money and a kill rule fixed in advance. OPEN as his
+   choice: "paper it" has the coordinator design that paper test after the round closes and put the design to
+   him; nothing is set up on his machine without a further word of his. With no answer nothing is started.
