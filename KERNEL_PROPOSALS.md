@@ -3192,3 +3192,75 @@ coordinator advises against it and starts nothing by its own choice; the choice 
 What else is his, unchanged: "disable the task" (the old project's daily task is switched off, not deleted);
 "stop"; capital as an amount; another idea of his own in one sentence; "paid" (a price look-up only). With no
 answer the project stays parked.
+
+## 2026-12-06 (coordinator) The human's word "continue" after the answer on the 45 days: read as his go-ahead for the one test that was defined for him; KP-038, generation 10, round 1, is ordered with its rules fixed before any look
+
+His word, at about 18:20 on 2026-12-06, in answer to the message that defined "try it" (the entry before this
+one; STATE.md, decision 28): "continue".
+
+It is not the word that was defined for him, and it can be read two ways. (a) Go on with what was offered: the
+one test of his idea. (b) A general "keep going", which since 2026-11-29 orders nothing by itself. RULED: taken
+as (a). The only step on offer in the message he answered was that test; he has used the word before to mean go
+on ("continue go test it", KP-036); and the step is on DEV only, costs no money, reads no held-back value, writes
+no ledger row and stops on one word. He is told both readings in the same turn and that "stop" halts it. His
+idea, in his words of this afternoon: "45 days of btc is enough i think we can already use that to create more
+data", with the recursively self-improving loop run on it. The coordinator's advice against it stands recorded.
+
+## 2026-12-06 (coordinator, on the human's word "continue") KP-038 The human's idea that 45 days of BTC are enough because more data can be made from them, with the recursive loop run on it: one premise study on DEV only (generation 10, round 1) (OPEN)
+
+- What it is: a test of a METHOD, where it can be judged. BTC history that the project may study is cut into
+  pieces of 45 days; on each piece the loop learns with and without data made from the piece, and what it picks
+  is scored on the real 45 days that come next. Nineteen such tries, joined, give 855 real days that no pick has
+  seen. If the method works there, it is applied to his recording; if it does not, it cannot be trusted on a
+  recording where nothing is left to judge it with.
+- Reasons against, known before any look: data made from a sample holds nothing the sample does not hold; a
+  loop that improves itself on such data learns the sample; single-coin timing rules chosen on short windows
+  have not held up in this project (LESSONS 8 to 10; generation 6). Estimate that an arm clears the screen:
+  under 1 in 100.
+- The rules, fixed now. The researcher's plan gives the exact formulas inside these rules; nothing here is
+  changed after the freeze.
+  1. Data: BTCUSDT perpetual, the hourly rows and the funding of the kernel's store, DEV only (to 2022-06-30
+     23:00 UTC), read through the kernel's loader with the DEV cut and the study's own cut that stops on any later
+     row. Nothing is fetched. The human's recording is not opened. One market, as in his words.
+  2. Pieces: the first 192 rows (8 days) only warm the indicators. From row 192 on, 20 consecutive pieces of 1080
+     rows (45 days). Piece i is the learning piece for piece i + 1, for i = 1 to 19. An arm's out-of-sample
+     series is its 19 scored pieces joined: 855 days.
+  3. The rule family (one, with five numbers): a lookback L of 2 to 168 hours, a direction d (with the move or
+     against it), a dead band, a scale, and a smoothing of 1 to 24 rows. A position between -1 and +1 of equity in
+     BTC, decided at each hourly close from rows up to that close and traded at the next row's open.
+  4. The loop, the same for every arm (this is the recursion he means): 32 rules, 8 rounds; each round scores
+     every rule on the learning set, keeps the best 8 and makes 24 new ones from them by small random changes;
+     the best after round 8 is the pick. The best 8 of a piece start the next piece's loop beside 24 fresh ones.
+     Every arm uses the same random numbers, fixed in the plan, so that arms differ only in what they learn on.
+  5. The arms, by learning set. A: the real piece alone (his "45 days is enough"). B1: the real piece and 20
+     made paths, by reshuffling: whole blocks of 72 rows of the piece, drawn with replacement. B2: the real piece
+     and 20 made paths, by imitation: a model of the piece's drift and changing volatility, run forward on redrawn
+     shocks. B3: the real piece and 20 made paths by ONE method the second assistant may file before the freeze,
+     readable from its text with the tools at hand; otherwise it is recorded as not read. A rule's fitness is its
+     Sharpe after costs averaged over the paths of the learning set, each path counting once.
+  6. Two yardsticks, not arms: C, no loop: the average position of each piece's 32 starting rules, scored on the
+     next piece. H: holding BTC over the same 855 days.
+  7. Scoring: after costs of 7.5 bps per side on every change of position, with funding, by an engine on arrays
+     that must reproduce the kernel's engine on real DEV rows before the freeze (the check shows differences
+     only, never a score).
+  8. The screen, as in generation 6 for single-coin timing in unit core, the floor scaled to 855 days
+     (1.5 x sqrt(912 / 855) = 1.549). First bar, on an arm's joined out-of-sample series: S0 at least 20 changes
+     of direction; S1 the average position between -0.2 and +0.2; S2 Sharpe after costs at least 1.549; S3 the
+     parts of 2020, of 2021 and of 2022 each above zero. Only for an arm through the first bar: S4 at least
+     1.000 above C; S5 the same picks traded 720 hours late keep less than half of the Sharpe; S6 every pick's
+     lookback and smoothing times 0.8, and times 1.2, both still above zero; S7 the coordinator's reading. At
+     most 14 evaluations (an arm, a yardstick, a late copy and a corner each count one).
+  9. The outcome. The idea PASSES if arm A or an arm B clears S0 to S6. "Made data helps" is said only if a B arm
+     clears the first bar where A does not, or beats A by 1.000 on the same days. On a pass, applying the passing
+     arm's method to his recording is put to him first, with its price (values of a held-back year would be
+     read; a split fixed before that; floors scaled to its days). If no arm clears the first bar, the idea is
+     CLOSED at the first bar and nothing follows.
+  10. Stage 1 holds no reading: the plan, the code, the engine check, tests on made-up data only (a planted
+     signal is found; on pure noise the joined series scores near zero; a planted leak is caught), and an
+     independent reading of the code. Then the freeze, with the hashes of the plan and of the code in this file;
+     only then stage 2, the readings, once, in the order C, H, A, B1, B2, B3.
+- The second assistant ("continue together with gemini"): it is called for one method of making data (rule 5,
+  arm B3), blind, by file (`notes/gen010_call_for_method.md`). Nothing reaches it until the human pastes one line
+  in its window; the freeze does not wait for it beyond the time the call names.
+- NO kernel change, no counted trial (M stays 6), no ledger row, nothing fetched, nothing paid, no held-back
+  value, no key, no login, no order. His word "stop" ends it at any point.
