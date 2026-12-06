@@ -3369,3 +3369,87 @@ The human is told the same turn, in plain words. What is his now, as before: to 
 have the old project's daily task switched off ("disable the task"); capital as an amount, an idea of his own in
 one sentence, or "paid" (a price look-up only), each taken up as before. With no answer the project stays
 parked. The kernel's full test suite is run at this close and its outcome recorded in one line.
+
+## 2026-12-06 (coordinator) The kernel's full test suite at the close of generation 10: 1228 passed
+
+Run once by an independent worker at commit 8942169, with all strategy files and studies/kp038/ in place: 1228
+passed, 0 failed, 0 errors, in 32 min 49 s, from 20:31 to 21:04 (at the close of generation 9: 1228 passed in 30
+min 29 s). The working tree was clean before and after the run. Nothing else ran beside it.
+
+## 2026-12-06 (coordinator) The human's words after generation 10: "we already have the data, im thinking since btc affects alt coins, we are gonna trade alt coins it can make us rich, we need to figure it out": an idea of his own; what the record already holds of it; KP-039, generation 11, round 1, is ordered with its rules fixed before any look
+
+His words, at about 20:35 on 2026-12-06, after the result of generation 10 had been told to him: "we already have
+the data, im thinking since btc affects alt coins, we are gonna trade alt coins it can make us rich, we need to
+figure it out".
+
+Read as an idea of his own in one sentence, which is taken up as before (STATE.md, the owner's block): BTC's move
+is the signal, the other coins are what is traded. "We already have the data" is right as far as DEV goes: the
+store holds the hourly bars and the funding of every contract; the later years stay held back. "It can make us
+rich" orders nothing and is answered as before (a rule that passed everything earns about 150 to 240 USD a year
+on 1,000 USD).
+
+What the record already holds of this idea (a search of the records by one worker, read only, about 20:36 to
+20:42; nothing was run). In the wide sense, BTC's or the market's move used to trade other coins, about fifteen rules
+have been run, every one of them deciding WEEKLY: the residual of a coin against BTC traded for reversal, for
+continuation and at a distance of weeks (generation 2: -1.566, 0.945, 0.381); the part of a move made in BTC's
+storm hours, a decoupling from BTC, a change of up- and down-beta, a delay against BTC's previous hours, BTC's
+trend as the state of a momentum book, BTC's stress as the state of a reversal book (generation 3: 0.349, -0.179,
+-0.493, -0.255, 1.619 and not evidence, -0.340); the catch-up of slow followers after BTC's last day (generation
+4: -0.544); the catch-up of small and of new coins after BTC's and ETH's week (generation 9: -0.683, -0.603).
+None came near its bar and most earned about zero before costs. NOT run, by the same search: any horizon shorter
+than a week; a book that trades only after a BTC shock; ETH traded on BTC's lead in unit core.
+
+RULED: his idea is tested where the record is empty, which is also its plainest sense: what the alt coins do in
+the hours after BTC moves. One premise study on DEV, in the form of generation 9. A weekly book is not registered
+again (RESEARCH_PLAYBOOK 8b).
+
+## 2026-12-06 (coordinator, on the human's idea) KP-039 BTC's move as the signal for trading the alt coins at horizons under a week: one premise study on DEV only (generation 11, round 1) (OPEN)
+
+- What it is: at most five rules, frozen in advance, each of which takes its direction or its trigger from BTC's
+  own past hourly bars and holds positions in other coins for hours to three days; each scored on DEV after
+  costs against the screen every earlier idea faced.
+- Reasons against, known before any look: the alt coins move with BTC inside the hour, so at hourly bars most of
+  the response is in the same bar and cannot be traded; a round trip costs 25 bps in unit top30, more with a
+  hedge leg; the weekly forms of the idea failed about fifteen times; no rule here has yet earned in both tiers
+  (LESSONS 363). Estimate that a rule clears the screen on DEV: about 1 in 20; that it then passes a counted
+  trial: under 1 in 100.
+- The rules, fixed now. The researcher's plan gives the exact formulas inside them; nothing here is changed after
+  the freeze.
+  1. Data: the kernel's store on DEV only (to 2022-06-30 23:00 UTC): the hourly bars, the funding and the mark
+     of BTCUSDT and of the members of the kernel's top30 by its own ranking, through the kernel's loader with the
+     DEV cut and the study's own cut. Nothing is fetched.
+  2. Arenas. T: at each hour, the members of the kernel's top30 other than BTCUSDT (ETH among them); a hedge leg
+     in BTCUSDT is allowed. E: ETHUSDT alone; a hedge leg in BTCUSDT is allowed. Costs on every change of every
+     leg: 12.5 bps per side in T, 7.5 bps per side in E; funding as the kernel applies it; gross at most 1.
+  3. The frame of the idea: BTC's own past hourly bars, up to the row of the decision, set the direction or the
+     trigger of every position. A coin's own past bars may rank or scale the coins. Decisions at hourly closes,
+     traded at the next open. A position is held from 1 to 72 hours.
+  4. The list: at most five hypotheses, up to three by the researcher and up to two by the second assistant,
+     filed blind to each other. Each is ONE fully specified rule with at most three parameters, each with its
+     registered value. The coordinator rules on the joint list before anything is read: no hypothesis the mirror
+     of another on the list; none a rule already run; a source that cannot be found strikes its hypothesis.
+  5. The control of a hypothesis: the same rule with BTC's bars replaced by the traded coins' own past bars (the
+     basket's in T, ETH's in E), unless the plan argues for another and the coordinator rules so. It answers
+     whether BTC adds anything to what the coins' own move already says.
+  6. The screen, as in generations 6 and 9, the floor scaled to the arena's days (1.5 x sqrt(912 / days)). First
+     bar: S0 at least 20 changes of direction and no liquidation; S1 the average net position within 0.2 of zero;
+     S2 the DEV Sharpe after costs at least the floor; S3 every calendar-year part of the arena above zero (a
+     part under 120 days is joined to its neighbour; a missing part fails). Only for a hypothesis through the
+     first bar: S4 at least 1.000 above its control; S5 the same positions traded 720 hours late keep less than
+     half; S6 every horizon and threshold times 0.8, and times 1.2, both above zero, and the same weights at
+     twice the costs above zero; S7 the coordinator's reading. At most 14 evaluations (a hypothesis, a control, a
+     late copy and a corner each count one); the follow-ups go in descending order of the DEV Sharpe; a
+     follow-up left due at the cap, or a row without a reading, gives no outcome.
+  7. The outcome. If no hypothesis clears S0 to S6, the idea is CLOSED: BTC's move as the signal for trading the
+     alt coins, at horizons under a week as at a week. If one or more clear, the best by DEV Sharpe is put to the
+     human for ONE counted trial on the held-back years, its price told first (M to 7; the bar to about 1.76;
+     whether it can be written as a program of its unit or needs a change of the kernel).
+  8. Stage 1 holds no reading: the plan, the code, counts (the arenas' days and names; how often each rule's
+     trigger fires, as counts), the engine check, tests on made-up data (a planted lag is found; noise reads
+     about zero; a leak is caught; a world in which only a look-ahead wins), a check of the sources, and an
+     independent reading of the code. Then the freeze; then stage 2, the readings, once, run by the coordinator.
+- The second assistant ("together with gemini", his words of this afternoon, taken to hold): called for up to two
+  hypotheses, blind, by file (`notes/gen011_call_for_hypotheses.md`). Nothing reaches it until the human pastes
+  one line in its window; the freeze does not wait beyond the time the call names.
+- NO kernel change, no counted trial (M stays 6), no ledger row, nothing fetched, nothing paid, no held-back
+  value, no key, no login, no order. His word "stop" ends it at any point.
