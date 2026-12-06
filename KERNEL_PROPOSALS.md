@@ -3453,3 +3453,62 @@ again (RESEARCH_PLAYBOOK 8b).
   one line in its window; the freeze does not wait beyond the time the call names.
 - NO kernel change, no counted trial (M stays 6), no ledger row, nothing fetched, nothing paid, no held-back
   value, no key, no login, no order. His word "stop" ends it at any point.
+
+## 2026-12-06 (coordinator) KP-039, generation 11, round 1: stage 1 closed and the plan and the code frozen at 23:35 on 2026-12-06; five hypotheses, two of them the second assistant's; the sources checked; an independent reading; stage 2 (the readings) is ordered
+
+Stage 1 (about 21:08 to 22:28 on 2026-12-06, one researcher): the plan (version 1, commit 962dde9) with three
+hypotheses, the code, the counts, the engine check and the tests on made-up worlds. The second assistant's two
+hypotheses, filed at 21:24 after the human pasted the line, blind to the researcher's. Stage 1b (about 22:33 to
+23:12, the same researcher): the coordinator's rulings; the second assistant's two rules coded word for word;
+plan version 2 (commit 7d28ef6). The independent reading (from about 23:15, one worker that had not written the
+code). No score of any rule on real rows was computed, printed or saved in any of them; on real rows only counts
+and the engine check ran, the check showing differences only.
+
+- The five hypotheses, each triggered by BTC's own past hourly bars and held for hours:
+  - H1 (arena T): after an hour in which BTC moves four times its usual size, the basket of top30 alt coins held
+    in BTC's direction for 24 hours.
+  - H2 (arena T): after the same shock, the alt coins that moved least relative to BTC held long and those that
+    moved most held short, for 24 hours.
+  - H3 (arena E): after the same shock, ETH against BTC in BTC's direction for 24 hours.
+  - G1 (arena E, the second assistant's): after BTC moves more than 2 percent in six hours, ETH against BTC in
+    that direction, on a 24-hour timer.
+  - G2 (arena T, the second assistant's): after six hours of BTC's taker flow more than 0.15 one-sided, the
+    basket of alt coins in that direction, on a 24-hour timer.
+- The counts: arena T 791 days from 2020-05-01 (floor 1.611; parts of 245, 365 and 181 days), 10 to 29 alt
+  coins in play at every hour; arena E 912 days (floor 1.500). The shock trigger of H1 to H3 fires on 161 hours
+  of arena T's span; G1 holds a position three hours in four; G2's trigger fires on 78 rows of 2020 and on none
+  of 2021 or 2022H1, so by its own counts it cannot clear S3; it stays as filed.
+- The sources: thirteen papers, all found by a worker with a web search (bibliographic queries only); no
+  hypothesis is struck; one journal named wrongly and four descriptions loose, recorded in the plan's section
+  12.
+- The engine check: the study's call of the kernel's engine against an independent computation: 1.1e-15 on
+  131,328 rows and 16,195 rebalance events; the arena's in-play mask equal to the kernel's own.
+- The tests on made-up worlds (not readings of the study): 81 of 81 pass. On a world with a planted two-hour
+  delay H1 read 4.950 and its control -1.301; on twenty worlds with no effect no hypothesis cleared its floor in
+  any (means after costs between -0.5 and -2.1); a misaligned copy won where the aligned rule lost; where the
+  coins' own move drove the next hours, S4 failed as it must.
+- The independent reading (about 23:15 to 23:28): no blocking defect; the timing of every decision, the arenas,
+  the costs and the screen traced and found as the plan says; H1 to H3 coded as the plan says and G1, G2 as the
+  second assistant's text says. Six should-fix items, settled by rulings without a change of a gated file: a row
+  without a reading gives no outcome even beside a pass; for G1, whose control trades more often, S4 must hold
+  before costs as well; the kernel's lock is verified by the commit gate at the freeze and the close; and two
+  checks on real rows before the freeze that compute no score (stage 1c, about 23:30 to 23:38;
+  studies/kp039/g11_precheck.py): the kernel's own in-play matrix equals the study's masks on 1,643,400 cells;
+  the kernel's own runs of six fixed patterns equal the study's engine call bit for bit on 131,328 rows; and at
+  every cut the truncation test will use (466 and 638, and 29 more at month ends) the rebuilt masks equal the
+  full ones. Zero differences in all three.
+- The coordinator's own check: the signal code read in full, and the code of G1, G2 and their controls against
+  the second assistant's text line by line.
+
+THE FREEZE, at 23:35 on 2026-12-06. generations/gen011/PLAN.md (version 2 with section 12): sha256
+79e3f00ae3413a7612c0e5adb7b8068976ff25970166c9ad42c5e111b4003c9a. The gated files and the kernel, as the plan lists them:
+
+g11_panel.py ce1c306b7c2e02e0382b6036c34de34df6defcbbd8d33a10fb4ce32e09a4c194
+g11_signals.py 76d24c10a57bec6c08152c8a66929ee6e6b11fba52b21fe89a5cba34be7ecb47
+g11_eval.py 7448f8d960f672d0b770c51501f7d5e6e905d1affb7e7b5cdd526487eff49e52
+g11_run.py 2e25a639323fde385d51c1a59d622849d45b7df02c1343159deb206984c7a311
+kernel_combined d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07
+
+Stage 2 is ordered: the coordinator itself runs the whole order once (H1, H2, H3, G1, G2, then the follow-ups
+that fall due), then the summary. The runner refuses unless the plan, the four files and the kernel lock's hash
+are those above. Nothing is re-run. No reading of the study exists at this commit.

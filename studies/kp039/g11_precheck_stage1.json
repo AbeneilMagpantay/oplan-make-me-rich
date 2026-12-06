@@ -1,0 +1,193 @@
+{
+ "A": {
+  "A1": {
+   "cells_compared": {
+    "alts": 1643400,
+    "btc_alive_on_unit_rows": 18985,
+    "inplay": 1643400
+   },
+   "cells_differing": {
+    "alts": 0,
+    "btc_alive_on_unit_rows": 0,
+    "inplay": 0
+   },
+   "first_difference": null,
+   "first_row": "2019-12-31 00:00:00+00:00",
+   "kernel_call": "omr.upipeline.Blocked(omr.upipeline.load_udata('dev_end'), 'top30').inplay()",
+   "kernel_symbols": 75,
+   "last_row": "2022-06-30 23:00:00+00:00",
+   "pass": true,
+   "rows": 21912,
+   "study_symbols": 75,
+   "symbols_only_kernel": [],
+   "symbols_only_study": []
+  },
+  "A2": {
+   "comparisons": {
+    "E-A": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 2499,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "E-B": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 3573,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "E-C": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 5681,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "T-A": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 270,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "T-B": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 959,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "T-C": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 3213,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    }
+   },
+   "kernel_call_E": "omr.pipeline.Market({s: omr.datasets.load_frame(s, (), upto='dev_end')}, omr.datasets.load_liqs(symbols, upto='dev_end'), core_grid, symbols).run(W, s, e) (omr.engine.run, cost C.COST_RATE)",
+   "kernel_call_T": "Blocked.run(W, s, e) (omr.upipeline; block by block, its own engine columns, cost C.UNIVERSE_COST_RATE)",
+   "largest_abs_difference": 0.0,
+   "pass": true,
+   "rebalance_events_compared_total": 16195,
+   "rows_compared_total": 131328
+  }
+ },
+ "B": {
+  "E": {
+   "month_end_22_23_cuts_not_already_cut": {
+    "cuts": 29,
+    "result": {
+     "cells_compared": 4515929,
+     "cells_differing": 0,
+     "cuts": 29,
+     "differing_by_mask": {},
+     "first_differing": null
+    }
+   },
+   "registered_cuts": {
+    "entries_by_hypothesis": {
+     "G1": 191,
+     "H3": 104
+    },
+    "entries_union": 280,
+    "monthly": 60,
+    "random": 300,
+    "result": {
+     "cells_compared": 97156972,
+     "cells_differing": 0,
+     "cuts": 638,
+     "differing_by_mask": {},
+     "first_differing": null
+    },
+    "total_distinct": 638
+   },
+   "seconds": 5.3
+  },
+  "T": {
+   "month_end_22_23_cuts_not_already_cut": {
+    "cuts": 29,
+    "result": {
+     "cells_compared": 138320186,
+     "cells_differing": 0,
+     "cuts": 29,
+     "differing_by_mask": {},
+     "first_differing": null
+    }
+   },
+   "registered_cuts": {
+    "entries_by_hypothesis": {
+     "G2": 20,
+     "H1": 88,
+     "H2": 88
+    },
+    "entries_union": 108,
+    "monthly": 60,
+    "random": 300,
+    "result": {
+     "cells_compared": 2200120298,
+     "cells_differing": 0,
+     "cuts": 466,
+     "differing_by_mask": {},
+     "first_differing": null
+    },
+    "total_distinct": 466
+   },
+   "seconds": 180.7
+  },
+  "pass": true
+ },
+ "at": "2026-12-06T15:34:03Z",
+ "files_sha256": {
+  "README.md": "0e903f8439afc078ad5a3473f902fb1ff8300633b03ae7da447a9832ff30a2d5",
+  "g11_counts.py": "04ca3fc91cd1f93613729849568d121051e0385260534c5b5f17bd82200e3e07",
+  "g11_eval.py": "7448f8d960f672d0b770c51501f7d5e6e905d1affb7e7b5cdd526487eff49e52",
+  "g11_harness.py": "7a7f376e3630709bd2210afd5a26fcad9643d527865ab692a5be686f1d6f28b7",
+  "g11_panel.py": "ce1c306b7c2e02e0382b6036c34de34df6defcbbd8d33a10fb4ce32e09a4c194",
+  "g11_precheck.py": "66b67f9c32d1f7251ddd9960cd44aeaf2cf7f460bd49e20e47a2aff5fb6ddf51",
+  "g11_run.py": "2e25a639323fde385d51c1a59d622849d45b7df02c1343159deb206984c7a311",
+  "g11_signals.py": "76d24c10a57bec6c08152c8a66929ee6e6b11fba52b21fe89a5cba34be7ecb47",
+  "g11_synthetic_tests.py": "4aa92400789a6262a85ce826c8ac4e171c64ced55a0531b9de8ac57c925aa690"
+ },
+ "kernel_combined": "d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07",
+ "pass": true,
+ "rows_dropped_at_cut": {
+  "E": {
+   "funding": 0,
+   "klines": 0,
+   "mark_klines": 0
+  },
+  "T": {
+   "funding": 0,
+   "klines": 0,
+   "mark_klines": 0
+  }
+ },
+ "seconds": {
+  "A": 31.3,
+  "B": 186.0,
+  "total": 232.3
+ },
+ "stage": "1c",
+ "versions": {
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "python": "3.12.6"
+ },
+ "what": "KP-039 stage 1c pre-checks on real DEV rows (differences and counts only; no score, no return of a book or of any traded coin)"
+}

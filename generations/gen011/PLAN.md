@@ -553,6 +553,89 @@ Every number at three decimals, as printed.
 
 ## 12. The coordinator's rulings
 
+Frozen at 23:35 on 2026-12-06 (local time), on version 2 of this plan. At the freeze nothing of the study had
+been read: no score of any rule on real rows had been computed, printed or saved, and no run log existed. What ran
+on real rows before the freeze: counts (the arenas' days and names, and how often each rule's trigger fires, from
+BTC's own bars) and the engine check, which shows differences only.
+
+RULED:
+
+1. The joint list, in its registered order: H1, H2, H3 (the researcher's) and G1, G2 (the second assistant's,
+   `notes/gen011_hypotheses_gemini.md`, filed at 21:24 on 2026-12-06 after the human pasted the line, blind to the
+   researcher's, and coded word for word, section 5.4). Five hypotheses, none the mirror of another, none a rule
+   already run. G1 holds the same pair in the same direction as H3 and differs in its trigger: two statements of
+   one mechanism, written without sight of each other; both are kept.
+2. The sources. All thirteen papers cited by the two lists exist (checked by a worker with a web search, with
+   bibliographic queries only). No hypothesis is struck. Wrong or loose in the citations, and recorded: Chordia
+   and Swaminathan (2000) is in the Journal of Finance, not the Journal of Financial Economics; in Chordia and
+   Subrahmanyam (2004) the orders are split by uninformed traders and the positive link fades once the same
+   day's imbalance is held fixed; Chordia, Sarkar and Subrahmanyam (2011) work at a daily horizon, not within
+   the day; Caporale and Plastun (2020) cover BTC, ETH and LTC, and find two cases that go the other way; Sifat
+   and others (2019) find no steady leader between BTC and ETH and little to exploit. None rests on these
+   contracts after 2022-06-30 (the three crypto samples end in 2018, 2019 and 2021).
+3. The rulings of stage 1b on the researcher's questions stand as section 13.1 states them: k = 4.0; a later
+   trigger replaces the earlier target; "held 1 to 72 hours" bounds one decision; the kernel's count of
+   direction changes binds S0; S4 is read after costs; the controls' flat first days; H3 and event books are
+   admissible because rules 2 and 3 of KP-039 are the human's order for this study; the truncation cuts at
+   entries; the engine check enforced; the reading at twice the costs before the corners; the late copy masked
+   by the arena's rule; extreme fifths for H2; the yearly parts; the stricter gate; the scrubbed tracebacks.
+4. The points on the second assistant's text (section 13.2) are ruled as coded: an unknown bar is no trigger;
+   its threshold is strict; its weights are computed on every row from the timer's direction; the control of G2
+   is the mean of the alt coins' own imbalances over at least ten names.
+5. G2 by its own counts. Its trigger fires on 78 rows of 2020 and on none of 2021 or of the first half of 2022
+   (counts from BTC's own bars). It can hold no position in two of the three yearly parts and so cannot clear
+   S3. It stays on the list as filed and is read. Its registered threshold is not changed: a threshold moved
+   after the counts would be a choice made on the data, no longer the hypothesis that was filed.
+6. The readings are run ONCE, by the coordinator itself, in one call for the whole order, then the summary.
+   Nothing is re-run. The run log is committed at the close and the hash of its last row goes into the record.
+7. A row without a reading decides nothing: the outcome is then UNRESOLVED_FAULT and the coordinator rules. A
+   follow-up left due at the cap of 14 gives no outcome either.
+8. The independent reading (one worker that had not written the code): no blocking defect. Traced by it and
+   found right: every decision uses bars up to its own hour, and scales, betas and windows from the hours
+   before; the month in force is the kernel's; the weights of row t are traded at the open of t + 1; the arenas,
+   their days and floors; the costs on every leg and the reading at twice the costs from the same weights; the
+   screen as rule 6 states it (a yearly part without a position reads 0.000 and fails S3; it is no fault); H1 to
+   H3 coded as the plan says; G1 and G2 coded as the second assistant's text says. Six should-fix items, settled
+   by rulings 11 to 14 and by two checks before the freeze (ruling 15), with no change of a gated file. Its
+   judgment: a fair test of the idea as rules 1 to 8 state it.
+9. The coordinator's own check: g11_signals.py read in full at version 1, and the code of G1, G2 and their
+   controls against the second assistant's text line by line. A trigger at the close of hour t uses bars up to
+   and including t and scales from the hours before t; its weights stand in the weight series from row t and
+   are traded at the open of t + 1; a timer's direction stands on H consecutive rows; no weight uses a later
+   row.
+10. What the reading can show. Whether BTC's hourly move, as these five rules read it, is followed by a move of
+   the alt coins that pays after the kernel's costs, on DEV. Nothing about other signals of BTC, other markets
+   or other costs. The outcome follows rule 7 of KP-039 and the screen as they stand; on a pass the best rule is
+   put to the human for ONE counted trial, its price told first.
+11. A row without a reading gives no outcome, even beside a hypothesis that clears everything (rule 6). The
+   runner's summary would say PASS there. RULED: the outcome is then UNRESOLVED_FAULT whatever the summary
+   says. The coordinator reads the status of every row at its gate.
+12. G1's control fires more often than G1 (a fixed 2 percent threshold on ETH, which moves more than BTC), pays
+   more costs, and so makes S4 after costs easier for G1. RULED: for G1, S4 must hold before costs as well (a
+   margin of at least 1.000 between the logged readings before costs). Never looser than the rule as written.
+13. The gate. This section holds far more than 200 characters of rulings without any hash line. The kernel's
+   lock is verified against the kernel's own files by the project's commit gate at the freeze, immediately
+   before the readings, and again at the close.
+14. For S7, should a hypothesis reach it: the flat cost rate likely understates the cost of trading in the hour
+   after a shock; G1 is in a position three hours in four and its corners are nearly the same book, so S6 is a
+   weak check for it; H3's positions lie largely inside G1's, so a pass of both would be one finding, not two;
+   the pair of arena E carries a small exposure to BTC's direction through ETH's larger moves.
+15. Two checks on real rows before the freeze, asked for by the independent reader, computing no score
+   (studies/kp039/g11_precheck.py and its result file). The kernel's own in-play matrix for unit top30 equals
+   the study's masks on 1,643,400 cells (0 differ). The kernel's own runs of the six fixed patterns of the
+   engine check, three in each arena, equal the study's call of the engine bit for bit on 131,328 rows and
+   16,195 rebalance events. At every cut the truncation test will use (466 in arena T, 638 in arena E) and at 29
+   more on the last hours of each month, the masks rebuilt from the cut store equal the full store's (0 cells
+   differ). Nothing is changed after this line.
+
+THE GATED FILES AT THE FREEZE (sha256), and the kernel:
+
+g11_panel.py ce1c306b7c2e02e0382b6036c34de34df6defcbbd8d33a10fb4ce32e09a4c194
+g11_signals.py 76d24c10a57bec6c08152c8a66929ee6e6b11fba52b21fe89a5cba34be7ecb47
+g11_eval.py 7448f8d960f672d0b770c51501f7d5e6e905d1affb7e7b5cdd526487eff49e52
+g11_run.py 2e25a639323fde385d51c1a59d622849d45b7df02c1343159deb206984c7a311
+kernel_combined d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07
+
 ## 13. Questions to the coordinator, the rulings, and the points of the second assistant's text
 
 ### 13.1 The coordinator's rulings on version 1 (stage 1b), one line each
