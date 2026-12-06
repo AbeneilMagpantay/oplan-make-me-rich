@@ -3808,3 +3808,10 @@ candidate the coordinator had named to him the night before. What is his now, as
 with a weaker candidate, said to him); capital as an amount, an idea of his own in one sentence, or "paid" (a
 price look-up only). With no answer the project stays parked. The kernel's full test suite is run at this close
 and its outcome recorded in one line.
+
+## 2026-12-07 (coordinator) The kernel's full test suite at the close of generation 12: 1228 passed
+
+Run once by an independent worker at commit cb5dd1e, with all strategy files and studies/kp040/ in place: 1228
+passed, 0 failed, 0 errors, in 30 min 17 s, from 04:32 to 05:03 on 2026-12-07 (at the close of generation 11: 1228
+passed in 32 min 16 s). The working tree was clean before and after the run. Nothing else ran beside it, and
+nothing is running.
