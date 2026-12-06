@@ -3128,3 +3128,67 @@ waits on that answer. It is told not to open the human's folder.
 
 What is the human's now, as before: to end the project ("stop"); capital as an amount, an idea of his own in one
 sentence, or "paid" (a price look-up only), each taken up as before. With no answer the project stays parked.
+
+## 2026-12-06 (coordinator) After KP-037: the second assistant's answer is filed (it agrees; two suggestions ruled on); the human's words "45 days of btc is enough i think we can already use that to create more data u think so. recurssive self improving is what i meant": his meaning of "RSI" is recorded, his question is answered (no), and what one word of his would order
+
+The second assistant. At 15:39 on 2026-12-06 the human pasted the line he was given in its window; it answered in
+one turn (`notes/kp037_second_1.md`, 20 lines, filed as written). By its own log it read three files in `notes/`,
+wrote its one file, used no command line and opened nothing else. Its answer: (1) the closing rules, applied to
+the counts, close the source; (2) no use of K1 or K3 that the rules miss and a small account could trade: "None";
+(3) two suggestions and one caveat. Read and ruled:
+
+- Its caveat: extending C3 "by its reason" to the candles of 5 and 15 minutes beside the folder is looser than
+  C3's words, which name hourly candles. ACCEPTED as stated; the outcome entry says "by its reason" for that
+  cause, and the ruling does not rest on C3 alone (those candles were not the source the human named, bars under
+  an hour were closed on 2026-11-29, and they were not opened).
+- Its first suggestion: count for C2 the days with a usable time field, not the days present (K1: 45 present, 18
+  usable). ACCEPTED for a next stage of this kind (RESEARCH_PLAYBOOK 9). Its further wish, that the days also lie
+  on or before 2022-06-30, is NOT taken: a source of the human's own in the later years would get its own split,
+  fixed before any value is read (C4); a rule that closed every later recording unseen would decide more than it
+  should.
+- Its second suggestion: say in C3 that candles of any width from a venue's free public archive are covered.
+  ACCEPTED for a next stage of this kind (RESEARCH_PLAYBOOK 9).
+- It did not open `studies/kp037/facts.json`, which the note had named as the place of the counts: the line the
+  human was given to paste ended "Do not open any other folder", meant for the human's folder, and it read the
+  words as "stay inside notes/". The same fault as LESSONS 125: a one-line instruction of the coordinator's was
+  read more widely than meant. Its answer rests on the note alone and says so. Nothing is asked of it again.
+
+His words, at about 15:41 on 2026-12-06, after the outcome and after the second assistant's answer: "45 days of
+btc is enough i think we can already use that to create more data u think so. recurssive self improving is what i
+meant".
+
+Read as two things:
+
+1. A clarification. By "RSI" he meant the recursively self-improving loop, reading (a) of this afternoon's entry.
+   Reading (b), the indicator, falls away: no RSI rule is owed on any list.
+2. A proposal put as a question ("u think so"): that 45 days are enough because more data can be made from them,
+   and that the loop can then run on that. A question orders nothing. KP-037 stays closed as ruled: C2 was fixed
+   before the look and is not changed after it.
+
+Answered, in plain words: no.
+
+- Rows are not short; days are. The recording holds about 18 million rows, all from one stretch of 45 days of one
+  market.
+- Data made from a sample holds nothing the sample does not hold. A program that makes more BTC from those days
+  reshuffles or imitates them; a rule scored on such data is scored on the days it was found on.
+- The loop improves the method from round to round; it takes its evidence only from real days a rule has not
+  seen. A program can improve by playing itself where the rules of the game are known exactly; the market's are
+  not, and a simulator built from 45 days is a copy of those 45 days.
+- The days are no longer unseen: by its own documents the old project ran four of its eight tests on this
+  recording, none passing.
+- The second assistant gives the same answer to the same counts.
+
+What one word of his would order, defined for him now: "try it" opens KP-038, ONE premise study of his idea on DEV
+only, its rules fixed before any look. In outline: BTC of the kernel's store on DEV is cut into consecutive pieces
+of 45 days (about 20); for each piece more data is made from it by a method fixed in advance, the loop picks its
+best rule from a list fixed in advance on the piece and the made data, and the picked rule is scored after costs on
+the real days that follow; the same is done without the made data. The idea passes only if the rules picked with
+made data hold up on the real following days and do better than those picked without it, by margins fixed in
+advance. On a pass the method is applied to his recording under a split fixed before any value of it is read; on
+a fail the idea is closed. No held-back value is read, his recording is not opened, no ledger row is written and M
+stays 6. Cost: some hours of the machine, no money. Estimate: under 1 in 100 that it shows anything usable. The
+coordinator advises against it and starts nothing by its own choice; the choice is his.
+
+What else is his, unchanged: "disable the task" (the old project's daily task is switched off, not deleted);
+"stop"; capital as an amount; another idea of his own in one sentence; "paid" (a price look-up only). With no
+answer the project stays parked.

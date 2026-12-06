@@ -822,3 +822,18 @@ without G8, lesson 83.)
      old project running daily on his machine three months after its paper book was killed, a rented server whose
      state the folder cannot tell, files that may hold keys. They are told to him in plain words; none is touched
      without his word.
+
+## From the human's words after KP-037 and the second assistant's answer (2026-12-06; KERNEL_PROPOSALS.md, the entry "After KP-037"; notes/kp037_second_1.md)
+
+142. The owner's picture of a recursively self-improving bot is a program that makes its own data and trains on it,
+     as game programs do. He held it from the first day and it was never taken up in plain words; it surfaced only
+     when he proposed to make more data from 45 days. PROCESS: say early what the loop can do (improve the method
+     from round to round) and what it cannot (make evidence: that comes only from real days a rule has not seen),
+     and say why self-play works where the rules of the game are known and not in a market.
+143. A stage of facts counts days with a usable time field, not days present, and its rule on what the store
+     already holds names candles of any width from a venue's free archive (both from the second assistant's
+     reading of KP-037; RESEARCH_PLAYBOOK 9). A rule that would close every later recording of the owner's unseen
+     was not taken: such a source gets its own split, fixed before any value is read.
+144. A line given to the owner to paste is an instruction to the second assistant and is read to the letter: "Do
+     not open any other folder" kept it out of the file of counts it had been pointed to (as in LESSONS 125).
+     PROCESS: the line names what may be read ("read only the files this note names") rather than what may not.

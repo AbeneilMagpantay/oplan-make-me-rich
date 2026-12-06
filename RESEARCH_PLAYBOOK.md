@@ -369,6 +369,15 @@ human's own place is seen before any of its data is touched), with the country r
 before each batch; a stage's requests are budgeted by step, decisive tests first; a count that does not fit the
 cap is moved to the door of the study by a ruling made before any file is fetched.
 
+Additions of 2026-12-06 to the form of a stage of facts (from KP-037, a folder of the human's own, and the second
+assistant's reading of it). A source on the human's own machine is read only, by counts only, with no program of
+its project run, no network, no login, and no file opened that may hold a key; its documents are read through a
+reader that hides every run of digits except calendar days. The rule on length counts days with a usable time
+field, not days present. The rule on what the store already holds covers candles of any width from a venue's free
+public archive. A recording that lies in the later years is not closed for that alone: it would get its own split,
+fixed before any value is read. What the source's owner already concluded from it is asked for before any test is
+planned on it.
+
 ## 10. The search is parked (2026-11-28)
 
 After generation 4 the coordinator starts no round. Seventy-five ideas were screened or scored and none
