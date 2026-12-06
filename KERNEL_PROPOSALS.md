@@ -3700,3 +3700,58 @@ not yet run, written as plainly as a day trader would say it, inside the same fr
 to the second assistant is amended accordingly before it has read it (by its own log it has not been active
 since 21:24 on 2026-12-06; the human had not yet pasted the line). The researcher, which by its log had stopped
 after its first step at 01:25 and had written no file, is resumed with the same steer.
+
+## 2026-12-07 (coordinator) KP-040, generation 12, round 1: stage 1 closed and the plan and the code frozen at 04:07 on 2026-12-07; six inventions, three by each side; the sources checked; an independent reading; stage 2 (the readings) is ordered
+
+Stage 1 (about 01:25 to 02:57 on 2026-12-07, one researcher): the plan (version 1, commit bbd8931) with three
+inventions, the code, the counts, the engine check, the pre-checks and the tests on made-up worlds. The second
+assistant's three inventions, filed at 01:47 after the human pasted the line, blind to the researcher's. Stage 1b
+(about 03:00 to 03:56, the same researcher): the coordinator's rulings; the second assistant's three coded word
+for word; plan version 2 (commit 7562cc5). The independent reading (from about 03:59, one worker that had not
+written the code). No score of any rule on real rows was computed, printed or saved in any of them.
+
+- The six inventions:
+  - H1 (arena T; the researcher's day-trading setup; built on a reading already seen): a coin that moves five
+    times its usual size in one hour on its own, net of the other alt coins, is faded for 24 hours, hedged with
+    the other alt coins.
+  - H2 (arena T): when the alt coins as a group have run two of their usual 72-hour moves away from BTC, the
+    group is held against BTC for 72 more hours.
+  - H3 (arena T): a coin that closes beyond its one-week range on three times its usual volume is followed for 24
+    hours, hedged with the other alt coins.
+  - G1 (arena T; the second assistant's day-trading setup; built on a reading already seen): a coin stretched two
+    standard deviations from its 48-hour mean against BTC is faded on a 24-hour timer, BTC hedging the net.
+  - G2 (arena T): after an hour in which ETH moves three times its usual size against BTC, the other alt coins
+    are held in that direction against BTC for 24 hours.
+  - G3 (arena E): when ETH against BTC leaves the 5-to-95 percent channel of its last ten days, the pair is held
+    in that direction on a 72-hour timer.
+- The counts: arena T 791 days (floor 1.611), arena E 912 days (1.500). No trigger falls silent in any yearly
+  part. Share of hours in a position: H1 0.73, H2 0.28, H3 0.74, G1 0.97, G2 0.27, G3 0.84.
+- The sources: every paper cited exists (a worker with a web search, bibliographic queries only); no invention
+  is struck; the loose citations are recorded in the plan's section 12.
+- The engine check: 1.1e-15 on 131,328 rows and 16,195 rebalance events. The pre-checks on real rows that
+  compute no score: zero differences (the kernel's own masks and runs against the study's; the masks rebuilt at
+  2,288 and 678 cuts).
+- The tests on made-up worlds (not readings of the study): 84 of 84 pass. Each rule clears the screen in a world
+  where its own mechanism is planted and in none of twenty worlds where nothing is planted.
+- The independent reading (about 03:59 to 04:08): no blocking defect; no weight of any book depends on a later
+  row; the event books, the costs of every re-scaling, the screen and the order traced and found as the plan
+  says; H1 to H3 coded as the plan says and G1 to G3 as the second assistant's text says. Four should-fix items,
+  settled by rulings without a change of a gated file: G3's text reads two ways and its exact signal governs (it
+  holds a position in 84 percent of the hours); H2 starts about 30 days later than its control; a fault after a
+  pass gives no outcome and the coordinator rules; two controls are of another kind than their rules, which is
+  weighed at S7. One further reading is fixed for a rule built on a reading already seen that clears the screen:
+  the same book without the events that follow generation 11's BTC shock hours.
+- The coordinator's own check: the six books read in full for the timing of every decision.
+
+THE FREEZE, at 04:07 on 2026-12-07. generations/gen012/PLAN.md (version 2 with section 12): sha256
+4b5c151dd8a7ed4ebe3e858aee7b16f0c7686c47e682639f07353efc2c31770d. The gated files and the kernel, as the plan lists them:
+
+g12_panel.py e1b61af83e2ecd08f5544c25103c2ab77eaa995415777cb1dd6736c79e9c8cde
+g12_signals.py b460df5e4545c8e20a48c5789630c517270991c3d520a0bb8ddd9d602ab0165f
+g12_eval.py d92b7786489ccecf9f0c37f6d1fd39bf49599c83efe7ff3d841658f8babec9e7
+g12_run.py 0142dd714404d63e5617f3365c4311fed62e4c0edbee519321113bbdcc5e1840
+kernel_combined d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07
+
+Stage 2 is ordered: the coordinator itself runs the whole order once (H1, H2, H3, G1, G2, G3, then the follow-ups
+that fall due), then the summary. The runner refuses unless the plan, the four files and the kernel are those
+above. Nothing is re-run. No reading of the study exists at this commit.

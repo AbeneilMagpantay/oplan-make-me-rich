@@ -565,7 +565,99 @@ Every number at three decimals, as printed.
 
 ## 12. The coordinator's rulings
 
-(written by the coordinator before stage 2)
+Frozen at 04:07 on 2026-12-07 (local time), on version 2 of this plan. At the freeze nothing of the study had been read:
+no score of any rule on real rows had been computed, printed or saved, and no run log existed. What ran on real
+rows before the freeze: counts from the signal side (how often each rule's trigger fires and how long it holds;
+no return of any position), the engine check and the pre-checks, which show differences and counts only.
+
+RULED:
+
+1. The joint list, in its registered order: H1, H2, H3 (the researcher's) and G1, G2, G3 (the second assistant's,
+   `notes/gen012_inventions_gemini.md`, filed at 01:47 on 2026-12-07 after the human pasted the line, blind to
+   the researcher's, and coded word for word, section 5). Four mechanisms: a reversal after a coin's own stretch
+   (H1, G1); a breakout followed (H3, G3); the rotation of the alt coins as a group against BTC (H2); a lead from
+   ETH to the other alt coins (G2). At most two of one mechanism: all six stand. None is the mirror of another;
+   none is a rule already run.
+2. The human's steer ("its like we are doing day trading, finding the most obvious setup make money out of it")
+   was given before either list was filed. Each side named its most obvious day-trading setup: the researcher
+   H1 (a coin dumped or pumped hard in one hour on its own is faded for a day), the second assistant G1 (a coin
+   stretched two standard deviations from its two-day mean against BTC is faded for a day).
+3. Built on a reading already seen: H1 and G1, both of the reversal class, both written with generation 11's
+   reading of H2 in view (1.182 after costs; its control not read). They are admissible by rule 5 and are marked.
+   A pass of the screen by either is weaker evidence than a pass by a rule written blind, and the human is told
+   so with the result. H2, H3, G2 and G3 are not built on that reading.
+4. The sources. Every paper cited by the two lists exists (looked up by a worker with a web search, with
+   bibliographic queries only). No invention is struck. Wrong or loose, and recorded: Avellaneda and Lee (2010)
+   report their returns after costs, not before; Sullivan, Timmermann and White (1999), cited for G3, find that
+   the best technical rules do not survive later data, so it argues against the rule it is cited for (G3's
+   other source, Brock, Lakonishok and LeBaron, supports it); Hou (2007) sorts by size, not by liquidity, and
+   finds the lead mainly after bad news; Zaremba and others (2021), cited for H1, find the reversal among small
+   illiquid coins and momentum among the largest. None rests on these contracts after 2022-06-30.
+5. The rulings of stage 1b stand as section 13 states them: H2 and H3 are not one mechanism; the hedged H1 and
+   H3's values, changed after counts of the signal's own sides and after results on made-up worlds and after no
+   return; the event size 0.05 a constant; H1 and H3 may fire on the same coin and hour with opposite sides
+   (they are separate books; noted for S7).
+6. The points on the second assistant's text (section 13.2) are ruled as coded: an unknown value is no trigger;
+   its thresholds are strict; its windows include the current hour where its text writes them so; its timers
+   reset when a coin is not in play; its weights are computed on every row from the timers' directions; every
+   arena-T book is flat with fewer than ten names in play. The control of G2, which its text left open, is
+   ruled as coded: each hour the in-play coin with the lowest sum of quote volume over the 168 hours to that
+   hour stands in ETH's place, its own spread history scales its move, the timer does not reset when that coin
+   changes, and the other in-play alt coins, ETH among them, are held.
+7. The readings are run ONCE, by the coordinator itself, in one call for the whole order, then the summary.
+   Nothing is re-run. The run log is committed at the close and the hash of its last row goes into the record.
+8. A row without a reading decides nothing (the summary's UNRESOLVED_FAULT, in the code this time). With six
+   first readings the cap of 14 lets at most two rules be followed in full, in descending order of the DEV
+   Sharpe; a follow-up left due at the cap gives no outcome, and the coordinator rules then.
+9. The independent reading (one worker that had not written the code): no blocking defect. Traced by it and
+   found right: no weight of any book depends on a later row (betas, every window, ranges, quantiles, timers,
+   hedge sets, the scaling to gross 1, the masks); the event books (a new trigger on a coin replaces its event,
+   events on different coins add up, gross at most 1, the event size 0.05); nothing is shared between books at
+   run time; every re-scaling of every leg of G1 pays costs; S4 binds after and before costs; a row without a
+   reading gives no outcome; the gate. H1 to H3 coded as the plan says; G1 to G3 coded as the second assistant's
+   text says. Four should-fix items, settled by rulings 13 to 16 with no change of a gated file. Its judgment
+   after them: a fair test of rules 1 to 10 for all six.
+10. The coordinator's own check: the six books of g12_signals.py read in full. A trigger at the close of hour t
+   uses bars up to and including t; betas, scales, ranges and volume norms come from the hours before t, except
+   where the second assistant's text writes a window that includes the current hour; the weights of row t are
+   traded at the open of t + 1; no weight uses a later row.
+11. The checks on real rows that compute no score (studies/kp040/g12_precheck.py): the kernel's own in-play
+   matrix equals the study's masks on 1,643,400 cells; the kernel's own runs of six fixed books equal the
+   study's call of the engine on 131,328 rows and 16,195 rebalance events; at every cut the truncation tests of
+   all thirty books can use (2,288 in arena T, 678 in arena E) the rebuilt masks equal the full ones. Zero
+   differences in all three.
+12. What the reading can show. Whether one of these six rules, on DEV and after the kernel's costs, clears the
+   screen every idea faced. Nothing about the held-back years. For S7, should a rule reach it: G1 holds a
+   position in 97 percent of the hours and is re-scaled every hour, so its costs are its main reading; the flat
+   cost rate likely understates the cost of trading right after a coin's own shock (H1, H3); H1 and G1 are two
+   forms of one mechanism, so a pass of both would be one finding. The outcome follows rule 9 of KP-040 and the
+   screen as they stand.
+13. G3's text can be read two ways. Its one-sentence rule says "on an H = 72-hour timer (0.0 inside the channel)"
+   and its mechanism speaks of "staying flat inside" the channel; its exact signal (its line 48) keeps the
+   position while the timer runs, also in hours back inside the channel. RULED: the exact signal governs, as the
+   call asked for the signal "exactly"; the code follows it, and G3 holds a position in 84 percent of the hours.
+   The other reading is not run.
+14. H2 starts about 30 days later than its control (its scale needs a further window). Accepted as its own
+   formula's cost; it counts against H2 at S2 and S3 and is said with its reading.
+15. A fault in a lower-ranked rule's follow-up after another rule has cleared S0 to S6 gives UNRESOLVED_FAULT.
+   The conservative behaviour stands; the coordinator then rules with the log in hand, and a rule that has
+   cleared S0 to S6 has cleared them.
+16. For S7. The control of H3 trades about thirty times as often as H3, which the margin before costs answers;
+   the control of G1 (bands on the USD price) is a different kind of book, so G1's S4 margin does not isolate
+   "relative to BTC" and says little about what is new in it. For a rule built on a reading already seen (H1,
+   G1) that clears S0 to S6, ONE further reading is fixed now, outside the cap, deciding nothing by itself and
+   told with the result: the same book with every event or timer removed that starts within 24 hours after a
+   trigger hour of generation 11's H2 (an hourly move of BTC of at least 4.0 times its trailing 720-hour root
+   mean square). Its code is written and read independently only if it falls due. Nothing is changed after this
+   line.
+
+THE GATED FILES AT THE FREEZE (sha256), and the kernel:
+
+g12_panel.py e1b61af83e2ecd08f5544c25103c2ab77eaa995415777cb1dd6736c79e9c8cde
+g12_signals.py b460df5e4545c8e20a48c5789630c517270991c3d520a0bb8ddd9d602ab0165f
+g12_eval.py d92b7786489ccecf9f0c37f6d1fd39bf49599c83efe7ff3d841658f8babec9e7
+g12_run.py 0142dd714404d63e5617f3365c4311fed62e4c0edbee519321113bbdcc5e1840
+kernel_combined d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07
 
 ## 13. Questions to the coordinator, the rulings, and the points of the second assistant's text
 
