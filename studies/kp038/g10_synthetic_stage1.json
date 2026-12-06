@@ -1,0 +1,670 @@
+{
+ "at": "2026-12-06T11:02:12Z",
+ "checks": [
+  {
+   "check": "T0a strict loader refuses rows after the cut (klines)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0a non-strict loader drops and counts rows after the cut (klines)",
+   "detail": "dropped 72",
+   "pass": true
+  },
+  {
+   "check": "T0a strict loader refuses rows after the cut (funding)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0a non-strict loader drops and counts rows after the cut (funding)",
+   "detail": "dropped 9",
+   "pass": true
+  },
+  {
+   "check": "T0a strict loader refuses rows after the cut (mark_klines)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0a non-strict loader drops and counts rows after the cut (mark_klines)",
+   "detail": "dropped 72",
+   "pass": true
+  },
+  {
+   "check": "T0a build_table refuses a world with rows after the cut",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0a the table ends at 2022-06-30 23:00 with 21888 rows",
+   "detail": "dropped {'klines': 72, 'funding': 9, 'mark_klines': 72}",
+   "pass": true
+  },
+  {
+   "check": "T0b source scan: no other ceiling, no sandbox / evaluator / access / ledger import, no method file",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0c the array engine equals the kernel's core engine on made-up rows (12 runs, one killed)",
+   "detail": "max |diff| equity/net returns 0.0e+00, pre/net 0.0e+00, events equal True, liq equal True",
+   "pass": true
+  },
+  {
+   "check": "T0c daily Sharpe equals omr.engine.daily_returns + omr.stats.sharpe within 1e-12",
+   "detail": "max |diff| 8.9e-16",
+   "pass": true
+  },
+  {
+   "check": "T0d the rule family equals an independent numpy implementation (5 rules, 3000 made-up rows)",
+   "detail": "max |diff| 1.5e-13; p = 0 before W: True",
+   "pass": true
+  },
+  {
+   "check": "T0d z = 0 where s = 0 (a flat stretch gives position 0)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0d starting draws and children stay within the bounds (19 pieces x 7 rounds)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0e pieces: piece 1 rows 192..1271, scored rows 2020-02-23 00:00 .. 2022-06-26 23:00 (20520), 855 days",
+   "detail": "[('2020-01-09 00:00:00+00:00', '2020-02-22 23:00:00+00:00'), ('2020-02-23 00:00:00+00:00', '2020-04-07 23:00:00+00:00'), ('2022-05-13 00:00:00+00:00', '2022-06-26 23:00:00+00:00')]; days 855",
+   "pass": true
+  },
+  {
+   "check": "T1 planted signal: arm A's joined out-of-sample series clears S2",
+   "detail": "A 4.350 (before costs 5.058) vs floor 1.549; oracle rule 5.937; picks with d = +1: 17 of 19",
+   "pass": true
+  },
+  {
+   "check": "T2 noise (A): average joined Sharpe within +/-0.5 (all 20 worlds scored)",
+   "detail": "20 of 20 scored (0 faults: made paths overflow); mean -0.697 after costs, -0.039 before costs, range -1.86 .. +0.76",
+   "pass": false
+  },
+  {
+   "check": "T2 noise (A): clears S2 in at most 2 of 20 worlds",
+   "detail": "0 of 20 scored",
+   "pass": true
+  },
+  {
+   "check": "T2 noise (B1): average joined Sharpe within +/-0.5 (all 20 worlds scored)",
+   "detail": "20 of 20 scored (0 faults: made paths overflow); mean -0.691 after costs, +0.112 before costs, range -1.49 .. +0.22",
+   "pass": false
+  },
+  {
+   "check": "T2 noise (B1): clears S2 in at most 2 of 20 worlds",
+   "detail": "0 of 20 scored",
+   "pass": true
+  },
+  {
+   "check": "T2 noise (B2): average joined Sharpe within +/-0.5 (all 20 worlds scored)",
+   "detail": "19 of 20 scored (1 faults: made paths overflow); mean -0.107 after costs, +0.145 before costs, range -0.76 .. +0.82",
+   "pass": false
+  },
+  {
+   "check": "T2 noise (B2): clears S2 in at most 2 of 20 worlds",
+   "detail": "0 of 19 scored",
+   "pass": true
+  },
+  {
+   "check": "T3 every honest builder passes the truncation test (A, late, corners, C, H)",
+   "detail": "{'A default': True, 'A late': True, 'A corner08': True, 'A corner12': True, 'C': True, 'H': True}; 238 cuts = 38 boundary rows + 200 random",
+   "pass": true
+  },
+  {
+   "check": "T3 a planted leak (next row) is caught by the truncation test",
+   "detail": "51 of 238 cuts differ; at the 38 boundary cuts alone 5 differ",
+   "pass": true
+  },
+  {
+   "check": "T3 a planted leak (whole-window scale) is caught by the truncation test",
+   "detail": "213 of 238 cuts differ; at the 38 boundary cuts alone 26 differ",
+   "pass": true
+  },
+  {
+   "check": "T3 an evaluation runs the truncation test and records it",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T4 changing every row after piece i leaves the picks 1..i and the learning set of piece i unchanged (A, B1, B2; i = 2, 11)",
+   "detail": "{'A piece 2': True, 'A piece 11': True, 'B1 piece 2': True, 'B1 piece 11': True, 'B2 piece 2': True, 'B2 piece 11': True}",
+   "pass": true
+  },
+  {
+   "check": "T4 control: changing one row inside piece i changes its learning set",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T5a every B1 row is a row of its piece (gap, body, funding, hour; whole 72-row blocks of 3 days, wrapping)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T5b B2 follows its recursion exactly (from the drawn shocks) with gap 0",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T5b B2 funding: the piece's mean rate at 00:00, 08:00 and 16:00, none elsewhere",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T5b B2 paths have the piece's mean: pooled mean within mu +/- 4 standard errors (4 pieces)",
+   "detail": "{\"piece 1\": -0.92, \"piece 7\": 1.99, \"piece 14\": -2.83, \"piece 19\": 1.0}",
+   "pass": true
+  },
+  {
+   "check": "T5b B2 variance band: the median over 20 paths of var(r*) / var(r) within [1/3, 3] (4 pieces)",
+   "detail": "{\"piece 1\": [0.266, 0.848, 51.899], \"piece 7\": [0.211, 1.246, 103.13], \"piece 14\": [0.118, 0.556, 14.423], \"piece 19\": [0.099, 1.419, 633.294]}",
+   "pass": true
+  },
+  {
+   "check": "T5c no made path of piece i uses a row outside piece i (every row outside changed, B1 and B2 identical; a row inside changed, B1 differs)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T5d B3's hook raises 'not filed' and its evaluation is logged not_filed",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T6 two runs of the runner give identical logs (time fields aside) and identical summaries",
+   "detail": "rows 6 = 6: [('C', 'default', 'ok'), ('H', 'default', 'ok'), ('A', 'default', 'ok'), ('B1', 'default', 'ok'), ('B2', 'default', 'ok'), ('B3', 'default', 'not_filed')]; child exit 0",
+   "pass": true
+  },
+  {
+   "check": "T6 every logged evaluation passed its truncation test; the array engine beside the kernel's differs by 0",
+   "detail": "max engine diff 0.0",
+   "pass": true
+  },
+  {
+   "check": "T6 common random numbers: every arm uses the same starting draws (C's 32 = piece's draws; the arms' 24 fresh = their first 24) and the same mutation draws",
+   "detail": "draws sha256 equal across arms: True; picks differ between arms: True",
+   "pass": true
+  },
+  {
+   "check": "T7 changes of direction: sign flips, |p| <= 0.01 skipped (exact-zero variant beside it)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T7 S0..S6 on hand-made readings (19 cases with known answers; floor 1.549)",
+   "detail": "19 of 19",
+   "pass": true
+  },
+  {
+   "check": "T7 first bar: the first failed item is named",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T7 corners: L and e times 0.8 / 1.2, rounded half up, clipped",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T7 the late copy is the same positions 720 rows later, 0 on the first 720 decision rows",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T7 the Sharpe of a hand series (mean / sd(ddof 1) x sqrt(365))",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T7 order: after the first readings, A (through S0..S4) gets its late copy, then its corners; not_filed is not an evaluation",
+   "detail": "('A', 'late'), ('A', 'corner08')",
+   "pass": true
+  },
+  {
+   "check": "T7 summary: PASS when an arm clears S0..S6; stops at a failed late copy; CLOSED_AT_FIRST_BAR when no arm clears the first bar; S4 failing stops the follow-ups",
+   "detail": "PASS, CLOSED_NO_ARM_THROUGH_S0_S6, CLOSED_AT_FIRST_BAR",
+   "pass": true
+  },
+  {
+   "check": "T8 control: a plan with rulings and the right hashes passes the gate",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8 refused: section 12 empty",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8 refused: section 12 holding only the placeholder",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8 refused: a wrong plan hash",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8 refused: a changed file",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8 refused: the plan lists another hash for a file",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8 refused: a broken log chain (one row edited)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8 refused: the 15th evaluation",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8 a not_filed row is not counted (13 evaluations + 1 not_filed)",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8 refused: a test directory outside _build/kp038, or half a test switch",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T8 refused: the real plan as written (section 12 empty) refuses before any row is read",
+   "detail": "",
+   "pass": true
+  }
+ ],
+ "files_sha256": {
+  "README.md": "b727d6d0be89f0320750d2d3bed2414399c27f2df4f532c41662e92d0cc586b9",
+  "g10_counts.py": "ab1b467b18376feab68dfe4495e25a7e472f03df75dcba58b6161c4883e24aa2",
+  "g10_engine.py": "418890fafcda4fa1688883d9ad3a03360b3ac87a5a757cc2fdea9ccff24e105e",
+  "g10_eval.py": "91fde4fdc025dc3361116be5c4e75ca4d8e627a2eba92fb5f967cc162f55ed98",
+  "g10_harness.py": "4a80ea0c80ed9a26326751723e83ba254f5ece64aa077dc2aea5fd29c98bda26",
+  "g10_make.py": "cd7e0a5c004650de79fc83a04647c1641a863ac15a8a7d88835f8add845b8493",
+  "g10_panel.py": "dc6bd0b58fea435304d694ed86212fcc2667a274038e914049f3b5121c182f80",
+  "g10_rules.py": "42f7ec2a8c55e8bea58f43f4beff9c0158a89e369366ae1451f5a9b0306cc494",
+  "g10_run.py": "c69a3bb6adeb507fe1f3ebd5cc6d6ff927eab37145807547d5c77345ccdd663b",
+  "g10_synthetic_tests.py": "582f5538a926917c4fe41000e8a187bf65aceedd0bfc335a8719ac3f2ae87ff9"
+ },
+ "numbers": {
+  "T1": {
+   "A_sharpe": 4.3497,
+   "A_sharpe_before_costs": 5.058,
+   "A_years": {
+    "2020": 5.7188,
+    "2021": 4.3894,
+    "2022": 1.1829
+   },
+   "L0": 24,
+   "beta": 0.12,
+   "oracle_rule_sharpe": 5.9366,
+   "picks_with_d_plus": 17,
+   "world": "planted:1"
+  },
+  "T2": {
+   "arms": {
+    "A": {
+     "clears_S2": 0,
+     "faults_made_path_overflow": [],
+     "max": 0.7611,
+     "mean_after_costs": -0.6972,
+     "mean_before_costs": -0.0387,
+     "min": -1.8607,
+     "sd_after_costs": 0.6353,
+     "values_after_costs": [
+      -0.9347,
+      -0.3788,
+      -1.1124,
+      -0.8844,
+      -1.7862,
+      -0.2398,
+      -0.4022,
+      -0.8447,
+      0.0459,
+      0.7611,
+      -0.0155,
+      -0.5137,
+      -1.6864,
+      -0.9528,
+      -1.8607,
+      -0.6556,
+      -0.0469,
+      -0.4822,
+      -1.0092,
+      -0.944
+     ],
+     "values_before_costs": [
+      -0.2275,
+      0.0057,
+      -0.6505,
+      -0.2268,
+      -1.265,
+      0.3648,
+      0.3802,
+      -0.285,
+      0.5734,
+      1.3238,
+      0.924,
+      0.0807,
+      -1.1389,
+      -0.1691,
+      -0.9603,
+      0.3897,
+      0.526,
+      0.2943,
+      -0.4587,
+      -0.2555
+     ],
+     "worlds_scored": 20
+    },
+    "B1": {
+     "clears_S2": 0,
+     "faults_made_path_overflow": [],
+     "max": 0.2189,
+     "mean_after_costs": -0.6912,
+     "mean_before_costs": 0.1119,
+     "min": -1.4878,
+     "sd_after_costs": 0.4487,
+     "values_after_costs": [
+      -1.3672,
+      -0.9411,
+      -0.7882,
+      -0.3357,
+      -0.8114,
+      -0.4707,
+      -1.0506,
+      -1.4878,
+      -0.9703,
+      0.2189,
+      -0.1802,
+      -0.0206,
+      -0.0866,
+      -0.7222,
+      -0.6453,
+      -1.0514,
+      -0.4507,
+      -1.2979,
+      -0.7255,
+      -0.6396
+     ],
+     "values_before_costs": [
+      -0.4304,
+      -0.5156,
+      -0.0526,
+      0.491,
+      -0.0841,
+      0.6259,
+      -0.1299,
+      -0.5312,
+      -0.1685,
+      0.9832,
+      0.6719,
+      0.8575,
+      0.5919,
+      0.0123,
+      -0.0181,
+      0.1229,
+      0.244,
+      -0.5429,
+      -0.1396,
+      0.2506
+     ],
+     "worlds_scored": 20
+    },
+    "B2": {
+     "clears_S2": 0,
+     "faults_made_path_overflow": [
+      {
+       "error": "B2: 1 of 20 made paths left the floating-point range of prices (overflow or underflow); the method is kept as written, a",
+       "world": 214
+      }
+     ],
+     "max": 0.8209,
+     "mean_after_costs": -0.1073,
+     "mean_before_costs": 0.1454,
+     "min": -0.7609,
+     "sd_after_costs": 0.4976,
+     "values_after_costs": [
+      -0.2061,
+      0.3596,
+      -0.0155,
+      0.6282,
+      -0.3875,
+      -0.0222,
+      -0.6667,
+      -0.4365,
+      0.3494,
+      -0.4111,
+      0.1033,
+      0.4569,
+      0.4714,
+      -0.6999,
+      -0.7609,
+      0.8209,
+      -0.7266,
+      -0.737,
+      -0.1591
+     ],
+     "values_before_costs": [
+      0.0898,
+      0.5186,
+      0.2706,
+      0.8451,
+      -0.1486,
+      0.1774,
+      -0.3958,
+      -0.1965,
+      0.6522,
+      -0.2329,
+      0.4363,
+      0.6718,
+      0.7212,
+      -0.4196,
+      -0.47,
+      1.0831,
+      -0.4512,
+      -0.4967,
+      0.1083
+     ],
+     "worlds_scored": 19
+    }
+   },
+   "seconds": 91.5,
+   "worlds": "noise:201..220",
+   "yardsticks_informational": {
+    "C_after_costs": [
+     -2.8361,
+     -2.2726,
+     -2.1298,
+     -2.8899,
+     -2.925,
+     -1.475,
+     -3.05,
+     -2.2076,
+     -2.1082,
+     -3.3383,
+     -2.0335,
+     -3.3931,
+     -1.9031,
+     -2.3677,
+     -1.8817,
+     -3.0471,
+     -3.5905,
+     -1.9683,
+     -1.9997,
+     -1.7882
+    ],
+    "C_before_costs": [
+     0.2467,
+     -0.0917,
+     0.5544,
+     -0.3296,
+     0.1307,
+     0.9836,
+     -0.1149,
+     0.2426,
+     -0.0017,
+     -0.5085,
+     0.2799,
+     -0.688,
+     0.5075,
+     0.4302,
+     0.8716,
+     0.0598,
+     -0.8846,
+     0.6675,
+     0.4868,
+     0.1899
+    ],
+    "H_after_costs": [
+     -0.1781,
+     0.5739,
+     0.1371,
+     -0.582,
+     -0.7651,
+     0.1006,
+     0.4741,
+     0.3141,
+     -0.0358,
+     0.1725,
+     0.3032,
+     0.8818,
+     -0.5705,
+     1.0222,
+     -0.7273,
+     -0.1294,
+     0.4221,
+     -0.0166,
+     1.1623,
+     1.225
+    ]
+   }
+  },
+  "T5": {
+   "piece 1": {
+    "B2 mean square of the piece's shocks": 1.0267,
+    "B2 pooled mean minus mu in standard errors": -0.92,
+    "B2 variance ratio min / median / max": [
+     0.266,
+     0.848,
+     51.899
+    ]
+   },
+   "piece 14": {
+    "B2 mean square of the piece's shocks": 1.0532,
+    "B2 pooled mean minus mu in standard errors": -2.83,
+    "B2 variance ratio min / median / max": [
+     0.118,
+     0.556,
+     14.423
+    ]
+   },
+   "piece 19": {
+    "B2 mean square of the piece's shocks": 1.089,
+    "B2 pooled mean minus mu in standard errors": 1.0,
+    "B2 variance ratio min / median / max": [
+     0.099,
+     1.419,
+     633.294
+    ]
+   },
+   "piece 7": {
+    "B2 mean square of the piece's shocks": 1.0727,
+    "B2 pooled mean minus mu in standard errors": 1.99,
+    "B2 variance ratio min / median / max": [
+     0.211,
+     1.246,
+     103.13
+    ]
+   }
+  },
+  "T5_all_ratios": {
+   "max": 633.2945,
+   "min": 0.0985,
+   "share_outside_1/3_to_3": 0.45
+  },
+  "T6": {
+   "outcome": "CLOSED_AT_FIRST_BAR",
+   "rows": [
+    [
+     "C",
+     "default",
+     "ok"
+    ],
+    [
+     "H",
+     "default",
+     "ok"
+    ],
+    [
+     "A",
+     "default",
+     "ok"
+    ],
+    [
+     "B1",
+     "default",
+     "ok"
+    ],
+    [
+     "B2",
+     "default",
+     "ok"
+    ],
+    [
+     "B3",
+     "default",
+     "not_filed"
+    ]
+   ],
+   "seconds_full_run_child_process": 15.3,
+   "seconds_full_run_in_process": 7.6,
+   "sharpes": {
+    "A default": -0.3861,
+    "B1 default": -0.8042,
+    "B2 default": -0.3777,
+    "C default": -3.6705,
+    "H default": -0.9121
+   },
+   "world": "noise:401"
+  },
+  "seconds": {
+   "t0_engine": 2.9,
+   "t0_family": 0.5,
+   "t0_geometry": 1.3,
+   "t0_loader": 0.2,
+   "t0_source_scan": 0.1,
+   "t1_planted": 0.9,
+   "t2_noise": 91.5,
+   "t3_leaks": 5.5,
+   "t4_boundary": 7.0,
+   "t5_made": 0.2,
+   "t6_determinism": 24.1,
+   "t7_screen": 0.0,
+   "t8_gate": 0.4
+  }
+ },
+ "passed": 54,
+ "seconds": 134.6,
+ "total": 57,
+ "versions": {
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "python": "3.12.6"
+ },
+ "what": "KP-038 stage 1 synthetic tests (made-up worlds only; no stored table read)"
+}

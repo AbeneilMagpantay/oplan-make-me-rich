@@ -1,0 +1,722 @@
+"""KP-038, generation 10, round 1, stage 1: SYNTHETIC TESTS (made-up worlds only; no stored table is read).
+
+    .venv\\Scripts\\python.exe -I studies\\kp038\\g10_synthetic_tests.py
+
+Every world here is generated from numpy (g10_panel.synthetic_frames: hourly BTC-like rows with gap rows, funding at
+00:00, 08:00 and 16:00 UTC, mark bars with holes) and served through the study's own loader (its reader argument);
+nothing is derived from a stored row. Checked (generations/gen010/PLAN.md, section 8):
+  T0  support: the loader's DEV cut (rows after 2022-06-30 23:00 refused in strict mode, dropped and counted
+      otherwise); a source scan (no other ceiling, no import of the sandbox, the evaluator or the access layer, no
+      mention of the second assistant's method file); the array engine equals the kernel's core engine on made-up
+      rows; the daily Sharpe equals omr.engine.daily_returns + omr.stats.sharpe; the rule family against an
+      independent numpy implementation; the pieces' geometry.
+  T1  a planted persistent signal: arm A's joined out-of-sample series clears S2.
+  T2  twenty worlds of pure noise (changing volatility, no drift): the joined out-of-sample Sharpe of A, B1 and B2
+      averages within +/-0.5 and clears S2 in at most two of twenty (per arm; before costs reported beside).
+  T3  planted leaks (a rule using row t + 1; a z scaled by the whole window) are caught by the truncation test at
+      every piece boundary and 200 random rows; every honest builder passes.
+  T4  changing every row after piece i leaves the picks of pieces 1..i and the learning set of piece i unchanged,
+      for every arm (and changing a row inside piece i does change its learning set).
+  T5  made paths: every B1 row is a row of its piece; B2 follows its recursion exactly, has the piece's mean and a
+      variance within the stated band; no made path of piece i uses a row outside piece i; B3 is "not filed".
+  T6  determinism and common random numbers: two runs of the runner (one in this process, one in a child process)
+      give identical logs (time fields aside); all arms share the starting draws and the mutation draws.
+  T7  the screen's functions, the order and the summary on hand-made readings with known answers.
+  T8  the gate: refusals with an empty section 12, a changed file, a wrong plan hash, a broken log chain, at the
+      15th evaluation, and for a test directory outside _build/kp038; the real plan (section 12 empty) refuses.
+Writes studies/kp038/g10_synthetic_stage1.json; every runner file goes under _build/kp038.
+"""
+from __future__ import annotations
+
+import ast
+import hashlib
+import json
+import math
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+for p in (str(ROOT), str(HERE)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+from omr import constants as C  # noqa: E402
+from omr import engine as E  # noqa: E402
+from omr import stats as S  # noqa: E402
+
+import g10_engine as EN  # noqa: E402
+import g10_eval as EV  # noqa: E402
+import g10_make as MK  # noqa: E402
+import g10_panel as G  # noqa: E402
+import g10_rules as R  # noqa: E402
+import g10_run as RUN  # noqa: E402
+
+OUT = HERE / "g10_synthetic_stage1.json"
+WORK = ROOT / "_build" / "kp038"
+RESULTS = []
+NUMBERS = {}
+
+
+def check(name: str, ok: bool, detail="") -> None:
+    RESULTS.append({"check": name, "pass": bool(ok), "detail": detail})
+    print(f"[{'PASS' if ok else 'FAIL'}] {name}" + (f"  ({detail})" if detail else ""))
+
+
+def refused(fn) -> bool:
+    try:
+        fn()
+    except RUN.Refused:
+        return True
+    return False
+
+
+def r4(x):
+    return None if x is None else round(float(x), 4)
+
+
+# ---------------------------------------------------------------- T0 support
+def t0_loader():
+    fr = G.synthetic_frames("noise", 5, end="2022-07-03 23:00")
+    rd = G.synthetic_reader(fr)
+    for ds in ("klines", "funding", "mark_klines"):
+        try:
+            G.load_table(ds, G.SYMBOL, reader=rd, strict=True)
+            check(f"T0a strict loader refuses rows after the cut ({ds})", False)
+        except G.DevCutError:
+            check(f"T0a strict loader refuses rows after the cut ({ds})", True)
+        cnt = {}
+        df = G.load_table(ds, G.SYMBOL, reader=rd, strict=False, counter=cnt)
+        idx = G.visible_from(ds, df)
+        last_ok = G.T("2022-06-30 23:00") in set(idx) if ds != "funding" else G.T("2022-06-30 16:00") in set(idx)
+        check(f"T0a non-strict loader drops and counts rows after the cut ({ds})",
+              cnt.get(ds, 0) > 0 and idx.max() <= G.DEV_CUT and last_ok and G.T("2022-07-01 00:00") not in set(idx),
+              f"dropped {cnt.get(ds)}")
+    try:
+        G.build_table(reader=rd, strict=True)
+        check("T0a build_table refuses a world with rows after the cut", False)
+    except G.DevCutError:
+        check("T0a build_table refuses a world with rows after the cut", True)
+    tb = G.build_table(reader=rd, strict=False)
+    check("T0a the table ends at 2022-06-30 23:00 with 21888 rows", len(tb) == G.N_DEV and int(tb.ns[-1]) ==
+          G.DEV_CUT.value and int(tb.ns[0]) == G.DEV_START.value, f"dropped {tb.dropped}")
+
+
+def t0_source_scan():
+    bad = []
+    ceilings = {"val" + "_end", "lat" + "est"}
+    banned_mods = {"omr." + "sandbox", "omr." + "evaluate", "omr." + "access", "omr." + "ledger"}
+    gem = "gen010_method_" + "gemini"
+    for f in sorted(HERE.glob("g10_*.py")):
+        text = f.read_text(encoding="ascii")
+        tree = ast.parse(text)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value in ceilings:
+                bad.append(f"{f.name}:{node.lineno} ceiling {node.value}")
+            if isinstance(node, (ast.Import, ast.ImportFrom)):
+                mods = [a.name for a in node.names] + ([node.module] if isinstance(node, ast.ImportFrom) and
+                                                       node.module else [])
+                if isinstance(node, ast.ImportFrom) and node.module == "omr":
+                    mods += ["omr." + a.name for a in node.names]
+                if any(m in banned_mods for m in mods):
+                    bad.append(f"{f.name}:{node.lineno} import {mods}")
+            if isinstance(node, ast.Name) and node.id == "Val" + "Handle":
+                bad.append(f"{f.name}:{node.lineno} name")
+        if gem in text and f.name != Path(__file__).name:
+            bad.append(f"{f.name} names the second assistant's method file")
+    check("T0b source scan: no other ceiling, no sandbox / evaluator / access / ledger import, no method file",
+          not bad, "; ".join(bad))
+
+
+def t0_engine():
+    rng = np.random.default_rng([20261206, 501])
+    worst, worst_pre, ev_eq, liq_eq, sh_diff = 0.0, 0.0, True, True, 0.0
+    for case in range(12):
+        n = 24 * 40
+        op = 100.0 * np.exp(np.cumsum(0.01 * rng.standard_normal(n)))
+        fr = np.where(np.arange(n) % 8 == 0, 1e-4 * rng.standard_normal(n), 0.0)
+        dn = np.exp(-0.01 * np.abs(rng.standard_normal(n)))
+        up = np.exp(0.01 * np.abs(rng.standard_normal(n)))
+        tgt = np.clip(np.repeat(rng.uniform(-1.2, 1.2, n // 6), 6) + 0.003 * rng.standard_normal(n), -1, 1)
+        if case % 3 == 0:
+            tgt = np.round(tgt, 1)
+        if case == 11:                                     # a crash that kills a long account
+            op[500:] = op[500:] * 0.001
+            dn[499] = 0.0005
+            tgt[480:520] = 1.0
+        k = E.run_arrays(op, dn, up, fr, tgt, cost_rate=C.COST_RATE)
+        m = EN.run1(op, fr, dn, up, tgt)
+        worst = max(worst, float(np.max(np.abs(m["equity"] - k[0]))),
+                    float(np.max(np.abs(EN.net_returns(m["equity"]) - EN.net_returns(k[0])))))
+        worst_pre = max(worst_pre, float(np.max(np.abs(m["pre"] - k[8]))), float(np.max(np.abs(m["net"] - k[2]))))
+        ev_eq &= bool(np.array_equal(m["ev_idx"], k[3]) and np.array_equal(m["ev_cost"], k[5]))
+        liq_eq &= m["liq_idx"] == int(k[7])
+        idx = pd.date_range("2021-03-01 00:00", periods=n, freq="h", tz="UTC")
+        sk = S.sharpe(E.daily_returns(k[8], k[0], idx))
+        sh_diff = max(sh_diff, abs(sk - EN.daily_sharpe(m["pre"], m["equity"], n // 24)))
+    check("T0c the array engine equals the kernel's core engine on made-up rows (12 runs, one killed)",
+          worst == 0.0 and worst_pre == 0.0 and ev_eq and liq_eq,
+          f"max |diff| equity/net returns {worst:.1e}, pre/net {worst_pre:.1e}, events equal {ev_eq}, liq equal {liq_eq}")
+    check("T0c daily Sharpe equals omr.engine.daily_returns + omr.stats.sharpe within 1e-12", sh_diff < 1e-12,
+          f"max |diff| {sh_diff:.1e}")
+
+
+def ref_positions(x, rule):
+    """An independent numpy implementation of the rule family (two-pass population standard deviation)."""
+    L, d, th, k, e = rule["L"], rule["d"], rule["theta"], rule["k"], rule["e"]
+    W = max(L, 24)
+    n = len(x)
+    r = np.r_[np.nan, np.diff(x)]
+    p = np.zeros(n)
+    a = 2.0 / (e + 1.0)
+    prev = 0.0
+    for t in range(W, n):
+        s = np.std(r[t - W + 1:t + 1]) * math.sqrt(L)
+        z = (x[t] - x[t - L]) / s if s > 0 else 0.0
+        g = d * min(1.0, max(-1.0, z / k)) if abs(z) >= th else 0.0
+        cur = g if e == 1 else a * g + (1 - a) * prev
+        p[t] = cur
+        prev = cur
+    return p
+
+
+def t0_family():
+    tb = G.synthetic_table("noise", 6)
+    x = np.log(tb.close[:3000])
+    rules = [{"L": 2, "d": 1, "theta": 0.0, "k": 0.5, "e": 1}, {"L": 24, "d": -1, "theta": 0.5, "k": 1.0, "e": 4},
+             {"L": 168, "d": 1, "theta": 2.0, "k": 3.0, "e": 24}, {"L": 37, "d": -1, "theta": 1.3, "k": 0.7, "e": 9},
+             {"L": 90, "d": 1, "theta": 0.1, "k": 2.2, "e": 2}]
+    worst = 0.0
+    zero_before = True
+    for rl in rules:
+        pm = R.positions(x, rl)
+        pr = ref_positions(x, rl)
+        worst = max(worst, float(np.max(np.abs(pm - pr))))
+        zero_before &= bool(np.all(pm[:max(rl["L"], 24)] == 0.0))
+    check("T0d the rule family equals an independent numpy implementation (5 rules, 3000 made-up rows)",
+          worst < 1e-9 and zero_before, f"max |diff| {worst:.1e}; p = 0 before W: {zero_before}")
+    xc = np.r_[np.log(100.0) * np.ones(200), np.log(100.0) + 0.01 * np.arange(1, 101)]
+    pc = R.positions(xc, {"L": 24, "d": 1, "theta": 0.0, "k": 1.0, "e": 1})
+    check("T0d z = 0 where s = 0 (a flat stretch gives position 0)", bool(np.all(pc[24:200] == 0.0)))
+    st = R.starting_draws(1)
+    ok = R.in_bounds(st) and R.n_rules(st) == 32
+    for pc_i in range(1, 20):
+        ok &= R.in_bounds(R.starting_draws(pc_i))
+        for rr in range(1, 8):
+            ok &= R.in_bounds(R.mutate(R.take(R.starting_draws(pc_i), np.arange(8)), R.mutation_draws(pc_i, rr)))
+    check("T0d starting draws and children stay within the bounds (19 pieces x 7 rounds)", ok)
+
+
+def t0_geometry():
+    tb = G.synthetic_table("noise", 7)
+    lo, hi = G.scored_rows()
+    dlo, dhi = G.decision_rows()
+    t = tb.times()
+    b = [(str(t[G.piece_bounds(i)[0]]), str(t[G.piece_bounds(i)[1] - 1])) for i in (1, 2, 20)]
+    ok = (G.piece_bounds(1) == (192, 1272) and G.piece_bounds(20) == (20712, 21792) and hi - lo + 1 == 20520 and
+          dlo == lo - 1 and str(t[lo]) == "2020-02-23 00:00:00+00:00" and str(t[hi]) == "2022-06-26 23:00:00+00:00")
+    rd = EV.score(EV.h_positions(tb), tb)
+    check("T0e pieces: piece 1 rows 192..1271, scored rows 2020-02-23 00:00 .. 2022-06-26 23:00 (20520), 855 days",
+          ok and rd["n_days"] == 855 and len(rd["piece_sharpe"]) == 19, f"{b}; days {rd['n_days']}")
+
+
+# ---------------------------------------------------------------- T1 planted, T2 noise
+def t1_planted():
+    tb = G.synthetic_table("planted", 1)
+    ar = EV.run_arm(tb, "A")
+    rd = EV.score(EV.oos_positions(tb, ar["picks"]), tb)
+    oracle = [{"L": G.PLANT_L0, "d": 1, "theta": 0.0, "k": 1.0, "e": 1}] * 19
+    ro = EV.score(EV.oos_positions(tb, oracle), tb)
+    nL = sum(1 for p in ar["picks"] if p["d"] == 1)
+    NUMBERS["T1"] = {"world": "planted:1", "beta": G.PLANT_BETA, "L0": G.PLANT_L0, "A_sharpe": r4(rd["sharpe"]),
+                     "A_sharpe_before_costs": r4(rd["sharpe_before_costs"]),
+                     "A_years": {k: r4(v["sharpe"]) for k, v in rd["years"].items()},
+                     "picks_with_d_plus": nL, "oracle_rule_sharpe": r4(ro["sharpe"])}
+    check("T1 planted signal: arm A's joined out-of-sample series clears S2", EV.s2(rd)["pass"],
+          f"A {rd['sharpe']:.3f} (before costs {rd['sharpe_before_costs']:.3f}) vs floor {round(EV.FLOOR, 3)}; "
+          f"oracle rule {ro['sharpe']:.3f}; picks with d = +1: {nL} of 19")
+
+
+def t2_noise():
+    res = {a: [] for a in ("A", "B1", "B2")}
+    res0 = {a: [] for a in ("A", "B1", "B2")}
+    faults = {a: [] for a in res}
+    yard = {"C_after_costs": [], "C_before_costs": [], "H_after_costs": []}
+    t0 = time.time()
+    for seed in range(201, 221):
+        tb = G.synthetic_table("noise", seed)
+        rc = EV.score(EV.c_positions(tb), tb)
+        yard["C_after_costs"].append(r4(rc["sharpe"]))
+        yard["C_before_costs"].append(r4(rc["sharpe_before_costs"]))
+        yard["H_after_costs"].append(r4(EV.score(EV.h_positions(tb), tb)["sharpe"]))
+        for arm in res:
+            try:
+                ar = EV.run_arm(tb, arm)
+            except MK.MadePathOverflow as exc:             # the method as written; logged as a fault in stage 2
+                faults[arm].append({"world": seed, "error": str(exc)[:120]})
+                continue
+            rd = EV.score(EV.oos_positions(tb, ar["picks"]), tb)
+            res[arm].append(rd["sharpe"])
+            res0[arm].append(rd["sharpe_before_costs"])
+    out = {}
+    for arm in res:
+        v = res[arm]
+        m = float(np.mean(v)) if v else float("nan")
+        m0 = float(np.mean(res0[arm])) if v else float("nan")
+        n2 = int(sum(1 for x in v if round(x, 3) >= round(EV.FLOOR, 3)))
+        ok_m, ok_n = (len(v) == 20 and abs(m) <= 0.5), n2 <= 2
+        out[arm] = {"worlds_scored": len(v), "faults_made_path_overflow": faults[arm], "mean_after_costs": r4(m),
+                    "mean_before_costs": r4(m0), "sd_after_costs": r4(np.std(v)) if v else None,
+                    "min": r4(min(v)) if v else None, "max": r4(max(v)) if v else None, "clears_S2": n2,
+                    "values_after_costs": [r4(x) for x in v], "values_before_costs": [r4(x) for x in res0[arm]]}
+        check(f"T2 noise ({arm}): average joined Sharpe within +/-0.5 (all 20 worlds scored)", ok_m,
+              f"{len(v)} of 20 scored ({len(faults[arm])} faults: made paths overflow); mean {m:+.3f} after costs, "
+              f"{m0:+.3f} before costs" + (f", range {min(v):+.2f} .. {max(v):+.2f}" if v else ""))
+        check(f"T2 noise ({arm}): clears S2 in at most 2 of 20 worlds", ok_n, f"{n2} of {len(v)} scored")
+    NUMBERS["T2"] = {"worlds": "noise:201..220", "seconds": round(time.time() - t0, 1), "arms": out,
+                     "yardsticks_informational": yard}
+
+
+# ---------------------------------------------------------------- T3 leaks
+def leak_positions_next_row(tb, picks):
+    """A planted leak: every window reads x one row ahead (the last row of a table repeats itself)."""
+    P = np.zeros(len(tb))
+    for j in G.SCORED:
+        s, e = G.piece_bounds(j)
+        w0 = s - G.WARM
+        hi = min(e - 1, len(tb))
+        if hi <= s - 1:
+            break
+        nxt = np.log(tb.close[w0 + 1:min(hi + 1, len(tb))])
+        if len(nxt) < hi - w0:
+            nxt = np.r_[nxt, np.log(tb.close[len(tb) - 1])]
+        p = R.positions(nxt, picks[j - 2])
+        P[s - 1:s - 1 + len(p) - (G.WARM - 1)] = p[G.WARM - 1:]
+    return P
+
+
+def leak_positions_window_scale(tb, picks):
+    """A planted leak: z scaled by the standard deviation of the whole window (rows not yet seen)."""
+    P = np.zeros(len(tb))
+    for j in G.SCORED:
+        s, e = G.piece_bounds(j)
+        w0 = s - G.WARM
+        hi = min(e - 1, len(tb))
+        if hi <= s - 1:
+            break
+        x = np.log(tb.close[w0:hi])
+        p = R.positions(x, picks[j - 2])
+        sc = float(np.std(np.diff(x))) / 0.007
+        P[s - 1:s - 1 + len(p) - (G.WARM - 1)] = np.clip(p[G.WARM - 1:] * sc, -1, 1)
+    return P
+
+
+def t3_leaks():
+    tb = G.synthetic_table("noise", 31)
+    ar = EV.run_arm(tb, "A", upto=19)
+    picks = ar["picks"]
+    cuts = EV.truncation_cuts()
+    nb = 2 * len(G.SCORED)
+    honest = {}
+    for name, build in (("A default", EV.builder("A", "default", picks)), ("A late", EV.builder("A", "late", picks)),
+                        ("A corner08", EV.builder("A", "corner08", picks)),
+                        ("A corner12", EV.builder("A", "corner12", picks)), ("C", EV.builder("C", "default", None)),
+                        ("H", EV.builder("H", "default", None))):
+        tt = EV.truncation_test(build, tb, build(tb), cuts)
+        honest[name] = tt["pass"]
+    check("T3 every honest builder passes the truncation test (A, late, corners, C, H)", all(honest.values()),
+          f"{honest}; {len(cuts)} cuts = {nb} boundary rows + 200 random")
+    for name, fn in (("next row", leak_positions_next_row), ("whole-window scale", leak_positions_window_scale)):
+        build = (lambda f: (lambda t: f(t, picks)))(fn)
+        tt = EV.truncation_test(build, tb, build(tb), cuts)
+        bnd = [c for c in cuts if c in {G.piece_bounds(j)[0] - 1 for j in G.SCORED} | {G.piece_bounds(j)[0]
+                                                                                        for j in G.SCORED}]
+        tb_only = EV.truncation_test(build, tb, build(tb), bnd)
+        check(f"T3 a planted leak ({name}) is caught by the truncation test", not tt["pass"],
+              f"{tt['differing']} of {tt['cuts']} cuts differ; at the {len(bnd)} boundary cuts alone "
+              f"{tb_only['differing']} differ")
+    ev = EV.evaluate(tb, "C", "default")
+    check("T3 an evaluation runs the truncation test and records it", ev["status"] == "ok" and ev["truncation"]["pass"]
+          and ev["truncation"]["cuts"] == len(cuts))
+
+
+# ---------------------------------------------------------------- T4 boundary
+def spliced(tb, other, c):
+    """tb with every row after c taken from another made-up world (carried columns recomputed)."""
+    over = {}
+    for k in ("open", "high", "low", "close", "volume", "is_gap", "fr", "is_fund", "dn", "up"):
+        a = np.array(getattr(tb, k))
+        a[c + 1:] = getattr(other, k)[c + 1:]
+        over[k] = a
+    return G.table_with(tb, **over)
+
+
+def t4_boundary():
+    w1 = G.synthetic_table("noise", 301)
+    w2o = G.synthetic_table("noise", 302)
+    out = {}
+    ok_all = True
+    for arm in ("A", "B1", "B2"):
+        for i in (2, 11):
+            e = G.piece_bounds(i)[1]
+            w2 = spliced(w1, w2o, e - 1)
+            a1 = EV.run_arm(w1, arm, upto=i, keep_sets=(i,))
+            a2 = EV.run_arm(w2, arm, upto=i, keep_sets=(i,))
+            same = (a1["picks"] == a2["picks"] and a1["fitness"] == a2["fitness"] and
+                    all(np.array_equal(a1["sets"][i][k], a2["sets"][i][k]) for k in ("X", "OP", "FR")))
+            changed_after = not np.array_equal(w1.close[e:], w2.close[e:])
+            out[f"{arm} piece {i}"] = same and changed_after
+            ok_all &= same and changed_after
+    check("T4 changing every row after piece i leaves the picks 1..i and the learning set of piece i unchanged "
+          "(A, B1, B2; i = 2, 11)", ok_all, str(out))
+    s, e = G.piece_bounds(11)
+    cl = np.array(w1.close)
+    cl[s + 500] *= 1.01
+    w3 = G.table_with(w1, close=cl)
+    l1 = EV.learning_set(w1.cut(e - 1), 11, "B1")
+    l3 = EV.learning_set(w3.cut(e - 1), 11, "B1")
+    check("T4 control: changing one row inside piece i changes its learning set", not np.array_equal(l1["X"], l3["X"]))
+
+
+# ---------------------------------------------------------------- T5 made paths
+def t5_made():
+    tb = G.synthetic_table("noise", 501)
+    detail = {}
+    ok_b1, ok_b2r, ok_fund, ok_mean, ok_var = True, True, True, True, True
+    ratios_all = []
+    for i in (1, 7, 14, 19):
+        s, e = G.piece_bounds(i)
+        pr, pre = tb.rows(s, e), tb.rows(s - G.WARM, s)
+        m1 = MK.make_paths_b1(pr, pre, 20, R.gen(R.P_B1, i, 0))
+        src = m1["src"]
+        blocks_ok = True
+        for b in range(18):
+            blk = src[:, b * 72:min(b * 72 + 72, 1272)]
+            st = blk[:, :1] // 24
+            want = ((st + np.arange(blk.shape[1])[None, :] // 24) % 45) * 24 + np.arange(blk.shape[1])[None, :] % 24
+            blocks_ok &= bool(np.array_equal(blk, want))
+        xg = np.log(m1["open"] / np.concatenate([np.ones((20, 1)), m1["close"][:, :-1]], axis=1))
+        xb = np.log(m1["close"] / m1["open"])
+        ok_b1 &= (bool(np.all((src >= 0) & (src < 1080))) and blocks_ok and
+                  float(np.max(np.abs(xg - pr["gap"][src]))) < 1e-9 and float(np.max(np.abs(xb - pr["body"][src]))) < 1e-9
+                  and np.array_equal(m1["fr"], pr["fr"][src]) and np.array_equal(m1["is_fund"], pr["is_fund"][src])
+                  and np.array_equal(m1["hour"], np.tile(np.arange(1272) % 24, (20, 1))))
+        m2 = MK.make_paths_b2(pr, pre, 20, R.gen(R.P_B2, i, 0))
+        mu, v1, z = MK.b2_model(pr)
+        rs = np.log(m2["close"] / np.concatenate([np.ones((20, 1)), m2["close"][:, :-1]], axis=1))
+        vs = np.full(20, v1)
+        rec = np.empty((20, 1272))
+        for t in range(1272):
+            rec[:, t] = mu + np.sqrt(vs) * z[m2["shock_idx"][:, t]]
+            vs = 0.97 * vs + 0.03 * (rec[:, t] - mu) ** 2
+        ok_b2r &= float(np.max(np.abs(rec - rs))) < 1e-9 and bool(np.all(m2["open"][:, 1:] == m2["close"][:, :-1]))
+        fm = MK.b2_funding(pr)
+        hrs = np.arange(1272) % 24
+        want_fr = np.array([fm.get(int(h), 0.0) for h in hrs])
+        ok_fund &= (sorted(fm) == [0, 8, 16] and bool(np.all(m2["fr"] == want_fr[None, :])) and
+                    bool(np.all(m2["is_fund"] == np.isin(hrs, (0, 8, 16))[None, :])))
+        se = math.sqrt(float(rs.var(ddof=1)) / rs.size)
+        zmean = (float(rs.mean()) - mu) / se
+        ratios = rs.var(axis=1, ddof=1) / v1
+        ratios_all += [float(x) for x in ratios]
+        med = float(np.median(ratios))
+        ok_mean &= abs(zmean) <= 4.0
+        ok_var &= (1.0 / 3.0) <= med <= 3.0
+        detail[f"piece {i}"] = {"B2 pooled mean minus mu in standard errors": round(zmean, 2),
+                                "B2 variance ratio min / median / max": [round(float(ratios.min()), 3), round(med, 3),
+                                                                         round(float(ratios.max()), 3)],
+                                "B2 mean square of the piece's shocks": round(float(np.mean(z * z)), 4)}
+    check("T5a every B1 row is a row of its piece (gap, body, funding, hour; whole 72-row blocks of 3 days, wrapping)",
+          ok_b1)
+    check("T5b B2 follows its recursion exactly (from the drawn shocks) with gap 0", ok_b2r)
+    check("T5b B2 funding: the piece's mean rate at 00:00, 08:00 and 16:00, none elsewhere", ok_fund)
+    check("T5b B2 paths have the piece's mean: pooled mean within mu +/- 4 standard errors (4 pieces)", ok_mean,
+          json.dumps({k: v["B2 pooled mean minus mu in standard errors"] for k, v in detail.items()}))
+    check("T5b B2 variance band: the median over 20 paths of var(r*) / var(r) within [1/3, 3] (4 pieces)", ok_var,
+          json.dumps({k: v["B2 variance ratio min / median / max"] for k, v in detail.items()}))
+    NUMBERS["T5"] = detail
+    NUMBERS["T5_all_ratios"] = {"min": r4(min(ratios_all)), "max": r4(max(ratios_all)),
+                                "share_outside_1/3_to_3": r4(np.mean([(x < 1 / 3) or (x > 3) for x in ratios_all]))}
+    # no made path of piece i uses a row outside piece i
+    i = 9
+    s, e = G.piece_bounds(i)
+    rng = np.random.default_rng([20261206, 502])
+    over = {}
+    for k in ("open", "high", "low", "close", "volume", "fr"):
+        a = np.array(getattr(tb, k))
+        f = np.exp(0.05 * rng.standard_normal(len(a))) if k != "fr" else None
+        outside = np.ones(len(a), dtype=bool)
+        outside[s:e] = False
+        if k == "close":
+            outside[s - 1] = False                         # the close that defines the first row's gap stays
+        a[outside] = (a[outside] * f[outside]) if f is not None else (a[outside] + 1e-4)
+        over[k] = a
+    tbp = G.table_with(tb, **over)
+    same = True
+    for arm in ("B1", "B2"):
+        p1 = MK.make(arm, tb.rows(s, e), tb.rows(s - 192, s), 20, R.gen(MK.PURPOSE[arm], i, 0))
+        p2 = MK.make(arm, tbp.rows(s, e), tbp.rows(s - 192, s), 20, R.gen(MK.PURPOSE[arm], i, 0))
+        same &= all(np.array_equal(p1[k], p2[k]) for k in ("open", "close", "fr", "is_fund"))
+    over2 = dict(over)
+    c2 = np.array(over["close"])
+    c2[s + 100] *= 1.02
+    over2["close"] = c2
+    tbq = G.table_with(tb, **over2)
+    q1 = MK.make("B1", tb.rows(s, e), tb.rows(s - 192, s), 20, R.gen(3, i, 0))
+    q2 = MK.make("B1", tbq.rows(s, e), tbq.rows(s - 192, s), 20, R.gen(3, i, 0))
+    check("T5c no made path of piece i uses a row outside piece i (every row outside changed, B1 and B2 identical; "
+          "a row inside changed, B1 differs)", same and not np.array_equal(q1["close"], q2["close"]))
+    try:
+        MK.make("B3", tb.rows(s, e), tb.rows(s - 192, s), 20, R.gen(5, i, 0))
+        nf = False
+    except MK.NotFiled:
+        nf = True
+    ev = EV.evaluate(tb, "B3", "default")
+    check("T5d B3's hook raises 'not filed' and its evaluation is logged not_filed", nf and ev["status"] == "not_filed")
+
+
+# ---------------------------------------------------------------- T6 determinism and common random numbers
+def test_plan(path: Path, rulings: str = "test rulings (made-up)", hashes: dict | None = None) -> str:
+    h = hashes if hashes is not None else {n: hashlib.sha256((HERE / n).read_bytes()).hexdigest()
+                                           for n in RUN.GATED_FILES}
+    body = "\n".join(f"{n} {v}" for n, v in h.items())
+    txt = (f"# test plan (made-up)\n\n## 11. stage 2\n\n{body}\n\n## 12. The coordinator's rulings\n\n"
+           f"{rulings + chr(10) if rulings else ''}\n## 13. Questions\n\nnone\n")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(txt, encoding="ascii", newline="\n")
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def fresh_dir(name: str) -> Path:
+    d = WORK / name
+    if d.exists():
+        shutil.rmtree(d)
+    d.mkdir(parents=True)
+    return d
+
+
+def strip_time(rows):
+    return [{k: v for k, v in r.items() if k not in RUN.TIME_FIELDS} for r in rows]
+
+
+def t6_determinism():
+    d1, d2 = fresh_dir("t6_run1"), fresh_dir("t6_run2")
+    h1 = test_plan(d1 / "PLAN.md")
+    h2 = test_plan(d2 / "PLAN.md")
+    t0 = time.time()
+    RUN.main(["--plan-sha256", h1, "--all", "--test-world", "noise:401", "--test-dir", str(d1), "--quiet"])
+    secs_in = time.time() - t0
+    t0 = time.time()
+    cp = subprocess.run([sys.executable, "-I", str(HERE / "g10_run.py"), "--plan-sha256", h2, "--all", "--test-world",
+                         "noise:401", "--test-dir", str(d2), "--quiet"], capture_output=True, text=True, cwd=str(ROOT))
+    secs_child = time.time() - t0
+    r1, r2 = RUN.read_log(d1 / "g10_run_log.jsonl"), RUN.read_log(d2 / "g10_run_log.jsonl")
+    s1 = json.loads((d1 / "g10_summary.json").read_text(encoding="ascii"))
+    s2 = json.loads((d2 / "g10_summary.json").read_text(encoding="ascii"))
+    runs = [(r["run"], r["label"], r["status"]) for r in r1]
+    check("T6 two runs of the runner give identical logs (time fields aside) and identical summaries",
+          cp.returncode == 0 and len(r1) > 0 and strip_time(r1) == strip_time(r2) and s1 == s2,
+          f"rows {len(r1)} = {len(r2)}: {runs}; child exit {cp.returncode}")
+    ok_tr = all(r.get("truncation", {}).get("pass") for r in r1 if r["status"] == "ok")
+    eng = max(r["reading"]["engine_check_max_abs_diff"] for r in r1 if r["status"] == "ok")
+    check("T6 every logged evaluation passed its truncation test; the array engine beside the kernel's differs by 0",
+          ok_tr and eng == 0.0, f"max engine diff {eng}")
+    NUMBERS["T6"] = {"world": "noise:401", "seconds_full_run_in_process": round(secs_in, 1),
+                     "seconds_full_run_child_process": round(secs_child, 1), "rows": runs, "outcome": s1["outcome"],
+                     "sharpes": {f"{r['run']} {r['label']}": r4(r["reading"]["sharpe"]) for r in r1
+                                 if r["status"] == "ok"}}
+    # common random numbers
+    tb = G.synthetic_table("noise", 402)
+    arms = {a: EV.run_arm(tb, a, upto=5) for a in ("A", "B1", "B2")}
+    dg = {a: arms[a]["digests"] for a in arms}
+    same_fresh = all(dg["A"][p]["fresh"] == dg[a][p]["fresh"] for a in arms for p in range(5))
+    same_mut = all(dg["A"][p]["mutation"] == dg[a][p]["mutation"] for a in arms for p in range(5))
+    want_fresh = [R.rules_digest(R.starting_draws(1))] + [R.rules_digest(R.take(R.starting_draws(p), np.arange(24)))
+                                                          for p in range(2, 6)]
+    c_ok = [dg["A"][p]["fresh"] for p in range(5)] == want_fresh
+    shas = {a: EV.draws_sha256(dg[a]) for a in arms}
+    differ = arms["A"]["picks"] != arms["B1"]["picks"] or arms["A"]["picks"] != arms["B2"]["picks"]
+    check("T6 common random numbers: every arm uses the same starting draws (C's 32 = piece's draws; the arms' 24 "
+          "fresh = their first 24) and the same mutation draws", same_fresh and same_mut and c_ok and
+          len(set(shas.values())) == 1, f"draws sha256 equal across arms: {len(set(shas.values())) == 1}; "
+          f"picks differ between arms: {differ}")
+
+
+# ---------------------------------------------------------------- T7 screen, order, summary
+def fake_reading(sharpe, avg=0.0, nd=30, years=(1.0, 1.0, 1.0)):
+    ys = {str(y): {"sharpe": v, "n_days": 100, "return": 0.0} for y, v in zip((2020, 2021, 2022), years) if v is not None}
+    return {"sharpe": sharpe, "avg_position": avg, "direction_changes": nd, "years": ys, "piece_sharpe": [0.0] * 19}
+
+
+def t7_screen():
+    ok = True
+    ok &= EV.direction_flips(np.array([0.5, -0.005, 0.3])) == 0 and EV.direction_flips(np.array([0.5, -0.005, 0.3]),
+                                                                                         0.0) == 2
+    ok &= EV.direction_flips(np.array([0.5, 0.0, -0.3, 0.0, -0.2, 0.4, 0.4, -0.02])) == 3
+    check("T7 changes of direction: sign flips, |p| <= 0.01 skipped (exact-zero variant beside it)", ok)
+    cases = [(EV.s0(fake_reading(1, nd=20)), True), (EV.s0(fake_reading(1, nd=19)), False),
+             (EV.s1(fake_reading(1, avg=0.2004)), True), (EV.s1(fake_reading(1, avg=0.2006)), False),
+             (EV.s1(fake_reading(1, avg=-0.2)), True), (EV.s2(fake_reading(1.549)), True),
+             (EV.s2(fake_reading(1.548)), False), (EV.s3(fake_reading(1, years=(0.1, 0.2, 0.001))), True),
+             (EV.s3(fake_reading(1, years=(0.1, 0.2, None))), False),
+             (EV.s3(fake_reading(1, years=(0.1, 0.2, 0.0004))), False),
+             (EV.s3(fake_reading(1, years=(-0.1, 0.2, 0.3))), False),
+             (EV.s4(fake_reading(2.0), fake_reading(1.0)), True), (EV.s4(fake_reading(2.0), fake_reading(1.001)), False),
+             (EV.s4(fake_reading(2.0), None), False), (EV.s5(fake_reading(2.0), fake_reading(0.999)), True),
+             (EV.s5(fake_reading(2.0), fake_reading(1.0)), False), (EV.s6(fake_reading(0.001)), True),
+             (EV.s6(fake_reading(0.0004)), False), (EV.s6(fake_reading(-0.5)), False)]
+    got = [bool(c["pass"]) == want for c, want in cases]
+    check("T7 S0..S6 on hand-made readings (19 cases with known answers; floor 1.549)", all(got) and
+          round(EV.FLOOR, 3) == 1.549, f"{sum(got)} of {len(got)}")
+    fb = EV.first_bar(fake_reading(2.0, avg=0.25))
+    check("T7 first bar: the first failed item is named", (not fb["pass"]) and fb["first_failed"] == "S1")
+    cp = EV.corner([{"L": 2, "d": 1, "theta": 0.3, "k": 1.0, "e": 1}, {"L": 168, "d": -1, "theta": 0.3, "k": 1.0, "e": 24},
+                    {"L": 10, "d": 1, "theta": 0.3, "k": 1.0, "e": 5}], 0.8)
+    cq = EV.corner([{"L": 168, "d": -1, "theta": 0.3, "k": 1.0, "e": 24}, {"L": 10, "d": 1, "theta": 0.3, "k": 1.0,
+                                                                         "e": 5}], 1.2)
+    check("T7 corners: L and e times 0.8 / 1.2, rounded half up, clipped",
+          [(c["L"], c["e"]) for c in cp] == [(2, 1), (134, 19), (8, 4)] and [(c["L"], c["e"]) for c in cq] ==
+          [(168, 24), (12, 6)])
+    P = np.zeros(G.N_DEV)
+    dlo, dhi = G.decision_rows()
+    P[dlo:dhi + 1] = np.arange(dhi - dlo + 1) + 1.0
+    Q = EV.late(P)
+    check("T7 the late copy is the same positions 720 rows later, 0 on the first 720 decision rows",
+          bool(np.all(Q[dlo:dlo + 720] == 0) and Q[dlo + 720] == P[dlo] and Q[dhi] == P[dhi - 720]))
+    x = np.array([0.01, -0.01, 0.02])
+    check("T7 the Sharpe of a hand series (mean / sd(ddof 1) x sqrt(365))",
+          abs(S.sharpe(x) - (x.mean() / x.std(ddof=1) * math.sqrt(365))) < 1e-12 and abs(S.sharpe(x) - 8.3383) < 1e-3)
+    # the order and the summary on fake rows
+    good = {"status": "ok", "reading": fake_reading(2.8), "first_bar": {"pass": True, "first_failed": None}}
+    badr = {"status": "ok", "reading": fake_reading(0.3), "first_bar": {"pass": False, "first_failed": "S2"}}
+    rows = [dict(run="C", label="default", status="ok", reading=fake_reading(1.5)),
+            dict(run="H", label="default", status="ok", reading=fake_reading(1.0)),
+            dict(good, run="A", label="default"), dict(badr, run="B1", label="default"),
+            dict(badr, run="B2", label="default"), dict(run="B3", label="default", status="not_filed")]
+    n1 = RUN.next_expected(rows)
+    rows2 = rows + [dict(run="A", label="late", status="ok", reading=fake_reading(0.5))]
+    n2 = RUN.next_expected(rows2)
+    rows3 = rows2 + [dict(run="A", label="corner08", status="ok", reading=fake_reading(1.0)),
+                     dict(run="A", label="corner12", status="ok", reading=fake_reading(0.2))]
+    sm = RUN.summary(rows3)
+    rows4 = rows2[:-1] + [dict(run="A", label="late", status="ok", reading=fake_reading(1.5))]
+    sm4 = RUN.summary(rows4)
+    rows5 = [dict(r) for r in rows[:2]] + [dict(badr, run=a, label="default") for a in ("A", "B1", "B2")] + [rows[5]]
+    sm5 = RUN.summary(rows5)
+    rows6 = [dict(rows[0], reading=fake_reading(2.0))] + rows[1:]
+    check("T7 order: after the first readings, A (through S0..S4) gets its late copy, then its corners; "
+          "not_filed is not an evaluation", n1 == ("A", "late") and n2 == ("A", "corner08") and
+          RUN.n_evaluations(rows) == 5 and RUN.next_expected(rows3) is None, f"{n1}, {n2}")
+    check("T7 summary: PASS when an arm clears S0..S6; stops at a failed late copy; CLOSED_AT_FIRST_BAR when no arm "
+          "clears the first bar; S4 failing stops the follow-ups",
+          sm["outcome"] == "PASS" and sm["cleared_S0_S6"] == ["A"] and sm4["outcome"] == "CLOSED_NO_ARM_THROUGH_S0_S6"
+          and sm5["outcome"] == "CLOSED_AT_FIRST_BAR" and RUN.next_expected(rows6) is None,
+          f"{sm['outcome']}, {sm4['outcome']}, {sm5['outcome']}")
+
+
+# ---------------------------------------------------------------- T8 the gate
+def chained_rows(path: Path, plan_h: str, n: int, status="ok") -> None:
+    for i in range(n):
+        RUN.append(path, {"run": f"X{i}", "label": "default", "status": status}, plan_h)
+
+
+def t8_gate():
+    d = fresh_dir("t8_gate")
+    h = test_plan(d / "PLAN.md")
+    ok_pos = RUN.plan_gate(h, d / "PLAN.md") == h
+    check("T8 control: a plan with rulings and the right hashes passes the gate", ok_pos)
+    he = test_plan(d / "PLAN_empty.md", rulings="")
+    check("T8 refused: section 12 empty", refused(lambda: RUN.plan_gate(he, d / "PLAN_empty.md")))
+    hp = test_plan(d / "PLAN_ph.md", rulings=RUN.PLACEHOLDER)
+    check("T8 refused: section 12 holding only the placeholder", refused(lambda: RUN.plan_gate(hp, d / "PLAN_ph.md")))
+    check("T8 refused: a wrong plan hash", refused(lambda: RUN.plan_gate("0" * 64, d / "PLAN.md")))
+    cdir = d / "files"
+    cdir.mkdir()
+    for n in RUN.GATED_FILES:
+        shutil.copyfile(HERE / n, cdir / n)
+    with open(cdir / "g10_eval.py", "a", encoding="ascii", newline="\n") as f:
+        f.write("# changed\n")
+    check("T8 refused: a changed file", refused(lambda: RUN.plan_gate(h, d / "PLAN.md", files_dir=cdir)))
+    hw = test_plan(d / "PLAN_wrong.md", hashes={n: ("f" * 64 if n == "g10_rules.py" else
+                                                    hashlib.sha256((HERE / n).read_bytes()).hexdigest())
+                                                for n in RUN.GATED_FILES})
+    check("T8 refused: the plan lists another hash for a file", refused(lambda: RUN.plan_gate(hw, d / "PLAN_wrong.md")))
+    lg = d / "g10_run_log.jsonl"
+    chained_rows(lg, h, 3)
+    ok_chain = RUN.verify_chain(lg, h) == 3
+    lines = lg.read_text(encoding="ascii").split("\n")
+    lines[1] = lines[1].replace('"X1"', '"X9"')
+    lg.write_text("\n".join(lines), encoding="ascii", newline="\n")
+    check("T8 refused: a broken log chain (one row edited)", ok_chain and refused(lambda: RUN.verify_chain(lg, h)) and
+          refused(lambda: RUN.main(["--plan-sha256", h, "--summary", "--test-world", "noise:1", "--test-dir", str(d),
+                                    "--quiet"])))
+    lg.unlink()
+    chained_rows(lg, h, 14)
+    rows = RUN.read_log(lg)
+    check("T8 refused: the 15th evaluation", RUN.n_evaluations(rows) == 14 and
+          refused(lambda: RUN.budget_check(rows, "B1", "late")) and
+          refused(lambda: RUN.main(["--plan-sha256", h, "--next", "--test-world", "noise:1", "--test-dir", str(d),
+                                    "--quiet"])))
+    lg.unlink()
+    chained_rows(lg, h, 13)
+    RUN.append(lg, {"run": "B3", "label": "default", "status": "not_filed"}, h)
+    check("T8 a not_filed row is not counted (13 evaluations + 1 not_filed)", RUN.n_evaluations(RUN.read_log(lg)) == 13)
+    out = ROOT / "_build" / "kp038_outside"
+    check("T8 refused: a test directory outside _build/kp038, or half a test switch",
+          refused(lambda: RUN.resolve_mode("noise:1", str(out))) and refused(lambda: RUN.resolve_mode("noise:1", None))
+          and refused(lambda: RUN.resolve_mode(None, str(d))) and not out.exists())
+    real = ROOT / "generations" / "gen010" / "PLAN.md"
+    if real.exists():
+        hr = hashlib.sha256(real.read_bytes()).hexdigest()
+        saved = (RUN.load_data, RUN.RUN_LOG, RUN.SUMMARY)
+
+        def no_real_rows(mode):                            # stage 1: even a broken gate could not read a stored row
+            raise RuntimeError("stage 1: the data source is disabled in this test")
+        RUN.load_data, RUN.RUN_LOG, RUN.SUMMARY = no_real_rows, d / "real_log.jsonl", d / "real_summary.json"
+        try:
+            ok_real = refused(lambda: RUN.main(["--plan-sha256", hr, "--next", "--quiet"]))
+        except RuntimeError:
+            ok_real = False
+        finally:
+            RUN.load_data, RUN.RUN_LOG, RUN.SUMMARY = saved
+        check("T8 refused: the real plan as written (section 12 empty) refuses before any row is read",
+              ok_real and not (d / "real_log.jsonl").exists() and not (HERE / "g10_run_log.jsonl").exists())
+    else:
+        check("T8 refused: the real plan as written (section 12 empty)", False, "generations/gen010/PLAN.md missing")
+
+
+def main() -> int:
+    t_all = time.time()
+    m = EV.memory_kb()
+    print(f"memory: physical {m['phys_kb']} KB, commit {m['commit_kb']} KB")
+    if not EV.memory_ok(m):
+        print("STOP: under the memory floor")
+        return 2
+    WORK.mkdir(parents=True, exist_ok=True)
+    for fn in (t0_loader, t0_source_scan, t0_engine, t0_family, t0_geometry, t1_planted, t2_noise, t3_leaks,
+               t4_boundary, t5_made, t6_determinism, t7_screen, t8_gate):
+        t0 = time.time()
+        try:
+            fn()
+        except Exception as exc:                           # a test that crashes is a failed check
+            check(f"{fn.__name__} crashed", False, repr(exc)[:500])
+        NUMBERS.setdefault("seconds", {})[fn.__name__] = round(time.time() - t0, 1)
+    n_pass = sum(1 for r in RESULTS if r["pass"])
+    out = {"what": "KP-038 stage 1 synthetic tests (made-up worlds only; no stored table read)",
+           "checks": RESULTS, "passed": n_pass, "total": len(RESULTS), "numbers": NUMBERS,
+           "files_sha256": EV.study_hashes(), "versions": EV.versions(), "seconds": round(time.time() - t_all, 1),
+           "at": EV.now_utc()}
+    OUT.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="ascii", newline="\n")
+    print(f"{n_pass} of {len(RESULTS)} checks pass; wrote {OUT.name} in {out['seconds']} s")
+    return 0 if n_pass == len(RESULTS) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
