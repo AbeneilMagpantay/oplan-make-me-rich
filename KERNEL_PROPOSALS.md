@@ -3566,3 +3566,10 @@ The human is told the same turn, in plain words, the near miss included. What is
 project ("stop"); the old project's daily task ("disable the task"); capital as an amount, an idea of his own in
 one sentence, or "paid" (a price look-up only), each taken up as before. With no answer the project stays
 parked. The kernel's full test suite is run at this close and its outcome recorded in one line.
+
+## 2026-12-07 (coordinator) The kernel's full test suite at the close of generation 11: 1228 passed
+
+Run once by an independent worker at commit 0cc0bcd, with all strategy files and studies/kp039/ in place: 1228
+passed, 0 failed, 0 errors, in 32 min 16 s, from 23:51 on 2026-12-06 to 00:24 on 2026-12-07 (at the close of
+generation 10: 1228 passed in 32 min 49 s). The working tree was clean before and after the run. Nothing else ran
+beside it, and nothing is running.
