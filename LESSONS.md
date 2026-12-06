@@ -870,3 +870,35 @@ without G8, lesson 83.)
      step on offer, both readings were told to him the same turn, and the step was on DEV only, free and
      stoppable by one word. PROCESS: before ending a turn that leaves him a choice, the words that order each
      thing are defined; a word that is none of them is read toward the cheap, reversible step, and said so.
+
+## From generation 11, round 1, the premise study of the human's idea that BTC's move is the signal for trading the alt coins (generations/gen011/REPORT.md; studies/kp039/)
+
+152. At hourly bars BTC does not lead the alt coins in a way that pays. After an hour in which BTC moved four
+     times its usual size, holding the top30 alt basket in BTC's direction for a day lost before costs in every
+     yearly part of DEV (-0.365 before costs, -0.583 after); the same basket driven by BTC's taker flow earned
+     nothing; ETH against BTC earned 1.139 before costs after a shock hour and 0.425 after them. With the fifteen
+     weekly rules of the family this closes BTC's own move as a signal for the other coins, at a week and under it.
+153. The one positive reading ran against the idea: after a BTC shock, the alt coins that moved most relative to
+     BTC fell back and those that moved least caught up over the next day (H2: 1.182 after costs, 1.817 before,
+     positive in each part, 0.483 at twice the costs). A near miss is written down as plainly as a fail and the bar
+     is not moved after it: the counted trials with DEV readings of 1.17 to 1.74 read -0.53 to 0.83 on the
+     held-back years. Its control was not due, so it is not known whether BTC's shock or the coins' own reversal
+     carries it.
+154. A threshold filed blind to the signal's own scale can make a hypothesis untestable: G2's 0.15 on a six-hour
+     taker imbalance fired in 2020 only, so two of its three yearly parts were empty and S3 could not hold. The
+     researcher had seen trigger counts before choosing its own threshold; the second assistant had not. PROCESS:
+     a call for hypotheses asks for thresholds in units of the signal's own past scale, or gives both filers the
+     same counts of the signal's own moves (never a return) and one chance to restate before the freeze.
+155. Checks on real rows that compute no score, asked for by the independent reader, took four minutes and removed
+     the risk of a void in the one reading: the kernel's own in-play matrix and its own runs of fixed books
+     against the study's, and the masks rebuilt at every cut of the truncation test (made-up worlds had a constant
+     membership, so that path had never been exercised). PROCESS: part of the form for any study whose names
+     change over time.
+156. A reading that takes minutes is run by the coordinator in the background with a watch that would continue
+     the registered order if the call were cut; the runner's refusal of rows already logged makes that safe. The
+     run took 651 seconds in one call.
+157. Three ideas of the owner's went from his words to a frozen, independently read test and a result within one
+     day (a look by counts in half an hour; two premise studies in about two and a half hours each), each closed
+     by rules fixed before the look. The form keeps all its parts at that speed when the data is on disk, the
+     engine check is exact and the reading itself is short; what it cannot shorten is the independent reading,
+     which found a blocking fault in one study and a wasted-reading risk in the other.

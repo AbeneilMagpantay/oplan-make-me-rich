@@ -487,6 +487,18 @@ formula the coordinator writes into a brief is on the independent reader's list;
 depends on, one made-up world in which the wrong alignment wins; a row without a reading decides nothing; where
 the readings take seconds the coordinator runs them itself, once.
 
+Generation 11, round 1 (KP-039; 2026-12-06). The human's idea that BTC's move is the signal for trading the alt
+coins was tested where the record was empty, at horizons under a week: five rules frozen in advance (three by the
+researcher, two by the second assistant, blind), each triggered by BTC's own past hourly bars and held for hours,
+in the kernel's top30 other than BTC and in ETH against BTC. Closed at the first bar: -0.583, 1.182, 0.425,
+-1.726 and -0.246 against floors of 1.611 and 1.500. With the fifteen weekly rules of generations 2 to 9 the
+family joins the list of section 8c: BTC's own move (its shock, its six-hour move, its taker flow) is not
+proposed again as a signal for the other coins. One reading against the idea's sense, a reversal of the coins'
+shock-hour residuals, came to 1.182 and is recorded as a near miss, not as a lead. Additions to the form: both
+filers of hypotheses get the same counts of a signal's own moves before the freeze, or thresholds are asked for in
+units of the signal's own scale; a study whose names change over time has its masks compared with the kernel's
+own and rebuilt at every cut on real rows before the freeze.
+
 ## Never
 
 - Never pass a network block or a certificate failure: no tunnel, relay, other name service, mirror or

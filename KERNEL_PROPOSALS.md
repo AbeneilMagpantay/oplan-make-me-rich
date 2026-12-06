@@ -3512,3 +3512,57 @@ kernel_combined d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07
 Stage 2 is ordered: the coordinator itself runs the whole order once (H1, H2, H3, G1, G2, then the follow-ups
 that fall due), then the summary. The runner refuses unless the plan, the four files and the kernel lock's hash
 are those above. Nothing is re-run. No reading of the study exists at this commit.
+
+## 2026-12-06 (coordinator) KP-039 closed, generation 11 closed with no pass: none of the five hypotheses clears the first bar (-0.583, 1.182, 0.425, -1.726 and -0.246 against floors of 1.611 and 1.500); the human's idea that BTC's move is the signal for trading the alt coins is closed; one near miss is recorded as such; the search stays over as set up
+
+The readings ran once, from 23:35:42 to 23:46:33 on 2026-12-06, started by the coordinator itself after the freeze
+of 23:35 (commit 4aee205; plan sha256 79e3f00ae3413a7612c0e5adb7b8068976ff25970166c9ad42c5e111b4003c9a). Five
+evaluations of fourteen. Report: `generations/gen011/REPORT.md`.
+
+DEV Sharpe after costs (before costs; at twice the costs), the floor, and the parts of 2020, 2021 and 2022H1:
+
+- H1, the alt basket in BTC's direction after a BTC shock hour: -0.583 (-0.365; -0.799), floor 1.611; -0.733,
+  -0.617, -0.612.
+- H2, long the alt coins that moved least relative to BTC in the shock hour and short those that moved most:
+  1.182 (1.817; 0.483), floor 1.611; 0.175, 0.918, 2.191.
+- H3, ETH against BTC in BTC's direction after a shock hour: 0.425 (1.139; -0.284), floor 1.500; 0.423, 0.359,
+  0.554.
+- G1, the second assistant's: ETH against BTC after a six-hour move of BTC beyond 2 percent: -1.726 (0.087;
+  -3.484), floor 1.500; -1.256, -2.149, -1.634.
+- G2, the second assistant's: the alt basket after six hours of one-sided BTC taker flow: -0.246 (-0.002;
+  -0.487), floor 1.611; -0.442, 0.000, 0.000.
+
+RULED:
+
+1. No hypothesis clears the first bar: all five fail S2; H1, G1 and G2 fail S3 as well. S0 and S1 hold for all.
+   No control, late copy or corner was due.
+2. By rule 7 the idea is CLOSED: BTC's own move as the signal for trading the alt coins or ETH, at horizons under
+   a week as at a week (about fifteen weekly rules before this study, five hourly ones in it). It is not proposed
+   again (RESEARCH_PLAYBOOK 10).
+3. What the readings say in one line each. Following BTC did not pay: the plain reading of the idea (H1) lost
+   before costs in every part. The pair of ETH against BTC earned too little to carry its costs. G2 fails on its
+   own threshold, which fired in 2020 only.
+4. The near miss, said plainly and not acted on. H2 runs against the idea's plain sense (the coins that moved
+   most relative to BTC fall back) and read 1.182 after costs, positive in each part and at twice the costs. It
+   fails S2 by 0.43, so by rule 7 it is not put to the human for a counted trial, and its control was not read:
+   whether BTC's shock adds anything to a plain reversal of the coins' own moves is not known. The bar is not
+   moved after the reading. What the record says of such a number: the four counted trials with DEV readings of
+   1.17 to 1.74 read -0.531 to 0.830 on the held-back years. Variants of H2 chosen now would be chosen on a
+   reading already seen; nothing of DEV is left unseen for it. The coordinator proposes nothing.
+5. The gate: the plan and the four gated files those of the freeze; the kernel lock's hash the plan's, the lock
+   verified by the commit gate less than a minute before the readings; five rows chained from the plan's hash in
+   the registered order, each once, every status "ok", every truncation test and hold check passed, the
+   independent engine within 3.2e-15 of the kernel's on every row. The runner was started once and was not cut.
+   Run log sha256 d25c7fad0bea44856d5879a8f96b351168adbd864aacd21b361a26723ff7f68a; last row
+   4419e6ed9d39a8f3a32799a7a4e21bd5c0d2f06c065f2cee5081c04e5cc88092.
+6. No counted trial, no ledger row, M stays 6. Ninety-eight ideas screened or scored (the five rules of this
+   study counted singly, as in generation 9), none passing.
+
+The second assistant took part as the human had asked: two of the five rules were its own, filed blind and coded
+word for word; neither cleared the first bar. It is sent the result (`notes/gen011_result_note_to_second.md`);
+nothing waits on it.
+
+The human is told the same turn, in plain words, the near miss included. What is his now, as before: to end the
+project ("stop"); the old project's daily task ("disable the task"); capital as an amount, an idea of his own in
+one sentence, or "paid" (a price look-up only), each taken up as before. With no answer the project stays
+parked. The kernel's full test suite is run at this close and its outcome recorded in one line.
