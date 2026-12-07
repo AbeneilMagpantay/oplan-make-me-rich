@@ -3815,3 +3815,33 @@ Run once by an independent worker at commit cb5dd1e, with all strategy files and
 passed, 0 failed, 0 errors, in 30 min 17 s, from 04:32 to 05:03 on 2026-12-07 (at the close of generation 11: 1228
 passed in 32 min 16 s). The working tree was clean before and after the run. Nothing else ran beside it, and
 nothing is running.
+
+## 2026-12-07 (coordinator) The human's question "base on everything we did, what do we lack": answered; nothing ordered, nothing started
+
+His question, at about 09:24 on 2026-12-07: "base on everything we did, what do we lack". A question, which
+orders nothing. Before answering, the coordinator read the record's own rulings again (the owner's block of
+STATE.md; LESSONS 66 to 68 on other data; the answer of 2026-12-06 on maker execution and on a new engine).
+Answered in plain words, as the coordinator's own judgment; no new study and no new reply word:
+
+- In one sentence: an advantage over the other side of the trade, and enough history to prove a small one. Not
+  ideas (104), not tools (the suite passes, the gates held), not checking (a second assistant, independent
+  readings), not effort.
+- 1. Something the other side does not have. Every idea read the same free hourly history; most were weak before
+  costs (the review of 2026-12-06); nothing held is earlier, cheaper or faster than the counterparty.
+- 2. A scoreboard a self-improving loop can trust. A loop improves only when a higher score means a better
+  rule; the market gives one history of about seven years, each look uses some of it, and made data adds none
+  (generation 10: 6.273 on the learned piece against 0.363 on the next). With that much history a modest true
+  Sharpe cannot be told from luck (LESSONS 83); only a large one can.
+- 3. Cheap trading. 25 bps for a round trip in top30. Generation 11's H2 and generation 12's H3 read 1.817 and
+  1.924 before costs against a floor of 1.611, and 1.182 and 0.616 after. Maker execution cannot be tested
+  with data that can be had. Cheaper trading alone would not have been enough: the four counted trials with a
+  positive DEV reading lost 0.91 to 1.75 on VAL.
+- 4. Data beyond hourly prices. Order book depth, liquidations, open interest and positioning: the free
+  history is too short or rewritten (LESSONS 66); his own recording is 45 days of one coin (KP-037).
+- 5. A forward record. No rule has been followed forward, even on paper.
+- 6. Stake. About 150 to 240 USD a year on 1,000 USD for a rule that passed everything.
+- What fills which gap, each on his word only, all defined before: "paper it" (5; decision 32; the coordinator
+  does not expect the rules on file to hold); "new engine" (4 and part of 2; a design document only; one to
+  two years of recording before it can say yes); "paid" (4; a price look-up only); capital as an amount (6).
+  Gaps 1 and 3 are not closed by more testing on the same data. The advice stands: stop, or leave the project
+  parked. With no answer nothing is started.
