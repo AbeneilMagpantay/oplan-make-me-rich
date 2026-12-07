@@ -931,3 +931,30 @@ without G8, lesson 83.)
 163. When a rule's one-sentence summary and its exact signal disagree (G3: "flat inside the channel" against a
      timer that runs on), the exact signal governs, and the disagreement is ruled before the freeze, not found
      after it. PROCESS: the independent reader compares each filed rule's summary with its formula.
+
+## From KP-041, stage A: the facts of the new engine (studies/kp041/README.md; 2026-12-07)
+
+164. A term that can void the use of a pass is read in full when it is first found. The archive's clause that
+     excludes "live proprietary trading execution" was on record from 2026-11-28 as a question for the human
+     before going live (lesson 67, decision 15), and ten more studies were run on that data. Read in full on
+     2026-12-07 it stands beside a clause that puts "models, and derivative analytical indicators" derived
+     from the data under the same terms: it bears on every rule the project can draw from the archive. Both
+     assistants put permission first only in the joint round of that day, and the second assistant named it
+     as the seventh gap. PROCESS: such a clause goes to the owner as the first line of the next proposal, with
+     the clauses around it, not as a note for later.
+165. FACT about the source on 2026-12-07: the archive publishes the USD-M perpetuals day by day, one day late,
+     each file with a checksum: trades, aggTrades, one-minute bars (price, mark, index, premium), order book
+     depth (from 2023-01-01), open interest and positioning at 5 minutes; funding by the month; best bid and
+     offer stopped on 2024-03-30; liquidations not at all. Old files are re-stamped in bulk (703 files of open
+     interest of 2024-03 to 2026-02 between 2026-11-16 and 2026-12-07); the listing shows only the last write.
+     A mirror that is to serve as a record keeps its own first-seen copy, hash and date. INSTRUMENT.
+166. A price page can carry market data. A vendor's home page, fetched for its prices, held sample quote rows
+     dated inside the held-back years, and a few crossed the worker's screen in a text search. PROCESS: a
+     facts worker searches fetched pages for price and licence words by program and prints only the matching
+     sentences, never page bodies; the brief says so.
+167. The local browser writes its scratch files into `.playwright-mcp/` in the repository, a folder that is
+     not ignored and holds two tracked files of 2026-11-19. PROCESS: after a browser read, move out only the
+     files written in that read (by the time stamp in their names), never the folder's whole content.
+168. The venue's site answers with a regional page chosen from the connection, and its documents open with
+     regional text. PROCESS: what such text says is the owner's own matter: it is read by the coordinator,
+     told to him in the conversation, and kept out of the repository and out of workers' files.

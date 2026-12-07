@@ -3982,3 +3982,82 @@ THE RULES, fixed before any look:
    stays 6.
 5. Nothing is built, scheduled or set up on his machine in step 1, and nothing is paid. His word "stop" halts
    it at any point.
+
+## 2026-12-07 (coordinator) KP-041, stage A closed: the facts are in; rule C1 does not close the move; the venue's terms exclude live trading on the archive's data and on what is derived from it; no bought history meets C3; stage B is held for the human's word
+
+Stage A ran from about 16:20 to 16:47 on 2026-12-07 (one worker, reading only; `studies/kp041/README.md`,
+`facts.json`, four small programs; the worker's 257 requests of a plain client and eleven page loads of the
+local browser; no account, form, key or payment; no data file opened). The second assistant's marks were filed
+meanwhile (`notes/kp041_marks_gemini.md`, 16:28, after the human pasted the line at 16:24; its turn, by its own
+log: the call, KERNEL_PROPOSALS.md, CONSTITUTION.md, tools/record_metrics.py and the plans of generations 11
+and 12 read, its one file written, no command; blind to the facts).
+
+THE COORDINATOR'S GATE. The archive's terms were read again in full by the coordinator from the public page
+(one request; 9,807 bytes; sha256 99c4921d...; "BINANCE VISION DATASET TERMS", Version 1.0, "Last Updated:
+August 26, 2026"): every clause the worker quotes reads as quoted (1.4, 2.1, 2.4, 3.2, 4.1, 4.2, 4.5, 5.3, 7.1,
+7.2). Clauses 25.5, 27 and 33.7 of the Terms of Use ("Effective Date: 21 May 2026", 71 pages) were read again
+in the local browser (two page loads) and read as quoted. The list of prohibited countries and the prohibited
+use policy were read by the worker only. The worker's files hold no address of a regional page and no detail
+of the owner.
+
+THE FACTS, in the venue's words:
+- Keeping the archive's data for personal research: ALLOWED. 4.1: "Permitted non-commercial uses are limited to
+  academic research, non-monetized open educational projects, algorithmic historical backtesting for purely
+  personal non-production research, and non-commercial open-source data science evaluations."
+- Trading one's own account on it: EXCLUDED on the plain words. 4.2: "You shall not use the Datasets for live
+  proprietary trading execution, automated commercial order generation, or signal distribution to third
+  parties for direct or indirect compensation." 2.4: "Use of any data derived from, calculated with, or
+  extracted from the Datasets (including charts, models, and derivative analytical indicators) is strictly
+  governed by these Vision Dataset Terms." 3.4: "any commercial utilization requires a separate, written
+  enterprise data license agreement executed with Binance." "Proprietary" is not defined; the clause is not
+  read in the project's favour. It bears on every rule this project can draw from the archive, the kernel's
+  own data included (decision 15 named the clause on 2026-11-28; clause 2.4 was not then on record).
+- Data taken from the live public interface: UNCLEAR, for storing and for trading. No clause found permits or
+  forbids it; the Terms of Use name "application programme interfaces" among the technology "for trading,
+  analysing trades and markets, constructing automated trading systems" (33.7), license the venue's property
+  "for non-commercial personal or internal business use" (27), and its policy bars automated copying "except
+  as expressly permitted".
+- What the archive publishes for USD-M perpetuals: day by day and one day late, each file with a checksum:
+  trades, aggTrades, one-minute bars (price, mark, index, premium), order book depth (from 2023-01-01), open
+  interest and positioning at 5 minutes; funding by the month; best bid and offer stopped on 2024-03-30; no
+  liquidation files. Old files are re-stamped in bulk (open interest: 703 files of 2024-03 to 2026-02 between
+  2026-11-16 and 2026-12-07). A machine that is on once a day can keep all of it, about 5.5 GB a month for
+  30 coins without the raw trades (the worker's estimate). Liquidations and the full book exist only as they
+  happen.
+- A bought history: no vendor meets C3. One vendor's licence allows trading ("This includes trading,
+  investment, research and risk management"); its perpetuals plans start at 350 USD a month and it sells no
+  one-off purchase. The others fail on licence, price or coverage, or could not be assessed (the table in the
+  README).
+- Places: the venue's list of prohibited countries (as the worker read it, "Updated: 5 January 2026") and its
+  clause against passing a restriction by "any virtual private network" (25.5). The venue's site showed a
+  notice for the region it took this connection to be in; it was read by the coordinator and is told to the
+  human in the conversation only. The law where he lives stays his question; no advice is given.
+
+RULED:
+1. C1: NOT CLOSED. Keeping the archive's data for personal research is allowed by the venue's own words.
+2. The interface is UNCLEAR and is not used: a design, if one is written, takes the archive only (which is also
+   what C2 asks: a machine that is on once a day). Part A2.2 (what the interface serves after the fact) was not
+   read, because its documentation refuses a plain client and the worker took the stricter reading of its
+   brief; it is not needed for a design on the archive and stays unread.
+3. C3: NO ROAD. Nothing is bought and nothing is proposed for buying.
+4. STAGE B IS HELD. The joint proposal told the human: "Permission first ... If it cannot be met, we say so
+   and stop there." Permission to keep and study is met; permission to trade for real on the archive's data is
+   not, as the terms read. So the engine as proposed can end in knowledge and a paper record, and not in money,
+   unless the venue grants a licence (only he can ask), or the signals are built on data whose licence allows
+   trading (350 USD a month today), or he settles the unclear road with the venue himself. The design costs
+   hours of his usage; whether it is still wanted under that limit is his to say. The coordinator's advice:
+   stop.
+5. The second assistant's marks are filed as they stand and are ruled on only if stage B is ordered. Noted for
+   then: they place the engine's logs under `ledger/` and name a "kernel v2" (both would be kernel changes; an
+   engine's own folder is to be used); the maker fee is REMEMBERED.
+
+DEVIATIONS, with no effect on any result:
+- The worker's screen showed, during a text search of a vendor's home page fetched as a price page, a few
+  sample quote rows of a futures contract dated 2024-04-01, inside the held-back years. They were not used,
+  are written nowhere, and the raw copy was deleted. No rule was being read; no researcher program saw them.
+- The coordinator, clearing the local browser's scratch files out of `.playwright-mcp/`, moved the folder's
+  two tracked files of 2026-11-19 with them and put them back at once; the tree was unchanged.
+
+HIS WORDS FROM HERE (STATE.md, decision 34): "stop" ends the project; "design it" orders stage B as a study and
+paper engine on the archive only, with the limit above written on its first page; with no answer nothing is
+started and nothing runs. No rule was screened; M stays 6.
