@@ -3931,3 +3931,54 @@ files the line names), its one file written, no command, nothing else opened.
 
 OPEN as his choice, unchanged (STATE.md, decision 33): "new engine" or "continue" orders step 1 only; "paper it"
 means the same; "disable the task"; "stop" ends the project; with no answer nothing is started.
+
+## 2026-12-07 (coordinator) KP-041 The new engine, step 1: ordered by the human ("continue together"); a stage of facts and then a design on paper; nothing is built, set up or paid
+
+His words, at about 16:14 on 2026-12-07: "continue together". "continue" was defined to him at 15:41 and again
+at 16:04 as the order for STEP 1 ONLY of the joint proposal (`notes/best_move_proposal.md`; STATE.md, decision
+33); "together" is read as: with the second assistant. ORDERED: step 1. Not ordered: step 2 (the build and a
+daily task on his machine), anything paid, any account, any real money.
+
+THE RULES, fixed before any look:
+
+1. Stage A, the facts (one worker; reading only; its files only under `studies/kp041/`):
+   - A1 PERMISSION. The venue's own terms, quoted with place and date read, on: the use of its public market
+     data (the archive; the live public interface) for one's own research and for trading one's own account;
+     the automated collection and storing of that data; the places and classes of places it does not serve.
+     The worker is not told where the owner lives and judges nothing about the law.
+   - A2 WHAT MUST RUN. From the venue's own listings and documentation: which kinds of files of its USD-M
+     perpetuals it publishes day by day (trades, one-minute bars, order book depth, open interest and
+     positioning, liquidations, funding), since when, with what delay, with what columns, at what size for the
+     coins of top30, with or without checksums; what its public interface serves after the fact and how far
+     back; what exists only as it happens.
+   - A3 THE PRICE OF A BOUGHT HISTORY. From vendors' public price pages only: what a history of order book
+     depth or liquidations of these perpetuals costs for at least three years and twenty coins, and whether its
+     licence allows trading one's own account on it.
+   - Limits: public pages of hosts named in the brief, from this machine, under a generic client name, with no
+     detail of the owner; no account, sign-up, contact form or payment; no block or certificate failure is
+     passed and no other route is used (a page that is blocked or refuses a generic client is reported as
+     such); listings, sizes and documentation only: no row of market data dated after 2022-06-30 23:00 UTC is
+     fetched or opened; nothing is installed; no git writes.
+2. The closing rules of stage A:
+   - C1: if the venue's terms, as read, do not allow the storing of its public data for personal research, the
+     move ends here (CLOSED BY TERMS). What they say on trading one's own account on such data is reported to
+     the human in the venue's own words, as the price of the whole road; that question stays his (decision 15).
+     An unclear clause is reported as unclear and is not read in the project's favour.
+   - C2: the design is written for what a machine that is on once a day can keep. What needs a machine that
+     never sleeps is an optional part, his to decide.
+   - C3: a bought history is reported as an alternative road only if it costs under 100 USD once, covers at
+     least three years and twenty of the coins, and its licence allows trading one's own account on it. Buying
+     stays his decision in every case.
+3. The coordinator's gate after stage A: the worker's quotes read against the pages for the clauses the outcome
+   rests on; the outcome told to the human in the same turn.
+4. Stage B, the design on paper (only if C1 does not close the move): what is saved and how each file is
+   stamped; the intact-day rule; the split of the recorded days into a first year that may be read and a second
+   year kept shut; the marks for no and yes, computed with the kernel's own function; the resting-order bound;
+   the three rules carried on paper, as registered, with their forward marks; what the daily job does and who
+   looks at it; what ends the project early; what step 2 would build. The second assistant writes the marks it
+   would fix in advance, blind to the design (`notes/kp041_call_for_marks.md`, its answer
+   `notes/kp041_marks_gemini.md`); an independent worker reads the design against the facts and the record; the
+   coordinator rules; the design is put to the human. No rule is screened, no reading of any rule is made, M
+   stays 6.
+5. Nothing is built, scheduled or set up on his machine in step 1, and nothing is paid. His word "stop" halts
+   it at any point.
