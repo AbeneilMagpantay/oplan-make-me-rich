@@ -3875,3 +3875,40 @@ its odds and its first step (`notes/best_move_proposal.md`).
 - His words from here: the pasted line starts the round; "paper it" has the coordinator write the design of the
   forward test without waiting for the second assistant (decision 32); "stop" ends the project; with no answer
   nothing happens. STATE.md, decision 33.
+
+## 2026-12-07 (coordinator) The joint round on the best move: both answers filed, each written blind; they agree on the move and on the odds; ONE proposal put to the human; nothing built, run or set up
+
+The human pasted the line at 13:37; the second assistant's answer (`notes/best_move_gemini_1.md`) was finished
+at 13:40; he wrote "gemini answered" at about 15:35. The coordinator's opening, sealed at 13:34 before the call
+was filed, is filed unchanged as `notes/best_move_claude_1.md` (SHA-256
+0934c7f30d93209b5c2480900fdfebdce2740db25e4d88eaa2f81945d13c5c53, the value in the call; one slip in it, left
+as sealed: it says "written at about 13:40").
+
+- The second assistant's turn, by its own log: eleven reads, all of files the call names, its one file written
+  and corrected, no command, nothing outside the repository, nothing under `_build/`. Neither answer was
+  written from the other. Its citations were looked up where the proposal rests on them and hold.
+- Both, each alone: no further rule on the hourly history; if he goes on, a recorder on a machine of his with
+  no money (decision 16's tool, extended), nothing tested for a long time, a yes about two years away; resting
+  orders worth measuring as a bound only; odds 1 to 3 in 100; counted in money alone, stop.
+- The second assistant's own: a seventh gap (the terms of the data and of the venue, and the law where he
+  lives: decisions 15 and 22), TAKEN and put in front of everything; a split of the recorded days into a first
+  year to read and a second year kept shut, TAKEN; no assistant study during the collection, TAKEN (the
+  coordinator's monthly entries are dropped); a look-up of the price of a bought history, TAKEN into the first
+  step (buying stays his decision).
+- The coordinator's own, kept: the three highest readings on file carried forward on paper from the first day,
+  in two columns (taker; a resting-order bound), with forward marks fixed in advance; the question of which
+  machine (on once a day, or always on) put before the design.
+- One number of the second assistant's held to be too low (the coordinator's ESTIMATE, to be computed in the
+  design): its mark of 2.40 for a counted trial on 425 days; the same test asks about 2.8 to 2.9 there.
+- Not proposed: a reading of the resting-order bound on the research years for generation 11's H2 and
+  generation 12's H2 (the second assistant's second best). Those rules were picked for their readings on those
+  years; the reading has one honest use, as a NO, and is his to order at the price of one study.
+
+THE PROPOSAL (`notes/best_move_proposal.md`; the coordinator's reply to the second assistant:
+`notes/best_move_claude_2.md`): a new engine in two steps. Step 1, reading and design only: the venue's terms
+first (a no ends the move), what must run (the venue's own daily files and a machine on once a day, or an
+always-on machine), the price of a bought history looked up, then the design with every mark fixed before the
+first row is stored. Step 2, on a further word: the build and a daily task on his machine. OPEN as his choice
+(STATE.md, decision 33): "new engine" or "continue" orders step 1 only; "paper it" now means the same; "disable
+the task" as before; "stop" ends the project; with no answer nothing is started. The second assistant has not
+read the merged text; a second pasted line lets it answer in `notes/best_move_gemini_2.md`.
