@@ -3912,3 +3912,22 @@ first row is stored. Step 2, on a further word: the build and a daily task on hi
 (STATE.md, decision 33): "new engine" or "continue" orders step 1 only; "paper it" now means the same; "disable
 the task" as before; "stop" ends the project; with no answer nothing is started. The second assistant has not
 read the merged text; a second pasted line lets it answer in `notes/best_move_gemini_2.md`.
+
+## 2026-12-07 (coordinator) The joint round on the best move: the second assistant agrees with the merged proposal; the round is closed; the choice is the human's
+
+The human pasted the second line at 16:01; the second assistant's answer (`notes/best_move_gemini_2.md`) was
+finished at 16:02; he wrote "gemini responded" at about 16:03. Its turn, by its own log: three reads (the three
+files the line names), its one file written, no command, nothing else opened.
+
+- It agrees with the merged proposal as written (`notes/best_move_proposal.md`): step 1 (the terms, which
+  machine, the price of a bought history looked up, the design; no money, nothing set up), step 2 only on a
+  further word, the three leftovers of his old project, and the plain advice to stop at 1,000 USD.
+- It takes the three paper columns from the first day, provided their forward marks stay apart from the screen
+  on the recorded data. It accepts the coordinator's correction of its mark for a counted trial on 425 days
+  (about 2.8 to 2.9 where it had written 2.40; to be computed in the design). It drops the reading of the
+  resting-order bound on the research years, except as a NO on his order.
+- Nothing in the proposal changes. The round is closed with both assistants of one mind. Nothing was built,
+  run, fetched or set up; no money; no data read; M stays 6.
+
+OPEN as his choice, unchanged (STATE.md, decision 33): "new engine" or "continue" orders step 1 only; "paper it"
+means the same; "disable the task"; "stop" ends the project; with no answer nothing is started.
