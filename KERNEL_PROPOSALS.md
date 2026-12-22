@@ -4061,3 +4061,76 @@ DEVIATIONS, with no effect on any result:
 HIS WORDS FROM HERE (STATE.md, decision 34): "stop" ends the project; "design it" orders stage B as a study and
 paper engine on the archive only, with the limit above written on its first page; with no answer nothing is
 started and nothing runs. No rule was screened; M stays 6.
+
+## 2026-12-23 (coordinator, on the human's words) KP-042 The published-evidence round with the second assistant: at most six rules that a study has already published, three by each side, taken as printed, filed blind, frozen and read once on DEV (generation 13, round 1) (OPEN)
+
+His words, at about 01:30 on 2026-12-23: "i think we dont need data we just need studies or something that is
+proven or what and test or something on the internet, continue with gemini". They can be read two ways: (a) stop
+gathering data; find rules that studies have already backed, on the internet, and test them, together with the
+second assistant; (b) trade on what studies say without a test of our own. READ AS (a), because he writes "and
+test". He is told both readings, and that nothing is traded under either.
+
+He did not write "design it": stage B of KP-041 (the design of the new engine) stays held and nothing of it is
+started.
+
+- What it is: a change of where ideas come from. Until now the ideas were written here, some with a study behind
+  them, many without. In this round every rule must already stand in a study, with its numbers.
+- Reasons against, known before any look: one hundred and four ideas have been screened or scored and none
+  passed, and many of their signs came from published work; published effects weaken once they are published; a
+  study whose sample covers 2020 to mid-2022 has already seen the years this project reads first, so a pass of
+  the first screen by such a rule is partly foreseen. Estimate that a rule clears the screen: about 1 in 5; that
+  it then passes a counted trial: about 2 in 100.
+- What the coordinator has done before writing these rules: a search of the literature on public pages (no
+  market data). What it found and what it files stay out of the records until the second assistant's list is
+  filed. DECLARED: one result of that search quoted a preprint's own claims for dates after 2022-06-30, inside
+  the years held back here. The claims are not used; the plan names the preprint and what was seen.
+- The rules, fixed now. The plan gives the exact formulas inside them; nothing here is changed after the freeze.
+  1. Data: as in KP-040 rule 1 (the kernel's store on DEV only, to 2022-06-30 23:00 UTC, through the kernel's
+     loader and the study's own cut). Nothing is fetched for the test. The search for studies reads public pages
+     only (search engines, publishers, preprint servers, university repositories), under a generic client, with
+     nothing about the owner; no block or refusal is passed, no account, nothing paid.
+  2. Arenas, as in KP-040, with one addition. T: the members of the kernel's top30, 12.5 bps per side; BTCUSDT
+     may be a hedge leg or, where the study trades all coins, one of the coins. E: ETHUSDT with a leg in BTCUSDT,
+     7.5 bps per side. Funding as the kernel applies it; gross at most 1.
+  3. What counts as published evidence:
+     (a) a journal article, working paper or preprint that the filer has opened; the filer says what was read
+         (FULL TEXT or ABSTRACT ONLY) and gives the address. Memory alone is not enough.
+     (b) the study's sample ends on or before 2022-06-30, so that the rule was not picked by its results in the
+         years held back here.
+     (c) the rule is printed exactly enough to be coded; every number the filer had to choose is listed with its
+         reason, and none is chosen from a return of the store's data.
+     (d) the study reports a result after costs, or the filer shows from the study's own figures that the effect
+         per trade is at least twice our cost of a round trip.
+     (e) the study's own authors do not reject the rule at our speed or in large coins, and the filer has looked
+         for a look-ahead fault in the study's own test and says what was found.
+  4. Not admissible, because it is closed by a rule or by a reading: a rule already run here, its mirror, or one
+     of them with only its parameters changed; a timing rule on BTC and ETH alone; BTC's own move as the signal
+     for the other coins; the funding family; contracts in their first 90 days or ranks 61 and below; other
+     venues, made data, or any data outside the store; a book that replaces all its names daily or faster. A
+     weekly rank book on price or volume stays closed (RESEARCH_PLAYBOOK 8b) with ONE exception, for which his
+     words are the new fact: a published rule that combines several signals by a printed method of weighting or
+     learning that has never been run here; at most one such rule from each side.
+  5. As printed: the study's windows, thresholds and holding periods are used as they stand; no grid, no tuning.
+     What is adapted to the store is said (daily bars at 00:00 UTC; the members of top30 for "the liquid coins").
+  6. The list: at most six, up to three by each side, blind to each other; at most two of one mechanism; the
+     same rule filed by both sides is one entry. The coordinator rules on the joint list, and on what each study
+     really shows, before anything is read.
+  7. The control: the same rule with its claimed ingredient taken out, named by its filer. For a rule that is
+     long or short the market as a whole: the same holdings, always long.
+  8. The screen: as in KP-040 rule 8, UNCHANGED (S0 to S7, at most 14 evaluations, the floor of S2 scaled to the
+     days a rule can trade). A rule that learns from past weeks is scored only on the days after its first full
+     learning window.
+  9. The outcome: as in KP-040 rule 9. If no rule clears S0 to S6, the round is closed and nothing follows. If one
+     or more clear, the best by DEV Sharpe is put to the human for ONE counted trial on the held-back years, its
+     price told first (M to 7; the bar to about 1.76), with two plain words beside it: whether the study's own
+     sample covers the years of the first screen (then the pass is partly foreseen); and that the archive's terms
+     exclude live trading on its data and on models derived from it (decision 34). A rule taken from a study is
+     not itself derived from the archive, its test here is; whether that is enough is UNCLEAR and is not read in
+     the project's favour.
+  10. Stage 1 holds no reading: as KP-040 rule 10, with the check of the sources done by opening them.
+- The second assistant: called for up to three published rules, blind, by file
+  (`notes/gen013_call_for_published_rules.md`, its answer `notes/gen013_published_gemini.md`). It may search the
+  literature for this turn, inside the limits the call names. Nothing reaches it until the human pastes one line
+  in its window; the freeze does not wait beyond the time the call names.
+- NO kernel change, no counted trial (M stays 6), no ledger row, no market data fetched, nothing paid, no
+  held-back value, no key, no login, no order. His word "stop" ends it at any point.
