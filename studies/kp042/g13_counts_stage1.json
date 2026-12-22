@@ -1,0 +1,923 @@
+{
+ "P1_facts": {
+  "decisions_scheduled": 113,
+  "decisions_with_a_full_learning_window": 87,
+  "first_decision_with_a_full_learning_window": "2020-11-01 23:00:00+00:00",
+  "first_monday_decision": "2020-05-03 23:00:00+00:00",
+  "its_number_in_the_schedule_from_0": 26,
+  "name_decisions_in_play": 3173,
+  "name_decisions_whose_day_is_unknown_though_the_23h_bar_is_usable": 0,
+  "name_decisions_without_a_value_by_indicator": {
+   "boll_high": 0,
+   "boll_low": 0,
+   "boll_mid": 0,
+   "boll_width": 0,
+   "cci": 0,
+   "chaikin": 0,
+   "macd": 0,
+   "macd_diff_signal": 0,
+   "rsi": 0,
+   "sma_100d": 9,
+   "sma_10d": 0,
+   "sma_200d": 677,
+   "sma_20d": 0,
+   "sma_3d": 0,
+   "sma_50d": 0,
+   "sma_5d": 0,
+   "stochD": 0,
+   "stochK": 0,
+   "stochRSI": 0,
+   "volmacd": 0,
+   "volmacd_diff_signal": 0,
+   "volsma_100d": 9,
+   "volsma_10d": 0,
+   "volsma_200d": 677,
+   "volsma_20d": 0,
+   "volsma_3d": 0,
+   "volsma_50d": 0,
+   "volsma_5d": 0
+  },
+  "names_in_play_at_a_decision_without_a_return_of_the_week_after": 1,
+  "names_in_play_per_decision": {
+   "max": 30.0,
+   "mean": 28.08,
+   "mean_by_half_year": {
+    "2020H1": 18.22,
+    "2020H2": 27.15,
+    "2021H1": 30.0,
+    "2021H2": 29.35,
+    "2022H1": 29.23
+   },
+   "median": 29.0,
+   "min": 11.0
+  },
+  "names_lacking_history": {
+   "100_days": {
+    "at_all_scheduled_decisions": {
+     "max": 3.0,
+     "mean": 0.08,
+     "median": 0.0,
+     "min": 0.0
+    },
+    "at_decisions_with_a_book": {
+     "max": 3.0,
+     "mean": 0.069,
+     "median": 0.0,
+     "min": 0.0
+    },
+    "decisions_with_none_lacking": 108,
+    "mean_by_half_year": {
+     "2020H1": 0.11,
+     "2020H2": 0.27,
+     "2021H1": 0.04,
+     "2021H2": 0.0,
+     "2022H1": 0.0
+    }
+   },
+   "200_days": {
+    "at_all_scheduled_decisions": {
+     "max": 23.0,
+     "mean": 5.991,
+     "median": 2.0,
+     "min": 0.0
+    },
+    "at_decisions_with_a_book": {
+     "max": 13.0,
+     "mean": 3.989,
+     "median": 2.0,
+     "min": 0.0
+    },
+    "decisions_with_none_lacking": 5,
+    "mean_by_half_year": {
+     "2020H1": 16.89,
+     "2020H2": 10.12,
+     "2021H1": 7.23,
+     "2021H2": 1.31,
+     "2022H1": 1.54
+    }
+   },
+   "50_days": {
+    "at_all_scheduled_decisions": {
+     "max": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "min": 0.0
+    },
+    "at_decisions_with_a_book": {
+     "max": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "min": 0.0
+    },
+    "decisions_with_none_lacking": 113,
+    "mean_by_half_year": {
+     "2020H1": 0.0,
+     "2020H2": 0.0,
+     "2021H1": 0.0,
+     "2021H2": 0.0,
+     "2022H1": 0.0
+    }
+   }
+  },
+  "names_with_a_weekly_return": {
+   "max": 30.0,
+   "mean": 28.054,
+   "median": 29.0,
+   "min": 11.0
+  },
+  "weeks_after_the_first_decision_with_fewer_than_10_returns": 0
+ },
+ "P1_span": {
+  "days": 606,
+  "floor": 1.8401463566416085,
+  "floor_3dp": 1.84,
+  "parts": [
+   {
+    "days": 425,
+    "part": "2020+2021"
+   },
+   {
+    "days": 181,
+    "part": "2022"
+   }
+  ],
+  "span_end": "2022-06-30 23:00:00+00:00",
+  "span_start": "2020-11-02 00:00:00+00:00"
+ },
+ "P2_facts": {
+  "decisions_scheduled": 27,
+  "fewest_known_daily_returns_of_a_name_in_play": 89,
+  "first": "2020-04-30 23:00:00+00:00",
+  "last": "2022-06-30 23:00:00+00:00",
+  "last_decision_trades_after_the_cut": true,
+  "name_decisions_in_play": 760,
+  "name_decisions_with_fewer_than_60_known_daily_returns": 0,
+  "name_decisions_without_a_return_over_the_month": 0,
+  "names_in_play": {
+   "max": 30.0,
+   "mean": 28.148,
+   "median": 30.0,
+   "min": 11.0
+  }
+ },
+ "arena_E": {
+  "days": 912,
+  "dev_hours": 21888,
+  "floor_3dp": 1.5,
+  "hours_both_legs_tradable": 21888,
+  "names": [
+   "BTCUSDT",
+   "ETHUSDT"
+  ],
+  "parts": [
+   {
+    "days": 366,
+    "part": "2020"
+   },
+   {
+    "days": 365,
+    "part": "2021"
+   },
+   {
+    "days": 181,
+    "part": "2022"
+   }
+  ],
+  "rows_dropped_at_cut": {
+   "funding": 0,
+   "klines": 0,
+   "mark_klines": 0
+  },
+  "span_end": "2022-06-30 23:00:00+00:00",
+  "span_start": "2020-01-01 00:00:00+00:00"
+ },
+ "arena_T": {
+  "crypto_perpetuals_with_an_active_bar": 152,
+  "days": 791,
+  "floor": 1.6106472538968493,
+  "floor_3dp": 1.611,
+  "hours_of_the_span_with_BTCUSDT_in_play": 18984,
+  "names_in_play_per_hour_BTC_among_them": {
+   "by_month": {
+    "2020-05": {
+     "median": 11.0,
+     "min": 11
+    },
+    "2020-06": {
+     "median": 24.0,
+     "min": 24
+    },
+    "2020-07": {
+     "median": 24.0,
+     "min": 24
+    },
+    "2020-08": {
+     "median": 24.0,
+     "min": 24
+    },
+    "2020-09": {
+     "median": 25.0,
+     "min": 25
+    },
+    "2020-10": {
+     "median": 30.0,
+     "min": 30
+    },
+    "2020-11": {
+     "median": 30.0,
+     "min": 30
+    },
+    "2020-12": {
+     "median": 30.0,
+     "min": 30
+    },
+    "2021-01": {
+     "median": 30.0,
+     "min": 30
+    },
+    "2021-02": {
+     "median": 30.0,
+     "min": 30
+    },
+    "2021-03": {
+     "median": 30.0,
+     "min": 30
+    },
+    "2021-04": {
+     "median": 30.0,
+     "min": 30
+    },
+    "2021-05": {
+     "median": 30.0,
+     "min": 30
+    },
+    "2021-06": {
+     "median": 30.0,
+     "min": 30
+    },
+    "2021-07": {
+     "median": 30.0,
+     "min": 30
+    },
+    "2021-08": {
+     "median": 30.0,
+     "min": 29
+    },
+    "2021-09": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2021-10": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2021-11": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2021-12": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2022-01": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2022-02": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2022-03": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2022-04": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2022-05": {
+     "median": 29.0,
+     "min": 29
+    },
+    "2022-06": {
+     "median": 30.0,
+     "min": 30
+    }
+   },
+   "hours_under_10": 0,
+   "span_max": 30,
+   "span_median": 29.0,
+   "span_min": 11
+  },
+  "names_replaced_at_each_monthly_reconstitution": [
+   6,
+   0,
+   0,
+   0,
+   3,
+   4,
+   5,
+   5,
+   3,
+   6,
+   4,
+   4,
+   2,
+   2,
+   3,
+   4,
+   3,
+   3,
+   3,
+   6,
+   2,
+   0,
+   1,
+   5,
+   2,
+   3
+  ],
+  "panel_names": 75,
+  "parts": [
+   {
+    "days": 245,
+    "part": "2020"
+   },
+   {
+    "days": 365,
+    "part": "2021"
+   },
+   {
+    "days": 181,
+    "part": "2022"
+   }
+  ],
+  "rows_dropped_at_cut": {
+   "funding": 0,
+   "klines": 0,
+   "mark_klines": 0
+  },
+  "span_end": "2022-06-30 23:00:00+00:00",
+  "span_hours": 18984,
+  "span_start": "2020-05-01 00:00:00+00:00",
+  "top30_unit_months": [
+   "2020-05-01",
+   "2020-06-01",
+   "2020-07-01",
+   "2020-08-01",
+   "2020-09-01",
+   "2020-10-01",
+   "2020-11-01",
+   "2020-12-01",
+   "2021-01-01",
+   "2021-02-01",
+   "2021-03-01",
+   "2021-04-01",
+   "2021-05-01",
+   "2021-06-01",
+   "2021-07-01",
+   "2021-08-01",
+   "2021-09-01",
+   "2021-10-01",
+   "2021-11-01",
+   "2021-12-01",
+   "2022-01-01",
+   "2022-02-01",
+   "2022-03-01",
+   "2022-04-01",
+   "2022-05-01",
+   "2022-06-01",
+   "2022-07-01"
+  ]
+ },
+ "at": "2026-12-22T22:31:07Z",
+ "bars_T_panel": {
+  "BTCUSDT_ETHUSDT": {
+   "BTCUSDT": {
+    "dev_gap_rows": 0,
+    "dev_rows": 21888,
+    "dev_unusable_hours_after_first_active_bar": 0,
+    "funding_repeated": 0,
+    "funding_settlements": 3074,
+    "missing_hours_inside_stored_span": 0,
+    "repeated_hours": 0
+   },
+   "ETHUSDT": {
+    "dev_gap_rows": 0,
+    "dev_rows": 21888,
+    "dev_unusable_hours_after_first_active_bar": 0,
+    "funding_repeated": 0,
+    "funding_settlements": 2840,
+    "missing_hours_inside_stored_span": 0,
+    "repeated_hours": 0
+   }
+  },
+  "totals": {
+   "dev_gap_rows": 0,
+   "dev_unusable_hours_after_first_active_bar": 3549,
+   "funding_repeated": 0,
+   "missing_hours_inside_stored_span": 0,
+   "repeated_hours": 0
+  }
+ },
+ "books": {
+  "C-P1 default": {
+   "abs_net_max": 0.20000000000000004,
+   "average_gross": 0.992696873854052,
+   "average_net": 0.0009041529152915278,
+   "by_part": {
+    "2020+2021": {
+     "average_gross": 0.9915098039215686,
+     "average_net": 0.0018039215686274492
+    },
+    "2022": {
+     "average_gross": 0.9954841927562922,
+     "average_net": -0.001208563535911602
+    }
+   },
+   "decisions_scheduled": 113,
+   "decisions_whose_largest_change_of_a_name_is_within_the_engines_band_0.01": 0,
+   "decisions_with_a_book_in_span": 87,
+   "direction_changes_over_DEV_kernel_count": 899,
+   "first_decision_with_a_book": "2020-11-01 23:00:00+00:00",
+   "last_decision_with_a_book": "2022-06-26 23:00:00+00:00",
+   "names_long_per_decision": {
+    "max": 6.0,
+    "mean": 5.575,
+    "median": 6.0,
+    "min": 5.0
+   },
+   "names_short_per_decision": {
+    "max": 6.0,
+    "mean": 5.575,
+    "median": 6.0,
+    "min": 5.0
+   },
+   "names_that_left_play_before_the_next_decision": 16,
+   "net_over_gross": 0.0009108046364458058,
+   "params": {
+    "M": 26,
+    "mom": 21,
+    "share": 0.2,
+    "step": 7
+   },
+   "seconds_build": 0.6,
+   "share_of_span_hours_in_a_position": 1.0,
+   "share_of_target_positions_of_at_most_0.01": 0.0,
+   "target_changed_per_decision_sum_of_abs": {
+    "max": 1.6666666666666665,
+    "mean": 0.971,
+    "median": 1.0,
+    "min": 0.16666666666666666
+   }
+  },
+  "C-P2 default": {
+   "abs_net_max": 0.47262940120141783,
+   "average_gross": 0.32776589822871244,
+   "average_net": 0.32776589822871244,
+   "by_part": {
+    "2020": {
+     "average_gross": 0.3994243944078977,
+     "average_net": 0.3994243944078977
+    },
+    "2021": {
+     "average_gross": 0.2740033824292025,
+     "average_net": 0.2740033824292025
+    },
+    "2022": {
+     "average_gross": 0.3391857142669483,
+     "average_net": 0.3391857142669483
+    }
+   },
+   "decisions_scheduled": 27,
+   "decisions_whose_largest_change_of_a_name_is_within_the_engines_band_0.01": 7,
+   "decisions_with_a_book_in_span": 27,
+   "direction_changes_over_DEV_kernel_count": 146,
+   "first_decision_with_a_book": "2020-04-30 23:00:00+00:00",
+   "last_decision_with_a_book": "2022-06-30 23:00:00+00:00",
+   "names_long_per_decision": {
+    "max": 30.0,
+    "mean": 28.148,
+    "median": 30.0,
+    "min": 11.0
+   },
+   "names_short_per_decision": {
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0
+   },
+   "names_that_left_play_before_the_next_decision": 1,
+   "net_over_gross": 1.0,
+   "params": {
+    "com": 60.0,
+    "hold": "month",
+    "look": "month",
+    "min_known": 60,
+    "target": 0.4
+   },
+   "seconds_build": 0.4,
+   "share_of_span_hours_in_a_position": 1.0,
+   "share_of_target_positions_of_at_most_0.01": 0.4513157894736842,
+   "target_changed_per_decision_sum_of_abs": {
+    "max": 0.3257325944092403,
+    "mean": 0.103,
+    "median": 0.08772291328858137,
+    "min": 0.02049207656147376
+   }
+  },
+  "P1 corner08": {
+   "abs_net_max": 0.125,
+   "average_gross": 0.9841859185918592,
+   "average_net": 0.0025955720572057206,
+   "by_part": {
+    "2020+2021": {
+     "average_gross": 0.9887990196078431,
+     "average_net": 0.001176470588235294
+    },
+    "2022": {
+     "average_gross": 0.9733540515653776,
+     "average_net": 0.005927716390423572
+    }
+   },
+   "decisions_scheduled": 132,
+   "decisions_whose_largest_change_of_a_name_is_within_the_engines_band_0.01": 0,
+   "decisions_with_a_book_in_span": 101,
+   "direction_changes_over_DEV_kernel_count": 1225,
+   "first_decision_with_a_book": "2020-11-05 23:00:00+00:00",
+   "last_decision_with_a_book": "2022-06-28 23:00:00+00:00",
+   "names_long_per_decision": {
+    "max": 4.0,
+    "mean": 4.0,
+    "median": 4.0,
+    "min": 4.0
+   },
+   "names_short_per_decision": {
+    "max": 4.0,
+    "mean": 4.0,
+    "median": 4.0,
+    "min": 4.0
+   },
+   "names_that_left_play_before_the_next_decision": 17,
+   "net_over_gross": 0.002637278189185413,
+   "params": {
+    "M": 21,
+    "boll": 16,
+    "cci": 16,
+    "chaikin": 17,
+    "fast": 10,
+    "rsi": 11,
+    "share": 0.16,
+    "signal": 7,
+    "slow": 21,
+    "sma1": 2,
+    "sma2": 4,
+    "sma3": 8,
+    "sma4": 16,
+    "sma5": 40,
+    "sma6": 80,
+    "sma7": 160,
+    "step": 6,
+    "stochd": 2,
+    "stochk": 11,
+    "stochrsi": 11
+   },
+   "seconds_build": 1.5,
+   "share_of_span_hours_in_a_position": 1.0,
+   "share_of_target_positions_of_at_most_0.01": 0.0,
+   "target_changed_per_decision_sum_of_abs": {
+    "max": 2.0,
+    "mean": 1.455,
+    "median": 1.5,
+    "min": 0.5
+   }
+  },
+  "P1 corner12": {
+   "abs_net_max": 0.25,
+   "average_gross": 0.8825927235580702,
+   "average_net": 0.0016108753732516107,
+   "by_part": {
+    "2020+2021": {
+     "average_gross": 0.8347315592903828,
+     "average_net": 0.001332866479925303
+    },
+    "2022": {
+     "average_gross": 0.9949739103744627,
+     "average_net": 0.00226365868631062
+    }
+   },
+   "decisions_scheduled": 99,
+   "decisions_whose_largest_change_of_a_name_is_within_the_engines_band_0.01": 0,
+   "decisions_with_a_book_in_span": 68,
+   "direction_changes_over_DEV_kernel_count": 900,
+   "first_decision_with_a_book": "2021-01-06 23:00:00+00:00",
+   "last_decision_with_a_book": "2022-06-26 23:00:00+00:00",
+   "names_long_per_decision": {
+    "max": 7.0,
+    "mean": 6.529,
+    "median": 7.0,
+    "min": 6.0
+   },
+   "names_short_per_decision": {
+    "max": 7.0,
+    "mean": 6.529,
+    "median": 7.0,
+    "min": 6.0
+   },
+   "names_that_left_play_before_the_next_decision": 20,
+   "net_over_gross": 0.0018251627622280337,
+   "params": {
+    "M": 31,
+    "boll": 24,
+    "cci": 24,
+    "chaikin": 25,
+    "fast": 14,
+    "rsi": 17,
+    "share": 0.24,
+    "signal": 11,
+    "slow": 31,
+    "sma1": 4,
+    "sma2": 6,
+    "sma3": 12,
+    "sma4": 24,
+    "sma5": 60,
+    "sma6": 120,
+    "sma7": 240,
+    "step": 8,
+    "stochd": 4,
+    "stochk": 17,
+    "stochrsi": 17
+   },
+   "seconds_build": 1.17,
+   "share_of_span_hours_in_a_position": 0.8911578657865786,
+   "share_of_target_positions_of_at_most_0.01": 0.0,
+   "target_changed_per_decision_sum_of_abs": {
+    "max": 1.857142857142857,
+    "mean": 1.103,
+    "median": 1.1428571428571426,
+    "min": 0.49999999999999994
+   }
+  },
+  "P1 default": {
+   "abs_net_max": 0.2,
+   "average_gross": 0.9898583608360836,
+   "average_net": 0.0025646314631463146,
+   "by_part": {
+    "2020+2021": {
+     "average_gross": 0.9888823529411765,
+     "average_net": 0.003254901960784314
+    },
+    "2022": {
+     "average_gross": 0.9921500920810312,
+     "average_net": 0.0009438305709023932
+    }
+   },
+   "decisions_scheduled": 113,
+   "decisions_whose_largest_change_of_a_name_is_within_the_engines_band_0.01": 0,
+   "decisions_with_a_book_in_span": 87,
+   "direction_changes_over_DEV_kernel_count": 1304,
+   "first_decision_with_a_book": "2020-11-01 23:00:00+00:00",
+   "last_decision_with_a_book": "2022-06-26 23:00:00+00:00",
+   "names_long_per_decision": {
+    "max": 6.0,
+    "mean": 5.575,
+    "median": 6.0,
+    "min": 5.0
+   },
+   "names_short_per_decision": {
+    "max": 6.0,
+    "mean": 5.575,
+    "median": 6.0,
+    "min": 5.0
+   },
+   "names_that_left_play_before_the_next_decision": 21,
+   "net_over_gross": 0.002590907512242559,
+   "params": {
+    "M": 26,
+    "boll": 20,
+    "cci": 20,
+    "chaikin": 21,
+    "fast": 12,
+    "rsi": 14,
+    "share": 0.2,
+    "signal": 9,
+    "slow": 26,
+    "sma1": 3,
+    "sma2": 5,
+    "sma3": 10,
+    "sma4": 20,
+    "sma5": 50,
+    "sma6": 100,
+    "sma7": 200,
+    "step": 7,
+    "stochd": 3,
+    "stochk": 14,
+    "stochrsi": 14
+   },
+   "seconds_build": 18.43,
+   "share_of_span_hours_in_a_position": 1.0,
+   "share_of_target_positions_of_at_most_0.01": 0.0,
+   "target_changed_per_decision_sum_of_abs": {
+    "max": 2.0,
+    "mean": 1.485,
+    "median": 1.6,
+    "min": 0.8333333333333333
+   }
+  },
+  "P2 corner08": {
+   "abs_net_max": 0.3605952658160203,
+   "average_gross": 0.2619085115723793,
+   "average_net": 0.012952718041190175,
+   "by_part": {
+    "2020": {
+     "average_gross": 0.328392067253818,
+     "average_net": 0.12602085031437776
+    },
+    "2021": {
+     "average_gross": 0.213617298038775,
+     "average_net": 0.00482911620473805
+    },
+    "2022": {
+     "average_gross": 0.26929979222328054,
+     "average_net": -0.12371345729928464
+    }
+   },
+   "decisions_scheduled": 33,
+   "decisions_whose_largest_change_of_a_name_is_within_the_engines_band_0.01": 0,
+   "decisions_with_a_book_in_span": 33,
+   "direction_changes_over_DEV_kernel_count": 249,
+   "first_decision_with_a_book": "2020-04-30 23:00:00+00:00",
+   "last_decision_with_a_book": "2022-06-07 23:00:00+00:00",
+   "names_long_per_decision": {
+    "max": 30.0,
+    "mean": 13.667,
+    "median": 10.0,
+    "min": 0.0
+   },
+   "names_short_per_decision": {
+    "max": 29.0,
+    "mean": 13.97,
+    "median": 19.0,
+    "min": 0.0
+   },
+   "names_that_left_play_before_the_next_decision": 70,
+   "net_over_gross": 0.04945512447620721,
+   "params": {
+    "com": 48.0,
+    "hold": 24,
+    "look": 24,
+    "min_known": 60,
+    "target": 0.32
+   },
+   "seconds_build": 0.36,
+   "share_of_span_hours_in_a_position": 1.0,
+   "share_of_target_positions_of_at_most_0.01": 0.6271929824561403,
+   "target_changed_per_decision_sum_of_abs": {
+    "max": 0.5536898297284805,
+    "mean": 0.307,
+    "median": 0.2982189367671342,
+    "min": 0.09098011718056447
+   }
+  },
+  "P2 corner12": {
+   "abs_net_max": 0.5309725631038735,
+   "average_gross": 0.3698667951321361,
+   "average_net": 0.032476247761661275,
+   "by_part": {
+    "2020": {
+     "average_gross": 0.4564641398274888,
+     "average_net": 0.1926075888896396
+    },
+    "2021": {
+     "average_gross": 0.3049915197298263,
+     "average_net": 0.05348123499456025
+    },
+    "2022": {
+     "average_gross": 0.3834752264662889,
+     "average_net": -0.22663424348896202
+    }
+   },
+   "decisions_scheduled": 22,
+   "decisions_whose_largest_change_of_a_name_is_within_the_engines_band_0.01": 0,
+   "decisions_with_a_book_in_span": 22,
+   "direction_changes_over_DEV_kernel_count": 329,
+   "first_decision_with_a_book": "2020-04-30 23:00:00+00:00",
+   "last_decision_with_a_book": "2022-05-26 23:00:00+00:00",
+   "names_long_per_decision": {
+    "max": 30.0,
+    "mean": 14.364,
+    "median": 13.5,
+    "min": 0.0
+   },
+   "names_short_per_decision": {
+    "max": 29.0,
+    "mean": 13.364,
+    "median": 11.5,
+    "min": 0.0
+   },
+   "names_that_left_play_before_the_next_decision": 64,
+   "net_over_gross": 0.087805253645597,
+   "params": {
+    "com": 72.0,
+    "hold": 36,
+    "look": 36,
+    "min_known": 60,
+    "target": 0.48
+   },
+   "seconds_build": 0.38,
+   "share_of_span_hours_in_a_position": 1.0,
+   "share_of_target_positions_of_at_most_0.01": 0.26885245901639343,
+   "target_changed_per_decision_sum_of_abs": {
+    "max": 0.9769087451861147,
+    "mean": 0.439,
+    "median": 0.3954870686446899,
+    "min": 0.05602773980715658
+   }
+  },
+  "P2 default": {
+   "abs_net_max": 0.47262940120141783,
+   "average_gross": 0.32776589822871244,
+   "average_net": 0.029693680416235272,
+   "by_part": {
+    "2020": {
+     "average_gross": 0.3994243944078977,
+     "average_net": 0.12378644977402856
+    },
+    "2021": {
+     "average_gross": 0.2740033824292025,
+     "average_net": 0.05715479677535224
+    },
+    "2022": {
+     "average_gross": 0.3391857142669483,
+     "average_net": -0.15304684977015723
+    }
+   },
+   "decisions_scheduled": 27,
+   "decisions_whose_largest_change_of_a_name_is_within_the_engines_band_0.01": 0,
+   "decisions_with_a_book_in_span": 27,
+   "direction_changes_over_DEV_kernel_count": 298,
+   "first_decision_with_a_book": "2020-04-30 23:00:00+00:00",
+   "last_decision_with_a_book": "2022-06-30 23:00:00+00:00",
+   "names_long_per_decision": {
+    "max": 30.0,
+    "mean": 14.148,
+    "median": 13.0,
+    "min": 0.0
+   },
+   "names_short_per_decision": {
+    "max": 30.0,
+    "mean": 14.0,
+    "median": 14.0,
+    "min": 0.0
+   },
+   "names_that_left_play_before_the_next_decision": 1,
+   "net_over_gross": 0.09059417278217045,
+   "params": {
+    "com": 60.0,
+    "hold": "month",
+    "look": "month",
+    "min_known": 60,
+    "target": 0.4
+   },
+   "seconds_build": 0.85,
+   "share_of_span_hours_in_a_position": 1.0,
+   "share_of_target_positions_of_at_most_0.01": 0.4513157894736842,
+   "target_changed_per_decision_sum_of_abs": {
+    "max": 0.6464465007125966,
+    "mean": 0.354,
+    "median": 0.3675269914497954,
+    "min": 0.08735854209339461
+   }
+  }
+ },
+ "files_sha256": {
+  "README.md": "d0ecdc111158a20b67bde8bb0feeb4253f85358cd53e2e4cbc47da84f3696644",
+  "g13_counts.py": "2ca8f780ff90cb58ea2ff295264242c76733d7ca73ff9235c1d63c25f3c6a4f5",
+  "g13_eval.py": "65cf3a9d70fc5df0aaf9acc23d10fcd241add9c887d249a574283d4c4b5dfa1e",
+  "g13_harness.py": "518028582475fdfec310a27a579c9696867cb85be54903f516b4beeb2d0730ce",
+  "g13_panel.py": "e6eb06a81623fb8b671b4be99549422d6970afc1fc92e5f3e3608da5d485b6a6",
+  "g13_precheck.py": "65a634e9a01fdc711a3618aa81959e42d494cd213d9622d8d64bfb698284a08f",
+  "g13_run.py": "7063508267b5357248be5e64501d419a8361adebf4f566ca1e86107b9cc35d8d",
+  "g13_signals.py": "eda1f9bd0b67e795235e1a356510c0653cc64fcb46c7f7e8046c64f025f90971",
+  "g13_synthetic_tests.py": "09dad2493bc2ffb0e739a13fb160f0c62213c9b49473b34ea02d299f4281c489"
+ },
+ "kernel_combined": "d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07",
+ "seconds": 73.7,
+ "seconds_build_store_E": 0.2,
+ "seconds_build_store_T": 32.1,
+ "seconds_price_free_rebuild_T_at_5_cuts": [
+  0.49,
+  0.67,
+  0.59,
+  0.76,
+  0.98
+ ],
+ "stage": "1",
+ "versions": {
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "python": "3.12.6"
+ },
+ "what": "KP-042 stage 1 counts (counts and times only; no return of any position, nothing of what P1 learns)"
+}

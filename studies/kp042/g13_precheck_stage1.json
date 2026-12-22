@@ -1,0 +1,454 @@
+{
+ "A": {
+  "A1": {
+   "BTCUSDT_among_the_names": true,
+   "cells_compared": {
+    "alts": 1643400,
+    "inplay": 1643400
+   },
+   "cells_differing": {
+    "alts": 0,
+    "inplay": 0
+   },
+   "first_difference": null,
+   "first_row": "2019-12-31 00:00:00+00:00",
+   "kernel_call": "omr.upipeline.Blocked(omr.upipeline.load_udata('dev_end'), 'top30').inplay()",
+   "kernel_symbols": 75,
+   "last_row": "2022-06-30 23:00:00+00:00",
+   "pass": true,
+   "rows": 21912,
+   "study_symbols": 75,
+   "symbols_only_kernel": [],
+   "symbols_only_study": []
+  },
+  "A2": {
+   "comparisons": {
+    "E-A": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 2499,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "E-B": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 3573,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "E-C": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 5681,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "T-A": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 249,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "T-B": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 945,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "T-C": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 3210,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "T-D": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 1036,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    },
+    "T-E": {
+     "liquidation_flags_identical": true,
+     "max_abs_diff_net_returns": 0.0,
+     "max_abs_diff_pre_trade_returns": 0.0,
+     "rebalance_events_compared": 115,
+     "rebalance_events_identical": true,
+     "rows_compared": 21888,
+     "timestamps_equal": true
+    }
+   },
+   "kernel_call_E": "omr.pipeline.Market({s: omr.datasets.load_frame(s, (), upto='dev_end')}, omr.datasets.load_liqs(symbols, upto='dev_end'), core_grid, symbols).run(W, s, e) (omr.engine.run, cost C.COST_RATE)",
+   "kernel_call_T": "Blocked.run(W, s, e) (omr.upipeline; block by block, its own engine columns, cost C.UNIVERSE_COST_RATE)",
+   "largest_abs_difference": 0.0,
+   "pass": true,
+   "rebalance_events_compared_total": 17308,
+   "rows_compared_total": 175104
+  },
+  "pass": true,
+  "rows_dropped_at_cut": {
+   "E": {
+    "funding": 0,
+    "klines": 0,
+    "mark_klines": 0
+   },
+   "T": {
+    "funding": 0,
+    "klines": 0,
+    "mark_klines": 0
+   }
+  }
+ },
+ "B": {
+  "cells_compared": 3801954190,
+  "cells_differing": 0,
+  "cuts": 774,
+  "first_differing": null,
+  "pass": true,
+  "registered_cuts_by_book": {
+   "C-P1 default": 498,
+   "C-P2 default": 389,
+   "P1 corner08": 516,
+   "P1 corner12": 485,
+   "P1 default": 498,
+   "P1 late": 493,
+   "P2 corner08": 421,
+   "P2 corner12": 409,
+   "P2 default": 389,
+   "P2 late": 406
+  },
+  "registered_cuts_not_covered_by_book": {
+   "C-P1 default": 0,
+   "C-P2 default": 0,
+   "P1 corner08": 0,
+   "P1 corner12": 0,
+   "P1 default": 0,
+   "P1 late": 0,
+   "P2 corner08": 0,
+   "P2 corner12": 0,
+   "P2 default": 0,
+   "P2 late": 0
+  }
+ },
+ "C": {
+  "at_every_decision_row_of_P1_and_P2_and_20_random_rows": {
+   "books": [
+    "P1 default",
+    "C-P1 default",
+    "P2 default",
+    "C-P2 default"
+   ],
+   "cuts": 156,
+   "rebuilds": 624,
+   "rebuilds_differing": 0
+  },
+  "corners_and_late_copies_at_every_decision_row_of_their_own": {
+   "C_P1_corner08a": {
+    "books": [
+     "P1 corner08"
+    ],
+    "cuts": 66,
+    "rebuilds": 66,
+    "rebuilds_differing_by_book": {
+     "P1 corner08": 0
+    }
+   },
+   "C_P1_corner08b": {
+    "books": [
+     "P1 corner08"
+    ],
+    "cuts": 66,
+    "rebuilds": 66,
+    "rebuilds_differing_by_book": {
+     "P1 corner08": 0
+    }
+   },
+   "C_P1_corner12a": {
+    "books": [
+     "P1 corner12"
+    ],
+    "cuts": 50,
+    "rebuilds": 50,
+    "rebuilds_differing_by_book": {
+     "P1 corner12": 0
+    }
+   },
+   "C_P1_corner12b": {
+    "books": [
+     "P1 corner12"
+    ],
+    "cuts": 49,
+    "rebuilds": 49,
+    "rebuilds_differing_by_book": {
+     "P1 corner12": 0
+    }
+   },
+   "C_P1_latea": {
+    "books": [
+     "P1 late"
+    ],
+    "cuts": 55,
+    "rebuilds": 55,
+    "rebuilds_differing_by_book": {
+     "P1 late": 0
+    }
+   },
+   "C_P1_lateb": {
+    "books": [
+     "P1 late"
+    ],
+    "cuts": 54,
+    "rebuilds": 54,
+    "rebuilds_differing_by_book": {
+     "P1 late": 0
+    }
+   },
+   "C_P2_corners": {
+    "books": [
+     "P2 corner08",
+     "P2 corner12"
+    ],
+    "cuts": 44,
+    "rebuilds": 88,
+    "rebuilds_differing_by_book": {
+     "P2 corner08": 0,
+     "P2 corner12": 0
+    }
+   },
+   "C_P2_late": {
+    "books": [
+     "P2 late"
+    ],
+    "cuts": 26,
+    "rebuilds": 26,
+    "rebuilds_differing_by_book": {
+     "P2 late": 0
+    }
+   }
+  },
+  "hold_checks": {
+   "C-P1 default": {
+    "pass": true,
+    "rows_checked": 21889,
+    "rows_differing": 0
+   },
+   "C-P2 default": {
+    "pass": true,
+    "rows_checked": 21889,
+    "rows_differing": 0
+   },
+   "P1 corner08": {
+    "pass": true,
+    "rows_checked": 21889,
+    "rows_differing": 0
+   },
+   "P1 corner12": {
+    "pass": true,
+    "rows_checked": 21889,
+    "rows_differing": 0
+   },
+   "P1 default": {
+    "pass": true,
+    "rows_checked": 21889,
+    "rows_differing": 0
+   },
+   "P1 late": {
+    "pass": true,
+    "rows_checked": 21889,
+    "rows_differing": 0
+   },
+   "P2 corner08": {
+    "pass": true,
+    "rows_checked": 21889,
+    "rows_differing": 0
+   },
+   "P2 corner12": {
+    "pass": true,
+    "rows_checked": 21889,
+    "rows_differing": 0
+   },
+   "P2 default": {
+    "pass": true,
+    "rows_checked": 21889,
+    "rows_differing": 0
+   },
+   "P2 late": {
+    "pass": true,
+    "rows_checked": 21889,
+    "rows_differing": 0
+   }
+  },
+  "pass": true
+ },
+ "D": {
+  "corner08": {
+   "P1 corner08": {
+    "decision_rows_equal": true,
+    "decisions": 132,
+    "decisions_whose_long_or_short_names_differ": 0,
+    "decisions_with_a_book": 111,
+    "indicator_cells_compared": 103768,
+    "indicator_known_in_one_only": 0,
+    "indicator_largest_difference": 9.625633623500107e-14,
+    "largest_abs_difference_of_a_target": 0.0,
+    "pass": true,
+    "rank_cells_differing": 0
+   },
+   "P2 corner08": {
+    "decision_rows_equal": true,
+    "decisions": 33,
+    "decisions_whose_long_or_short_names_differ": 0,
+    "decisions_with_a_book": 33,
+    "largest_abs_difference_of_a_target": 2.42861286636753e-17,
+    "pass": true
+   },
+   "daily_bars": {
+    "cells_compared": 310200,
+    "days_equal": true,
+    "known_in_one_only": 0,
+    "largest_relative_difference": 6.661338147750939e-16
+   },
+   "pass": true
+  },
+  "corner12": {
+   "P1 corner12": {
+    "decision_rows_equal": true,
+    "decisions": 99,
+    "decisions_whose_long_or_short_names_differ": 0,
+    "decisions_with_a_book": 68,
+    "indicator_cells_compared": 77728,
+    "indicator_known_in_one_only": 0,
+    "indicator_largest_difference": 4.5623900395844795e-14,
+    "largest_abs_difference_of_a_target": 0.0,
+    "pass": true,
+    "rank_cells_differing": 0
+   },
+   "P2 corner12": {
+    "decision_rows_equal": true,
+    "decisions": 22,
+    "decisions_whose_long_or_short_names_differ": 0,
+    "decisions_with_a_book": 22,
+    "largest_abs_difference_of_a_target": 4.5102810375396984e-17,
+    "pass": true
+   },
+   "daily_bars": {
+    "cells_compared": 310200,
+    "days_equal": true,
+    "known_in_one_only": 0,
+    "largest_relative_difference": 6.661338147750939e-16
+   },
+   "pass": true
+  },
+  "default": {
+   "C-P1 default": {
+    "decision_rows_equal": true,
+    "decisions": 113,
+    "decisions_whose_long_or_short_names_differ": 0,
+    "decisions_with_a_book": 87,
+    "largest_abs_difference_of_a_target": 0.0,
+    "pass": true
+   },
+   "C-P2 default": {
+    "decision_rows_equal": true,
+    "decisions": 27,
+    "decisions_whose_long_or_short_names_differ": 0,
+    "decisions_with_a_book": 27,
+    "largest_abs_difference_of_a_target": 4.163336342344337e-17,
+    "pass": true
+   },
+   "P1 default": {
+    "decision_rows_equal": true,
+    "decisions": 113,
+    "decisions_whose_long_or_short_names_differ": 0,
+    "decisions_with_a_book": 87,
+    "indicator_cells_compared": 88844,
+    "indicator_known_in_one_only": 0,
+    "indicator_largest_difference": 5.158480641472631e-14,
+    "largest_abs_difference_of_a_target": 0.0,
+    "pass": true,
+    "rank_cells_differing": 0
+   },
+   "P2 default": {
+    "decision_rows_equal": true,
+    "decisions": 27,
+    "decisions_whose_long_or_short_names_differ": 0,
+    "decisions_with_a_book": 27,
+    "largest_abs_difference_of_a_target": 4.163336342344337e-17,
+    "pass": true
+   },
+   "daily_bars": {
+    "cells_compared": 310200,
+    "days_equal": true,
+    "known_in_one_only": 0,
+    "largest_relative_difference": 6.661338147750939e-16
+   },
+   "pass": true
+  },
+  "pass": true
+ },
+ "at": "2026-12-22T22:31:34Z",
+ "files_sha256": {
+  "README.md": "d0ecdc111158a20b67bde8bb0feeb4253f85358cd53e2e4cbc47da84f3696644",
+  "g13_counts.py": "2ca8f780ff90cb58ea2ff295264242c76733d7ca73ff9235c1d63c25f3c6a4f5",
+  "g13_eval.py": "65cf3a9d70fc5df0aaf9acc23d10fcd241add9c887d249a574283d4c4b5dfa1e",
+  "g13_harness.py": "518028582475fdfec310a27a579c9696867cb85be54903f516b4beeb2d0730ce",
+  "g13_panel.py": "e6eb06a81623fb8b671b4be99549422d6970afc1fc92e5f3e3608da5d485b6a6",
+  "g13_precheck.py": "65a634e9a01fdc711a3618aa81959e42d494cd213d9622d8d64bfb698284a08f",
+  "g13_run.py": "7063508267b5357248be5e64501d419a8361adebf4f566ca1e86107b9cc35d8d",
+  "g13_signals.py": "eda1f9bd0b67e795235e1a356510c0653cc64fcb46c7f7e8046c64f025f90971",
+  "g13_synthetic_tests.py": "09dad2493bc2ffb0e739a13fb160f0c62213c9b49473b34ea02d299f4281c489"
+ },
+ "kernel_combined": "d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07",
+ "pass": true,
+ "seconds_by_part": {
+  "A": 80.9,
+  "B1": 148.0,
+  "B2": 167.7,
+  "B3": 206.7,
+  "B4": 208.9,
+  "B5": 193.3,
+  "C1": 151.0,
+  "C2": 158.5,
+  "C3": 160.9,
+  "C4": 170.1,
+  "C5": 171.5,
+  "C6": 156.8,
+  "C_P1_corner08a": 182.8,
+  "C_P1_corner08b": 172.4,
+  "C_P1_corner12a": 149.6,
+  "C_P1_corner12b": 147.6,
+  "C_P1_latea": 177.8,
+  "C_P1_lateb": 174.9,
+  "C_P2_corners": 120.4,
+  "C_P2_late": 71.5,
+  "D_corner08": 80.1,
+  "D_corner12": 72.3,
+  "D_default": 97.0
+ },
+ "stage": "1",
+ "versions": {
+  "numba": "0.68.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "python": "3.12.6"
+ },
+ "what": "KP-042 stage 1 pre-checks on real DEV rows (differences and counts only; no score, no return of a book or of any position, nothing of what P1 learns)"
+}
