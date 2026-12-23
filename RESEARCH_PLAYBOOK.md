@@ -509,6 +509,16 @@ knew. These six rules join the list of section 8c. Additions to the form: a near
 after its nearest relatives or its control have been read; the independent reader compares each filed rule's
 one-sentence summary with its exact formula; thresholds in units of the signal's own scale.
 
+Generation 13, round 1 (KP-042; 2026-12-23). The published-evidence round, on the human's words "we just need
+studies or something that is proven": four rules that studies had already published, two by each side, blind, taken
+as printed (a learned ranking on 28 indicators; time-series momentum of each coin; hourly pairs trading by distance; a
+2-day over 25-day crossover held five days). Closed at the first bar: 0.500, 0.850, 0.558 and 0.200 against floors
+of 1.840 and 1.611, all above zero after costs, none near. These four rules join the list of section 8c, with trend
+taken coin by coin in top30. Additions to the form: a source counts only when it has been opened, and its tables
+read, before it is filed, dropped or quoted; its sample must end before the held-back years; what a study prints and
+what the filer chose are listed apart; a public event that can decide a reading is ruled on from positions alone
+before the reading; the second assistant's log is looked at before saying that it has not begun.
+
 ## Never
 
 - Never pass a network block or a certificate failure: no tunnel, relay, other name service, mirror or

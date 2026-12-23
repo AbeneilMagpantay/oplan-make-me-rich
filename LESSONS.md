@@ -958,3 +958,30 @@ without G8, lesson 83.)
 168. The venue's site answers with a regional page chosen from the connection, and its documents open with
      regional text. PROCESS: what such text says is the owner's own matter: it is read by the coordinator,
      told to him in the conversation, and kept out of the repository and out of workers' files.
+
+## From generation 13, round 1, the published-evidence round (generations/gen013/REPORT.md; studies/kp042; KP-042)
+
+169. "Proven in a study" is worth something and not enough. Four published rules, taken as printed, all read above
+     zero after costs on DEV (0.200 to 0.850), which no earlier round of this project did, and none came near the
+     floor. The rules found in coins kept between a sixth and under a half of their printed size before costs (1.94 to
+     0.860; 8.0 to 1.363; 1.19 to 0.445); the one found in 58 other markets before coins existed kept all of it
+     (about 0.87 to 0.879). An effect found long ago and elsewhere is better evidence than a large number from the
+     market one wants to trade.
+170. Trend taken coin by coin across the thirty coins (each long or short by its own past month, sized by its
+     volatility) had never been run here: 0.850, above zero in each yearly part, 0.03 of drag. It did not lose in
+     2022H1 as every ranking of the coins did, because it can be short everything. It is the size of the literature's
+     effect, about half of the floor, and such a size cannot be told from luck in less than five to six years.
+171. A published rule that relearns itself every week (28 indicators, a window of 26 weeks, an elastic net) earned
+     1.019 to the end of 2021 and lost 0.771 in 2022H1, like every weekly ranking book before it. Learning from the
+     last half year does not see the turn; it follows it.
+172. The best of several readings is flattered by the choice. A rule without any edge shows a Sharpe of 0.85 or more
+     over 791 days about one time in ten; the best of four such rules about one time in three. Say so whenever the
+     best of a round is named.
+173. PROCESS: a study is dropped, or quoted to the owner, only after its tables have been read. Pairs trading was
+     dropped on an abstract that gave the daily and the 5-minute numbers; the hourly version, printed in the
+     tables, earned as well, and the owner had been told the opposite.
+174. PROCESS: before writing that the second assistant has not been asked or has not begun, look at its log, not only
+     for its file: it had been at work for five hours. The freeze's own check of the tree saved its list by minutes.
+175. PROCESS: a public event that can decide a reading by itself (one coin's collapse, held at 8% of equity) is
+     found by an independent reader from positions alone and ruled on before the reading, without looking at the side.
+     The ruling names the further reading and what it may change; it excuses no failure.

@@ -4171,3 +4171,34 @@ FROZEN: generations/gen013/PLAN.md, sha256 0a9a310cce0846562f97203d1dfc699c261de
 with the hashes of the four gated files and of the kernel's lock in its section 12. ORDERED: stage 2, the readings,
 once, by the coordinator: P1, P2, G1, G2, then the follow-ups that fall due (at most 14 evaluations). M stays 6.
 Estimate before the reading, unchanged: about 1 in 5 that a rule clears the screen.
+
+## 2026-12-23 (coordinator) KP-042, generation 13, round 1: CLOSED with no pass: none of the four published rules clears the first bar; the round is closed; the search stays over as set up
+
+Stage 2 ran once, from 10:12:55 to 10:40:15 on 2026-12-23, started by the coordinator after the freeze of 10:12
+(commit 7c00840); 4 evaluations of 14. DEV Sharpe after costs (before costs), against the floor:
+
+- P1, the learned trend factor (Fieberg and others 2025): 0.500 (0.860), 1.840; the parts 1.019 to the end of 2021
+  and -0.771 in 2022H1. Fails S2 and S3. No slope above zero at 8 of 87 decisions: told as the learned factor.
+- P2, time-series momentum of each coin (Moskowitz, Ooi and Pedersen 2012): 0.850 (0.879), 1.611; the parts 0.256,
+  1.021 and 1.289. Fails S2.
+- G1, hourly pairs trading by distance (Fil and Kristoufek 2020): 0.558 (1.363), 1.611; -1.484, 1.396, 0.102. Fails
+  S2 and S3.
+- G2, the 2-day over 25-day crossover held 5 days (Hudson and Urquhart 2021): 0.200 (0.445), 1.611; -0.284, 0.313,
+  0.602. Fails S2 and S3.
+
+No control, late copy, corner or further reading fell due. OUTCOME BY RULE 9: the round is closed and nothing
+follows. No counted trial; M stays 6; one hundred and eight ideas, none passing. The gate held: the frozen plan and
+files, the chained log (its last row 16735857115ac4d3dff5c58b5e44267cf99db724c6f0d0329f1618922c7dca7f), every check
+passed, the runner started once.
+
+What it adds: published rules read better than this project's own on DEV (all four above zero after costs) and fall
+short by half or more; the three found in coins kept a sixth to under a half of their printed size; the oldest one,
+found in other markets, kept its size, which is about half of the floor. P2 is the best of four and not a near miss:
+the best of four rules without any edge reads as high about one time in three (LESSONS 169 to 172).
+
+HIS WORDS FROM HERE (STATE.md, decision 35). "paper it" orders the DESIGN of a paper test, no money, of P2 alone: one
+decision a month on the thirty coins; what it would read and from where, its marks and what ends it, on one page, put
+to him; nothing is set up without a further word; said with it: at its present size it could not be told from luck
+in less than five to six years. "design it" still orders the design of the recording engine (decision 34). "stop" ends
+the project (the coordinator's advice, unchanged). An idea of his own in one sentence gets one test. With no answer
+nothing is started and nothing runs.

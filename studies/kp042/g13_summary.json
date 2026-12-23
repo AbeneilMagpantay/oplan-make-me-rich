@@ -1,0 +1,48 @@
+{
+ "best_cleared": null,
+ "cap": 14,
+ "cap_reached_with_evaluation_due": false,
+ "chain_verified": true,
+ "cleared_S0_S6": [],
+ "cleared_first_bar": [],
+ "evaluations": 4,
+ "follow_up_order": [],
+ "hypotheses": {
+  "G1": {
+   "cleared_S0_S6": false,
+   "first_bar": false,
+   "first_failed": "S2",
+   "sharpe": 0.5581150248317914,
+   "status": "ok"
+  },
+  "G2": {
+   "cleared_S0_S6": false,
+   "first_bar": false,
+   "first_failed": "S2",
+   "sharpe": 0.20024833150543586,
+   "status": "ok"
+  },
+  "G3": {
+   "status": "not_filed"
+  },
+  "P1": {
+   "cleared_S0_S6": false,
+   "first_bar": false,
+   "first_failed": "S2",
+   "sharpe": 0.5001444164325524,
+   "status": "ok"
+  },
+  "P2": {
+   "cleared_S0_S6": false,
+   "first_bar": false,
+   "first_failed": "S2",
+   "sharpe": 0.8502782128887256,
+   "status": "ok"
+  }
+ },
+ "next_due": null,
+ "order_complete": true,
+ "outcome": "CLOSED",
+ "rows_void_or_fault": [],
+ "run_log_rows": 5
+}
