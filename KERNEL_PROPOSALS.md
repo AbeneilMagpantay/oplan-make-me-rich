@@ -4210,3 +4210,37 @@ side by side that hold every one of the 33 test files once: 549, 428 and 251 pas
 to 11:34 on 2026-12-23. The working tree was clean before and after. The split saved no time: 50 minutes, against 30
 min 17 s for one process at the close of generation 12; only 2.5 GB of memory were free and the parts slowed each
 other (LESSONS 176). Nothing is running.
+
+## 2026-12-23 (coordinator, on the human's word) KP-043 A paper test, forward and without money, of one published rule (P2 of generation 13): the design, one page, put to him (OPEN)
+
+His word, at about 12:00 on 2026-12-23: "continue". It can be read two ways: (a) go on with the one next step the
+coordinator had just named for him ("If you want to keep going, following that one trend rule on paper is the only next
+step I'd pick"), which "paper it" orders: the one-page design; (b) go on with another round of published rules. READ AS
+(a). It is the cheap step that can be undone (a page), and he is told both readings; for (b) the coordinator has no
+rule it would file: each side had filed the strongest it found.
+
+THE DESIGN (`notes/paper_test_design.md`):
+
+1. The rule: P2 exactly as frozen in generations/gen013/PLAN.md, section 5.2 (commit 7c00840). It did not clear the
+   screen (0.850 against 1.611); this is a study, outside the kernel's paper pool, and gives no right under
+   CONSTITUTION section 11.
+2. The days: from 2027-01-01 00:00 UTC on, the first month that begins after the freeze. FIXED by the commit of this
+   entry, whenever the program is written; so a late start picks no lucky month.
+3. No standing job: the results of past months can be worked out from the archive's public daily files at any time.
+   LESSONS 68 (a tool that must run regularly rots without an owner) is met by having none.
+4. Data: the archive's public files of daily bars, for personal research (its clause 4.1). Rows before 2027-01-01,
+   those of the VAULT among them, only as the rule's own input (volatility, the ranking by volume), as the census uses
+   them; no return of any rule is computed for a day before 2027-01-01.
+5. The program must reproduce the 27 decisions of the frozen P2 on DEV (names, sides, sizes) before its first use, and
+   writes one chained line a month that is never edited.
+6. The marks: dropped below -1.0 at month 12 and below 0 at month 24; a yes at 2.5, 1.7, 1.4 and 1.1 at months 12, 24,
+   36 and 60. By simulation (200,000 paths, independent months): a worthless rule earns a yes within 24 months 1.3% of
+   the time and within 60 months 2.1%; a rule of true 0.85, 13% and 35%; it is dropped within 24 months 51% and 12% of
+   the time. The harsher stop agreed for the engine's paper columns (below zero at day 180) is not used: a monthly rule
+   has made six decisions by then, and carrying it costs nothing.
+7. What a yes orders: nothing by itself. It would make the counted trial, and the kernel change it needs first, worth
+   putting to him.
+
+NOT ORDERED: the program, any fetch, any look at a day after 2022-06-30. His words "set it up" order the program and
+its check (some hours; public files; nothing paid; nothing standing on his machine). With no answer nothing is built and
+the start date stands. M stays 6.
