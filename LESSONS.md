@@ -985,3 +985,8 @@ without G8, lesson 83.)
 175. PROCESS: a public event that can decide a reading by itself (one coin's collapse, held at 8% of equity) is
      found by an independent reader from positions alone and ruled on before the reading, without looking at the side.
      The ruling names the further reading and what it may change; it excuses no failure.
+
+176. PROCESS: the kernel's full test suite does not gain from being split on this machine when memory is short: three
+     parts side by side took 50 minutes with 2.5 GB free, one process alone about 30. Four tests make up most of it
+     (two in test_ucalibrate, one in test_blocks, one in test_access_log). Split it only with 6 GB free or more, and
+     put those four in different parts.

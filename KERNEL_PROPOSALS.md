@@ -4202,3 +4202,11 @@ to him; nothing is set up without a further word; said with it: at its present s
 in less than five to six years. "design it" still orders the design of the recording engine (decision 34). "stop" ends
 the project (the coordinator's advice, unchanged). An idea of his own in one sentence gets one test. With no answer
 nothing is started and nothing runs.
+
+## 2026-12-23 (coordinator) The kernel's full test suite at the close of generation 13: 1228 passed
+
+Run once by the coordinator at commit 9aa625a, with all strategy files and studies/kp042/ in place, in three parts
+side by side that hold every one of the 33 test files once: 549, 428 and 251 passed, 1228 in all, 0 failed, from 10:43
+to 11:34 on 2026-12-23. The working tree was clean before and after. The split saved no time: 50 minutes, against 30
+min 17 s for one process at the close of generation 12; only 2.5 GB of memory were free and the parts slowed each
+other (LESSONS 176). Nothing is running.
