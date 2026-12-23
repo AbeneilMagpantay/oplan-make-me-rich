@@ -4134,3 +4134,40 @@ started.
   in its window; the freeze does not wait beyond the time the call names.
 - NO kernel change, no counted trial (M stays 6), no ledger row, no market data fetched, nothing paid, no
   held-back value, no key, no login, no order. His word "stop" ends it at any point.
+
+## 2026-12-23 (coordinator) KP-042, generation 13, round 1: stage 1 closed and the plan and the code frozen at 10:12 on 2026-12-23; four published rules, two by each side; the sources opened; an independent reading; stage 2 (the readings) is ordered
+
+Stage 1 (01:57 to 06:32 on 2026-12-23, one builder; cut by a network drop from 03:42 to 05:15): the plan (version
+1, commit afe67f9) with this side's two rules, the code, the counts, the checks. The second assistant's list, filed
+at 07:22, blind (commit 0158f98). Stage 1b (from 07:35, the same builder): its two rules coded word for word; plan
+version 2 (commit d86e521). No score of any rule on real rows was computed, printed or saved in any of them.
+
+- The joint list, in its registered order:
+  - P1 (arena T, all thirty coins): the learned trend factor of Fieberg, Liedtke, Poddig, Walker and Zaremba (2025,
+    Journal of Financial and Quantitative Analysis; sample April 2015 to May 2022): 28 printed indicators, a
+    learning window of 26 weeks, the best fifth against the worst fifth for a week.
+  - P2 (arena T): the time-series momentum of Moskowitz, Ooi and Pedersen (2012, Journal of Financial Economics;
+    sample 1965 to 2009): each coin long or short by its own past month, sized by its volatility, for a month.
+  - G1 (arena T, BTC apart): pairs trading by distance on hourly bars (Fil and Kristoufek 2020, IEEE Access; sample
+    2018-01 to 2019-09): the 20 closest pairs of the last 20 days, traded for 10 days when they drift 2 of their
+    own standard deviations apart, until they meet.
+  - G2 (arena T): the 2-day average crossing the 25-day average, held 5 days, on each coin (Hudson and Urquhart 2021,
+    Annals of Operations Research; sample to June 2018).
+- The days: P1 is scored from 2020-11-02, after its first full learning window (606 days, floor 1.840); the others
+  over the arena's 791 days (floor 1.611).
+- The sources were opened (rulings 2 to 5 of section 12; the full text of G1's study by the second assistant only).
+  Three published rules were looked at by this side and dropped, three by the second assistant.
+- A mistake of the coordinator's, told to the human: it had dropped pairs trading on the abstract alone and told
+  him that only a 5-minute version earned; the second assistant read the full text, where the hourly version earned
+  3.10% a month after costs (t 1.5).
+- The independent reading (one worker that had not written the code, in two parts): no error in the code; its own
+  versions of all four rules hold the same positions on real rows. Its two blocking points were settled by rulings
+  before anybody looked: one coin that lost nearly all its value in May 2022 can decide a reading by itself (a rule
+  that clears the screen is read once more without it, ruling 9); G1 trades at the moment of its signal's close,
+  one hour earlier than its study (read once more an hour later, ruling 6).
+- The price of a pass, said in advance: a counted trial would need a change of the kernel first (ruling 13).
+
+FROZEN: generations/gen013/PLAN.md, sha256 0a9a310cce0846562f97203d1dfc699c261deceb2fb154151b58f4deddd8e0a7,
+with the hashes of the four gated files and of the kernel's lock in its section 12. ORDERED: stage 2, the readings,
+once, by the coordinator: P1, P2, G1, G2, then the follow-ups that fall due (at most 14 evaluations). M stays 6.
+Estimate before the reading, unchanged: about 1 in 5 that a rule clears the screen.

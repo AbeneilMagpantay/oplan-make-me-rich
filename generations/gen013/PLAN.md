@@ -475,7 +475,112 @@ Every number at three decimals, as printed.
 
 ## 12. The coordinator's rulings
 
-(written by the coordinator before stage 2)
+Frozen at 10:12 on 2026-12-23 (local time), on version 2 of this plan. At the freeze nothing of the study had been read:
+no score of any rule on real rows had been computed, printed or saved, and no run log existed. What ran on real
+rows before the freeze: the list of section 14 and the independent reader's comparisons of names, sides, weights
+and dates. Where this section and the text above differ, this section holds.
+
+RULED:
+
+1. THE JOINT LIST, in its registered order: P1, P2 (this side's), G1, G2 (the second assistant's,
+   notes/gen013_published_gemini.md, filed at 07:22 on 2026-12-23, blind to this side's list, coded word for word).
+   G3 is empty. Mechanisms: a learned ranking of the coins (P1); each coin's own trend (P2, G2); two like coins
+   that drift apart and back (G1). At most two of one mechanism: all four stand. None is a rule already run, its
+   mirror, or one of them with only its parameters changed. The relatives in this record are named: of P2,
+   gen001_tsmom_long_flat (1.740 on DEV, 0.830 on the held-back years) and gen000_voltarget_trend_ls (1.453, 0.384);
+   of G2 the same two and gen000_sma_cross_ls (20- and 100-day averages; too few trades, never scored), all on BTC
+   and ETH alone; of G1 generation 12's G1 (-5.208). If P2 or G2 passes, the human hears the first four numbers with it.
+2. THE SOURCES, with the addresses opened (rule 3 (a)). P1: www.cambridge.org/core/services/aop-cambridge-core/
+   content/view/S0022109024000747 (FULL TEXT) and the article's supplementary file S0022109024000747sup001.pdf
+   (Appendix A). P2: fairmodel.econ.yale.edu/ec439/jpde.pdf (pages 228 to 236); Liu and Tsyvinski (2021) at
+   econpapers.repec.org, RePEc:oup:rfinst:v:34:y:2021:i:6:p:2689-2727 (ABSTRACT ONLY). G2:
+   link.springer.com/article/10.1007/s10479-019-03357-1, opened by the second assistant and again for the
+   coordinator: the definition of MA4, the code 2/25/0/1/5 as Ethereum's rule and its 1.1900 for January to June
+   2018 (before costs, as far as the text says) are printed as filed. G1: ieeexplore.ieee.org/document/9200323,
+   opened in full by the second assistant's helper, whose quotations and tables stand in its log; the page refused
+   the coordinator's reader, so this side has checked the abstract only.
+3. Question 1, the elastic net: as written, both points. Checked in the text (page 3128): equation 10 is printed
+   without a restriction; its estimates are those "for which theta_j is not 0 or theta_j = 0", and the forecast is
+   obtained "by averaging all univariate forecasts with theta_j > 0". The other reading (slopes held at or above
+   zero inside the fit) would change 73 of 970 held names, none to the opposite side; it is not run.
+4. A look-ahead in the studies' own tests (rule 3 (e)). P1: the study removes the 1% most extreme returns by cut-offs
+   of 0.5% and 99.5%, so a coin whose next week turned out extreme leaves its test (its Table 6: median Sharpe
+   ratios of 1.23 to 1.43 whatever the treatment), and trades at the price its signal ends on (with one day in
+   between the median falls from 1.46 to 1.24); here no return is removed and the trade is at the next open. P2: none
+   found. G1: its 26 coins had to trade through its whole sample, which favours survivors; here the thirty coins
+   are those of each month. G2: its rule was picked as the best of 14,919 on the years to 2017 and then tested on
+   six months of 2018.
+5. What speaks against G1 in its own study, for the record: at the hourly frequency the mean return is not
+   significant (t 1.5), randomly drawn pairs also earned (1.97% a month against 3.10%), and the daily version lost.
+   Admissible all the same: the authors report 3.10% a month after 30 bps a trade.
+6. G1's HOUR. The study trades one hour after the signal; the second assistant's exact signal (its item 7) trades at
+   the next open, which is the moment of the signal's own close, and governs. A rule that fades hourly moves can
+   gain from that. RULED: if G1 clears S0 to S6 it gets one further reading, outside the cap, with every weight one
+   row later; if S2 or S3 fails there, the human is told that first and the coordinator advises against the trial.
+7. G1's CONTROL rests on one draw of random pairs. If G1 clears S0 to S6, the control is read with nine more draws
+   (default_rng(1) to default_rng(9)), outside the cap, and the mean margin is told beside S4's.
+8. G2's d. The study's list of values for d runs from 1 to 5; it has no 0. So d = 1 is the day of the crossing
+   itself, as coded. On real rows 182 of 1,512 crossings are undone at the next daily close.
+9. ONE COIN IN ONE MONTH. The coin LUNAUSDT lost nearly all its value in the second week of May 2022, a public fact.
+   P1's book holds it at 8.3% of equity then, P2's 1.0%, G2's late copy 3.45% and G1's control 2.5%; no side was
+   looked at. The kernel's engine re-trades the whole book when a name drifts by 0.01 of equity, so a fall of that
+   size costs a long, or pays a short, several times the position: this one coin can decide the 2022 part of S3 and
+   move S2 by about 1. RULED, before anybody has looked: a rule that clears S0 to S6 gets one further reading,
+   outside the cap, by the same engine and costs, with LUNAUSDT at 0 from 2022-04-30 23:00 UTC on in the rule, its
+   control, its late copy and its corners. If any of S2 to S6 fails there, the human is told first that the pass
+   hangs on one coin, and the coordinator advises against the trial. A rule that fails is not excused by it.
+10. The further readings of rulings 6, 7 and 9 decide nothing by themselves: rule 9 of KP-042 stands, a rule that
+   clears S0 to S6 is put to the human, with these words beside it. Their few lines of code are written and read
+   independently only if they fall due.
+11. THE LEARNED PART OF P1. Where no slope is above zero P1 is the plain mean of its 28 forecasts (the study's
+   equation 9). If that is so at more than half of P1's decisions, its result, pass or fail, is told as that of the
+   plain average and not of the learned factor. The runner's row carries the count.
+12. SEEN, NOT USED: the preprint of section 5.0 (claims for trend rules, 2022 to 2024). If P2 or G2 clears the screen
+   the human hears that first, and that a counted trial of it would not be blind.
+13. THE PRICE OF A PASS. P1, P2 and G1 cannot be written in the kernel's language; of G2 only a close relative can. A
+   counted trial of the rule as read would need a change of the kernel first (his approval, a re-key, new
+   calibrations, an audit), then the trial itself (M to 7, the bar to about 1.76). The human is told that price with
+   a pass, before he decides anything. Questions 13 to 17: 13 accepted, all three; 14 as ruling 7 says; 15
+   accepted; 16 for S7 (ruling 17); 17 as ruling 1 says. The one test changed after its result (14.3: the cuts at
+   which two planted leaks of G1 are looked for) is accepted: neither the band nor the code moved.
+14. THE INDEPENDENT READING, in two parts, by one worker that had not written the code: no error in the code. Its own
+   versions, written from the texts before it read the functions, hold the same names on the same sides at every
+   decision of P1, P2, their controls and corners on real rows, and the same weights in all 1,315,249 name-hours of
+   G1, G2, their controls and corners. Every price after a row changed at random (93 rows of the real store, 554
+   rebuilds): no weight up to the row moved. Costs, funding sign, the delay of one row, spans, floors, parts, order,
+   cap, outcomes and gate: right. Two blocking points and seven should-fix points, all settled by rulings or by
+   corrections of the plan's text, with no change of a rule.
+15. THE COORDINATOR'S OWN CHECK: g13_signals.py read in full, and every line in which g13_eval.py, g13_run.py and
+   g13_panel.py differ from generation 12's. P1 at decision n learns from the weeks that end at decisions n - 25 to
+   n, each paired with the ranks at its own start; P2 uses the month that ends at the decision; G1 chooses its pairs
+   from the 480 hours before a block and moves them by the closes up to the hour; G2 uses daily closes up to the
+   day; the weights of a row are traded at the next open; no weight uses a later row.
+16. WHAT THIS SIDE LOOKED AT AND DROPPED. Caporale and Plastun (2020), Financial Markets and Portfolio Management 34,
+   251-266 (FULL TEXT): Tables 4 and 5 count the same number of trades for the trade on the day itself and for the
+   trade on the day after (49, 38, 58 and 46, 39, 57), so the day's own trades seem to be taken only on days already
+   known to end far from the average, and no costs are charged. By abstracts or summaries: Grobys, Ahmed and
+   Sapkota (2020), long or cash above the 20-day average (long only; the authors' second study found no average
+   gain); Caporale and Plastun (2019), the Monday effect in Bitcoin (the authors: most results are not different
+   from random ones). Pairs trading was first dropped by this side on its abstract alone and told to the human as
+   earning at 5 minutes only; the second assistant read the full text, the hourly version earned as well, and the
+   human has been told of the mistake.
+17. For S7, should a rule reach it: P1's study covers the years of this screen, so a pass is partly foreseen; equal
+   halves of equity do not prove that P1 carries none of the market; P2 holds every name on one side in some
+   months and G2 up to 0.83 of equity at times, so a pass of either may be one or two long moves of the whole
+   market; P1, P2 and G2 follow what has moved, the kind
+   of rule that read above zero on DEV before and then scored -0.531 to 0.830 on the held-back years; with four
+   rules read, the best of them is flattered by the choice.
+18. The readings are run ONCE, by the coordinator itself, in one call for the whole order, then the summary.
+   Nothing is re-run. A row without a reading decides nothing. The run log is committed at the close and the hash
+   of its last row goes into the record. Nothing is changed after this line.
+
+THE GATED FILES AT THE FREEZE (sha256), and the kernel:
+
+g13_panel.py 9250dd55fc9e71fcb152bc29829bb8d618ef1d5c02bb32485a554e02ca869df2
+g13_signals.py 2112f6c8dfc214834aebd012998b77c4d3c3cdbccde432d99ce291b3c5c3c4df
+g13_eval.py 24a6c872beee10e0c54e5b0bc919fbc0bec8bded4f5a98837a1c9e5d47c5da69
+g13_run.py 7063508267b5357248be5e64501d419a8361adebf4f566ca1e86107b9cc35d8d
+kernel_combined d09812fdec752a17c0bab0933b9084c16d2d8bc727f1374020e6204e31dcfb07
 
 ## 13. Questions to the coordinator, each with a proposed answer
 
