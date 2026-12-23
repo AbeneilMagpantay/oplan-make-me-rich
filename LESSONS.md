@@ -990,3 +990,12 @@ without G8, lesson 83.)
      parts side by side took 50 minutes with 2.5 GB free, one process alone about 30. Four tests make up most of it
      (two in test_ucalibrate, one in test_blocks, one in test_access_log). Split it only with 6 GB free or more, and
      put those four in different parts.
+
+## From the owner's answer to the paper test (KP-043; 2026-12-23)
+
+177. PROCESS: before a next step is offered to the owner, its best case is worked out in USD a year at his stake and
+     held against what he has already refused. On 2026-12-06 he refused 50 to 100 USD a year; on 2026-12-23 a page was
+     written for him whose best case was 90 to 190, and he refused it in one line.
+178. No size of bets makes a modest rule pay well: the ceiling of a typical year is exp(S^2 / 2) - 1 for a true score S,
+     8% at 0.40, 44% at 0.85, 65% at 1.0, and it is reached only with an even chance of the account being halved at some
+     time. Below a true score of about 1.2 no leverage doubles the account in a typical year.

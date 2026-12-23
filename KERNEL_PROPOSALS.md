@@ -4244,3 +4244,33 @@ THE DESIGN (`notes/paper_test_design.md`):
 NOT ORDERED: the program, any fetch, any look at a day after 2022-06-30. His words "set it up" order the program and
 its check (some hours; public files; nothing paid; nothing standing on his machine). With no answer nothing is built and
 the start date stands. M stays 6.
+
+## 2026-12-23 (coordinator, on the human's word) KP-043's amount is too low for him: what would change it, by arithmetic (no new study)
+
+His word, at about 13:50 on 2026-12-23: "90 to 190 usd a year is too low". Two readings: (a) no to the paper test as a
+way to money; (b) make the amount larger. Neither needs a test. The program of KP-043 is NOT ORDERED; its page, start
+date and marks stand as filed. (b) is answered here by arithmetic; no market data was read.
+
+1. LARGER BETS. For a rule of true score S and yearly volatility v, traded at k times its size, the typical (median)
+   year is exp(k S v - (k v)^2 / 2) - 1. Its ceiling over all k is exp(S^2 / 2) - 1: 8% for a true 0.40, 44% for a true
+   0.85, whatever the leverage. With v = 0.225 (P2's stored reading implies 0.227), on 1,000 USD:
+
+   | Size | true 0.85: typical year; halved within 3 years | true 0.40: typical year; halved within 3 years |
+   |---|---|---|
+   | as designed | +180; under 1 in 100 | +67; 3 in 100 |
+   | three times | +413; 28 in 100 | +43; 52 in 100 |
+   | five times | +382; 59 in 100 | -167; 79 in 100 |
+   | the best size | +435 (at 3.8 times); 42 in 100 | +83 (at 1.8 times); 22 in 100 |
+
+   A simulation with daily steps, normal and fat-tailed, agrees within 10 USD and 2 in 100. The "90 to 190" of the page
+   are mean years at the designed size (0.40 and 0.85 times 22.5%); the typical year is a little lower.
+2. A BETTER RULE. The best-known fund in history is reported to have "averaged 66 percent before fees during the period
+   from 1988 to 2018" (Institutional Investor, opened today): 660 USD in a year on 1,000. To double a typical year with
+   a chance of at most 1 in 10 of being halved within three years, a rule needs a true score of about 1.4. The best
+   reading on held-back years here is 0.83.
+3. A LARGER STAKE. 1,000 USD a month at 9 to 19 percent a year needs about 63,000 to 133,000 USD. That is not advised
+   behind a rule that has not passed; the record's order (capital only after a pass) stands.
+
+DEFINED FOR HIM (STATE decision 37): "other ways" orders one page, by reading only, on what one developer with 1,000 USD
+could build or sell that can bring more than this. "stop", an amount and an idea of his own as before. With no answer
+nothing is started. M stays 6; 108 ideas screened or scored, none passing.
