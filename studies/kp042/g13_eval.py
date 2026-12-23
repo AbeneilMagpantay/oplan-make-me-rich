@@ -11,6 +11,8 @@ memory floor, file hashes. CHANGED for generation 13:
   - the truncation cuts gain every decision row of the evaluated book (for a late copy, 720 rows later), and a seed of
     their own; a weekly or monthly book changes there and not at its entries from flat (LESSONS 131);
   - the row-level checks of generation 12's event and timer books are left out with those books;
+  - stage 1b: pairs_check and crossover_check, the row-level checks of the second assistant's books (G1, G2 and their
+    controls), at the end of the file; version 1's functions are unchanged, byte for byte;
   - a row's "book" carries how many of P1's decisions had no slope above zero (stage 2 only);
   - STUDY_FILES are the g13 files.
 omr.sandbox and omr.evaluate are never imported.
@@ -542,3 +544,120 @@ def evaluate(store, run: str, label: str, span_start=None, n_random: int = TRUNC
         row["first_bar"] = first_bar(rd)
     row["status"] = "ok"
     return row
+
+
+# ================================================================ stage 1b: the row-level checks of G1, G2 and controls
+# (the coordinator's ruling 7; as generation 12's checks of the event and timer books). Every function above this line
+# is version 1's, byte for byte; `hold_check` is bound anew at the end and hands P1, P2 and their controls to version 1's.
+def _hour_zero(det: dict):
+    """The row of 00:00 of the first day of the first month whose top30 unit exists (from the masks), or None."""
+    g, uk = det["panel"].grid, det["play"].any(axis=1)
+    first = next((t for t in g[uk] if (t + G.HOUR).day == 1 and (t + G.HOUR).hour == 0), None)
+    return None if first is None else int(g.get_loc(first)) + 1
+
+
+def pairs_check(det: dict, W: np.ndarray, lo: int) -> dict:
+    """The row-level check of a pairs book (G1, C-G1), written apart from g13_signals.build_pairs and its compiled loops.
+    From the hourly closes and the names in play alone: hour 0 from the calendar; a block's coins by counting their
+    hours; the distances as column sums over the differences of log price paths; the pairs as the first K of the list
+    sorted by (distance, first name, second name), or drawn by a generator of its own; a pair's openings and closings
+    by searching its z series (the first hour beyond tau, then the first hour at or across 0 or with a leg out of
+    play); the legs counted coin by coin; for a late copy, 720 rows later where the coin is in play. Every row must
+    equal the full run's bit for bit."""
+    close, play, p, names = det["close"], det["play"], det["params"], det["panel"].symbols
+    Tn, K = close.shape
+    n_form, n_trade, tau = int(p["L_form"]), int(p["L_trade"]), float(p["tau"])
+    base, own = np.zeros((Tn, K)), np.random.default_rng(42)
+    t0, blocks, opened = _hour_zero(det), 0, 0
+    while t0 is not None and t0 + n_form < Tn:
+        w = slice(t0, t0 + n_form)
+        coins = [c for c in range(K) if int(play[w, c].sum()) == n_form and int((close[w, c] > 0).sum()) == n_form]
+        path = np.log(close[w][:, coins]) - np.log(close[t0, coins])
+        cand = []
+        for x, c in enumerate(coins):
+            far = ((path[:, x + 1:] - path[:, [x]]) ** 2).sum(axis=0)
+            cand += [(float(v), names[c], names[coins[x + 1 + y]], c, coins[x + 1 + y]) for y, v in enumerate(far)]
+        cand = [q for q in cand if math.sqrt(q[0] / n_form) > 1e-12]
+        n = min(int(p["K"]), len(cand))
+        chosen = [cand[int(m)] for m in own.choice(len(cand), size=n, replace=False)] if det["random"] and n else \
+            sorted(cand)[:n]
+        rows = np.arange(t0 + n_form, min(t0 + n_form + n_trade - 1, Tn))       # the hours at which a pair can be open
+        count = np.zeros((len(rows), K), dtype=np.int64)
+        for v, _, _, i, j in chosen:
+            z = ((np.log(close[rows, i]) - np.log(close[t0, i])) - (np.log(close[rows, j]) - np.log(close[t0, j]))) \
+                / math.sqrt(v / n_form)
+            both = play[rows, i] & play[rows, j]
+            at = 0
+            while at < len(rows):
+                o = np.nonzero(both[at:] & (np.abs(z[at:]) > tau))[0]
+                if not len(o):
+                    break
+                a = at + int(o[0])
+                side = -1 if z[a] > 0 else 1
+                c = np.nonzero(~both[a + 1:] | (side * z[a + 1:] >= 0))[0]
+                e = a + 1 + int(c[0]) if len(c) else len(rows)
+                count[a:e, i] += side
+                count[a:e, j] -= side
+                opened += 1
+                at = e + 1                                     # the hour that closes a pair does not open it
+        if n:
+            base[rows] = count / (2.0 * n)
+        blocks += 1
+        t0 += n_trade
+    exp = _late_expect(UP.uweights(base), play, det.get("late_lag"))
+    bad = np.nonzero(~np.all(exp[lo:] == W[lo:], axis=1))[0]
+    return {"pass": bool(len(bad) == 0), "rows_checked": int(Tn - lo), "rows_differing": int(len(bad)), "blocks": blocks,
+            "openings": opened}
+
+
+def crossover_check(det: dict, W: np.ndarray, lo: int) -> dict:
+    """The row-level check of a crossover book (G2, C-G2), written apart from g13_signals.build_crossover. From the
+    hourly closes, the usable bars and the names in play alone: the daily closes and their known days by reshaping the
+    hours; the averages by pandas; dir on a day in closed form: the side of the LAST crossing day c at or before it if
+    fewer than k days have passed and the coin was in play with q + 1 known closes at every daily close from c on;
+    each row's holding from the day of the last daily close by its time stamp, over the names in play at the row; for a
+    late copy, 720 rows later where the coin is in play. Every row must equal the full run's bit for bit."""
+    close, play, p, g = det["close"], det["play"], det["params"], det["panel"].grid
+    Tn, K = close.shape
+    nD = Tn // 24
+    us = det["panel"].usable[:nD * 24].reshape(nD, 24, K)
+    known = us[:, 23] & (us.sum(axis=1) >= 24 - SG.MAX_BAD_HOURS)
+    P = pd.DataFrame(np.where(known, close[:nD * 24].reshape(nD, 24, K)[:, 23], np.nan))
+    fast, slow = (P.rolling(int(p[k]), min_periods=int(p[k])).mean() for k in ("p", "q"))
+    fine = (P.notna().rolling(int(p["q"]) + 1, min_periods=int(p["q"]) + 1).sum() == p["q"] + 1).to_numpy() \
+        & play[:nD * 24].reshape(nD, 24, K)[:, 23]
+    now, was = (fast - slow).to_numpy(), (fast - slow).shift(1).to_numpy()
+    up, down = fine & (was <= 0) & (now > 0), fine & (was >= 0) & (now < 0)
+    side = np.zeros((nD + 1, K))                               # one row more: before the first daily close
+    for i in range(K):
+        for d in np.nonzero(up[:, i] | down[:, i])[0]:
+            e = int(d)                                         # dir stands until k days have passed, a bad close, or
+            while e < nD and e < d + int(p["k"]) and fine[e, i] and (e == d or not (up[e, i] or down[e, i])):
+                side[e, i] = 1.0 if up[d, i] else -1.0         # the next crossing
+                e += 1
+    last = (np.asarray((g + G.HOUR).asi8) - int(g[0].value)) // (24 * G.HOUR_NS) - 1
+    hold_ = side[last] if nD else np.zeros((Tn, K))            # last = -1 before the first daily close: the zero row
+    n = play.sum(axis=1).astype(float)
+    base = np.zeros((Tn, K))
+    for i in range(K):
+        r = np.nonzero(play[:, i])[0]
+        base[r, i] = hold_[r, i] / n[r]
+    if det["long_only"]:
+        base = np.where(base < 0, -base, base)
+    exp = _late_expect(UP.uweights(base), play, det.get("late_lag"))
+    bad = np.nonzero(~np.all(exp[lo:] == W[lo:], axis=1))[0]
+    return {"pass": bool(len(bad) == 0), "rows_checked": int(Tn - lo), "rows_differing": int(len(bad)),
+            "crossings": int(up.sum() + down.sum())}
+
+
+hold_check_own = hold_check                            # version 1's, for the whole-book targets of P1, P2 and controls
+
+
+def hold_check(det: dict, W: np.ndarray, lo: int) -> dict:  # noqa: F811
+    """The row-level check of any evaluation: a pairs book by pairs_check, a crossover book by crossover_check, every
+    other book by version 1's hold_check."""
+    if det.get("second") == "pairs":
+        return pairs_check(det, W, lo)
+    if det.get("second") == "crossover":
+        return crossover_check(det, W, lo)
+    return hold_check_own(det, W, lo)

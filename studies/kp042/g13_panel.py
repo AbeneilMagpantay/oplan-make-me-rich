@@ -22,7 +22,8 @@ of the tests and of the runner's test switch.
                                 one delisted), with, new: a slow volume factor per coin, ten coins listed at staggered
                                 dates (so that long averages are missing), hours missing from one coin's archive (for
                                 the rule on known days), and the kinds "same" (nothing planted), "combo", "turned",
-                                "flip" (P1), "trend", "revert", "wild" (P2).
+                                "flip" (P1), "trend", "revert", "wild" (P2); stage 1b: "pairs", "apart" (G1), "cross",
+                                "fall" (G2), added at the end of the file, every earlier world unchanged.
 
 Nothing here reads a ceiling other than "dev_end"; nothing here prints a price, return or signal.
 """
@@ -410,7 +411,7 @@ def window_clean(usable: np.ndarray, L: int) -> np.ndarray:
 # ---------------------------------------------------------------- made-up worlds (CHANGED for generation 13)
 SYN_START = "2019-09-08 00:00"          # a Sunday 00:00, so that made-up weeks run from Monday to Sunday
 SYN_END = "2022-07-05 23:00"            # rows after the DEV cut on purpose: the loader must drop them
-SYN_KINDS = ("same", "combo", "turned", "flip", "trend", "revert", "wild")
+SYN_KINDS = ("same", "combo", "turned", "flip", "trend", "revert", "wild", "pairs", "apart", "cross", "fall")
 SYN_N_COINS = 33                         # C01 .. C33, plus BTCUSDT and ETHUSDT: 35 names, top30 = ranks 1..30
 SYN_LATE = "C33USDT"                     # listed late (first bar 2020-09-01): enters the top30 after its seasoning
 SYN_LATE_START = "2020-09-01 00:00"
@@ -691,3 +692,117 @@ def synthetic_store(arena: str, kind: str = "same", seed: int = 1, **kw) -> Stor
     """A made-up world's store, built through the study's own loader and store code (rows after the cut dropped)."""
     tables, sym = synthetic_tables(kind, seed, **kw)
     return build_store(arena, reader=reader_of(tables), symbols_table=sym, strict=False)
+
+
+# ================================================================ stage 1b: made-up worlds for G1 and G2
+# Every function above this line is version 1's, byte for byte. A world of a new kind is version 1's world with nothing
+# planted (its own random numbers: SYN_KINDS only grew at its end) whose coins then get new price paths.
+SECOND_KINDS = ("pairs", "apart", "cross", "fall")
+FAMILY = 3                               # "pairs", "apart": C01..C03, C04..C06, ... move as one (the path of the first)
+OWN_BACK, OWN_SD = 96.0, 0.02            # "pairs": each member's own part goes back to 0 (mean time in hours; spread)
+OWN_STEP, OWN_ON = 0.002, 0.4            # "apart": each member's own hourly step drifts on by 0.4 x its mean over the
+OWN_LEN = 72                             # last 72 hours, so that a gap that has opened goes on opening
+CROSS_MOVE, CROSS_DAYS = 0.07, 7         # "cross": when its 2-day average crosses its 25-day average a coin drifts by
+#                                          7% that way over the next 7 days (a new crossing replaces the drift); "fall":
+#                                          the same drift the other way
+
+
+def _own_parts(kind: str, n: int, n_coins: int, rng) -> np.ndarray:
+    """n x n_coins: each coin's own part of its log price in a world of families."""
+    e = rng.standard_normal((n, n_coins))
+    x = np.zeros((n, n_coins))
+    if kind == "pairs":
+        phi = 1.0 - 1.0 / OWN_BACK
+        for t in range(1, n):
+            x[t] = phi * x[t - 1] + OWN_SD * np.sqrt(1.0 - phi * phi) * e[t]
+        return x
+    g = np.zeros((n, n_coins))
+    c = np.zeros((n + 1, n_coins))
+    for t in range(n):
+        a = max(0, t - OWN_LEN)
+        g[t] = OWN_STEP * e[t] + (OWN_ON * (c[t] - c[a]) / (t - a) if t > a else 0.0)
+        c[t + 1] = c[t] + g[t]
+    return c[1:]
+
+
+def _cross_drift(b: np.ndarray, way: float) -> np.ndarray:
+    """The drift of one coin per day (log), from its daily log closes b: after every close at which its 2-day average
+    crosses its 25-day average (of the closes with the drift so far), way x CROSS_MOVE over the next CROSS_DAYS days."""
+    n = len(b)
+    drift, y, added = np.zeros(n), b.copy(), 0.0
+    for d in range(n):
+        added += drift[d]
+        y[d] = b[d] + added
+        if d < 25:
+            continue
+        p = np.exp(y[d - 25:d + 1])
+        was, now = p[-3:-1].mean() - p[:-1].mean(), p[-2:].mean() - p[1:].mean()
+        side = 1.0 if was <= 0 < now else (-1.0 if was >= 0 > now else 0.0)
+        if side:
+            drift[d + 1:] = 0.0
+            drift[d + 1:d + 1 + CROSS_DAYS] = side * way * CROSS_MOVE / CROSS_DAYS
+    return drift
+
+
+def _repath(kl: pd.DataFrame, mk: pd.DataFrame, lp: np.ndarray) -> None:
+    """Give one coin's bars new closes 100 exp(lp) (in place): the open is the close before, each bar keeps the length
+    of its wicks, the dollar volume stays; missing hours hold the last close before them."""
+    o0, c0 = mk["open"].to_numpy(), mk["close"].to_numpy()
+    up, dn = mk["high"].to_numpy() / np.maximum(o0, c0), mk["low"].to_numpy() / np.minimum(o0, c0)
+    c = 100.0 * np.exp(lp)
+    o = np.r_[c[0], c[:-1]]
+    new = {"open": o, "high": np.maximum(o, c) * up, "low": np.minimum(o, c) * dn, "close": c}
+    gap = kl["is_gap"].to_numpy(dtype=bool)
+    buy = kl["taker_buy_volume"].to_numpy() / np.where(kl["volume"] > 0, kl["volume"], 1.0)
+    for k, x in new.items():
+        mk[k] = x
+        kl[k] = x
+    for i in np.nonzero(gap)[0]:
+        kl.iloc[i, [kl.columns.get_loc(k) for k in new]] = kl["close"].iloc[i - 1]
+    kl["volume"] = kl["quote_volume"] / kl["close"]
+    kl["taker_buy_volume"] = kl["volume"] * buy
+
+
+def _replant(tables: dict, kind: str, seed: int) -> None:
+    """The new price paths of a world of one of SECOND_KINDS (in place). "pairs": families of coins that move as one but
+    for a part of each coin's own that drifts away and comes back; "apart": the same families, but what has drifted away
+    drifts on; "cross" and "fall": every coin follows, or gives back, the crossings of its own averages for a week."""
+    rng = np.random.default_rng([20261223, 42, int(seed), 95])
+    n = len(tables[("klines", BTC)])
+    coins = range(1, SYN_N_COINS + 1)
+    logs = {j: np.log(tables[("mark_klines", f"C{j:02d}USDT")]["close"]) for j in coins}
+    if kind in ("pairs", "apart"):
+        own = _own_parts(kind, n, SYN_N_COINS, rng)
+        t0 = tables[("klines", BTC)].index
+        lead = {}
+        for j in coins:
+            f = (j - 1) // FAMILY
+            if f not in lead:                                  # the member of the family with the longest history
+                m = max(range(f * FAMILY + 1, min((f + 1) * FAMILY, SYN_N_COINS) + 1), key=lambda q: len(logs[q]))
+                lead[f] = logs[m].reindex(t0).ffill().bfill().to_numpy()
+            s = f"C{j:02d}USDT"
+            kl, mk = tables[("klines", s)], tables[("mark_klines", s)]
+            at = t0.get_indexer(kl.index)
+            _repath(kl, mk, lead[f][at] - np.log(100.0) + own[at, j - 1])
+        return
+    way = 1.0 if kind == "cross" else -1.0
+    for j in coins:
+        s = f"C{j:02d}USDT"
+        kl, mk = tables[("klines", s)], tables[("mark_klines", s)]
+        b = logs[j].to_numpy()
+        day = (np.asarray(kl.index.asi8) - kl.index[0].normalize().value) // (24 * HOUR_NS)
+        at23 = np.nonzero(kl.index.hour == 23)[0]
+        g = np.zeros(int(day[-1]) + 1)
+        g[day[at23]] = _cross_drift(b[at23], way)
+        _repath(kl, mk, b - np.log(100.0) + np.cumsum(g[day] / 24.0))
+
+
+synthetic_tables_own = synthetic_tables                # version 1's
+
+
+def synthetic_tables(kind: str = "same", seed: int = 1, **kw) -> tuple:  # noqa: F811
+    """Version 1's made-up worlds; for SECOND_KINDS one of them with nothing planted, its coins on new price paths."""
+    tables, sym = synthetic_tables_own(kind, seed, **kw)
+    if kind in SECOND_KINDS:
+        _replant(tables, kind, seed)
+    return tables, sym

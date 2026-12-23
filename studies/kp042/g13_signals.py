@@ -2,7 +2,8 @@
 
 The hold of a whole-book target, the late copy, the planted look-ahead of the tests and the rounding of the corners are
 COPIED from studies/kp040/g12_signals.py (not imported). New: the daily bars, the 28 indicators, the learning of P1, the
-volatility of P2, the two books and their controls. Nothing here prints a value.
+volatility of P2, the two books and their controls. Stage 1b added the second assistant's two rules at the end of the
+file; every function P1, P2 and their controls use is version 1's, byte for byte. Nothing here prints a value.
 
 Registered (defaults; the corners move every horizon, window and share to 0.8 x and 1.2 x):
   P1 kp042_p1_t_ctrend   arena T, BTCUSDT among the names. THE LEARNED TREND FACTOR (Fieberg, Liedtke, Poddig, Walker,
@@ -21,17 +22,30 @@ Registered (defaults; the corners move every horizon, window and share to 0.8 x 
                          of the last hourly bar of every calendar month, held one calendar month: each name long if it
                          rose over the month just ended, short if it fell, sized 40% / its ex-ante yearly volatility
                          (their equation 1), divided by the number of names.
-  G1, G2, G3             slots for the second assistant's published rules: NOT FILED (raise NotFiled) until the
-                         coordinator says so.
+  The second assistant's two (notes/gen013_published_gemini.md, sha256 9b1204cf...2cd403; stage 1b), word for word:
+  G1 kp042_g1_t_distance_pairs  arena T, BTCUSDT apart. DISTANCE PAIRS (Fil and Kristoufek 2020). In blocks of 240 hours
+                         from the arena's first hour: over the 480 hours before the block the 20 pairs of coins whose
+                         log prices, set to 0 at the first of them, stayed closest (least sum of squared differences);
+                         inside the block, every hour, the dearer coin of a pair is sold against the cheaper when their
+                         difference passes 2 of its own root mean squares, until it is back at 0, a leg leaves play or
+                         the block ends; 1 / 40 of equity a leg.
+  G2 kp042_g2_t_ma_crossover    arena T, BTCUSDT among the names. MA4(2, 25, 0, 1, 5) (Hudson and Urquhart 2021). At
+                         every daily close: a coin whose 2-day average crosses above its 25-day average is held long
+                         for 5 days, one whose average crosses below is held short for 5 days, then nothing until the
+                         next crossing; dir / N(t) of equity, N(t) the names in play.
+  G3                     an empty slot: NOT FILED (raises NotFiled).
 Controls (rule 7: the same rule with its claimed ingredient taken out):
   C-P1  P1's book, decisions and shares, sorted on the past 21-day return (the learned combination taken out)
   C-P2  P2's names and sizes, always long (the sign taken out)
+  C-G1  G1 with 20 pairs drawn at random from the same coins (default_rng(42)): the closeness taken out
+  C-G2  G2's holdings, always long (the side of the crossing taken out)
 Late copy (S5): W_late[t] = W[t - 720] where the name may be held at t, else 0.
 
-THE BOOK. The target of decision row d stands on rows d .. (the next decision row) - 1 of the weight series, and is
-executed one row later (the engine's convention). A name is set to 0 from the first of those rows at which it is not in
-play, and stays 0 until the next decision. A decision with fewer than 10 names in play is flat. The kernel's weight rule
-(omr.upipeline.uweights) is applied to the targets.
+THE BOOK of P1, P2 and their controls. The target of decision row d stands on rows d .. (the next decision row) - 1 of
+the weight series, and is executed one row later (the engine's convention). A name is set to 0 from the first of those
+rows at which it is not in play, and stays 0 until the next decision. A decision with fewer than 10 names in play is
+flat. The kernel's weight rule (omr.upipeline.uweights) is applied to the targets. The books of G1 and G2 are described
+at their builders.
 """
 from __future__ import annotations
 
@@ -83,8 +97,14 @@ HYPS = {
            "params": dict(WINDOWS, M=26, step=7, share=0.2)},
     "P2": {"name": "kp042_p2_t_tsmom", "arena": "T", "kind": "tsmom", "side": "sign", "control": "C-P2",
            "params": {"look": "month", "hold": "month", "com": 60.0, "target": 0.40, "min_known": 60}},
-    "G1": {"name": None, "arena": None, "kind": "slot", "control": "C-G1", "params": {}},
-    "G2": {"name": None, "arena": None, "kind": "slot", "control": "C-G2", "params": {}},
+    # The second assistant's two (stage 1b); the corners as its items 7 file them.
+    "G1": {"name": "kp042_g1_t_distance_pairs", "arena": "T", "kind": "pairs", "choose": "distance", "control": "C-G1",
+           "params": {"L_form": 480, "L_trade": 240, "tau": 2.0, "K": 20},
+           "corner08": {"L_form": 384, "L_trade": 192, "tau": 1.6},
+           "corner12": {"L_form": 576, "L_trade": 288, "tau": 2.4}},
+    "G2": {"name": "kp042_g2_t_ma_crossover", "arena": "T", "kind": "crossover", "side": "cross", "control": "C-G2",
+           "params": {"p": 2, "q": 25, "k": 5}, "corner08": {"p": 2, "q": 20, "k": 4},
+           "corner12": {"p": 2, "q": 30, "k": 6}},
     "G3": {"name": None, "arena": None, "kind": "slot", "control": "C-G3", "params": {}},
 }
 CONTROLS = {
@@ -92,8 +112,13 @@ CONTROLS = {
                                                                                     "share": 0.2}},
     "C-P2": {"name": "kp042_ctl_p2_always_long", "arena": "T", "kind": "tsmom", "side": "long",
              "params": {"look": "month", "hold": "month", "com": 60.0, "target": 0.40, "min_known": 60}},
-    "C-G1": {"name": None, "arena": None, "kind": "slot", "params": {}},
-    "C-G2": {"name": None, "arena": None, "kind": "slot", "params": {}},
+    "C-G1": {"name": "kp042_ctl_g1_random_pairs", "arena": "T", "kind": "pairs", "choose": "random",
+             "params": {"L_form": 480, "L_trade": 240, "tau": 2.0, "K": 20},
+             "corner08": {"L_form": 384, "L_trade": 192, "tau": 1.6},
+             "corner12": {"L_form": 576, "L_trade": 288, "tau": 2.4}},
+    "C-G2": {"name": "kp042_ctl_g2_always_long", "arena": "T", "kind": "crossover", "side": "long",
+             "params": {"p": 2, "q": 25, "k": 5}, "corner08": {"p": 2, "q": 20, "k": 4},
+             "corner12": {"p": 2, "q": 30, "k": 6}},
     "C-G3": {"name": None, "arena": None, "kind": "slot", "params": {}},
 }
 P1_FAMILY = ("P1", "C-P1")                            # read over the span that starts after P1's first full window
@@ -887,3 +912,209 @@ def build(store: G.Store, run: str, label: str = "default", leak: int = 0, lead:
     if sp["kind"] == "tsmom":
         return build_tsmom(store, run, label, leak=leak)
     raise ValueError(sp["kind"])
+
+
+# ================================================================ stage 1b: the second assistant's two rules
+# notes/gen013_published_gemini.md (sha256 9b1204cf796337b4130f2c678ccb6caf86fa043e6197016bf0c206ecb92cd403): items 3,
+# 4, 7 and 9 of "Rule G1" and of "Rule G2", word for word, with the coordinator's rulings of stage 1b (PLAN.md, 5.3 and
+# 5.4).
+# Every function above this line is version 1's, byte for byte; nothing below is used by P1, P2, C-P1 or C-P2 except the
+# two dispatchers at the end, which hand those runs to version 1's functions.
+PAIRS_SEED = 42                                       # C-G1's one generator (its item 9)
+SIGMA_MIN = 1e-12                                     # a pair without spread is no pair (its item 4)
+CUT_EVERY_DAYS = 7                                    # G2: every seventh daily decision row is a truncation cut
+
+
+def first_hour(ctx: dict):
+    """Hour 0 of G1's schedule: the row of the first hour of arena T's span (from the masks), or None."""
+    g, t = ctx["panel"].grid, G.t_span_start(ctx["panel"].store, ctx["mem"])
+    return None if t is None else int((t - g[0]) / G.HOUR)
+
+
+@_jit
+def _distances_impl(close, t0, n_form, names):
+    """For every pair a < b of the given columns (name order, so the pairs run in lexicographic order): the sum over the
+    formation hours u = t0 .. t0 + n_form - 1 of (P_a - P_b)^2, P = log(close(u) / close(t0))."""
+    m = len(names)
+    P = np.empty((n_form, m))
+    for a in range(m):
+        for u in range(n_form):
+            P[u, a] = np.log(close[t0 + u, names[a]] / close[t0, names[a]])
+    out = np.empty(m * (m - 1) // 2)
+    n = 0
+    for a in range(m):
+        for b in range(a + 1, m):
+            s = 0.0
+            for u in range(n_form):
+                s += (P[u, a] - P[u, b]) * (P[u, a] - P[u, b])
+            out[n] = s
+            n += 1
+    return out
+
+
+@_jit
+def _pair_states_impl(close, play, t0, first, last, i, j, sigma, tau, legs):
+    """The state of one pair at the close of every trading hour first .. last (its item 7), counted into legs: state -1
+    holds -1 leg of i and +1 leg of j, state +1 the mirror. z = (P_i - P_j) / sigma. From 0: z > tau opens -1, z < -tau
+    opens +1, only with both legs in play (ruling 2). From -1: z <= 0 closes; from +1: z >= 0 closes; a leg out of play
+    closes either. At `last`: 0. Returns (openings, hours held)."""
+    state, opened, held = 0, 0, 0
+    for t in range(first, min(last, close.shape[0] - 1) + 1):
+        if t == last or not (play[t, i] and play[t, j]):
+            state = 0
+        else:
+            z = (np.log(close[t, i] / close[t0, i]) - np.log(close[t, j] / close[t0, j])) / sigma
+            if state == 0:
+                if z > tau:
+                    state = -1
+                    opened += 1
+                elif z < -tau:
+                    state = 1
+                    opened += 1
+            elif (state == -1 and z <= 0.0) or (state == 1 and z >= 0.0):
+                state = 0
+        if state != 0:
+            legs[t, i] += state
+            legs[t, j] -= state
+            held += 1
+    return opened, held
+
+
+def build_pairs(store: G.Store, run: str, label: str, leak: int = 0, lead: int = 0) -> tuple:
+    """G1 (and C-G1): blocks b = 0, 1, ... from hour 0; formation hours L_trade b .. L_trade b + L_form - 1; the coins
+    in play (BTCUSDT apart) with a close at every formation hour; the K = min(20, number of pairs) pairs with the
+    smallest distance (ties by name) or, for C-G1, K pairs drawn from the same pairs without replacement by one
+    generator in block order; trading hours L_trade b + L_form .. + L_trade - 1, flat from the last; every leg 1 / (2K)
+    of equity.
+    lead (TESTS ONLY): the pairs are chosen by their distance over the TRADING hours to come."""
+    p = params_for(run, label)
+    ctx = context(store, leak=leak, closes_only=True)
+    close, play = np.ascontiguousarray(ctx["close"]), np.ascontiguousarray(ctx["alts"])
+    Tn, L, M, h0 = len(close), int(p["L_form"]), int(p["L_trade"]), first_hour(ctx)
+    W, legs = np.zeros(close.shape), np.zeros(close.shape, dtype=np.int64)
+    rng, random_pairs = np.random.default_rng(PAIRS_SEED), spec(run)["choose"] == "random"
+    blocks, rows = [], []
+    for t0 in range(0 if h0 is None else h0, 0 if h0 is None else Tn - L, M):
+        first, last = t0 + L, t0 + L + M - 1
+        form = slice(t0, first)
+        with np.errstate(invalid="ignore"):
+            names = np.nonzero(play[form].all(axis=0) & (close[form] > 0.0).all(axis=0))[0]
+        a, b = np.triu_indices(len(names), 1)
+        d = _distances_impl(close, t0, L, names)
+        sigma = np.sqrt(d / L)
+        key = d
+        if lead:                                               # an unknown close makes the pair's key unknown
+            key = np.full(len(d), np.nan) if last >= Tn else _distances_impl(close[t0:last + 1], 0, L + M, names) - d
+        pairs = np.nonzero((sigma > SIGMA_MIN) & np.isfinite(key))[0]      # the eligible pairs, in lexicographic order
+        K = min(int(p["K"]), len(pairs))
+        if random_pairs:
+            pick = pairs[rng.choice(len(pairs), size=K, replace=False)] if K else pairs
+        else:
+            pick = pairs[np.argsort(key[pairs], kind="stable")[:K]]
+        n_open, hours = 0, 0
+        for n in pick:
+            o, h = _pair_states_impl(close, play, t0, first, last, names[a[n]], names[b[n]], sigma[n], float(p["tau"]),
+                                     legs)
+            n_open, hours = n_open + o, hours + h
+        if K:
+            W[first:last + 1] = legs[first:last + 1] / (2.0 * K)
+        blocks.append({"t0": t0, "coins": len(names), "eligible_pairs": len(pairs), "K": K, "openings": n_open,
+                       "pair_hours": hours, "pairs": [(int(names[a[n]]), int(names[b[n]])) for n in pick]})
+        rows += [first] + ([last] if last < Tn else [])
+    W = UP.uweights(W)
+    if label == "late":
+        W = late_copy(W, play, False)
+    det = {"params": p, "panel": ctx["panel"], "rows": np.array(rows, dtype=np.int64), "second": "pairs", "play": play,
+           "close": ctx["close"], "random": random_pairs, "blocks": blocks,
+           "late_lag": LATE_LAG_H if label == "late" else None}
+    return W, ctx["symbols"], ctx["panel"].grid, det
+
+
+@_jit
+def _crossover_impl(P, play, p, q, k):
+    """dir of every coin after every daily close D (its item 7, in its order): not in play: dir = rem = 0; else, with
+    the q + 1 daily closes D - q .. D known: the timer first (rem - 1; dir 0 when rem reaches 0), then the crossover:
+    MA_p at or below MA_q the day before and above it now: +1 for k days; at or above, then below: -1 for k days.
+    Without those closes: dir = rem = 0. Returns (dir, crossovers up, crossovers down)."""
+    D, K = P.shape
+    out = np.zeros((D, K))
+    up, down = np.zeros((D, K), np.bool_), np.zeros((D, K), np.bool_)
+    for i in range(K):
+        x = P[:, i].copy()
+        side, rem = 0.0, 0
+        for d in range(D):
+            known = play[d, i] and _mean_last(x, d, q + 1) == _mean_last(x, d, q + 1)
+            if not known:
+                side, rem = 0.0, 0
+                continue
+            if rem > 0:
+                rem -= 1
+                if rem == 0:
+                    side = 0.0
+            s0, l0 = _mean_last(x, d - 1, p), _mean_last(x, d - 1, q)
+            s1, l1 = _mean_last(x, d, p), _mean_last(x, d, q)
+            if s0 <= l0 and s1 > l1:
+                side, rem = 1.0, k
+                up[d, i] = True
+            elif s0 >= l0 and s1 < l1:
+                side, rem = -1.0, k
+                down[d, i] = True
+            out[d, i] = side
+    return out, up, down
+
+
+def build_crossover(store: G.Store, run: str, label: str, leak: int = 0) -> tuple:
+    """G2 (and C-G2): at every daily close (the 23:00 bar) each name in play gets its dir (_crossover_impl); on the rows
+    from that close to the next one a name in play holds dir / N(t), N(t) the names in play at that row, any other 0.
+    C-G2: the same holdings, always long (|w|)."""
+    p = params_for(run, label)
+    ctx = context(store, leak=leak, closes_only=True)
+    play, P = ctx["inplay"], ctx["daily"][0]
+    Tn = len(play)
+    dirs, up, down = _crossover_impl(np.ascontiguousarray(P), np.ascontiguousarray(play[23::24][:len(P)]), int(p["p"]),
+                                     int(p["q"]), int(p["k"]))
+    day = (np.arange(Tn) + 1) // 24 - 1                        # the last day whose 23:00 bar has closed at this row
+    held = np.where((day >= 0)[:, None], dirs[np.maximum(day, 0)] if len(P) else 0.0, 0.0)
+    N = np.maximum(play.sum(axis=1), 1)[:, None]
+    W = np.where(play, held / N, 0.0)
+    if spec(run)["side"] == "long":
+        W = np.abs(W)
+    W = UP.uweights(W)
+    if label == "late":
+        W = late_copy(W, play, False)
+    start = np.nonzero((ctx["panel"].grid.hour == 23) & ctx["unit_known"])[0]
+    rows = np.arange(start[0], Tn, 24 * CUT_EVERY_DAYS) if len(start) else np.zeros(0, dtype=np.int64)
+    det = {"params": p, "panel": ctx["panel"], "rows": rows, "second": "crossover", "play": play, "close": ctx["close"],
+           "long_only": spec(run)["side"] == "long", "up": up, "down": down,
+           "late_lag": LATE_LAG_H if label == "late" else None}
+    return W, ctx["symbols"], ctx["panel"].grid, det
+
+
+# ---------------------------------------------------------------- the dispatchers (stage 1b)
+params_own, build_own = params_for, build             # version 1's, for P1, P2, their controls and the empty slot
+
+
+def params_for(run: str, label: str) -> dict:  # noqa: F811
+    """Version 1's params_for for P1, P2 and their controls; for G1, G2 and theirs the defaults, and the corners as its
+    items 7 file them."""
+    sp = spec(run)
+    if sp["kind"] not in ("pairs", "crossover"):
+        return params_own(run, label)
+    return dict(sp["params"], **({} if label in ("default", "late") else sp[label]))
+
+
+def build(store: G.Store, run: str, label: str = "default", leak: int = 0, lead: int = 0) -> tuple:  # noqa: F811
+    """(W on the panel grid, symbols, grid, detail) of one evaluation: version 1's build for P1, P2, their controls and
+    the empty slot; build_pairs for G1 and C-G1, build_crossover for G2 and C-G2. leak, lead: TESTS ONLY."""
+    kind = spec(run)["kind"]
+    if kind not in ("pairs", "crossover"):
+        return build_own(store, run, label, leak=leak, lead=lead)
+    if label not in LABELS:
+        raise ValueError(label)
+    if store is None or store.arena != "T":
+        raise ValueError(f"{run} needs a store of arena T")
+    if kind == "pairs":
+        return build_pairs(store, run, label, leak=leak, lead=lead)
+    if lead:
+        raise ValueError("lead: only for P1, G1 and C-G1")
+    return build_crossover(store, run, label, leak=leak)

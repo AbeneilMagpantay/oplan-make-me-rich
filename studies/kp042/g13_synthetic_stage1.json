@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T22:31:40Z",
+ "at": "2026-12-23T02:10:30Z",
  "checks": [
   {
    "check": "T0a klines: last row kept 2022-06-30 23:00, later rows in the source dropped",
@@ -107,8 +107,48 @@
    "pass": true
   },
   {
-   "check": "T0v the second assistant's slots raise NotFiled",
-   "detail": "['G1', 'G2', 'G3', 'C-G1', 'C-G2', 'C-G3']",
+   "check": "T0v the empty slot G3 (and its control) raises NotFiled; G1, G2 and their controls are filed in arena T",
+   "detail": "['G3', 'C-G3']",
+   "pass": true
+  },
+  {
+   "check": "T0w a pair's states on a hand-made path: 2.0 does not open and 2.1 does, at 0 or across it closes (and does not open the other way in the same hour), a leg out of play closes and does not open, open again after it, flat in the last hour; the second leg the mirror of the first",
+   "detail": "[0, 0, 0, -1, -1, 0, 1, 1, 0, -1, 0, -1, -1, 0, 1, 0], 5 openings, 8 hours",
+   "pass": true
+  },
+  {
+   "check": "T0x the distances equal direct sums, pairs in lexicographic order, the same path at another price at distance 0; one generator drawn in block order gives a block the same pairs whatever comes later",
+   "detail": "largest difference 2.8e-17",
+   "pass": true
+  },
+  {
+   "check": "T0y the crossover on hand-made closes (averages of 2 and 4 days, 3 days held): long after the closes of the crossing day and of the next two, then nothing, short after the opposite crossing; a day out of play or without its known closes sets the coin back to nothing; a crossing on a day out of play starts nothing",
+   "detail": "[[0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, -1, -1, -1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, -1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, 0, 0, 0, 0]]",
+   "pass": true
+  },
+  {
+   "check": "T0z the corners as filed: G1 384 / 192 / 1.6 and 576 / 288 / 2.4 with 20 pairs, G2 2 / 20 / 4 and 2 / 30 / 6; the controls as their rules; the late copy at the defaults",
+   "detail": "",
+   "pass": true
+  },
+  {
+   "check": "T0A the made-up worlds of version 1 are unchanged, bit for bit (two of them)",
+   "detail": "{'same:1': True, 'wild:171': True}",
+   "pass": true
+  },
+  {
+   "check": "T0B G1, C-G1, G2 and C-G2 equal a slow reference that reads the filed text hour by hour, on three worlds, for the defaults and both corners: no row differs by more than 1e-12",
+   "detail": "(rows differing, rows held) {'same:121 default': {'G1 default': (0, 18367), 'C-G1 default': (0, 18198), 'G2 default': (0, 18097), 'C-G2 default': (0, 18097)}, 'pairs:122 corner08': {'G1 corner08': (0, 18503), 'C-G1 corner08': (0, 18503), 'G2 corner08': (0, 17881), 'C-G2 corner08': (0, 17881)}, 'cross:123 corner12': {'G1 corner12': (0, 18077), 'C-G1 corner12': (0, 17133), 'G2 corner12': (0, 17185), 'C-G2 corner12': (0, 17185)}}",
+   "pass": true
+  },
+  {
+   "check": "T0D a world whose first twenty coins come in twins (one path at two prices): in at least 20 blocks the 20th and 21st smallest distances are equal and the names decide; G1 and C-G1 (which never draws a twin pair) still equal the slow reference",
+   "detail": "53 of 78 blocks; {'G1 default': 0, 'C-G1 default': 0}",
+   "pass": true
+  },
+  {
+   "check": "T0C the row-level checks of G1, G2 and their controls (default and late) agree with the books and catch one coin dropped for one hour and one hour with its sides turned",
+   "detail": "[(True, 1, 1), (True, 1, 1), (True, 1, 1), (True, 1, 1), (True, 1, 1), (True, 1, 1), (True, 1, 1), (True, 1, 1)]",
    "pass": true
   },
   {
@@ -127,6 +167,16 @@
    "pass": true
   },
   {
+   "check": "T1 G1 in the pairs world: clears S2 and beats its control by 1.000 after AND before costs",
+   "detail": "{'world': 'pairs:114', 'rule': 'G1', 'sharpe': 5.259, 'before': 6.756, 'control': 1.294, 'control_before': 2.001, 'floor': 1.611, 'first_bar': True, 'S4': 3.965, 'S4_before': 4.755, 'decisions_with_no_slope_above_zero': None}",
+   "pass": true
+  },
+  {
+   "check": "T1 G2 in the cross world: clears S2 and beats its control by 1.000 after AND before costs",
+   "detail": "{'world': 'cross:115', 'rule': 'G2', 'sharpe': 2.525, 'before': 2.73, 'control': 1.231, 'control_before': 1.354, 'floor': 1.611, 'first_bar': True, 'S4': 1.294, 'S4_before': 1.376, 'decisions_with_no_slope_above_zero': None}",
+   "pass": true
+  },
+  {
    "check": "T2 P1: 20 worlds with nothing planted: mean before costs within 0.5 of 0, mean after within 0.5 of minus the drag its turnover implies, the fall within 0.10 of that drag, S2 in at most 2 of 20",
    "detail": "{'worlds': 20, 'mean_before': -0.439, 'sd_before': 0.836, 'mean_after': -1.032, 'min_after': -2.627, 'max_after': 0.322, 'mean_drag_from_turnover': 0.594, 'S2_cleared': 0, 'mean_avg_net': -0.0, 'mean_avg_gross': 0.991, 'decisions': 1740, 'decisions_with_no_slope_above_zero': 979, 'share': 0.563, 'mean_slopes_above_zero': 1.725}",
    "pass": true
@@ -142,78 +192,153 @@
    "pass": true
   },
   {
+   "check": "T2 G1: 20 worlds with nothing planted: mean before costs within 0.5 of 0, mean after within 0.5 of minus the drag its turnover implies, the fall within 0.10 of that drag, S2 in at most 2 of 20",
+   "detail": "{'worlds': 20, 'mean_before': -0.316, 'sd_before': 0.582, 'mean_after': -1.616, 'min_after': -2.784, 'max_after': -0.459, 'mean_drag_from_turnover': 1.3, 'S2_cleared': 0, 'mean_avg_net': -0.0, 'mean_avg_gross': 0.476}",
+   "pass": true
+  },
+  {
+   "check": "T2 C-G1: 20 worlds with nothing planted: mean before costs within 0.5 of 0, mean after within 0.5 of minus the drag its turnover implies, the fall within 0.10 of that drag",
+   "detail": "{'worlds': 20, 'mean_before': 0.041, 'sd_before': 0.526, 'mean_after': -0.822, 'min_after': -1.802, 'max_after': -0.008, 'mean_drag_from_turnover': 0.864, 'S2_cleared': 0, 'mean_avg_net': -0.0, 'mean_avg_gross': 0.346}",
+   "pass": true
+  },
+  {
+   "check": "T2 G2: 20 worlds with nothing planted: mean before costs within 0.5 of 0, mean after within 0.5 of minus the drag its turnover implies, the fall within 0.10 of that drag, S2 in at most 2 of 20",
+   "detail": "{'worlds': 20, 'mean_before': -0.1, 'sd_before': 0.474, 'mean_after': -0.42, 'min_after': -1.305, 'max_after': 0.466, 'mean_drag_from_turnover': 0.321, 'S2_cleared': 0, 'mean_avg_net': 0.001, 'mean_avg_gross': 0.301}",
+   "pass": true
+  },
+  {
    "check": "T3 honest P1 default (1 of 3): truncation test and hold check pass",
-   "detail": "73 of 219 cuts (90 monthly and month-end, 20 random, 1 entries, 113 decisions), 21889 rows held, 67.0 s",
+   "detail": "73 of 219 cuts (90 monthly and month-end, 20 random, 1 entries, 113 decisions), 21889 rows held, 56.2 s",
    "pass": true
   },
   {
    "check": "T3 honest P1 default (2 of 3): truncation test and hold check pass",
-   "detail": "73 of 219 cuts (90 monthly and month-end, 20 random, 1 entries, 113 decisions), 21889 rows held, 67.1 s",
+   "detail": "73 of 219 cuts (90 monthly and month-end, 20 random, 1 entries, 113 decisions), 21889 rows held, 55.2 s",
    "pass": true
   },
   {
    "check": "T3 honest P1 default (3 of 3): truncation test and hold check pass",
-   "detail": "73 of 219 cuts (90 monthly and month-end, 20 random, 1 entries, 113 decisions), 21889 rows held, 67.5 s",
+   "detail": "73 of 219 cuts (90 monthly and month-end, 20 random, 1 entries, 113 decisions), 21889 rows held, 57.2 s",
    "pass": true
   },
   {
    "check": "T3 honest P1 late (1 of 3): truncation test and hold check pass",
-   "detail": "72 of 215 cuts (90 monthly and month-end, 20 random, 1 entries, 109 decisions), 21889 rows held, 66.2 s",
+   "detail": "72 of 215 cuts (90 monthly and month-end, 20 random, 1 entries, 109 decisions), 21889 rows held, 58.3 s",
    "pass": true
   },
   {
    "check": "T3 honest P1 late (2 of 3): truncation test and hold check pass",
-   "detail": "72 of 215 cuts (90 monthly and month-end, 20 random, 1 entries, 109 decisions), 21889 rows held, 68.4 s",
+   "detail": "72 of 215 cuts (90 monthly and month-end, 20 random, 1 entries, 109 decisions), 21889 rows held, 61.6 s",
    "pass": true
   },
   {
    "check": "T3 honest P1 late (3 of 3): truncation test and hold check pass",
-   "detail": "71 of 215 cuts (90 monthly and month-end, 20 random, 1 entries, 109 decisions), 21889 rows held, 67.4 s",
+   "detail": "71 of 215 cuts (90 monthly and month-end, 20 random, 1 entries, 109 decisions), 21889 rows held, 57.8 s",
    "pass": true
   },
   {
    "check": "T3 honest P1 corner12 (1 of 3): truncation test and hold check pass",
-   "detail": "69 of 207 cuts (90 monthly and month-end, 20 random, 1 entries, 99 decisions), 21889 rows held, 61.3 s",
+   "detail": "69 of 207 cuts (90 monthly and month-end, 20 random, 1 entries, 99 decisions), 21889 rows held, 49.5 s",
    "pass": true
   },
   {
    "check": "T3 honest P1 corner12 (2 of 3): truncation test and hold check pass",
-   "detail": "69 of 207 cuts (90 monthly and month-end, 20 random, 1 entries, 99 decisions), 21889 rows held, 59.0 s",
+   "detail": "69 of 207 cuts (90 monthly and month-end, 20 random, 1 entries, 99 decisions), 21889 rows held, 53.6 s",
    "pass": true
   },
   {
    "check": "T3 honest P1 corner12 (3 of 3): truncation test and hold check pass",
-   "detail": "69 of 207 cuts (90 monthly and month-end, 20 random, 1 entries, 99 decisions), 21889 rows held, 58.2 s",
+   "detail": "69 of 207 cuts (90 monthly and month-end, 20 random, 1 entries, 99 decisions), 21889 rows held, 51.8 s",
    "pass": true
   },
   {
    "check": "T3 honest C-P1 default (1 of 2): truncation test and hold check pass",
-   "detail": "110 of 219 cuts (90 monthly and month-end, 20 random, 1 entries, 113 decisions), 21889 rows held, 65.8 s",
+   "detail": "110 of 219 cuts (90 monthly and month-end, 20 random, 1 entries, 113 decisions), 21889 rows held, 52.6 s",
    "pass": true
   },
   {
    "check": "T3 honest C-P1 default (2 of 2): truncation test and hold check pass",
-   "detail": "109 of 219 cuts (90 monthly and month-end, 20 random, 1 entries, 113 decisions), 21889 rows held, 60.3 s",
+   "detail": "109 of 219 cuts (90 monthly and month-end, 20 random, 1 entries, 113 decisions), 21889 rows held, 61.0 s",
    "pass": true
   },
   {
    "check": "T3 honest P2 default (1 of 1): truncation test and hold check pass",
-   "detail": "110 of 110 cuts (90 monthly and month-end, 20 random, 1 entries, 27 decisions), 21889 rows held, 58.4 s",
+   "detail": "110 of 110 cuts (90 monthly and month-end, 20 random, 1 entries, 27 decisions), 21889 rows held, 52.6 s",
    "pass": true
   },
   {
    "check": "T3 honest P2 late (1 of 1): truncation test and hold check pass",
-   "detail": "127 of 127 cuts (90 monthly and month-end, 20 random, 1 entries, 26 decisions), 21889 rows held, 68.7 s",
+   "detail": "127 of 127 cuts (90 monthly and month-end, 20 random, 1 entries, 26 decisions), 21889 rows held, 61.2 s",
    "pass": true
   },
   {
    "check": "T3 honest P2 corner08 (1 of 1): truncation test and hold check pass",
-   "detail": "142 of 142 cuts (90 monthly and month-end, 20 random, 1 entries, 33 decisions), 21889 rows held, 76.2 s",
+   "detail": "142 of 142 cuts (90 monthly and month-end, 20 random, 1 entries, 33 decisions), 21889 rows held, 64.8 s",
    "pass": true
   },
   {
    "check": "T3 honest C-P2 default (1 of 1): truncation test and hold check pass",
-   "detail": "110 of 110 cuts (90 monthly and month-end, 20 random, 1 entries, 27 decisions), 21889 rows held, 57.7 s",
+   "detail": "110 of 110 cuts (90 monthly and month-end, 20 random, 1 entries, 27 decisions), 21889 rows held, 51.1 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G1 default (1 of 2): truncation test and hold check pass",
+   "detail": "132 of 264 cuts (90 monthly and month-end, 20 random, 78 entries, 155 decisions), 21889 rows held, 69.3 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G1 default (2 of 2): truncation test and hold check pass",
+   "detail": "132 of 264 cuts (90 monthly and month-end, 20 random, 78 entries, 155 decisions), 21889 rows held, 68.7 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G1 late (1 of 2): truncation test and hold check pass",
+   "detail": "129 of 258 cuts (90 monthly and month-end, 20 random, 75 entries, 149 decisions), 21889 rows held, 75.0 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G1 late (2 of 2): truncation test and hold check pass",
+   "detail": "129 of 258 cuts (90 monthly and month-end, 20 random, 75 entries, 149 decisions), 21889 rows held, 79.6 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G1 corner08 (1 of 2): truncation test and hold check pass",
+   "detail": "151 of 302 cuts (90 monthly and month-end, 20 random, 98 entries, 193 decisions), 21889 rows held, 99.2 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G1 corner08 (2 of 2): truncation test and hold check pass",
+   "detail": "151 of 302 cuts (90 monthly and month-end, 20 random, 98 entries, 193 decisions), 21889 rows held, 97.6 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest C-G1 default (1 of 2): truncation test and hold check pass",
+   "detail": "136 of 272 cuts (90 monthly and month-end, 20 random, 78 entries, 155 decisions), 21889 rows held, 85.6 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest C-G1 default (2 of 2): truncation test and hold check pass",
+   "detail": "136 of 272 cuts (90 monthly and month-end, 20 random, 78 entries, 155 decisions), 21889 rows held, 77.7 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G2 default (1 of 1): truncation test and hold check pass",
+   "detail": "227 of 227 cuts (90 monthly and month-end, 20 random, 10 entries, 114 decisions), 21889 rows held, 114.1 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G2 late (1 of 1): truncation test and hold check pass",
+   "detail": "223 of 223 cuts (90 monthly and month-end, 20 random, 10 entries, 109 decisions), 21889 rows held, 135.6 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest G2 corner12 (1 of 1): truncation test and hold check pass",
+   "detail": "227 of 227 cuts (90 monthly and month-end, 20 random, 10 entries, 114 decisions), 21889 rows held, 142.4 s",
+   "pass": true
+  },
+  {
+   "check": "T3 honest C-G2 default (1 of 1): truncation test and hold check pass",
+   "detail": "227 of 227 cuts (90 monthly and month-end, 20 random, 10 entries, 114 decisions), 21889 rows held, 150.8 s",
    "pass": true
   },
   {
@@ -247,6 +372,36 @@
    "pass": true
   },
   {
+   "check": "T3 leak: G1 with the in-play mask a month early is caught",
+   "detail": "25 of 26 cuts differ; first 2020-06-20 00:00:00+00:00",
+   "pass": true
+  },
+  {
+   "check": "T3 leak: G2 with the in-play mask a month early is caught",
+   "detail": "23 of 23 cuts differ; first 2020-04-30 23:00:00+00:00",
+   "pass": true
+  },
+  {
+   "check": "T3 leak: G1 with every price read one row ahead is caught",
+   "detail": "24 of 26 cuts differ; first 2020-06-20 00:00:00+00:00",
+   "pass": true
+  },
+  {
+   "check": "T3 leak: G1 with its pairs chosen by the trading hours to come is caught",
+   "detail": "22 of 25 cuts differ; first 2020-09-22 21:00:00+00:00",
+   "pass": true
+  },
+  {
+   "check": "T3 leak: G2 with every price read one row ahead is caught",
+   "detail": "23 of 23 cuts differ; first 2020-04-30 23:00:00+00:00",
+   "pass": true
+  },
+  {
+   "check": "T3 leak: C-G1 with draws that depend on where the data end is caught",
+   "detail": "31 of 31 cuts differ",
+   "pass": true
+  },
+  {
    "check": "T4 five flip worlds (what six indicators do changes sign at random every week): the copy of P1 that learns from the RUNNING week clears S2 in at least 4 of 5, the correct P1 in at most 1 of 5 and its mean before costs is within 1.2 of 0",
    "detail": "mean before costs 0.154; [{'seed': 141, 'right': -0.442, 'right_before': -0.299, 'running_week': 2.656, 'S2_right': False, 'S2_wrong': True}, {'seed': 142, 'right': 0.337, 'right_before': 0.499, 'running_week': 2.858, 'S2_right': False, 'S2_wrong': True}, {'seed': 143, 'right': 0.239, 'right_before': 0.409, 'running_week': 3.73, 'S2_right': False, 'S2_wrong': True}, {'seed': 144, 'right': -0.36, 'right_before': -0.201, 'running_week': 3.158, 'S2_right': False, 'S2_wrong': True}, {'seed': 145, 'right': 0.222, 'right_before': 0.363, 'running_week': 3.391, 'S2_right': False, 'S2_wrong': True}]",
    "pass": true
@@ -267,6 +422,16 @@
    "pass": true
   },
   {
+   "check": "T4 five worlds with nothing planted: G1 with its pairs chosen by their distance over the TRADING hours to come clears S2 in at least 4 of 5, the correct book in at most 1 of 5",
+   "detail": "[{'seed': 156, 'right': -1.126, 'wrong': 7.158, 'S2_right': False, 'S2_wrong': True}, {'seed': 157, 'right': -1.294, 'wrong': 8.568, 'S2_right': False, 'S2_wrong': True}, {'seed': 158, 'right': 0.114, 'wrong': 8.945, 'S2_right': False, 'S2_wrong': True}, {'seed': 159, 'right': -1.407, 'wrong': 8.68, 'S2_right': False, 'S2_wrong': True}, {'seed': 160, 'right': -2.272, 'wrong': 8.835, 'S2_right': False, 'S2_wrong': True}]",
+   "pass": true
+  },
+  {
+   "check": "T4 five worlds with nothing planted: G2 held one day EARLY (during the day whose close it reads) clears S2 in at least 4 of 5, the correct book in at most 1 of 5",
+   "detail": "[{'seed': 156, 'right': -0.151, 'wrong': 6.05, 'S2_right': False, 'S2_wrong': True}, {'seed': 157, 'right': -1.595, 'wrong': 6.925, 'S2_right': False, 'S2_wrong': True}, {'seed': 158, 'right': -0.918, 'wrong': 6.382, 'S2_right': False, 'S2_wrong': True}, {'seed': 159, 'right': -0.794, 'wrong': 5.445, 'S2_right': False, 'S2_wrong': True}, {'seed': 160, 'right': 0.731, 'wrong': 6.793, 'S2_right': False, 'S2_wrong': True}]",
+   "pass": true
+  },
+  {
    "check": "T5 P2 where a month's move is half undone in the month after: below 0 in each of three worlds, mean at most -1.0",
    "detail": "{161: -3.041, 162: -3.129, 163: -2.416}, mean -2.862",
    "pass": true
@@ -274,6 +439,16 @@
   {
    "check": "T5 one coin with ten times the volatility: its mean share of the P2 book's risk lies between 0.5 / S and 2 / S, where equal notional amounts would give it more than 0.2",
    "detail": "{'months': 26, 'names': 29.923, 'share_of_risk': 0.0321, 'share_times_names': 0.959, 'share_at_equal_notional': 0.263}",
+   "pass": true
+  },
+  {
+   "check": "T5 G1 where a gap between two coins goes on opening: below 0 in each of three worlds, mean at most -1.0",
+   "detail": "{164: -4.46, 165: -3.432, 166: -3.202}, mean -3.698",
+   "pass": true
+  },
+  {
+   "check": "T5 G2 where a coin gives a crossing back within the week: below 0 in each of three worlds, mean at most -1.0",
+   "detail": "{167: -5.569, 168: -5.353, 169: -6.277}, mean -5.733",
    "pass": true
   },
   {
@@ -342,8 +517,8 @@
    "pass": true
   },
   {
-   "check": "T7 determinism: two runs of the runner on one made-up world with P1's mechanism planted give identical logs (time fields aside); the slots are logged not_filed; P1's follow-ups run in their order",
-   "detail": "[('P1', 'default', 'ok'), ('P2', 'default', 'ok'), ('G1', 'default', 'not_filed'), ('G2', 'default', 'not_filed'), ('G3', 'default', 'not_filed'), ('C-P1', 'default', 'ok'), ('P1', 'late', 'ok'), ('P1', 'corner08', 'ok'), ('P1', 'corner12', 'ok')]",
+   "check": "T7 determinism: two runs of the runner on one made-up world with P1's mechanism planted give identical logs (time fields aside); G3 is logged not_filed; the follow-ups run in their order",
+   "detail": "[('P1', 'default', 'ok'), ('P2', 'default', 'ok'), ('G1', 'default', 'ok'), ('G2', 'default', 'ok'), ('G3', 'default', 'not_filed'), ('C-P1', 'default', 'ok'), ('P1', 'late', 'ok'), ('P1', 'corner08', 'ok'), ('P1', 'corner12', 'ok')]",
    "pass": true
   },
   {
@@ -417,6 +592,11 @@
    "pass": true
   },
   {
+   "check": "T8r four rules through the first bar with G3 not filed: G1 (2.6) and G2 (2.4) are followed in full, P2 (2.2) to its late copy at the 14th evaluation",
+   "detail": "[('C-G1', 'default'), ('G1', 'late'), ('G1', 'corner08'), ('G1', 'corner12'), ('C-G2', 'default'), ('G2', 'late'), ('G2', 'corner08'), ('G2', 'corner12'), ('C-P2', 'default'), ('P2', 'late')]",
+   "pass": true
+  },
+  {
    "check": "T8o the four outcomes: CLOSED; UNRESOLVED_FAULT (a default void; a control fault; and a fault BESIDE a hypothesis that clears S0 to S6); UNRESOLVED_BUDGET; PASS",
    "detail": "",
    "pass": true
@@ -432,21 +612,26 @@
    "pass": true
   },
   {
-   "check": "T9 end to end on a made-up world (P2's mechanism planted): every row is the one the order names, at most 14 evaluations, the chain verifies, the truncation test in its registered form, an outcome is given",
-   "detail": "CLOSED, 5 evaluations, 1307.9 s; [['P1', 'default', 'ok', 23.154, 498, 414.0], ['P2', 'default', 'ok', 9.108, 389, 194.9], ['G1', 'default', 'not_filed', None, None, 0.0], ['G2', 'default', 'not_filed', None, None, 0.0], ['G3', 'default', 'not_filed', None, None, 0.0], ['C-P1', 'default', 'ok', 23.629, 498, 274.6], ['C-P2', 'default', 'ok', 0.889, 389, 212.8], ['P2', 'late', 'ok', 8.765, 406, 210.3]]",
+   "check": "T9 end to end on the made-up world trend:3 (P2's mechanism planted): every row is the one the order names, at most 14 evaluations, the chain verifies, the truncation test in its registered form, an outcome is given",
+   "detail": "CLOSED, 7 evaluations, 1952.2 s; [['P1', 'default', 'ok', 23.154, 498, 482.8], ['P2', 'default', 'ok', 9.108, 389, 227.1], ['G1', 'default', 'ok', -5.892, 542, 356.0], ['G2', 'default', 'ok', 0.354, 503, 284.1], ['G3', 'default', 'not_filed', None, None, 0.0], ['C-P1', 'default', 'ok', 23.629, 498, 243.7], ['C-P2', 'default', 'ok', 0.889, 389, 175.9], ['P2', 'late', 'ok', 8.765, 406, 178.5]]",
+   "pass": true
+  },
+  {
+   "check": "T9 end to end on the made-up world pairs:3 (G1's mechanism planted): every row is the one the order names, at most 14 evaluations, the chain verifies, the truncation test in its registered form, an outcome is given",
+   "detail": "PASS, 8 evaluations, 2373.0 s; [['P1', 'default', 'ok', -0.689, 498, 343.8], ['P2', 'default', 'ok', 0.252, 389, 156.5], ['G1', 'default', 'ok', 3.776, 551, 240.5], ['G2', 'default', 'ok', -1.932, 501, 248.9], ['G3', 'default', 'not_filed', None, None, 0.0], ['C-G1', 'default', 'ok', 0.437, 552, 335.4], ['G1', 'late', 'ok', -1.052, 544, 351.3], ['G1', 'corner08', 'ok', 3.283, 573, 366.3], ['G1', 'corner12', 'ok', 3.018, 541, 329.4]]",
    "pass": true
   }
  ],
  "files_sha256": {
-  "README.md": "d0ecdc111158a20b67bde8bb0feeb4253f85358cd53e2e4cbc47da84f3696644",
-  "g13_counts.py": "2ca8f780ff90cb58ea2ff295264242c76733d7ca73ff9235c1d63c25f3c6a4f5",
-  "g13_eval.py": "65cf3a9d70fc5df0aaf9acc23d10fcd241add9c887d249a574283d4c4b5dfa1e",
-  "g13_harness.py": "518028582475fdfec310a27a579c9696867cb85be54903f516b4beeb2d0730ce",
-  "g13_panel.py": "e6eb06a81623fb8b671b4be99549422d6970afc1fc92e5f3e3608da5d485b6a6",
-  "g13_precheck.py": "65a634e9a01fdc711a3618aa81959e42d494cd213d9622d8d64bfb698284a08f",
+  "README.md": "7b5ca97dad5f7b94574a730242a894b5a82710b3ec0cdccd52307c957ef3549c",
+  "g13_counts.py": "c1c84bbf41f112812194793d928c4e4b8da065b6b95a95ff6c3012cd82049b69",
+  "g13_eval.py": "24a6c872beee10e0c54e5b0bc919fbc0bec8bded4f5a98837a1c9e5d47c5da69",
+  "g13_harness.py": "e0a44d61e80b0774aba074ecad5f58eeebd4fe6768e3315c6e46fdcb58a6524b",
+  "g13_panel.py": "9250dd55fc9e71fcb152bc29829bb8d618ef1d5c02bb32485a554e02ca869df2",
+  "g13_precheck.py": "53f8570269f94b04e9d9a97d08f890952039f3562ca2a0c31243ffe0570614b6",
   "g13_run.py": "7063508267b5357248be5e64501d419a8361adebf4f566ca1e86107b9cc35d8d",
-  "g13_signals.py": "eda1f9bd0b67e795235e1a356510c0653cc64fcb46c7f7e8046c64f025f90971",
-  "g13_synthetic_tests.py": "09dad2493bc2ffb0e739a13fb160f0c62213c9b49473b34ea02d299f4281c489"
+  "g13_signals.py": "2112f6c8dfc214834aebd012998b77c4d3c3cdbccde432d99ce291b3c5c3c4df",
+  "g13_synthetic_tests.py": "514fa67e75319d66cee69d49628020f1292ca0aa8ecd0968ffed460c123d768d"
  },
  "info_made_up_worlds": {
   "T1 combo": {
@@ -461,6 +646,32 @@
    "rule": "P1",
    "sharpe": 4.579,
    "world": "combo:111"
+  },
+  "T1 cross": {
+   "S4": 1.294,
+   "S4_before": 1.376,
+   "before": 2.73,
+   "control": 1.231,
+   "control_before": 1.354,
+   "decisions_with_no_slope_above_zero": null,
+   "first_bar": true,
+   "floor": 1.611,
+   "rule": "G2",
+   "sharpe": 2.525,
+   "world": "cross:115"
+  },
+  "T1 pairs": {
+   "S4": 3.965,
+   "S4_before": 4.755,
+   "before": 6.756,
+   "control": 1.294,
+   "control_before": 2.001,
+   "decisions_with_no_slope_above_zero": null,
+   "first_bar": true,
+   "floor": 1.611,
+   "rule": "G1",
+   "sharpe": 5.259,
+   "world": "pairs:114"
   },
   "T1 trend": {
    "S4": 5.934,
@@ -489,6 +700,30 @@
    "world": "turned:112"
   },
   "T2": {
+   "C-G1": {
+    "S2_cleared": 0,
+    "max_after": -0.008,
+    "mean_after": -0.822,
+    "mean_avg_gross": 0.346,
+    "mean_avg_net": -0.0,
+    "mean_before": 0.041,
+    "mean_drag_from_turnover": 0.864,
+    "min_after": -1.802,
+    "sd_before": 0.526,
+    "worlds": 20
+   },
+   "C-G2": {
+    "S2_cleared": 0,
+    "max_after": 1.121,
+    "mean_after": 0.332,
+    "mean_avg_gross": 0.3,
+    "mean_avg_net": 0.3,
+    "mean_before": 0.476,
+    "mean_drag_from_turnover": 0.144,
+    "min_after": -0.552,
+    "sd_before": 0.498,
+    "worlds": 20
+   },
    "C-P1": {
     "S2_cleared": 0,
     "max_after": 1.222,
@@ -511,6 +746,30 @@
     "mean_drag_from_turnover": 0.007,
     "min_after": -0.898,
     "sd_before": 0.613,
+    "worlds": 20
+   },
+   "G1": {
+    "S2_cleared": 0,
+    "max_after": -0.459,
+    "mean_after": -1.616,
+    "mean_avg_gross": 0.476,
+    "mean_avg_net": -0.0,
+    "mean_before": -0.316,
+    "mean_drag_from_turnover": 1.3,
+    "min_after": -2.784,
+    "sd_before": 0.582,
+    "worlds": 20
+   },
+   "G2": {
+    "S2_cleared": 0,
+    "max_after": 0.466,
+    "mean_after": -0.42,
+    "mean_avg_gross": 0.301,
+    "mean_avg_net": 0.001,
+    "mean_before": -0.1,
+    "mean_drag_from_turnover": 0.321,
+    "min_after": -1.305,
+    "sd_before": 0.474,
     "worlds": 20
    },
    "P1": {
@@ -543,6 +802,406 @@
    }
   },
   "T2 worlds": [
+   {
+    "S2": false,
+    "after": -1.2679189535945834,
+    "avg_gross": 0.3348164049631034,
+    "avg_net": -0.00014817281605098047,
+    "before": -0.413219715838545,
+    "drag": 0.8566901755250164,
+    "run": "C-G1",
+    "seed": 201
+   },
+   {
+    "S2": false,
+    "after": -1.4853968030260913,
+    "avg_gross": 0.3614976661908305,
+    "avg_net": 9.541892425125252e-05,
+    "before": -0.5937948710424805,
+    "drag": 0.8952564564087246,
+    "run": "C-G1",
+    "seed": 202
+   },
+   {
+    "S2": false,
+    "after": -1.8021156065045183,
+    "avg_gross": 0.35214854711084037,
+    "avg_net": -0.00013274272679604713,
+    "before": -1.1090752452262975,
+    "drag": 0.6945016839157856,
+    "run": "C-G1",
+    "seed": 203
+   },
+   {
+    "S2": false,
+    "after": -0.43142096566850296,
+    "avg_gross": 0.3476268610940742,
+    "avg_net": 5.024688735550346e-05,
+    "before": 0.5406162899512553,
+    "drag": 0.9708827388360761,
+    "run": "C-G1",
+    "seed": 204
+   },
+   {
+    "S2": false,
+    "after": -0.8179843455139677,
+    "avg_gross": 0.3584626883878318,
+    "avg_net": -0.0001247070773550544,
+    "before": 0.14432078968585896,
+    "drag": 0.9621524768224541,
+    "run": "C-G1",
+    "seed": 205
+   },
+   {
+    "S2": false,
+    "after": -1.0442098795130046,
+    "avg_gross": 0.35000528218996146,
+    "avg_net": -0.0002048530249177865,
+    "before": -0.12488696571770135,
+    "drag": 0.9194918911448177,
+    "run": "C-G1",
+    "seed": 206
+   },
+   {
+    "S2": false,
+    "after": -1.0535610308175538,
+    "avg_gross": 0.3580008184799025,
+    "avg_net": -0.0001648279680354388,
+    "before": -0.204789880494434,
+    "drag": 0.8486985290526398,
+    "run": "C-G1",
+    "seed": 207
+   },
+   {
+    "S2": false,
+    "after": -0.9383413434241283,
+    "avg_gross": 0.3443047126246227,
+    "avg_net": -0.0001008504319165246,
+    "before": -0.15889366830675938,
+    "drag": 0.7804826519066361,
+    "run": "C-G1",
+    "seed": 208
+   },
+   {
+    "S2": false,
+    "after": -0.20726567816688762,
+    "avg_gross": 0.3469514563937431,
+    "avg_net": 0.00025099072420110006,
+    "before": 0.5621920396748973,
+    "drag": 0.765940421946119,
+    "run": "C-G1",
+    "seed": 209
+   },
+   {
+    "S2": false,
+    "after": -1.1788067339544022,
+    "avg_gross": 0.3762600019908917,
+    "avg_net": -3.8622489050636336e-05,
+    "before": -0.2108135932666114,
+    "drag": 0.9695245666079384,
+    "run": "C-G1",
+    "seed": 210
+   },
+   {
+    "S2": false,
+    "after": -0.08339500942684361,
+    "avg_gross": 0.34338394460238325,
+    "avg_net": 0.00020461361035903637,
+    "before": 0.7407464388725757,
+    "drag": 0.8247374433975244,
+    "run": "C-G1",
+    "seed": 211
+   },
+   {
+    "S2": false,
+    "after": -0.5434041486684325,
+    "avg_gross": 0.347944988838311,
+    "avg_net": 0.0001545749308483268,
+    "before": 0.26420347574128966,
+    "drag": 0.8070540250046732,
+    "run": "C-G1",
+    "seed": 212
+   },
+   {
+    "S2": false,
+    "after": -0.8486685856236835,
+    "avg_gross": 0.3504031526673532,
+    "avg_net": -1.174321553788455e-05,
+    "before": 0.13192546911626177,
+    "drag": 0.980706448994811,
+    "run": "C-G1",
+    "seed": 213
+   },
+   {
+    "S2": false,
+    "after": -0.7848207832753504,
+    "avg_gross": 0.34242371619989914,
+    "avg_net": 1.753949804407221e-06,
+    "before": -0.012852211388291141,
+    "drag": 0.7722274419519461,
+    "run": "C-G1",
+    "seed": 214
+   },
+   {
+    "S2": false,
+    "after": -0.05033567565890102,
+    "avg_gross": 0.3276534734720545,
+    "avg_net": 7.875423858415433e-05,
+    "before": 0.7225522412321695,
+    "drag": 0.7708284572829824,
+    "run": "C-G1",
+    "seed": 215
+   },
+   {
+    "S2": false,
+    "after": -0.008206503082388818,
+    "avg_gross": 0.34063612951568706,
+    "avg_net": -0.00016415031386210238,
+    "before": 0.9847089367001229,
+    "drag": 0.996309718327399,
+    "run": "C-G1",
+    "seed": 216
+   },
+   {
+    "S2": false,
+    "after": -1.417359133583212,
+    "avg_gross": 0.32806618778160557,
+    "avg_net": -0.00015288312635260392,
+    "before": -0.632173812220577,
+    "drag": 0.7876621008682294,
+    "run": "C-G1",
+    "seed": 217
+   },
+   {
+    "S2": false,
+    "after": -0.4639591581617987,
+    "avg_gross": 0.33797505638691294,
+    "avg_net": 0.000239652690874375,
+    "before": 0.4593256952783567,
+    "drag": 0.9234916338621999,
+    "run": "C-G1",
+    "seed": 218
+   },
+   {
+    "S2": false,
+    "after": -0.9804794120831762,
+    "avg_gross": 0.34598552671439,
+    "avg_net": -0.0001241213868332604,
+    "before": -0.138618049625871,
+    "drag": 0.8422136888763763,
+    "run": "C-G1",
+    "seed": 219
+   },
+   {
+    "S2": false,
+    "after": -1.040188305201657,
+    "avg_gross": 0.32859771987116937,
+    "avg_net": -3.914489012961956e-05,
+    "before": -0.13700316350583083,
+    "drag": 0.9032565699456782,
+    "run": "C-G1",
+    "seed": 220
+   },
+   {
+    "S2": false,
+    "after": 0.28073060158930024,
+    "avg_gross": 0.2983888097601205,
+    "avg_net": 0.2983888097601205,
+    "before": 0.4245751258184905,
+    "drag": 0.14388677311226486,
+    "run": "C-G2",
+    "seed": 201
+   },
+   {
+    "S2": false,
+    "after": -0.02745304884738075,
+    "avg_gross": 0.2995108419104622,
+    "avg_net": 0.2995108419104622,
+    "before": 0.14243592474442895,
+    "drag": 0.16988873382531564,
+    "run": "C-G2",
+    "seed": 202
+   },
+   {
+    "S2": false,
+    "after": 0.5088001779497995,
+    "avg_gross": 0.28349136212205417,
+    "avg_net": 0.28349136212205417,
+    "before": 0.6406965492182728,
+    "drag": 0.13203478558145845,
+    "run": "C-G2",
+    "seed": 203
+   },
+   {
+    "S2": false,
+    "after": 0.6848164254246732,
+    "avg_gross": 0.317110995887951,
+    "avg_net": 0.317110995887951,
+    "before": 0.8540305557430341,
+    "drag": 0.16912080670501528,
+    "run": "C-G2",
+    "seed": 204
+   },
+   {
+    "S2": false,
+    "after": 0.5287355432236226,
+    "avg_gross": 0.32640776935017146,
+    "avg_net": 0.32640776935017146,
+    "before": 0.6607199015445959,
+    "drag": 0.13209990236415195,
+    "run": "C-G2",
+    "seed": 205
+   },
+   {
+    "S2": false,
+    "after": 0.8188766105607237,
+    "avg_gross": 0.29591626814691663,
+    "avg_net": 0.29591626814691663,
+    "before": 0.9254165209430103,
+    "drag": 0.10675965163500098,
+    "run": "C-G2",
+    "seed": 206
+   },
+   {
+    "S2": false,
+    "after": 1.0382665904758706,
+    "avg_gross": 0.300566044596182,
+    "avg_net": 0.300566044596182,
+    "before": 1.1587729477612188,
+    "drag": 0.1206079667443857,
+    "run": "C-G2",
+    "seed": 207
+   },
+   {
+    "S2": false,
+    "after": 0.9201061796525136,
+    "avg_gross": 0.31631101453840393,
+    "avg_net": 0.31631101453840393,
+    "before": 1.0454719277094684,
+    "drag": 0.12543562998271493,
+    "run": "C-G2",
+    "seed": 208
+   },
+   {
+    "S2": false,
+    "after": 0.45354134560167036,
+    "avg_gross": 0.3085164316649915,
+    "avg_net": 0.3085164316649915,
+    "before": 0.5955297525622376,
+    "drag": 0.14199720081782072,
+    "run": "C-G2",
+    "seed": 209
+   },
+   {
+    "S2": false,
+    "after": -0.0014028002190949356,
+    "avg_gross": 0.30859293676581534,
+    "avg_net": 0.30859293676581534,
+    "before": 0.17334967286975353,
+    "drag": 0.17475603599872555,
+    "run": "C-G2",
+    "seed": 210
+   },
+   {
+    "S2": false,
+    "after": -0.22106551099266836,
+    "avg_gross": 0.2854470528930343,
+    "avg_net": 0.2854470528930343,
+    "before": -0.08315729036413001,
+    "drag": 0.13810481482687023,
+    "run": "C-G2",
+    "seed": 211
+   },
+   {
+    "S2": false,
+    "after": 0.32299838054799,
+    "avg_gross": 0.2950944569989865,
+    "avg_net": 0.2950944569989865,
+    "before": 0.46749389199318125,
+    "drag": 0.14453619365510886,
+    "run": "C-G2",
+    "seed": 212
+   },
+   {
+    "S2": false,
+    "after": 1.1209185919333158,
+    "avg_gross": 0.295218899592417,
+    "avg_net": 0.295218899592417,
+    "before": 1.2934715725074297,
+    "drag": 0.17267734628052914,
+    "run": "C-G2",
+    "seed": 213
+   },
+   {
+    "S2": false,
+    "after": -0.5517045258824577,
+    "avg_gross": 0.2802982898429783,
+    "avg_net": 0.2802982898429783,
+    "before": -0.41609065942472456,
+    "drag": 0.13541667904479793,
+    "run": "C-G2",
+    "seed": 214
+   },
+   {
+    "S2": false,
+    "after": -0.37036180576392,
+    "avg_gross": 0.2871398862829974,
+    "avg_net": 0.2871398862829974,
+    "before": -0.2306404139347056,
+    "drag": 0.13961447566108398,
+    "run": "C-G2",
+    "seed": 215
+   },
+   {
+    "S2": false,
+    "after": 0.06903540248889231,
+    "avg_gross": 0.2872950445158185,
+    "avg_net": 0.2872950445158185,
+    "before": 0.24384981124819413,
+    "drag": 0.17480933098119372,
+    "run": "C-G2",
+    "seed": 216
+   },
+   {
+    "S2": false,
+    "after": 0.7878496684304853,
+    "avg_gross": 0.30124909034374786,
+    "avg_net": 0.30124909034374786,
+    "before": 0.9094253889633714,
+    "drag": 0.12183141293610132,
+    "run": "C-G2",
+    "seed": 217
+   },
+   {
+    "S2": false,
+    "after": 0.4772604750331853,
+    "avg_gross": 0.2969393119703556,
+    "avg_net": 0.2969393119703556,
+    "before": 0.6211866195019465,
+    "drag": 0.14402632190620943,
+    "run": "C-G2",
+    "seed": 218
+   },
+   {
+    "S2": false,
+    "after": -0.5329406482123301,
+    "avg_gross": 0.30589316285234086,
+    "avg_net": 0.30589316285234086,
+    "before": -0.38888188607228935,
+    "drag": 0.1443892241019205,
+    "run": "C-G2",
+    "seed": 219
+   },
+   {
+    "S2": false,
+    "after": 0.3290127196425492,
+    "avg_gross": 0.3203194764110738,
+    "avg_net": 0.3203194764110738,
+    "before": 0.4845936640673009,
+    "drag": 0.15560955998432702,
+    "run": "C-G2",
+    "seed": 220
+   },
    {
     "S2": false,
     "after": -0.22648450031456946,
@@ -941,6 +1600,406 @@
     "before": 0.30925775972498626,
     "drag": 0.0065821654441377145,
     "run": "C-P2",
+    "seed": 220
+   },
+   {
+    "S2": false,
+    "after": -1.928011284344554,
+    "avg_gross": 0.4814497875149887,
+    "avg_net": -0.00027150954902571586,
+    "before": -0.5787220537640189,
+    "drag": 1.3505536358168568,
+    "run": "G1",
+    "seed": 201
+   },
+   {
+    "S2": false,
+    "after": -2.7840846598387103,
+    "avg_gross": 0.48307579249888566,
+    "avg_net": -0.0002522523867727134,
+    "before": -1.4314557794139389,
+    "drag": 1.3549311335195664,
+    "run": "G1",
+    "seed": 202
+   },
+   {
+    "S2": false,
+    "after": -1.6864257179259128,
+    "avg_gross": 0.46179730906674726,
+    "avg_net": -0.0001503583358957193,
+    "before": -0.38320646607222264,
+    "drag": 1.302288353037995,
+    "run": "G1",
+    "seed": 203
+   },
+   {
+    "S2": false,
+    "after": -1.6879851291720716,
+    "avg_gross": 0.4694426524728673,
+    "avg_net": -0.000218858774048327,
+    "before": -0.267222504033722,
+    "drag": 1.4208455111468719,
+    "run": "G1",
+    "seed": 204
+   },
+   {
+    "S2": false,
+    "after": -1.9001918874842985,
+    "avg_gross": 0.4801279483893346,
+    "avg_net": -0.0002339869278702873,
+    "before": -0.5803060956249269,
+    "drag": 1.3183856331705024,
+    "run": "G1",
+    "seed": 205
+   },
+   {
+    "S2": false,
+    "after": -1.707342862600529,
+    "avg_gross": 0.46710892722751096,
+    "avg_net": -0.00017036400228128185,
+    "before": -0.4649688251554297,
+    "drag": 1.242007710864131,
+    "run": "G1",
+    "seed": 206
+   },
+   {
+    "S2": false,
+    "after": -1.654291930012468,
+    "avg_gross": 0.48485643407405554,
+    "avg_net": -0.0001129577605241363,
+    "before": -0.459346488877798,
+    "drag": 1.1932829240515748,
+    "run": "G1",
+    "seed": 207
+   },
+   {
+    "S2": false,
+    "after": -0.7007395426283266,
+    "avg_gross": 0.4748821845207479,
+    "avg_net": -0.00021526312614729765,
+    "before": 0.5514140491904632,
+    "drag": 1.2516729699424862,
+    "run": "G1",
+    "seed": 208
+   },
+   {
+    "S2": false,
+    "after": -1.4692726211575744,
+    "avg_gross": 0.47765362738831985,
+    "avg_net": -0.00016167746955316677,
+    "before": -0.24893695460885315,
+    "drag": 1.2217059557554455,
+    "run": "G1",
+    "seed": 209
+   },
+   {
+    "S2": false,
+    "after": -2.2561202959909217,
+    "avg_gross": 0.4798867876435948,
+    "avg_net": -0.00019152874696164916,
+    "before": -0.8727440646796243,
+    "drag": 1.38649068491074,
+    "run": "G1",
+    "seed": 210
+   },
+   {
+    "S2": false,
+    "after": -0.48716410238733554,
+    "avg_gross": 0.46920395084333466,
+    "avg_net": -7.196745464213372e-05,
+    "before": 0.8160664964032611,
+    "drag": 1.303916249884801,
+    "run": "G1",
+    "seed": 211
+   },
+   {
+    "S2": false,
+    "after": -0.4586203849236443,
+    "avg_gross": 0.48387537081481957,
+    "avg_net": -8.002955160597065e-05,
+    "before": 0.824841922431497,
+    "drag": 1.2848267269918272,
+    "run": "G1",
+    "seed": 212
+   },
+   {
+    "S2": false,
+    "after": -1.5900476149465537,
+    "avg_gross": 0.45956118985537947,
+    "avg_net": -0.00020114393730697865,
+    "before": -0.16014139661454646,
+    "drag": 1.4302800328113874,
+    "run": "G1",
+    "seed": 213
+   },
+   {
+    "S2": false,
+    "after": -1.5568804290824196,
+    "avg_gross": 0.4901749543922446,
+    "avg_net": -0.00021055140149309575,
+    "before": -0.43267624335692734,
+    "drag": 1.1235256724508969,
+    "run": "G1",
+    "seed": 214
+   },
+   {
+    "S2": false,
+    "after": -0.9900009088377176,
+    "avg_gross": 0.4848509421008602,
+    "avg_net": -0.00010996673352012846,
+    "before": 0.10677993771992896,
+    "drag": 1.0968274835160194,
+    "run": "G1",
+    "seed": 215
+   },
+   {
+    "S2": false,
+    "after": -1.1728036254033367,
+    "avg_gross": 0.46127813763613834,
+    "avg_net": -0.00011507500502256042,
+    "before": 0.25986377846852277,
+    "drag": 1.433557939769631,
+    "run": "G1",
+    "seed": 216
+   },
+   {
+    "S2": false,
+    "after": -1.8350402646202848,
+    "avg_gross": 0.47023802434699186,
+    "avg_net": -7.09846541335097e-05,
+    "before": -0.5967676900889053,
+    "drag": 1.2430568708795795,
+    "run": "G1",
+    "seed": 217
+   },
+   {
+    "S2": false,
+    "after": -2.120166512316463,
+    "avg_gross": 0.481216964547843,
+    "avg_net": -0.00010194200194004975,
+    "before": -0.7262495460446857,
+    "drag": 1.3970296078887043,
+    "run": "G1",
+    "seed": 218
+   },
+   {
+    "S2": false,
+    "after": -2.2099037363550615,
+    "avg_gross": 0.4727092757488624,
+    "avg_net": -0.0003559747524209947,
+    "before": -0.8713934577621654,
+    "drag": 1.339919727603196,
+    "run": "G1",
+    "seed": 219
+   },
+   {
+    "S2": false,
+    "after": -2.11978504365195,
+    "avg_gross": 0.48813605986116615,
+    "avg_net": -0.00028218205892378454,
+    "before": -0.8100570706027908,
+    "drag": 1.3045140916541875,
+    "run": "G1",
+    "seed": 220
+   },
+   {
+    "S2": false,
+    "after": -0.06362163238565947,
+    "avg_gross": 0.29842377577965773,
+    "avg_net": 0.0044642349835300925,
+    "before": 0.23756596523499054,
+    "drag": 0.30117924280048286,
+    "run": "G2",
+    "seed": 201
+   },
+   {
+    "S2": false,
+    "after": -0.8635239038927328,
+    "avg_gross": 0.29964151262109945,
+    "avg_net": -0.0018210035042658806,
+    "before": -0.4700906537079941,
+    "drag": 0.39315686625955776,
+    "run": "G2",
+    "seed": 202
+   },
+   {
+    "S2": false,
+    "after": -0.4173786893801557,
+    "avg_gross": 0.28347422268953915,
+    "avg_net": 0.007154969204259699,
+    "before": -0.10675441481945362,
+    "drag": 0.31107923371617757,
+    "run": "G2",
+    "seed": 203
+   },
+   {
+    "S2": false,
+    "after": -0.525211120366638,
+    "avg_gross": 0.3174302110668206,
+    "avg_net": 0.0031268113774561425,
+    "before": -0.16057753116495174,
+    "drag": 0.3641658996854433,
+    "run": "G2",
+    "seed": 204
+   },
+   {
+    "S2": false,
+    "after": 0.46588285708410737,
+    "avg_gross": 0.3262622607820834,
+    "avg_net": -0.004645174607703267,
+    "before": 0.7398580141503347,
+    "drag": 0.27361712853839454,
+    "run": "G2",
+    "seed": 205
+   },
+   {
+    "S2": false,
+    "after": -0.47569942441766183,
+    "avg_gross": 0.2959067567079156,
+    "avg_net": 0.005945062489287378,
+    "before": -0.2455644808857944,
+    "drag": 0.2298260626664053,
+    "run": "G2",
+    "seed": 206
+   },
+   {
+    "S2": false,
+    "after": -0.08583760240916921,
+    "avg_gross": 0.30066775410333557,
+    "avg_net": 0.009932740971446918,
+    "before": 0.17169864559861156,
+    "drag": 0.25761820152426795,
+    "run": "G2",
+    "seed": 207
+   },
+   {
+    "S2": false,
+    "after": -0.68613111322166,
+    "avg_gross": 0.316734577982997,
+    "avg_net": 0.0071959346243998775,
+    "before": -0.39029256815791225,
+    "drag": 0.29626825161476217,
+    "run": "G2",
+    "seed": 208
+   },
+   {
+    "S2": false,
+    "after": 0.09664663963737469,
+    "avg_gross": 0.3082730473954939,
+    "avg_net": 0.0021662820869122732,
+    "before": 0.38288042207720213,
+    "drag": 0.28623732945022506,
+    "run": "G2",
+    "seed": 209
+   },
+   {
+    "S2": false,
+    "after": -0.43283507340095767,
+    "avg_gross": 0.30840529153158425,
+    "avg_net": 0.0029109017539597124,
+    "before": -0.03753377624923384,
+    "drag": 0.39561522867223853,
+    "run": "G2",
+    "seed": 210
+   },
+   {
+    "S2": false,
+    "after": -1.3051284996716122,
+    "avg_gross": 0.2864008909371208,
+    "avg_net": -0.002862063198206022,
+    "before": -1.012765394261817,
+    "drag": 0.29303137482635777,
+    "run": "G2",
+    "seed": 211
+   },
+   {
+    "S2": false,
+    "after": 0.42269805642161584,
+    "avg_gross": 0.2953382734753037,
+    "avg_net": 0.0027152274052812207,
+    "before": 0.7269510270551444,
+    "drag": 0.3041618115335722,
+    "run": "G2",
+    "seed": 212
+   },
+   {
+    "S2": false,
+    "after": -0.7203370944078885,
+    "avg_gross": 0.2952782026622172,
+    "avg_net": 0.004575412322617795,
+    "before": -0.3056177805448349,
+    "drag": 0.4149729894621558,
+    "run": "G2",
+    "seed": 213
+   },
+   {
+    "S2": false,
+    "after": 0.3029752858386028,
+    "avg_gross": 0.2802296286958117,
+    "avg_net": -0.0068897441839811625,
+    "before": 0.580516454611737,
+    "drag": 0.2778079806439493,
+    "run": "G2",
+    "seed": 214
+   },
+   {
+    "S2": false,
+    "after": -0.40641247015202053,
+    "avg_gross": 0.2870012802510359,
+    "avg_net": -0.0038061126053716555,
+    "before": -0.08749821550952953,
+    "drag": 0.3187503756814715,
+    "run": "G2",
+    "seed": 215
+   },
+   {
+    "S2": false,
+    "after": -0.36066719812183057,
+    "avg_gross": 0.28714740843319114,
+    "avg_net": -0.0019562016782081353,
+    "before": 0.044317109994904985,
+    "drag": 0.40495441263608506,
+    "run": "G2",
+    "seed": 216
+   },
+   {
+    "S2": false,
+    "after": -0.762588543293453,
+    "avg_gross": 0.3016793760299122,
+    "avg_net": 0.0033199333350714872,
+    "before": -0.4743442390091799,
+    "drag": 0.28881173821056016,
+    "run": "G2",
+    "seed": 217
+   },
+   {
+    "S2": false,
+    "after": -0.5420983304837752,
+    "avg_gross": 0.29702703115561374,
+    "avg_net": -0.0011233515861742759,
+    "before": -0.22055526925808058,
+    "drag": 0.32199117673996314,
+    "run": "G2",
+    "seed": 218
+   },
+   {
+    "S2": false,
+    "after": -1.0842636002880222,
+    "avg_gross": 0.3059765174160009,
+    "avg_net": -0.011684227178478751,
+    "before": -0.7580808355956344,
+    "drag": 0.32502964324912575,
+    "run": "G2",
+    "seed": 219
+   },
+   {
+    "S2": false,
+    "after": -0.965262429346987,
+    "avg_gross": 0.3205529254998838,
+    "avg_net": -0.0010861660014089528,
+    "before": -0.6123907657395042,
+    "drag": 0.35309697138570795,
+    "run": "G2",
     "seed": 220
    },
    {
@@ -1542,6 +2601,92 @@
     "seed": 183
    }
   ],
+  "T4 second": {
+   "G1": [
+    {
+     "S2_right": false,
+     "S2_wrong": true,
+     "right": -1.126,
+     "seed": 156,
+     "wrong": 7.158
+    },
+    {
+     "S2_right": false,
+     "S2_wrong": true,
+     "right": -1.294,
+     "seed": 157,
+     "wrong": 8.568
+    },
+    {
+     "S2_right": false,
+     "S2_wrong": true,
+     "right": 0.114,
+     "seed": 158,
+     "wrong": 8.945
+    },
+    {
+     "S2_right": false,
+     "S2_wrong": true,
+     "right": -1.407,
+     "seed": 159,
+     "wrong": 8.68
+    },
+    {
+     "S2_right": false,
+     "S2_wrong": true,
+     "right": -2.272,
+     "seed": 160,
+     "wrong": 8.835
+    }
+   ],
+   "G2": [
+    {
+     "S2_right": false,
+     "S2_wrong": true,
+     "right": -0.151,
+     "seed": 156,
+     "wrong": 6.05
+    },
+    {
+     "S2_right": false,
+     "S2_wrong": true,
+     "right": -1.595,
+     "seed": 157,
+     "wrong": 6.925
+    },
+    {
+     "S2_right": false,
+     "S2_wrong": true,
+     "right": -0.918,
+     "seed": 158,
+     "wrong": 6.382
+    },
+    {
+     "S2_right": false,
+     "S2_wrong": true,
+     "right": -0.794,
+     "seed": 159,
+     "wrong": 5.445
+    },
+    {
+     "S2_right": false,
+     "S2_wrong": true,
+     "right": 0.731,
+     "seed": 160,
+     "wrong": 6.793
+    }
+   ]
+  },
+  "T5 apart": {
+   "164": -4.46,
+   "165": -3.432,
+   "166": -3.202
+  },
+  "T5 fall": {
+   "167": -5.569,
+   "168": -5.353,
+   "169": -6.277
+  },
   "T5 revert": {
    "161": -3.041,
    "162": -3.129,
@@ -1554,7 +2699,89 @@
    "share_of_risk": 0.0321,
    "share_times_names": 0.959
   },
-  "T9": {
+  "T9 pairs:3": {
+   "cleared": [
+    "G1"
+   ],
+   "outcome": "PASS",
+   "refusal": null,
+   "rows": [
+    [
+     "P1",
+     "default",
+     "ok",
+     -0.689,
+     498,
+     343.8
+    ],
+    [
+     "P2",
+     "default",
+     "ok",
+     0.252,
+     389,
+     156.5
+    ],
+    [
+     "G1",
+     "default",
+     "ok",
+     3.776,
+     551,
+     240.5
+    ],
+    [
+     "G2",
+     "default",
+     "ok",
+     -1.932,
+     501,
+     248.9
+    ],
+    [
+     "G3",
+     "default",
+     "not_filed",
+     null,
+     null,
+     0.0
+    ],
+    [
+     "C-G1",
+     "default",
+     "ok",
+     0.437,
+     552,
+     335.4
+    ],
+    [
+     "G1",
+     "late",
+     "ok",
+     -1.052,
+     544,
+     351.3
+    ],
+    [
+     "G1",
+     "corner08",
+     "ok",
+     3.283,
+     573,
+     366.3
+    ],
+    [
+     "G1",
+     "corner12",
+     "ok",
+     3.018,
+     541,
+     329.4
+    ]
+   ],
+   "seconds_total": 2373.0
+  },
+  "T9 trend:3": {
    "cleared": [],
    "outcome": "CLOSED",
    "refusal": null,
@@ -1565,7 +2792,7 @@
      "ok",
      23.154,
      498,
-     414.0
+     482.8
     ],
     [
      "P2",
@@ -1573,23 +2800,23 @@
      "ok",
      9.108,
      389,
-     194.9
+     227.1
     ],
     [
      "G1",
      "default",
-     "not_filed",
-     null,
-     null,
-     0.0
+     "ok",
+     -5.892,
+     542,
+     356.0
     ],
     [
      "G2",
      "default",
-     "not_filed",
-     null,
-     null,
-     0.0
+     "ok",
+     0.354,
+     503,
+     284.1
     ],
     [
      "G3",
@@ -1605,7 +2832,7 @@
      "ok",
      23.629,
      498,
-     274.6
+     243.7
     ],
     [
      "C-P2",
@@ -1613,7 +2840,7 @@
      "ok",
      0.889,
      389,
-     212.8
+     175.9
     ],
     [
      "P2",
@@ -1621,56 +2848,76 @@
      "ok",
      8.765,
      406,
-     210.3
+     178.5
     ]
    ],
-   "seconds_total": 1307.9
+   "seconds_total": 1952.2
   }
  },
- "passed": 87,
- "seconds": 3900.9,
+ "passed": 124,
+ "seconds": 8610.2,
  "seconds_by_part": {
-  "T0_elastic_net": 26.6,
-  "T0_formulas": 14.9,
-  "T0_loader_and_rows": 5.0,
-  "T0_world_and_runner": 13.7,
-  "T1_combo": 47.3,
-  "T1_trend": 15.0,
-  "T1_turned": 47.7,
-  "T2_1": 100.4,
-  "T2_2": 101.9,
-  "T2_3": 98.6,
-  "T2_4": 92.2,
-  "T2_5": 92.2,
-  "T3_C-P1_default_1": 70.8,
-  "T3_C-P1_default_2": 65.0,
-  "T3_C-P2_default_1": 64.7,
-  "T3_P1_corner12_1": 98.0,
-  "T3_P1_corner12_2": 95.4,
-  "T3_P1_corner12_3": 95.9,
-  "T3_P1_default_1": 103.7,
-  "T3_P1_default_2": 101.9,
-  "T3_P1_default_3": 102.3,
-  "T3_P1_late_1": 102.6,
-  "T3_P1_late_2": 105.3,
-  "T3_P1_late_3": 104.4,
-  "T3_P2_corner08_1": 82.8,
-  "T3_P2_default_1": 64.8,
-  "T3_P2_late_1": 74.7,
-  "T3_leak_P1": 81.7,
-  "T3_leak_mask": 70.1,
-  "T3_leak_others": 35.1,
-  "T4_hold": 47.5,
-  "T4_learning": 78.0,
-  "T4_ranks": 61.2,
-  "T5": 25.0,
+  "T0_elastic_net": 25.0,
+  "T0_formulas": 14.7,
+  "T0_loader_and_rows": 5.3,
+  "T0_second_against_reference": 120.2,
+  "T0_second_by_hand": 8.4,
+  "T0_world_and_runner": 12.8,
+  "T1_combo": 39.2,
+  "T1_cross": 15.0,
+  "T1_pairs": 17.1,
+  "T1_trend": 11.9,
+  "T1_turned": 40.6,
+  "T2_1": 78.2,
+  "T2_2": 137.1,
+  "T2_3": 133.3,
+  "T2_4": 150.4,
+  "T2_5": 122.5,
+  "T3_C-G1_default_1": 93.2,
+  "T3_C-G1_default_2": 85.8,
+  "T3_C-G2_default_1": 158.4,
+  "T3_C-P1_default_1": 57.1,
+  "T3_C-P1_default_2": 66.4,
+  "T3_C-P2_default_1": 55.5,
+  "T3_G1_corner08_1": 106.9,
+  "T3_G1_corner08_2": 105.3,
+  "T3_G1_default_1": 75.6,
+  "T3_G1_default_2": 74.7,
+  "T3_G1_late_1": 83.6,
+  "T3_G1_late_2": 86.1,
+  "T3_G2_corner12_1": 156.5,
+  "T3_G2_default_1": 122.4,
+  "T3_G2_late_1": 142.2,
+  "T3_P1_corner12_1": 78.1,
+  "T3_P1_corner12_2": 84.5,
+  "T3_P1_corner12_3": 84.1,
+  "T3_P1_default_1": 90.0,
+  "T3_P1_default_2": 87.3,
+  "T3_P1_default_3": 89.5,
+  "T3_P1_late_1": 90.3,
+  "T3_P1_late_2": 90.2,
+  "T3_P1_late_3": 92.1,
+  "T3_P2_corner08_1": 70.1,
+  "T3_P2_default_1": 58.6,
+  "T3_P2_late_1": 67.0,
+  "T3_leak_P1": 100.1,
+  "T3_leak_mask": 124.7,
+  "T3_leak_others": 44.3,
+  "T3_leak_second": 100.0,
+  "T4_hold": 45.8,
+  "T4_learning": 92.5,
+  "T4_ranks": 61.9,
+  "T4_second": 57.2,
+  "T5": 29.1,
+  "T5_second": 41.1,
   "T6": 0.1,
-  "T7": 200.5,
-  "T8": 5.9,
-  "T9": 1308.0
+  "T7": 200.2,
+  "T8": 4.6,
+  "T9": 1952.3,
+  "T9_pairs": 2373.1
  },
- "stage": "1",
- "total": 87,
+ "stage": "1b",
+ "total": 124,
  "versions": {
   "numba": "0.68.1",
   "numpy": "2.5.5",

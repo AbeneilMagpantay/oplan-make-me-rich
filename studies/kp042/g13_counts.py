@@ -18,10 +18,14 @@ Adapted from studies/kp040/g12_counts.py (not imported). What it counts (generat
            and short, the change of the target at a decision;
   every book: the kernel's count of changes of direction over DEV (S0 asks for 20) and the share of its positions of
            at most 0.01 of equity, which that count and the engine's band treat as flat;
+  G1, G2 and their controls (stage 1b), from their own signals and weights: the blocks, eligible coins and pairs a
+           block, pairs opened, the mean hours a pair or a coin is held, crossings by side and year, average gross and
+           net, direction changes, the cuts of their truncation tests;
   the controls and the corners: decisions, average gross and net;
   times:   building the store; one build of each book; the price-free parts of a rebuild at five cuts.
 NOT counted, because it would say how well something fitted: anything P1 learns (slopes, chosen indicators, penalties,
-how often no slope is above zero). No return of any position is computed. Output: studies/kp042/g13_counts_stage1.json.
+how often no slope is above zero); how many of G1's pairs closed at zero rather than at a block's end. No return of any
+position is computed. Output: studies/kp042/g13_counts_stage1.json.
 """
 from __future__ import annotations
 
@@ -101,10 +105,17 @@ def book_counts(W: np.ndarray, det: dict, g: pd.DatetimeIndex, span: pd.Timestam
     n = np.nonzero(in_span)[0]
     chg = [float(np.abs(tg[i] - tg[i - 1]).sum()) for i in n if i > 0 and dec[i - 1]]
     big = [float(np.abs(tg[i] - tg[i - 1]).max()) for i in n if i > 0 and dec[i - 1]]
-    left = 0
+    left, left_small = 0, 0
     for a, i in enumerate(n):
         end = rows[i + 1] if i + 1 < len(rows) else len(g)
-        left += int((~det["alive"][rows[i]:end][:, tg[i] != 0]).any(axis=0).sum())
+        gone = (~det["alive"][rows[i]:end]).any(axis=0) & (tg[i] != 0)
+        left += int(gone.sum())
+        left_small += int((gone & (np.abs(tg[i]) <= 0.01)).sum())
+    standing, dec_rows = 0, {int(x) for x in rows}             # leavers too small for the engine's band to act on, at
+    step = np.abs(np.diff(W, axis=0))                          # rows where nothing larger changes and the bar is usable
+    for r in np.nonzero((step.max(axis=1) > 0) & (step.max(axis=1) <= 0.01))[0] + 1:
+        if int(r) not in dec_rows and r + 1 < len(g):
+            standing += int((det["panel"].usable[r + 1] & (step[r - 1] > 0)).sum())
     ag, an = float(gross.mean()), float(net.mean())
     s_, e_ = int(g.get_loc(G.DEV_START)), int(g.get_loc(G.DEV_CUT))
     pos = np.abs(tg[n][tg[n] != 0])
@@ -120,11 +131,63 @@ def book_counts(W: np.ndarray, det: dict, g: pd.DatetimeIndex, span: pd.Timestam
            "target_changed_per_decision_sum_of_abs": spread(chg),
            "decisions_whose_largest_change_of_a_name_is_within_the_engines_band_0.01":
                int(np.sum(np.array(big) <= 0.01)),
-           "names_that_left_play_before_the_next_decision": left}
+           "names_that_left_play_before_the_next_decision": left,
+           "of_them_with_a_position_of_at_most_0.01": left_small,
+           "of_them_left_standing_by_the_engines_band": standing}
     for lab, _ in EV.part_plan(span):
         sel = np.isin(g[lo:].year, [int(x) for x in lab.split("+")])
         out.setdefault("by_part", {})[lab] = {"average_gross": float(gross[sel].mean()),
                                               "average_net": float(net[sel].mean())}
+    return out
+
+
+def second_counts(store: G.Store, run: str, label: str, span: pd.Timestamp) -> dict:
+    """From the signals and weights of G1, G2 or a control of theirs (no return, and not how a pair was closed)."""
+    W, _, g, det = SG.build(store, run, label)
+    lo, s_, e_ = (int(g.get_loc(t)) for t in (span, G.DEV_START, G.DEV_CUT))
+    w = W[lo:]
+    gross, net = np.abs(w).sum(axis=1), w.sum(axis=1)
+    cuts = EV.truncation_cuts(g, W, EV.TRUNC_RANDOM, EV.decision_rows(det))
+    year = np.asarray(g[lo:].year)
+    out = {"params": det["params"], "average_gross": float(gross.mean()), "average_net": float(net.mean()),
+           "abs_net_max": float(np.abs(net).max()), "gross_max": float(gross.max()),
+           "share_of_span_hours_in_a_position": float((gross > 0).mean()),
+           "coins_held_when_held": spread((w != 0).sum(axis=1)[gross > 0]),
+           "by_year": {str(y): {"average_gross": float(gross[year == y].mean()),
+                                "average_net": float(net[year == y].mean())} for y in sorted(set(year))},
+           "direction_changes_over_DEV_kernel_count": PL.direction_changes(W, s_ - 1, e_ - 1),
+           "sum_of_abs_weight_changes_a_day": float(np.abs(np.diff(w, axis=0)).sum() / (len(w) / 24.0)),
+           "truncation_cuts": {k: (len(v) if k == "cuts" else v) for k, v in cuts.items()}}
+    pos = np.abs(w[w != 0])
+    out["share_of_positions_of_at_most_0.01"] = float((pos <= 0.01).mean()) if len(pos) else None
+    if det["second"] == "pairs":
+        b = [x for x in det["blocks"] if x["t0"] + det["params"]["L_form"] < len(g)]
+        n_open, hours = sum(x["openings"] for x in b), sum(x["pair_hours"] for x in b)
+        ends = pd.DatetimeIndex([g[x["t0"] + det["params"]["L_form"]] for x in b])
+        out.update({"blocks": len(b), "first_trading_hour": str(ends[0]),
+                    "eligible_coins_a_block": spread([x["coins"] for x in b]),
+                    "eligible_pairs_a_block": spread([x["eligible_pairs"] for x in b]),
+                    "pairs_a_block": spread([x["K"] for x in b]), "pairs_opened": n_open,
+                    "pairs_opened_by_year": {str(y): sum(x["openings"] for x, t in zip(b, ends) if t.year == y)
+                                             for y in sorted(set(ends.year))},
+                    "openings_a_block": spread([x["openings"] for x in b]),
+                    "mean_hours_a_pair_is_held": hours / n_open})
+    else:
+        day = pd.DatetimeIndex(g[23::24][:len(det["up"])])
+        f = np.asarray(day >= span - G.HOUR)
+        P = pd.DataFrame(SG.context(store, closes_only=True)["daily"][0])
+        need = int(det["params"]["q"]) + 1
+        full = (P.notna().rolling(need, min_periods=need).sum() == need).to_numpy()
+        sg = np.sign(W[lo - 1:])
+        runs = int(((sg != 0) & (sg != np.vstack([np.zeros((1, W.shape[1])), sg[:-1]]))).sum())    # holdings begun
+        out.update({"daily_decisions": int(f.sum()), "crossings_up": int(det["up"][f].sum()),
+                    "crossings_down": int(det["down"][f].sum()),
+                    "crossings_by_year": {str(y): {k: int(det[k][f & (day.year == y)].sum()) for k in ("up", "down")}
+                                          for y in sorted(set(day[f].year))},
+                    "name_days_in_play": int(det["play"][23::24][:len(day)][f].sum()),
+                    "of_them_without_the_q_plus_1_known_daily_closes": int(
+                        (det["play"][23::24][:len(day)] & ~full)[f].sum()),
+                    "holdings_begun": runs, "mean_hours_a_coin_is_held_on_one_side": float((sg != 0).sum() / runs)})
     return out
 
 
@@ -172,7 +235,7 @@ def main() -> int:
     t0 = time.time()
     out = {"what": "KP-042 stage 1 counts (counts and times only; no return of any position, nothing of what P1 "
                    "learns)",
-           "stage": "1"}
+           "stage": "1b"}
     ta = time.time()
     sT = G.build_store("T", strict=True, log=print)
     out["seconds_build_store_T"] = round(time.time() - ta, 1)
@@ -228,6 +291,16 @@ def main() -> int:
                   f"net over gross {b['net_over_gross']:.3f}, build {secs} s", flush=True)
             del W, det
     out["books"] = books
+    out["second_books"] = {}
+    for run in ("G1", "C-G1", "G2", "C-G2"):
+        for label in ("default", "late", "corner08", "corner12"):
+            if run.startswith("C-") and label != "default":
+                continue
+            t1 = time.time()
+            b = second_counts(sT, run, label, span)
+            out["second_books"][f"{run} {label}"] = b
+            print(f"{run} {label}: gross {b['average_gross']:.3f}, net {b['average_net']:.4f}, cuts "
+                  f"{b['truncation_cuts']['cuts']}, {round(time.time() - t1, 2)} s", flush=True)
     ctx = SG.context(sT)                                           # P2: how many names have a side and a volatility
     rows, back = SG.month_rows(ctx["panel"].grid, ctx["unit_known"], "month", "month")
     inp = ctx["inplay"][rows]

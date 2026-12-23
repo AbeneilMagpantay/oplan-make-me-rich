@@ -3,7 +3,8 @@
     .venv\\Scripts\\python.exe -I studies\\kp042\\g13_harness.py
 
 COPIED from studies/kp040/g12_harness.py (not imported). CHANGED: arena T's patterns run over the names in play with
-BTCUSDT among them (this round's cross-section), and two patterns with the form of the round's books are new (T-D, T-E).
+BTCUSDT among them (this round's cross-section), and four patterns with the form of the round's books are new (T-D to
+T-G; the last two in stage 1b).
 The study's way of calling the kernel's engine (g13_eval.run_engine: omr.engine.run_block_u over grid rows DEV start ..
 DEV end on the study's engine arrays, the target at row j being W[j - 1], at the arena's cost: 12.5 bps per side in
 arena T, 7.5 bps in arena E) against a SECOND, INDEPENDENT computation of the same book's per-row returns
@@ -15,6 +16,9 @@ arena T, 7.5 bps in arena E) against a SECOND, INDEPENDENT computation of the sa
        from the name order at a place that moves on every week, held to the next decision, a name that leaves play at 0
   T-E  P2's form: at each month end every name in play at + or - 0.45 x (0.5, 1 or 1.5) / k by its place and the month's
        number, held to the next month end
+  T-F  G1's form: in blocks of 240 rows, 20 pairs of the names in play picked by place, +1/40 and -1/40, each on for
+       part of the time by the row's number, legs added up, nothing in a block's last row or where a leg is not in play
+  T-G  G2's form: every name in play at +1, 0 or -1 over their number, its side set by its place and the day's number
   E-A  ETHUSDT +0.5, BTCUSDT -0.5 where both are tradable
   E-B  the same, the sign flipped every 24 rows
   E-C  ETHUSDT +1 for 12 rows, then BTCUSDT -1 for 12 rows, and so on (where tradable)
@@ -77,8 +81,19 @@ def t_patterns(inplay: np.ndarray, grid, unit_known: np.ndarray) -> dict:
         if len(c) >= G.MIN_CS:
             i = np.arange(len(c)) + n
             te[n, c] = np.where(i % 2 == 0, 1.0, -1.0) * 0.45 * (0.5 + 0.5 * (i % 3)) / len(c)
+    tf, start = np.zeros((Tn, K)), int(np.argmax(unit_known)) + 1
+    for t0 in range(start, Tn, 240):
+        c = np.nonzero(inplay[t0])[0]
+        h = np.arange(t0, min(t0 + 240, Tn))
+        for n in range(20):
+            i, j = c[n % len(c)], c[(n + 3 + n // len(c)) % len(c)]
+            on = h[((h - t0 + 13 * n) % 61 < 37) & (h - t0 < 239) & inplay[h, i] & inplay[h, j]]
+            tf[on, i] += 1.0 / 40.0
+            tf[on, j] -= 1.0 / 40.0
+    turn = (np.maximum(pos, 0) * 2 + ((rows + 1) // 24)[:, None]) % 7
+    tg = np.where(inplay, np.where(turn < 2, 1.0, np.where((turn == 3) | (turn == 4), -1.0, 0.0)) * inv[:, None], 0.0)
     return {"T-A": A, "T-B": B, "T-C": Cw, "T-D": SG.hold(td, dw, SG.HOLD_TO_NEXT, inplay, False),
-            "T-E": SG.hold(te, dm, SG.HOLD_TO_NEXT, inplay, False)}
+            "T-E": SG.hold(te, dm, SG.HOLD_TO_NEXT, inplay, False), "T-F": tf, "T-G": tg}
 
 
 def e_patterns(alive: np.ndarray, jb: int, je: int) -> dict:
@@ -146,7 +161,7 @@ def main() -> int:
            "largest_abs_difference": worst, "pass": bool(ok),
            "kernel_combined": json.loads((ROOT / "kernel.lock").read_text(encoding="ascii"))["combined"],
            "files_sha256": EV.study_hashes(), "versions": EV.versions(), "seconds": round(time.time() - t0, 1),
-           "at": EV.now_utc(), "stage": "1"}
+           "at": EV.now_utc(), "stage": "1b"}
     OUT.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="ascii", newline="\n")
     print(json.dumps({"comparisons": res, "inplay_equal": inplay_equal, "largest_abs_difference": worst,
                       "rows_compared_total": out["rows_compared_total"],

@@ -12,7 +12,7 @@ CHECK A, the engine path against the kernel's OWN data path (as g12_precheck):
   A1  the kernel's own in-play matrix of unit top30 on DEV (omr.upipeline.load_udata("dev_end"), Blocked(ud, "top30")
       .inplay()) against the study's arena-T masks (the in-play matrix, BTCUSDT among the names; the alts), matched by
       symbol and timestamp: cells compared, cells that differ.
-  A2  the five fixed weight patterns of arena T (g13_harness.t_patterns; none is a hypothesis, none reads a price) run
+  A2  the seven fixed weight patterns of arena T (g13_harness.t_patterns; none is a hypothesis, none reads a price) run
       by the kernel's own Blocked.run(W, s, e) against g13_eval.run_engine on the study's arrays; and the three of
       arena E run by the kernel's unit-core path against g13_eval.run_engine: the largest absolute difference of the
       per-row net returns and of the pre-trade returns, the rows compared, whether the rebalance events and the
@@ -20,21 +20,28 @@ CHECK A, the engine path against the kernel's OWN data path (as g12_precheck):
 CHECK B, the masks at the truncation cuts: for every cut row the runner's truncation tests of P1, P2, their controls,
   late copies and corners can use (the first and last row of every DEV month, 22:00 and 23:00 of its last day, the 300
   random rows of the registered seed, every decision row of every one of these books, for the late copies 720 rows
-  later), the store is cut at that row exactly as g13_eval.truncation_test cuts it (Store.cut), the kernel's membership
-  and the masks are rebuilt, and the masks a book reads on the rows up to the cut must equal the full store's, by name.
+  later) and, in stage 1b, every registered cut of G1, G2, their controls, late copies and corners, the store is cut
+  at that row exactly as g13_eval.truncation_test cuts it (Store.cut), the kernel's membership and the masks are
+  rebuilt, and the masks a book reads on the rows up to the cut must equal the full store's, by name.
   The merge checks that the cuts of B cover every registered cut of every book built in C.
 CHECK C, the books themselves at the decision rows: the store cut at EVERY decision row of P1 and of P2 and at 20 random
   rows; P1, C-P1, P2 and C-P2 rebuilt from what is left must equal the full books bit for bit up to the cut. The corners
-  and the late copies likewise at every decision row of their own.
+  and the late copies likewise at every decision row of their own. Stage 1b: G1 and C-G1 at the first and the last
+  trading row of every block, G2 and C-G2 at every seventh daily decision row, all four at the same 20 random rows,
+  their corners and late copies at those rows of their own. Every book's row-level check (g13_eval.hold_check) runs too.
 CHECK D, the rules against a slow reference of the same rules written apart from g13_signals (ref_* below: pandas
   group-bys, scipy's ranks and filter, numpy's least squares, another algorithm for the elastic net): the daily bars,
   the 28 indicators and their ranks at every decision, and the targets of P1, P2, their corners and controls: the cells
-  that differ and the largest differences.
+  that differ and the largest differences. Stage 1b: the weights of G1, G2, their corners and controls on every row
+  against ref_pairs_book and ref_crossover_book, which read the filed text hour by hour in plain Python.
 """
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
+import math
+import statistics
 import sys
 import time
 from pathlib import Path
@@ -65,10 +72,21 @@ OUT = HERE / "g13_precheck_stage1.json"
 TOL = EV.ENGINE_TOL
 MAIN = (("P1", "default"), ("C-P1", "default"), ("P2", "default"), ("C-P2", "default"))
 OWN = (("P1", "corner08"), ("P1", "corner12"), ("P2", "corner08"), ("P2", "corner12"), ("P1", "late"), ("P2", "late"))
-N_B, N_C = 5, 6
+SECOND = (("G1", "default"), ("C-G1", "default"), ("G2", "default"), ("C-G2", "default"))
+SECOND_OWN = (("G1", "corner08"), ("G1", "corner12"), ("G1", "late"), ("G2", "corner08"), ("G2", "corner12"),
+              ("G2", "late"))
+SECOND_C = {"C_G1_default": (("G1", "default"), ("C-G1", "default")),
+            "C_G2_default": (("G2", "default"), ("C-G2", "default")), "C_G1_corner08": (("G1", "corner08"),),
+            "C_G1_corner12": (("G1", "corner12"),), "C_G1_late": (("G1", "late"),),
+            "C_G2_corners": (("G2", "corner08"), ("G2", "corner12")), "C_G2_late": (("G2", "late"),)}
+SECOND_SPLIT = {"C_G1_default": 4, "C_G2_default": 2, "C_G1_corner08": 3, "C_G1_corner12": 2, "C_G1_late": 2,
+                "C_G2_corners": 2, "C_G2_late": 2}   # parts of each
+N_B, N_C = 12, 6
 PARTS = (["A"] + [f"B{i + 1}" for i in range(N_B)] + [f"C{i + 1}" for i in range(N_C)]
          + ["C_P1_corner08a", "C_P1_corner08b", "C_P1_corner12a", "C_P1_corner12b", "C_P2_corners", "C_P1_latea",
-            "C_P1_lateb", "C_P2_late", "D_default", "D_corner08", "D_corner12"])
+            "C_P1_lateb", "C_P2_late", "D_default", "D_corner08", "D_corner12"]
+         + ["C_G_random"] + [f"{k}_{i + 1}" for k, n in SECOND_SPLIT.items() for i in range(n)]
+         + ["D_G_default", "D_G_corner08", "D_G_corner12"])
 
 
 # ---------------------------------------------------------------- the slow reference (written apart from g13_signals)
@@ -391,6 +409,102 @@ def ref_compare(store, books: list) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- the slow reference of G1 and G2 (stage 1b)
+def ref_pairs_book(pan, alts: np.ndarray, run: str, label: str) -> np.ndarray:
+    """The weights of G1 or C-G1 read off the filed text (items 4, 7 and 9, the coordinator's rulings 2 and 3) hour by
+    hour in plain Python: names and time stamps, exact sums for the distances, the chain of states as its item 7 prints
+    it, the legs added one by one."""
+    p, g, names = SG.params_for(run, label), pan.grid, pan.symbols
+    L, M, tau, hour = p["L_form"], p["L_trade"], p["tau"], pd.Timedelta(hours=1)
+    close = pan.field("close")
+    W, col, rng = np.zeros(close.shape), {s: k for k, s in enumerate(names)}, np.random.default_rng(42)
+    t0 = pd.Series(alts.any(axis=1), index=g).idxmax() + hour          # the first hour of the first month with a unit
+    while t0 + L * hour <= g[-1]:
+        a = g.get_loc(t0)
+        coins = [s for s in names if all(alts[a:a + L, col[s]]) and all(x > 0 for x in close[a:a + L, col[s]])]
+        P = {s: [math.log(x / close[a, col[s]]) for x in close[a:a + L, col[s]].tolist()] for s in coins}
+        ssd = {(i, j): math.fsum((x - y) ** 2 for x, y in zip(P[i], P[j])) for i, j in itertools.combinations(coins, 2)}
+        pairs = [q for q in ssd if math.sqrt(ssd[q] / L) > 1e-12]
+        K = min(p["K"], len(pairs))
+        if run == "C-G1":
+            top = [pairs[int(m)] for m in rng.choice(len(pairs), size=K, replace=False)] if K else []
+        else:
+            top = sorted(pairs, key=lambda q: (ssd[q], q))[:K]
+        state = dict.fromkeys(top, 0)
+        for h in range(M):
+            t = a + L + h
+            if t >= len(g):
+                break
+            for i, j in top:
+                ok = bool(alts[t, col[i]]) and bool(alts[t, col[j]])
+                z = (math.log(close[t, col[i]] / close[a, col[i]]) - math.log(close[t, col[j]] / close[a, col[j]])) \
+                    / math.sqrt(ssd[i, j] / L) if ok else math.nan
+                prior = state[i, j]
+                if h == M - 1:
+                    now = 0
+                elif prior == 0 and z > tau:
+                    now = -1
+                elif prior == 0 and z < -tau:
+                    now = 1
+                elif (prior == -1 and z <= 0) or (prior == 1 and z >= 0) or not ok:
+                    now = 0
+                else:
+                    now = prior
+                state[i, j] = now
+                W[t, col[i]] += now / (2 * K)
+                W[t, col[j]] -= now / (2 * K)
+        t0 += M * hour
+    return W
+
+
+def ref_crossover_book(pan, inplay: np.ndarray, run: str, label: str) -> np.ndarray:
+    """The weights of G2 or C-G2 read off the filed text (items 4, 7 and 9, ruling 4) coin by coin and day by day in
+    plain Python: daily closes by pandas group-bys (ref_daily), averages by exact sums, the timer first."""
+    p, g, names = SG.params_for(run, label), pan.grid, pan.symbols
+    P, _, _, _, days = ref_daily(pan)
+    n_in, W = inplay.sum(axis=1), np.zeros(inplay.shape)
+    at23 = [g.get_loc(d + pd.Timedelta(hours=23)) for d in days]
+    for k in range(len(names)):
+        side, rem = 0, 0
+        for n, r in enumerate(at23):
+            c = P[n - p["q"]:n + 1, k].tolist() if n >= p["q"] else [math.nan]
+            if not inplay[r, k] or any(x != x for x in c):
+                side, rem = 0, 0
+            else:
+                if rem > 0:
+                    rem -= 1
+                    side = 0 if rem == 0 else side
+                f0, s0, f1, s1 = (statistics.fmean(x) for x in (c[-p["p"] - 1:-1], c[:-1], c[-p["p"]:], c[1:]))
+                if f0 <= s0 and f1 > s1:
+                    side, rem = 1, p["k"]
+                elif f0 >= s0 and f1 < s1:
+                    side, rem = -1, p["k"]
+            for t in range(r, min(r + 24, len(g))):
+                if inplay[t, k]:
+                    W[t, k] = (abs(side) if run == "C-G2" else side) / n_in[t]
+    return W
+
+
+def ref_compare_second(store, books: list) -> dict:
+    """The weights of the second assistant's books against the reference's on every row: counts and differences."""
+    mem = G.membership(store)
+    pan = G.Panel(store, G.arena_symbols(store, mem))
+    ms = G.arena_masks(store, pan, mem)
+    out, ok = {}, True
+    for run, label in books:
+        W, _, _, det = SG.build(store, run, label)
+        R = ref_pairs_book(pan, ms["alts"], run, label) if det["second"] == "pairs" else \
+            ref_crossover_book(pan, ms["inplay"], run, label)
+        d = np.abs(W - R)
+        res = {"rows_compared": int(len(W)), "rows_with_a_position": int(np.any(W != 0, axis=1).sum()),
+               "rows_differing": int(np.any(d > 1e-12, axis=1).sum()), "largest_abs_difference": float(d.max())}
+        res["pass"] = res["rows_differing"] == 0
+        ok = ok and res["pass"]
+        out[f"{run} {label}"] = res
+    out["pass"] = bool(ok)
+    return out
+
+
 # ---------------------------------------------------------------- check A (as g12_precheck)
 def masked_names(names: list) -> dict:
     return {s: f"N{k + 1:02d}" for k, s in enumerate(sorted(names))}
@@ -520,11 +634,14 @@ def schedule(g, unit_known: np.ndarray, run: str, label: str) -> np.ndarray:
     return rows + (SG.LATE_LAG_H if label == "late" else 0)
 
 
-def cuts_for_b(g, unit_known: np.ndarray) -> list:
+def cuts_for_b(store, g, unit_known: np.ndarray) -> list:
     s, e = int(g.get_loc(G.DEV_START)), int(g.get_loc(G.DEV_CUT))
     allc = set(EV.truncation_cuts(g, np.zeros((len(g), 1)), EV.TRUNC_RANDOM)["cuts"])
     for run, label in MAIN + OWN:
         allc |= {int(x) for x in schedule(g, unit_known, run, label) if s <= x <= e}
+    for run, label in SECOND + SECOND_OWN:                     # these books enter from flat inside a block or a week
+        W, _, _, det = SG.build(store, run, label)
+        allc |= set(EV.truncation_cuts(g, W, EV.TRUNC_RANDOM, EV.decision_rows(det))["cuts"])
     return sorted(allc)
 
 
@@ -573,7 +690,7 @@ def check_cuts(store, full: dict, cuts: list, mk: dict) -> dict:
 
 def check_b(store, k: int) -> dict:
     full = masks_of(store)
-    cuts = cuts_for_b(full["grid"], full["unit_known"])
+    cuts = cuts_for_b(store, full["grid"], full["unit_known"])
     mine = cuts[k::N_B]
     res = check_cuts(store, full, mine, masked_names(full["symbols"]))
     return dict(res, cuts_of_all_parts=len(cuts), cut_rows=mine, **{"pass": res["cells_differing"] == 0})
@@ -623,7 +740,24 @@ def main_cuts(g, unit_known: np.ndarray) -> list:
     return sorted({int(x) for x in dec if s <= x <= e} | {int(x) for x in rnd})
 
 
+def check_c_second(store, name: str) -> dict:
+    """The second assistant's books at the cut rows the coordinator's ruling 6 names, and at the 20 random rows."""
+    if name == "C_G_random":
+        g = G.grid(store.end)
+        s, e = int(g.get_loc(G.DEV_START)), int(g.get_loc(G.DEV_CUT))
+        rnd = np.random.default_rng([20261223, 13, 20]).choice(np.arange(s, e + 1), size=20, replace=False)
+        return books_at_cuts(store, list(SECOND), sorted(int(x) for x in rnd))
+    key, i = name.rsplit("_", 1)
+    cuts = set()
+    for run, label in SECOND_C[key]:
+        _, _, g, det = SG.build(store, run, label)
+        cuts |= {int(x) for x in EV.decision_rows(det) if int(g.get_loc(G.DEV_START)) <= x <= int(g.get_loc(G.DEV_CUT))}
+    return books_at_cuts(store, list(SECOND_C[key]), sorted(cuts)[int(i) - 1::SECOND_SPLIT[key]])
+
+
 def check_c(store, name: str) -> dict:
+    if name.startswith("C_G"):
+        return check_c_second(store, name)
     m = masks_of(store)
     g, uk = m["grid"], m["unit_known"]
     s, e = int(g.get_loc(G.DEV_START)), int(g.get_loc(G.DEV_CUT))
@@ -656,6 +790,9 @@ def run_part(name: str, scratch: Path) -> int:
         res = check_b(sT, int(name[1:]) - 1)
     elif name.startswith("C"):
         res = check_c(sT, name)
+    elif name.startswith("D_G_"):
+        lab = name[4:]
+        res = ref_compare_second(sT, [("G1", lab), ("C-G1", lab), ("G2", lab), ("C-G2", lab)])
     else:
         lab = name[2:]
         res = ref_compare(sT, [("P1", lab), ("P2", lab)] + ([("C-P1", lab), ("C-P2", lab)] if lab == "default" else []))
@@ -694,7 +831,7 @@ def merge(scratch: Path) -> int:
     uncovered = {book: len(set(cuts) - b_cuts) for book, cuts in reg.items()}
     main_c = [res[f"C{i + 1}"] for i in range(N_C)]
     out = {"what": "KP-042 stage 1 pre-checks on real DEV rows (differences and counts only; no score, no return of a "
-                   "book or of any position, nothing of what P1 learns)", "stage": "1",
+                   "book or of any position, nothing of what P1 learns)", "stage": "1b",
            "A": res["A"],
            "B": {"cuts": len(b_cuts), "cells_compared": sum(x["cells_compared"] for x in b),
                  "cells_differing": sum(x["cells_differing"] for x in b),
@@ -709,7 +846,10 @@ def merge(scratch: Path) -> int:
                      "rebuilds_differing": sum(sum(x["rebuilds_differing_by_book"].values()) for x in main_c)},
                  "corners_and_late_copies_at_every_decision_row_of_their_own": {
                      k: {q: res[k][q] for q in ("books", "cuts", "rebuilds", "rebuilds_differing_by_book")}
-                     for k in c_parts if not k[1:].isdigit()},
+                     for k in c_parts if not k[1:].isdigit() and not k.startswith("C_G")},
+                 "G1_at_every_blocks_first_and_last_trading_row_G2_at_every_seventh_daily_row_all_at_20_random_rows": {
+                     k: {q: res[k][q] for q in ("books", "cuts", "rebuilds", "rebuilds_differing_by_book")}
+                     for k in c_parts if k.startswith("C_G")},
                  "hold_checks": {k2: v2 for k in c_parts for k2, v2 in res[k]["hold_checks"].items()},
                  "pass": all(res[k]["pass"] for k in c_parts)},
            "D": {k[2:]: res[k] for k in PARTS if k.startswith("D")},

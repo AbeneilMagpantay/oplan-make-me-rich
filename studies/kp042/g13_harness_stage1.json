@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T22:29:45Z",
+ "at": "2026-12-23T02:05:02Z",
  "comparisons": {
   "E-A": {
    "liquidation_flags_identical": true,
@@ -64,6 +64,22 @@
    "rebalance_events_compared": 115,
    "rebalance_events_identical": true,
    "rows_compared": 21888
+  },
+  "T-F": {
+   "liquidation_flags_identical": true,
+   "max_abs_diff_net_returns": 6.661338147750939e-16,
+   "max_abs_diff_pre_trade_returns": 6.661338147750939e-16,
+   "rebalance_events_compared": 12157,
+   "rebalance_events_identical": true,
+   "rows_compared": 21888
+  },
+  "T-G": {
+   "liquidation_flags_identical": true,
+   "max_abs_diff_net_returns": 4.440892098500626e-16,
+   "max_abs_diff_pre_trade_returns": 4.440892098500626e-16,
+   "rebalance_events_compared": 875,
+   "rebalance_events_identical": true,
+   "rows_compared": 21888
   }
  },
  "costs": {
@@ -71,15 +87,15 @@
   "T": 0.00125
  },
  "files_sha256": {
-  "README.md": "d0ecdc111158a20b67bde8bb0feeb4253f85358cd53e2e4cbc47da84f3696644",
-  "g13_counts.py": "2ca8f780ff90cb58ea2ff295264242c76733d7ca73ff9235c1d63c25f3c6a4f5",
-  "g13_eval.py": "65cf3a9d70fc5df0aaf9acc23d10fcd241add9c887d249a574283d4c4b5dfa1e",
-  "g13_harness.py": "518028582475fdfec310a27a579c9696867cb85be54903f516b4beeb2d0730ce",
-  "g13_panel.py": "e6eb06a81623fb8b671b4be99549422d6970afc1fc92e5f3e3608da5d485b6a6",
-  "g13_precheck.py": "65a634e9a01fdc711a3618aa81959e42d494cd213d9622d8d64bfb698284a08f",
+  "README.md": "7b5ca97dad5f7b94574a730242a894b5a82710b3ec0cdccd52307c957ef3549c",
+  "g13_counts.py": "c1c84bbf41f112812194793d928c4e4b8da065b6b95a95ff6c3012cd82049b69",
+  "g13_eval.py": "24a6c872beee10e0c54e5b0bc919fbc0bec8bded4f5a98837a1c9e5d47c5da69",
+  "g13_harness.py": "e0a44d61e80b0774aba074ecad5f58eeebd4fe6768e3315c6e46fdcb58a6524b",
+  "g13_panel.py": "9250dd55fc9e71fcb152bc29829bb8d618ef1d5c02bb32485a554e02ca869df2",
+  "g13_precheck.py": "53f8570269f94b04e9d9a97d08f890952039f3562ca2a0c31243ffe0570614b6",
   "g13_run.py": "7063508267b5357248be5e64501d419a8361adebf4f566ca1e86107b9cc35d8d",
-  "g13_signals.py": "eda1f9bd0b67e795235e1a356510c0653cc64fcb46c7f7e8046c64f025f90971",
-  "g13_synthetic_tests.py": "09dad2493bc2ffb0e739a13fb160f0c62213c9b49473b34ea02d299f4281c489"
+  "g13_signals.py": "2112f6c8dfc214834aebd012998b77c4d3c3cdbccde432d99ce291b3c5c3c4df",
+  "g13_synthetic_tests.py": "514fa67e75319d66cee69d49628020f1292ca0aa8ecd0968ffed460c123d768d"
  },
  "inplay_mask_equal_to_kernel_inplay_matrix": true,
  "kernel_call": "g13_eval.run_engine -> omr.engine.run_block_u(op, cl, av, dn, up, fr, W[s-1:e], cost_rate) over grid rows s = DEV start .. e = DEV end, on g13_panel.Panel.engine() arrays",
@@ -87,10 +103,10 @@
  "largest_abs_difference": 8.881784197001252e-16,
  "panel_names_T": 75,
  "pass": true,
- "rebalance_events_compared_total": 17308,
- "rows_compared_total": 175104,
- "seconds": 35.3,
- "stage": "1",
+ "rebalance_events_compared_total": 30340,
+ "rows_compared_total": 218880,
+ "seconds": 32.4,
+ "stage": "1b",
  "target": 1e-09,
  "versions": {
   "numba": "0.68.1",

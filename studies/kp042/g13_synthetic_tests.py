@@ -40,6 +40,28 @@ WRITTEN BEFORE THESE TESTS RAN (generations/gen013/PLAN.md, section 8; the world
   T8  the gate (every refusal), the order with five hypotheses and the cap, the four outcomes, the registered spans.
   T9  the whole order end to end through the runner on a made-up world ("trend", seed 3), the truncation test in its
       registered form (also the timing of a full run).
+STAGE 1b, the second assistant's G1 and G2 (bands written before these tests ran; sizes set on other seeds):
+  T0  a pair's states on a hand-made path (strict beyond tau, closed at or across 0, a leg out of play closes and does
+      not open, open again later, flat in the last hour); the distances, their order and ties; the random draws of C-G1 in
+      block order, not touched by later data; the crossover's timer on hand-made closes (5-day count, a missing day, a
+      day out of play, an opposite crossing); the corners as filed; the row-level checks agree with the books and catch a
+      changed row; both books, controls and corners against the slow reference (g13_precheck) on three worlds, G1 and
+      C-G1 also on a world of twin coins, where equal distances meet at the cut in at least 20 blocks: 0 rows differ by
+      more than 1e-12; the made-up worlds of version 1 unchanged; G3 raises NotFiled.
+  T1  G1 in the "pairs" world (seed 114), G2 in the "cross" world (115): S2 cleared, the control beaten by 1.000 after
+      AND before costs.
+  T2  the twenty empty worlds: the bands of P1 for G1 and G2, those of C-P1 for C-G1; C-G2 reported.
+  T3  honest books pass; caught, which here as above means at no fewer than half of the cuts tried: prices one row ahead
+      (G1, at the first trading rows of its blocks; G2), pairs chosen by the trading hours to come (G1, at 25 random
+      trading hours), random draws that depend on where the data end (C-G1), the mask a month early (G1, G2). The cuts
+      of G1's first two were changed after a first run: half of them were the last rows of blocks, where the book is
+      flat whatever it reads (PLAN.md, 14.3); the band stayed.
+  T4  five empty worlds (156 to 160): G1 with its pairs chosen by their distance over the TRADING hours to come, and G2
+      held one day EARLY, clear S2 in at least 4 of 5; the correct books in at most 1 of 5.
+  T5  "apart" worlds (164 to 166), where a gap between two coins goes on opening: G1 below 0 in each, mean at most -1.0;
+      "fall" worlds (167 to 169), where a coin gives a crossing back within the week: G2 below 0 in each, mean at most
+      -1.0.
+  T9  a second end-to-end run on a "pairs" world (seed 3).
 Output: studies/kp042/g13_synthetic_stage1.json.
 """
 from __future__ import annotations
@@ -81,9 +103,14 @@ INFO = {}
 REG_RANDOM = EV.TRUNC_RANDOM
 REG_CUTS = EV.truncation_cuts
 HONEST = (("P1", "default", 3), ("P1", "late", 3), ("P1", "corner12", 3), ("C-P1", "default", 2), ("P2", "default", 1),
-          ("P2", "late", 1), ("P2", "corner08", 1), ("C-P2", "default", 1))
+          ("P2", "late", 1), ("P2", "corner08", 1), ("C-P2", "default", 1), ("G1", "default", 2), ("G1", "late", 2),
+          ("G1", "corner08", 2), ("C-G1", "default", 2), ("G2", "default", 1), ("G2", "late", 1), ("G2", "corner12", 1),
+          ("C-G2", "default", 1))
+WORLD_HASH = {("same", 1): "4087b6d5dcefbf98939a6deae598db7a4b0fde4f429345ee8b647006624176da",
+              ("wild", 171): "8be6b4f79ca5ed3334227af4c3d12f1175f4f23485627d4c71e0a35d2a516c90"}   # version 1's
 T2_SEEDS = list(range(201, 221))
 T2_PARTS = 5
+T2_RUNS = ("P1", "C-P1", "P2", "C-P2", "G1", "C-G1", "G2", "C-G2")
 
 
 def check(name: str, ok: bool, detail="") -> None:
@@ -166,8 +193,8 @@ def t0_loader_and_rows():
     ok2 = (list(g[mr]) == list(exp) and list(g[mb]) == list(expb) and str(g[cr[0]]) == "2020-04-30 23:00:00+00:00"
            and set(np.diff(cr)) == {24 * 24} and set(cr - cb) == {24 * 24})
     check("T0h the decision rows: P1 every Sunday 23:00 from 2020-05-03 (corners every 6 and 8 days from the same "
-          "first Monday); P2 every month's last bar from 2020-04-30 23:00, looking back to the last bar of the month before "
-          "(corner every 24 days from the same first decision, looking back 24 days)", ok and ok2,
+          "first Monday); P2 every month's last bar from 2020-04-30 23:00, looking back to the last bar of the month "
+          "before (corner every 24 days from the same first decision, looking back 24 days)", ok and ok2,
           f"{len(wr[0])} weekly, {len(mr)} monthly decisions")
     # the daily bars on hand-made hours: 6 days, 4 names
     Tn = 24 * 6 + 5                                    # and five hours of a seventh day: never a day
@@ -285,8 +312,8 @@ def t0_formulas():
     inp = np.array([[True, True, True, True, True, False]])
     Z = SG._ranks_impl(X, inp)
     check("T0n the ranks: average ranks over the names in play mapped to [-0.5, 0.5], an unknown value 0, a name not "
-          "in play 0, a single known value 0", np.allclose(Z[0, 0], [0.5, -0.5, 0.0, 0.0, 0.0, 0.0]) and not Z[0, 1].any(),
-          f"{Z[0, 0].tolist()}")
+          "in play 0, a single known value 0", np.allclose(Z[0, 0], [0.5, -0.5, 0.0, 0.0, 0.0, 0.0])
+          and not Z[0, 1].any(), f"{Z[0, 0].tolist()}")
 
 
 def _objective(G_, c, l1, l2, b):
@@ -425,7 +452,8 @@ def t0_world_and_runner():
           "a coin without its bar at a decision is not in play there; one whose Sunday is unknown but whose 23:00 bar "
           "exists stays in play with no indicator known",
           day == {"2020-11-10": True, "2021-02-17": False, "2021-03-10": False, "2021-06-13": False,
-                  "2021-08-08": False, "2021-12-31": False} and not wk["inp"][n6, k] and at["2021-08-08"] and wk["inp"][n8, k] and blank,
+                  "2021-08-08": False, "2021-12-31": False} and not wk["inp"][n6, k] and at["2021-08-08"]
+          and wk["inp"][n8, k] and blank,
           f"{day}")
     orig = G.build_store
 
@@ -457,8 +485,123 @@ def t0_world_and_runner():
             SG.build(sT, run)
         except SG.NotFiled:
             nf.append(run)
-    check("T0v the second assistant's slots raise NotFiled", len(nf) == 6 and all(
-        SG.arena_of(x) is None for x in nf), f"{nf}")
+    check("T0v the empty slot G3 (and its control) raises NotFiled; G1, G2 and their controls are filed in arena T",
+          nf == ["G3", "C-G3"] and SG.arena_of("G3") is None
+          and all(SG.arena_of(x) == "T" for x in ("G1", "G2", "C-G1", "C-G2")), f"{nf}")
+
+
+def t0_second_by_hand():
+    """The second assistant's rules on hand-made arrays."""
+    z = np.array([9.0, 0.0, 2.0, 2.1, 1.0, 0.0, -2.5, -1.0, 0.1, 3.0, 3.0, 3.0, 3.0, -4.0, -4.0, -4.0])
+    close = np.column_stack([100.0 * np.exp(z), np.full(16, 50.0), np.full(16, 7.0)])
+    close[0, 0] = 100.0                                # row 0 is the first formation hour (P = 0), rows 1 .. 15 trade
+    play = np.ones((16, 3), dtype=bool)
+    play[10, 1] = False                                # a leg out of play at row 10: closed there, open again at row 11
+    legs = np.zeros((16, 3), dtype=np.int64)
+    o, h = SG._pair_states_impl(close, play, 0, 1, 15, 0, 1, 1.0, 2.0, legs)
+    want = [0, 0, 0, -1, -1, 0, 1, 1, 0, -1, 0, -1, -1, 0, 1, 0]       # row 13: from -1 past 0 to -4: closes only
+    check("T0w a pair's states on a hand-made path: 2.0 does not open and 2.1 does, at 0 or across it closes (and does "
+          "not open the other way in the same hour), a leg out of play closes and does not open, open again after it, "
+          "flat in the last hour; the second leg the mirror of the first",
+          legs[:, 0].tolist() == want and legs[:, 1].tolist() == [-x for x in want] and not legs[:, 2].any()
+          and (o, h) == (5, sum(1 for x in want if x)), f"{legs[:, 0].tolist()}, {o} openings, {h} hours")
+    rng = np.random.default_rng(8)
+    c = 100.0 * np.exp(np.cumsum(rng.standard_normal((40, 5)) * 0.01, axis=0))
+    c[:, 3] = c[:, 1] * 3.0                            # the same path at another price: distance 0 to column 1
+    d = SG._distances_impl(c, 4, 30, np.array([0, 1, 2, 3, 4]))
+    P = np.log(c[4:34] / c[4])
+    direct = [float(((P[:, i] - P[:, j]) ** 2).sum()) for i, j in itertools.combinations(range(5), 2)]
+    I, J = np.triu_indices(5, 1)
+    at = {(int(a), int(b)): n for n, (a, b) in enumerate(zip(I, J))}
+    gens = [np.random.default_rng(42) for _ in range(2)]
+    a = [gens[0].choice(n, size=20, replace=False).tolist() for n in (45, 300, 406)]
+    b = [gens[1].choice(n, size=20, replace=False).tolist() for n in (45, 300)]
+    check("T0x the distances equal direct sums, pairs in lexicographic order, the same path at another price at distance "
+          "0; one generator drawn in block order gives a block the same pairs whatever comes later",
+          np.allclose(d, direct, rtol=1e-12) and list(zip(I.tolist(), J.tolist())) ==
+          list(itertools.combinations(range(5), 2)) and d[at[1, 3]] < 1e-20 and np.isclose(d[at[0, 1]], d[at[0, 3]])
+          and a[:2] == b,
+          f"largest difference {np.max(np.abs(d - np.array(direct))):.1e}")
+    x = np.array([100.0] * 6 + [110.0] * 5 + [90.0] * 7)
+    X = np.column_stack([x, x, x, x, x])
+    X[8, 3] = np.nan                                   # a missing day: no 5 known closes on days 8 .. 12
+    on = np.ones((18, 5), dtype=bool)
+    on[12, 1] = False                                  # out of play on day 12: dir and timer to 0
+    on[:7, 2] = False                                  # in play from day 7: the crossing of day 6 is not seen
+    on[6, 4] = False                                   # out of play on the crossing day itself: starts nothing
+    dirs, up, down = SG._crossover_impl(X, on, 2, 4, 3)
+    u, w = [0] * 6 + [1, 1, 1], [0, 0, -1, -1, -1]     # up on day 6, held after the closes of days 6 to 8; down on 11
+    rest = [0] * 4
+    ex = {0: u + w + rest, 1: u + [0, 0, -1, 0, 0] + rest, 2: [0] * 9 + w + rest, 3: [0] * 6 + [1, 1] + [0] * 10,
+          4: [0] * 9 + w + rest}
+    check("T0y the crossover on hand-made closes (averages of 2 and 4 days, 3 days held): long after the closes of the "
+          "crossing day and of the next two, then nothing, short after the opposite crossing; a day out of play or "
+          "without its known closes sets the coin back to nothing; a crossing on a day out of play starts nothing",
+          all(dirs[:, i].astype(int).tolist() == v for i, v in ex.items()) and up[:, 0].nonzero()[0].tolist() == [6]
+          and down[:, 0].nonzero()[0].tolist() == [11], f"{[dirs[:, i].astype(int).tolist() for i in range(5)]}")
+    cor = {(r, lb): SG.params_for(r, lb) for r in ("G1", "C-G1", "G2", "C-G2") for lb in ("corner08", "corner12", "late")}
+    check("T0z the corners as filed: G1 384 / 192 / 1.6 and 576 / 288 / 2.4 with 20 pairs, G2 2 / 20 / 4 and 2 / 30 / 6; "
+          "the controls as their rules; the late copy at the defaults",
+          all(cor[r, "corner08"] == {"L_form": 384, "L_trade": 192, "tau": 1.6, "K": 20}
+              and cor[r, "corner12"] == {"L_form": 576, "L_trade": 288, "tau": 2.4, "K": 20}
+              and cor[r, "late"] == {"L_form": 480, "L_trade": 240, "tau": 2.0, "K": 20} for r in ("G1", "C-G1"))
+          and all(cor[r, "corner08"] == {"p": 2, "q": 20, "k": 4} and cor[r, "corner12"] == {"p": 2, "q": 30, "k": 6}
+                  and cor[r, "late"] == {"p": 2, "q": 25, "k": 5} for r in ("G2", "C-G2")))
+    got = {}
+    for (kind, seed), h0 in WORLD_HASH.items():
+        t, _ = G.synthetic_tables(kind, seed)
+        h1 = hashlib.sha256()
+        for k in sorted(t):
+            h1.update("|".join(k).encode() + np.asarray(t[k].index.asi8).tobytes()
+                      + np.ascontiguousarray(t[k].to_numpy(dtype=float)).tobytes())
+        got[f"{kind}:{seed}"] = h1.hexdigest() == h0
+    check("T0A the made-up worlds of version 1 are unchanged, bit for bit (two of them)", all(got.values()), f"{got}")
+
+
+def t0_second_against_reference():
+    res = {}
+    for kind, seed, label in (("same", 121, "default"), ("pairs", 122, "corner08"), ("cross", 123, "corner12")):
+        r = PC.ref_compare_second(G.synthetic_store("T", kind, seed), [(x, label) for x in ("G1", "C-G1", "G2", "C-G2")])
+        res[f"{kind}:{seed} {label}"] = {k: (v["rows_differing"], v["rows_with_a_position"]) for k, v in r.items()
+                                         if k != "pass"}
+    check("T0B G1, C-G1, G2 and C-G2 equal a slow reference that reads the filed text hour by hour, on three worlds, for "
+          "the defaults and both corners: no row differs by more than 1e-12",
+          all(a == 0 and b > 10000 for x in res.values() for a, b in x.values()), f"(rows differing, rows held) {res}")
+    tables, sym = G.synthetic_tables("same", 125)
+    for j in range(1, 21, 2):                          # C01 and C02, C03 and C04, ...: one path, the second at twice the
+        a, b = (tables[("klines", f"C{k:02d}USDT")] for k in (j, j + 1))       # price: their pairs with others tie
+        for x in ("open", "high", "low", "close"):
+            b[x] = 2.0 * a[x].to_numpy()
+    st = G.build_store("T", reader=G.reader_of(tables), symbols_table=sym, strict=False)
+    r = PC.ref_compare_second(st, [("G1", "default"), ("C-G1", "default")])
+    det, tied = SG.build(st, "G1")[3], 0
+    close = np.ascontiguousarray(det["close"])
+    for b in det["blocks"]:
+        form = slice(b["t0"], b["t0"] + 480)
+        names = np.nonzero(det["play"][form].all(axis=0) & (close[form] > 0).all(axis=0))[0]
+        d = SG._distances_impl(close, b["t0"], 480, names)
+        d = np.sort(d[np.sqrt(d / 480) > 1e-12])
+        tied += int(len(d) > b["K"] and d[b["K"] - 1] == d[b["K"]])
+    res = {k: v["rows_differing"] for k, v in r.items() if k != "pass"}
+    check("T0D a world whose first twenty coins come in twins (one path at two prices): in at least 20 blocks the 20th "
+          "and 21st smallest distances are equal and the names decide; G1 and C-G1 (which never draws a twin pair) still "
+          "equal the slow reference", tied >= 20 and not any(res.values()),
+          f"{tied} of {len(det['blocks'])} blocks; {res}")
+    st = G.synthetic_store("T", "same", 124)
+    ok = []
+    for run in ("G1", "C-G1", "G2", "C-G2"):
+        for label in ("default", "late"):
+            W, _, g, det = SG.build(st, run, label)
+            lo = int(g.get_loc(G.DEV_START)) - 1
+            r = int(np.nonzero((W != 0).any(axis=1))[0][500])
+            k = int(np.nonzero(W[r])[0][0])
+            V, U = W.copy(), W.copy()
+            V[r, k] = 0.0                                      # one coin dropped for one hour
+            U[r] = -W[r]                                       # one hour with every side turned
+            ok.append((EV.hold_check(det, W, lo)["pass"], EV.hold_check(det, V, lo)["rows_differing"],
+                       EV.hold_check(det, U, lo)["rows_differing"]))
+    check("T0C the row-level checks of G1, G2 and their controls (default and late) agree with the books and catch one "
+          "coin dropped for one hour and one hour with its sides turned", all(o == (True, 1, 1) for o in ok), f"{ok}")
 
 
 # ---------------------------------------------------------------- T1 planted worlds
@@ -482,7 +625,7 @@ def t2_worlds(k: int):
     raw = []
     for seed in T2_SEEDS[k::T2_PARTS]:
         st = G.synthetic_store("T", "same", seed)
-        for run in ("P1", "C-P1", "P2", "C-P2"):
+        for run in T2_RUNS:
             rd, W, det = read(st, run)
             c = rd["cost"]
             pan, sp = det["panel"], EV.span_of(st, run)
@@ -505,7 +648,7 @@ def t2_worlds(k: int):
 
 def t2_judge(raw: list):
     INFO["T2"] = {}
-    for run in ("P1", "C-P1", "P2", "C-P2"):
+    for run in T2_RUNS:
         x = [r for r in raw if r["run"] == run]
         b, a, d = (np.array([r[q] for r in x]) for q in ("before", "after", "drag"))
         INFO["T2"][run] = {"worlds": len(x), "mean_before": r3(b.mean()), "sd_before": r3(b.std(ddof=1)),
@@ -517,7 +660,7 @@ def t2_judge(raw: list):
             n, m = sum(r["decisions"] for r in x), sum(r["none"] for r in x)
             INFO["T2"][run].update({"decisions": n, "decisions_with_no_slope_above_zero": m, "share": r3(m / n),
                                     "mean_slopes_above_zero": r3(np.mean([r["slopes"] for r in x]))})
-        if run == "C-P2":
+        if run in ("C-P2", "C-G2"):
             continue
         ok = (len(x) == 20 and abs(b.mean()) <= 0.5 and abs(a.mean() + d.mean()) <= 0.5
               and abs((b - a).mean() - d.mean()) <= 0.10)
@@ -548,9 +691,14 @@ def t3_honest(run, label, i, n):
 def t3_leaks(which: str):
     st = G.synthetic_store("T", "same", 31)
 
-    def caught(name, run, every, **kw):
+    def caught(name, run, every, where=None, **kw):
         W, syms, g, det = SG.build(st, run, **kw)
-        rows = det["rows"][det["decided"]][::every]
+        rows = det["rows"][det["decided"]] if "decided" in det else det["rows"]
+        if where is not None:
+            first = np.array([b["t0"] + det["params"]["L_form"] for b in det["blocks"]])
+            rows = first if where == "first hours" else np.sort(np.random.default_rng([20261223, 13, 31]).choice(
+                np.arange(first[0], len(W)), size=25, replace=False))
+        rows = rows[::every]
         tt = EV.truncation_test(lambda s: SG.build(s, run, **kw)[:3], st, W, syms, g, [int(x) for x in rows])
         check(f"T3 leak: {name} is caught", not tt["pass"] and tt["differing"] >= 0.5 * tt["cuts"],
               f"{tt['differing']} of {tt['cuts']} cuts differ; first {tt['first_differing']}")
@@ -561,6 +709,23 @@ def t3_leaks(which: str):
     if which == "leak_others":
         caught("C-P1 with every price read one row ahead", "C-P1", 4, leak=1)
         caught("P2 with every price read one row ahead", "P2", 1, leak=1)
+        return
+    if which == "leak_second":
+        caught("G1 with every price read one row ahead", "G1", 3, "first hours", leak=1)
+        caught("G1 with its pairs chosen by the trading hours to come", "G1", 1, "random hours", lead=1)
+        caught("G2 with every price read one row ahead", "G2", 5, leak=1)
+        draw = SG.PAIRS_SEED
+
+        def by_the_end(s):                             # C-G1 drawn by a seed that knows where the data end
+            SG.PAIRS_SEED = int(s.end.value // G.HOUR_NS)
+            try:
+                return SG.build(s, "C-G1")
+            finally:
+                SG.PAIRS_SEED = draw
+        W, syms, g, det = by_the_end(st)
+        tt = EV.truncation_test(lambda s: by_the_end(s)[:3], st, W, syms, g, [int(x) for x in det["rows"][1::5]])
+        check("T3 leak: C-G1 with draws that depend on where the data end is caught",
+              not tt["pass"] and tt["differing"] >= 0.5 * tt["cuts"], f"{tt['differing']} of {tt['cuts']} cuts differ")
         return
     orig = G.arena_masks
 
@@ -576,6 +741,8 @@ def t3_leaks(which: str):
     try:
         caught("P1 with the in-play mask a month early (membership look-ahead)", "P1", 5)
         caught("P2 with the in-play mask a month early", "P2", 1)
+        caught("G1 with the in-play mask a month early", "G1", 6)
+        caught("G2 with the in-play mask a month early", "G2", 5)
     finally:
         G.arena_masks = orig
 
@@ -593,8 +760,8 @@ def t4_learning():
     INFO["T4 learning"] = rows
     m = float(np.mean([r["right_before"] for r in rows]))
     check("T4 five flip worlds (what six indicators do changes sign at random every week): the copy of P1 that learns "
-          "from the RUNNING week clears S2 in at least 4 of 5, the correct P1 in at most 1 of 5 and its mean before costs "
-          "is within 1.2 of 0", sum(r["S2_wrong"] for r in rows) >= 4 and sum(r["S2_right"] for r in rows) <= 1
+          "from the RUNNING week clears S2 in at least 4 of 5, the correct P1 in at most 1 of 5 and its mean before "
+          "costs is within 1.2 of 0", sum(r["S2_wrong"] for r in rows) >= 4 and sum(r["S2_right"] for r in rows) <= 1
           and abs(m) <= 1.2, f"mean before costs {m:.3f}; {rows}")
 
 
@@ -646,6 +813,41 @@ def t4_hold():
         check(f"T4 five worlds with nothing planted: {run} held one decision EARLY (over the time its signal measured) "
               "clears S2 in at least 4 of 5, the correct book in at most 1 of 5",
               sum(r["S2_wrong"] for r in x) >= 4 and sum(r["S2_right"] for r in x) <= 1, f"{x}")
+
+
+def t4_second():
+    rows = {"G1": [], "G2": []}
+    for seed in range(156, 161):
+        st = G.synthetic_store("T", "same", seed)
+        for run in rows:
+            a, W, det = read(st, run)
+            if run == "G1":
+                b, _, _ = read(st, run, lead=1)
+            else:
+                E = np.zeros_like(W)
+                E[:-24] = W[24:]                       # the holding of a daily close held during the day it closes
+                b = EV.reading(np.where(det["play"], E, 0.0), det["panel"], "T", EV.span_of(st, run))
+            rows[run].append({"seed": seed, "right": r3(a["cost"]["sharpe"]), "wrong": r3(b["cost"]["sharpe"]),
+                              "S2_right": EV.s2(a)["pass"], "S2_wrong": EV.s2(b)["pass"]})
+    INFO["T4 second"] = rows
+    for run, what in (("G1", "with its pairs chosen by their distance over the TRADING hours to come"),
+                      ("G2", "held one day EARLY (during the day whose close it reads)")):
+        x = rows[run]
+        check(f"T4 five worlds with nothing planted: {run} {what} clears S2 in at least 4 of 5, the correct book in at "
+              "most 1 of 5", sum(r["S2_wrong"] for r in x) >= 4 and sum(r["S2_right"] for r in x) <= 1, f"{x}")
+
+
+def t5_second():
+    for run, kind, seeds, what in (("G1", "apart", (164, 165, 166), "a gap between two coins goes on opening"),
+                                   ("G2", "fall", (167, 168, 169), "a coin gives a crossing back within the week")):
+        res = {}
+        for seed in seeds:
+            rd, _, _ = read(G.synthetic_store("T", kind, seed), run)
+            res[seed] = r3(rd["cost"]["sharpe"])
+        m = float(np.mean(list(res.values())))
+        INFO[f"T5 {kind}"] = res
+        check(f"T5 {run} where {what}: below 0 in each of three worlds, mean at most -1.0",
+              all(v < 0 for v in res.values()) and m <= -1.0, f"{res}, mean {m:.3f}")
 
 
 # ---------------------------------------------------------------- T5 reversing months; one wild coin
@@ -802,9 +1004,8 @@ def t7_determinism():
     same = json.dumps(logs[0], sort_keys=True) == json.dumps(logs[1], sort_keys=True)
     seq = [(r["run"], r["label"], r["status"]) for r in logs[0]]
     check("T7 determinism: two runs of the runner on one made-up world with P1's mechanism planted give identical logs "
-          "(time fields aside); the slots are logged not_filed; P1's follow-ups run in their order",
-          same and seq[:5] == [("P1", "default", "ok"), ("P2", "default", "ok")] + [(x, "default", "not_filed")
-                                                                                     for x in ("G1", "G2", "G3")]
+          "(time fields aside); G3 is logged not_filed; the follow-ups run in their order",
+          same and seq[:5] == [(x, "default", "ok") for x in ("P1", "P2", "G1", "G2")] + [("G3", "default", "not_filed")]
           and all(s[2] in ("ok", "not_filed") for s in seq), f"{seq}")
 
 
@@ -818,7 +1019,10 @@ def hrow(run, label="default", sharpe=2.0, fb=True, s2x=1.0, status="ok", s0=Non
     return r
 
 
-NF = [{"run": g, "label": "default", "status": "not_filed"} for g in ("G1", "G2", "G3")]
+def nf():
+    """The rest of the first readings where P1 and P2 are looked at: G1 and G2 under the first bar, G3 not filed."""
+    return [hrow("G1", fb=False, sharpe=0.1), hrow("G2", fb=False, sharpe=0.1),
+            {"run": "G3", "label": "default", "status": "not_filed"}]
 
 
 def t8_gate_order():
@@ -868,7 +1072,7 @@ def t8_gate_order():
     txt[1] = json.dumps(row1, sort_keys=True)
     log.write_text("\n".join(txt), encoding="ascii", newline="\n")
     check("T8j the chain verifies, and a broken chain is refused", n == 2 and refused(lambda: R.verify_chain(log, h)))
-    rows = [hrow("P1", sharpe=2.0), hrow("P2", sharpe=2.5)] + NF
+    rows = [hrow("P1", sharpe=2.0), hrow("P2", sharpe=2.5)] + nf()
     seq = []
     script = {("C-P2", "default"): 1.0, ("P2", "late"): 0.5, ("P2", "corner08"): -0.1, ("C-P1", "default"): 0.5,
               ("P1", "late"): 0.2, ("P1", "corner08"): 0.3, ("P1", "corner12"): 0.4}
@@ -880,12 +1084,13 @@ def t8_gate_order():
             ("P1", "corner08"), ("P1", "corner12")]
     summ = R.summary(rows)
     check("T8k the follow-ups go in descending order of Sharpe (P2 2.5, P1 2.0), each stopping at its first failed "
-          "item; not_filed rows do not count", seq == want and summ["cleared_S0_S6"] == ["P1"] and summ["outcome"] == "PASS"
-          and summ["evaluations"] == 9 and R.ORDER == ("P1", "P2", "G1", "G2", "G3"), f"{seq}")
-    r4 = [hrow("P1", sharpe=2.0, s0=2.0), hrow("P2", fb=False)] + NF + [hrow("C-P1", sharpe=0.9, s0=1.2)]
+          "item; not_filed rows do not count", seq == want and summ["cleared_S0_S6"] == ["P1"]
+          and summ["outcome"] == "PASS" and summ["evaluations"] == 11
+          and R.ORDER == ("P1", "P2", "G1", "G2", "G3"), f"{seq}")
+    r4 = [hrow("P1", sharpe=2.0, s0=2.0), hrow("P2", fb=False)] + nf() + [hrow("C-P1", sharpe=0.9, s0=1.2)]
     check("T8l S4 binds before costs too in the order: a control 1.1 below after costs but only 0.8 below before costs "
           "ends the hypothesis", R.next_expected(r4) is None and R.summary(r4)["outcome"] == "CLOSED")
-    rows2 = [hrow("P1", sharpe=2.0, s2x=-0.1), hrow("P2", fb=False)] + NF + \
+    rows2 = [hrow("P1", sharpe=2.0, s2x=-0.1), hrow("P2", fb=False)] + nf() + \
         [hrow("C-P1", sharpe=0.5, s0=0.5), hrow("P1", "late", sharpe=0.1)]
     check("T8m twice the costs at or below 0 ends a hypothesis before its corners (no evaluation)",
           R.next_expected(rows2) is None and R.summary(rows2)["outcome"] == "CLOSED")
@@ -915,10 +1120,21 @@ def t8_gate_order():
           outs[0][0] == want5 and outs[0][1]["outcome"] == "UNRESOLVED_BUDGET" and outs[0][1]["evaluations"] == 14
           and outs[0][2] and outs[1][1]["outcome"] == "PASS" and outs[1][1]["cleared_S0_S6"] == ["P1"],
           f"{outs[0][0]}; next due {outs[0][1]['next_due']}")
-    closed = [hrow("P1", fb=False), hrow("P2", fb=False)] + NF
+    closed = [hrow("P1", fb=False), hrow("P2", fb=False)] + nf()
     fault = closed[:1] + [{"run": "P2", "label": "default", "status": "void"}] + closed[2:]
+    four = [hrow(x, sharpe=v) for x, v in zip(("P1", "P2", "G1", "G2"), (2.0, 2.2, 2.6, 2.4))] + nf()[2:]
+    seq4 = []
+    while R.next_expected(four) is not None and R.n_evaluations(four) < R.CAP:
+        nxt = R.next_expected(four)
+        seq4.append(nxt)
+        four.append(hrow(nxt[0], nxt[1], sharpe=scripted(nxt, False)))
+    check("T8r four rules through the first bar with G3 not filed: G1 (2.6) and G2 (2.4) are followed in full, P2 (2.2) "
+          "to its late copy at the 14th evaluation",
+          seq4 == [("C-G1", "default"), ("G1", "late"), ("G1", "corner08"), ("G1", "corner12"), ("C-G2", "default"),
+                   ("G2", "late"), ("G2", "corner08"), ("G2", "corner12"), ("C-P2", "default"), ("P2", "late")]
+          and R.summary(four)["outcome"] == "UNRESOLVED_BUDGET" and R.summary(four)["evaluations"] == 14, f"{seq4}")
     ffollow = [hrow("P1", sharpe=2.0)] + closed[1:] + [{"run": "C-P1", "label": "default", "status": "fault"}]
-    both = [hrow("P1", sharpe=3.0), {"run": "P2", "label": "default", "status": "fault"}] + NF + \
+    both = [hrow("P1", sharpe=3.0), {"run": "P2", "label": "default", "status": "fault"}] + nf() + \
         [hrow("C-P1", sharpe=0.5), hrow("P1", "late", sharpe=0.1), hrow("P1", "corner08", sharpe=0.5),
          hrow("P1", "corner12", sharpe=0.5)]
     check("T8o the four outcomes: CLOSED; UNRESOLVED_FAULT (a default void; a control fault; and a fault BESIDE a "
@@ -953,12 +1169,12 @@ def t8_gate_order():
 
 
 # ---------------------------------------------------------------- T9 end to end
-def t9_end_to_end():
-    d2 = BUILD / "t9_end_to_end"
+def t9_end_to_end(world: str, planted: str):
+    d2 = BUILD / f"t9_{world.replace(':', '_')}"
     h2 = test_plan(d2)
     t0 = time.time()
     try:
-        R.main(["--plan-sha256", h2, "--all", "--test-world", "trend:3", "--test-dir", str(d2), "--quiet"])
+        R.main(["--plan-sha256", h2, "--all", "--test-world", world, "--test-dir", str(d2), "--quiet"])
         out_ref = None
     except R.Refused as e:
         out_ref = str(e)
@@ -966,34 +1182,38 @@ def t9_end_to_end():
     lg = R.read_log(d2 / "g13_run_log.jsonl")
     summ = json.loads((d2 / "g13_summary.json").read_text(encoding="ascii"))
     order_ok = all(R.next_expected(lg[:i]) == (r["run"], r["label"]) for i, r in enumerate(lg))
-    INFO["T9"] = {"rows": [[r["run"], r["label"], r["status"],
+    INFO[f"T9 {world}"] = {"rows": [[r["run"], r["label"], r["status"],
                             r3((r.get("reading") or {}).get("cost", {}).get("sharpe")),
                             (r.get("truncation") or {}).get("cuts"), r.get("seconds")] for r in lg],
                   "outcome": summ["outcome"], "cleared": summ["cleared_S0_S6"], "seconds_total": round(secs, 1),
                   "refusal": out_ref}
-    check("T9 end to end on a made-up world (P2's mechanism planted): every row is the one the order names, at most 14 "
-          "evaluations, the chain verifies, the truncation test in its registered form, an outcome is given",
+    check(f"T9 end to end on the made-up world {world} ({planted}'s mechanism planted): every row is the one the order "
+          "names, at most 14 evaluations, the chain verifies, the truncation test in its registered form, an outcome is "
+          "given",
           order_ok and R.n_evaluations(lg) <= 14 and summ["chain_verified"] and summ["outcome"] in ("PASS", "CLOSED")
           and all((r.get("truncation") or {}).get("random") in (None, REG_RANDOM) for r in lg)
           and all(r["status"] in ("ok", "not_filed") for r in lg) and out_ref is None,
-          f"{summ['outcome']}, {R.n_evaluations(lg)} evaluations, {round(secs, 1)} s; {INFO['T9']['rows']}")
+          f"{summ['outcome']}, {R.n_evaluations(lg)} evaluations, {round(secs, 1)} s; {INFO[f'T9 {world}']['rows']}")
 
 
 # ---------------------------------------------------------------- the parts and the merge
 def parts() -> dict:
     p = {"T0_loader_and_rows": t0_loader_and_rows, "T0_formulas": t0_formulas, "T0_elastic_net": t0_elastic_net,
-         "T0_world_and_runner": t0_world_and_runner,
+         "T0_world_and_runner": t0_world_and_runner, "T0_second_by_hand": t0_second_by_hand,
+         "T0_second_against_reference": t0_second_against_reference,
          "T1_combo": lambda: t1_planted("P1", "combo", 111), "T1_turned": lambda: t1_planted("P1", "turned", 112),
-         "T1_trend": lambda: t1_planted("P2", "trend", 113)}
+         "T1_trend": lambda: t1_planted("P2", "trend", 113), "T1_pairs": lambda: t1_planted("G1", "pairs", 114),
+         "T1_cross": lambda: t1_planted("G2", "cross", 115)}
     for k in range(T2_PARTS):
         p[f"T2_{k + 1}"] = lambda k=k: t2_worlds(k)
     for run, label, n in HONEST:
         for i in range(n):
             p[f"T3_{run}_{label}_{i + 1}"] = lambda r=run, lb=label, i=i, n=n: t3_honest(r, lb, i, n)
-    for w in ("leak_P1", "leak_others", "leak_mask"):
+    for w in ("leak_P1", "leak_others", "leak_mask", "leak_second"):
         p[f"T3_{w}"] = lambda w=w: t3_leaks(w)
-    p.update({"T4_learning": t4_learning, "T4_hold": t4_hold, "T4_ranks": t4_ranks, "T5": t5_p2, "T6": t6_screen, "T7": t7_determinism,
-              "T8": t8_gate_order, "T9": t9_end_to_end})
+    p.update({"T4_learning": t4_learning, "T4_hold": t4_hold, "T4_ranks": t4_ranks, "T4_second": t4_second, "T5": t5_p2,
+              "T5_second": t5_second, "T6": t6_screen, "T7": t7_determinism, "T8": t8_gate_order,
+              "T9": lambda: t9_end_to_end("trend:3", "P2"), "T9_pairs": lambda: t9_end_to_end("pairs:3", "G1")})
     return p
 
 
@@ -1042,7 +1262,7 @@ def merge() -> int:
         info.update({k: v for k, v in d["info"].items() if not k.startswith("T2 raw")})
     info["T2 worlds"] = sorted(raw, key=lambda r: (r["run"], r["seed"]))
     n = sum(1 for r in checks if r["pass"])
-    out = {"what": "KP-042 stage 1 synthetic tests (made-up worlds only; no stored table read)", "stage": "1",
+    out = {"what": "KP-042 stage 1 synthetic tests (made-up worlds only; no stored table read)", "stage": "1b",
            "checks": checks, "passed": n, "total": len(checks), "info_made_up_worlds": info,
            "seconds_by_part": {k: v["seconds"] for k, v in got.items()},
            "seconds": round(sum(v["seconds"] for v in got.values()), 1), **now}
