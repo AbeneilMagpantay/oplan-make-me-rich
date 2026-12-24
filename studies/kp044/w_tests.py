@@ -231,6 +231,38 @@ ok("C2: two coins in one hour are one case, open to open, after costs", len(cs) 
 early = T.spike_comes_back(spiked({("AAA", -650): 0.2}), [], C.FIRST_MS)
 ok("C2: no event without two hundred hours behind it", early == [])
 
+# G1: four hours that go one way, the last one large
+run = {("AAA", 5): 0.015, ("AAA", 6): 0.01, ("AAA", 7): 0.01, ("AAA", 8): 0.026}
+ev = T.climax_fade(spiked(run), [], W0)
+ok("G1: faded at the next open for four hours", ev == [(W0 + 9 * HOUR, "AAA", -1, 4)])
+ok("G1: the same downwards", T.climax_fade(spiked({k: -v for k, v in run.items()}), [], W0) == [(W0 + 9 * HOUR, "AAA", 1, 4)])
+ok("G1: not when the three hours before went the other way", T.climax_fade(spiked({("AAA", 5): -0.01, ("AAA", 6): -0.01, ("AAA", 7): -0.01,
+                                                                                 ("AAA", 8): 0.09}), [], W0) == [])
+ok("G1: not under five usual hours in all", T.climax_fade(spiked({**run, ("AAA", 5): 0.002}), [], W0) == [])
+ok("G1: not under 2.5 in the last hour", T.climax_fade(spiked({**run, ("AAA", 5): 0.03, ("AAA", 8): 0.024}), [], W0) == [])
+ok("G1: BTC counts as a coin", T.climax_fade(spiked({("BTC", k[1]): v for k, v in run.items()}), [], W0) == [(W0 + 9 * HOUR, "BTC", -1, 4)])
+
+
+def calm(coin, sign, volume=3.0, size=0.05):
+    """24 hours of half the usual moves, then one large hour (hour 10) on the given volume; its close at 0.76 or 0.26 of the range."""
+    book_ = spiked({**{(coin, 10 - i): 0.005 if i % 2 else -0.005 for i in range(1, 25)}, (coin, 10): sign * size})
+    book_.bars[coin][W0 + 10 * HOUR][4] = volume
+    return book_
+
+
+ok("G2: with the move, hedged in BTC, eight hours", T.quiet_breakout(calm("AAA", 1), [], W0) == [(W0 + 11 * HOUR, "AAA", 1, 8, "BTC")]
+   and T.quiet_breakout(calm("AAA", -1), [], W0) == [(W0 + 11 * HOUR, "AAA", -1, 8, "BTC")])
+ok("G2: not on 2.4 times the volume, not after a wild day, never BTC", T.quiet_breakout(calm("AAA", 1, 2.4), [], W0) == []
+   and T.quiet_breakout(spiked({("AAA", 10): 0.05}), [], W0) == [] and T.quiet_breakout(calm("BTC", 1), [], W0) == [])
+low = calm("AAA", 1)
+low.bars["AAA"][W0 + 10 * HOUR][1] *= 1.2
+ok("G2: not when it closes in the middle of its range", T.quiet_breakout(low, [], W0) == [])
+g = calm("AAA", 1)
+cs = T.cases(g, T.quiet_breakout(g, [], W0))
+x, y = g.bars["AAA"], g.bars["BTC"]
+want = 0.5 * (x[W0 + 19 * HOUR][0] / x[W0 + 11 * HOUR][0] - 1 - 0.0025) + 0.5 * (-(y[W0 + 19 * HOUR][0] / y[W0 + 11 * HOUR][0] - 1) - 0.0015)
+ok("G2: half in the coin, half against it in BTC, 0.20 percent in all", len(cs) == 1 and near(cs[0][1], want))
+
 # ---- the sheet's numbers --------------------------------------------------------------------------------------------------------
 f = S.coin_facts(book, "ETH", W0, W0 + 24 * HOUR, [{"at": W0, "ctx": {"ETH": ["1", "200", "0", "0", "0", "1"]}}, {"at": W0 + 24 * HOUR, "ctx": {"ETH": ["1", "210", "0", "0", "0", "1"]}}])
 ok("move, open interest, funding", near(f["move"], bars["ETH"][W0 + 23 * HOUR][3] / bars["ETH"][W0][0] - 1) and near(f["oi"], 0.05) and near(f["funding"], 0.0024))

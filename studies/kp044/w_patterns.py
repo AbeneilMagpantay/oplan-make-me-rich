@@ -1,6 +1,7 @@
 """KP-044, the market watch: the patterns (rule 7) and how they are counted (rule 8). NOT kernel code.
 
-A pattern is a function of the stored rows that returns events: (moment of the decision in ms, coin, side, hours). An event
+A pattern is a function of the stored rows that returns events: (moment of the decision in ms, coin, side, hours) or, when a
+fifth item names a hedge, half the money in the coin and half in the hedge on the other side, each paying its costs. An event
 starts at the first open at or after its decision and pays a call's costs: read from an hour's close, at the open of the next
 bar (the kernel's own convention); read from the groups' positions, which are taken seconds after the hour, an hour later.
 EVENTS THAT START IN THE SAME HOUR ARE ONE CASE, their average: coins move together, and thirty coins in one hour are not
@@ -21,6 +22,7 @@ import w_client as C  # noqa: E402
 
 HOUR, DAY = C.HOUR_MS, 24 * C.HOUR_MS
 SEALED_0_MS = 1_798_112_844_717     # the moment the coordinator's turn 0 was sealed (notes/watch/seals.md)
+GEMINI_0_MS = 1_798_117_074_152     # the moment the second assistant's turn 0 was finished
 
 
 def readings():
@@ -45,6 +47,19 @@ def difference(row, coin):
     return None if w is None or x is None else w - x
 
 
+def usual_of(book):
+    """usual(coin, t): the coin's usual hour from the 30 days before the UTC day of t, as in the sheet."""
+    kept = {}
+
+    def usual(coin, t):
+        day = t // DAY * DAY
+        if (coin, day) not in kept:
+            kept[coin, day] = K.usual_hour(book.bars[coin], day)
+        return kept[coin, day]
+
+    return usual
+
+
 # ---- the patterns ----------------------------------------------------------------------------------------------
 def follow_winners(book, rows, first_ms):
     """C1: at the reading of 00:00 UTC, long the coins where the difference is above zero, short where it is below;
@@ -65,14 +80,11 @@ def follow_winners(book, rows, first_ms):
 def spike_comes_back(book, rows, first_ms, size=4.0, quiet=2.0, hold=4):
     """C2: a closed hour of 4 usual hours or more, up or down, while BTC's same hour is under 2 of its own: the opposite side of
     that coin at the next open, 4 hours. Usual hour: from the 30 days before the UTC day of the hour."""
-    out, usual = [], {}
+    out, usual = [], usual_of(book)
 
     def units(coin, t):
-        day = t // DAY * DAY
-        if (coin, day) not in usual:
-            usual[coin, day] = K.usual_hour(book.bars[coin], day)
         b = book.bars[coin].get(t)
-        return None if b is None or math.isnan(usual[coin, day]) else math.log(b[3] / b[0]) / usual[coin, day]
+        return None if b is None or math.isnan(usual(coin, t)) else math.log(b[3] / b[0]) / usual(coin, t)
 
     for coin in book.bars:
         for t in sorted(book.bars[coin]):
@@ -87,6 +99,46 @@ def spike_comes_back(book, rows, first_ms, size=4.0, quiet=2.0, hold=4):
     return out
 
 
+def climax_fade(book, rows, first_ms):
+    """G1: at an hour's close of any coin: the last hour's move is 2.5 usual hours or more, it goes on from the three hours
+    before it, and the four hours together make 5 or more: the opposite side, 4 hours."""
+    out, usual = [], usual_of(book)
+    for coin, b in book.bars.items():
+        for t in sorted(b):
+            if t < first_ms or t - HOUR not in b or t - 4 * HOUR not in b or math.isnan(usual(coin, t)):
+                continue
+            u, c, c1, c4 = usual(coin, t), b[t][3], b[t - HOUR][3], b[t - 4 * HOUR][3]
+            if abs(math.log(c / c1)) >= 2.5 * u and (c - c1) * (c1 - c4) > 0 and abs(math.log(c / c4)) >= 5.0 * u:
+                out.append((t + HOUR, coin, -1 if c > c1 else 1, 4))
+    return out
+
+
+def quiet_breakout(book, rows, first_ms):
+    """G2: at an hour's close of any coin but BTC: the 24 hourly moves before it spread no more than a usual hour; the hour moves
+    3 usual hours or more on 2.5 times the mean volume of those 24 (USD, as the sheet counts it) and closes in the outer 30
+    percent of its range on the side of its move: with the move, half in the coin, half against it in BTC, 8 hours."""
+    out, usual = [], usual_of(book)
+    for coin, b in book.bars.items():
+        if coin == "BTC":
+            continue
+        for t in sorted(b):
+            if t < first_ms or math.isnan(usual(coin, t)) or any(t - i * HOUR not in b for i in range(1, 26)):
+                continue
+            u, c, c1, high, low = usual(coin, t), b[t][3], b[t - HOUR][3], b[t][1], b[t][2]
+            if abs(math.log(c / c1)) < 3.0 * u or high <= low:
+                continue
+            back = [math.log(b[t - i * HOUR][3] / b[t - (i + 1) * HOUR][3]) for i in range(1, 25)]
+            m = sum(back) / 24
+            if math.sqrt(sum((x - m) ** 2 for x in back) / 23) > 1.0 * u:
+                continue
+            if K.usd(b[t]) < 2.5 * sum(K.usd(b[t - i * HOUR]) for i in range(1, 25)) / 24:
+                continue
+            place = (c - low) / (high - low)
+            if (c > c1 and place >= 0.70) or (c < c1 and place <= 0.30):
+                out.append((t + HOUR, coin, 1 if c > c1 else -1, 8, "BTC"))
+    return out
+
+
 # id, whose, name, words, written at (ms), function(book, rows, first_ms), counted on days before it was written?
 PATTERNS = [
     ("C1", "claude", "follow the winners against the losers",
@@ -95,17 +147,25 @@ PATTERNS = [
     ("C2", "claude", "the big hour comes back",
      "a coin's closed hour is 4 or more of its usual hours, up or down, and BTC's same hour under 2 of its own; the opposite side at "
      "the next open; 4 h", SEALED_0_MS, spike_comes_back, True),
+    ("G1", "gemini", "parabolic climax fade",
+     "an hour of 2.5 usual hours or more that goes on from the three before it, the four together 5 or more; the opposite side; 4 h",
+     GEMINI_0_MS, climax_fade, True),
+    ("G2", "gemini", "quiet base breakout",
+     "after 24 hours no wilder than usual, an hour of 3 usual hours or more on 2.5 times their mean volume, closed in the outer 30% of "
+     "its range; with the move, half in the coin and half against it in BTC; 8 h", GEMINI_0_MS, quiet_breakout, True),
 ]
 
 
 def cases(book, events):
     """[(start hour, average net, coins)] of the closed events, one case per start hour."""
     done = []
-    for at, coin, side, hours in events:
+    for at, coin, side, hours, *hedge in events:
         entry = math.ceil(at / HOUR) * HOUR
-        r = book.trade(coin, side, entry, hours) if entry < C.WEEK1_MS else None
-        if r is not None:
-            done.append((entry, r["net"]))
+        if entry >= C.WEEK1_MS:
+            continue
+        legs = [book.trade(coin, side, entry, hours)] + [book.trade(h, -side, entry, hours) for h in hedge]
+        if None not in legs:
+            done.append((entry, sum(r["net"] for r in legs) / len(legs)))
     return K.by_hour(done)
 
 

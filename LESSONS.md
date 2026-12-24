@@ -1010,3 +1010,8 @@ without G8, lesson 83.)
      of an account's money. Sums in USD and heads replaced it before anything was filed.
 181. A table of a week can be the story of one coin: ten of the 26 big hours of sheet 0 are INIT. PROCESS: every count made
      from a table is shown a second time without the coin that gave it the most events.
+
+182. One table, one idea. Blind to each other, both assistants took the same first pattern from sheet 0: a sudden move is
+     faded for four hours (C2 and G1). On the three weeks before, it had many small gains and a few large losses (G1: 32 of
+     55 cases above zero, median +1.37 percent, average +0.72 with a standard error of 1.56, and -0.63 without INIT). An
+     idea that a table suggests to two readers at once is a property of the table and not yet of the market.

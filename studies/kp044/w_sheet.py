@@ -37,10 +37,6 @@ def when(t, day=True):
     return C.iso(t)[5:16].replace("T", " ") if day else C.iso(t)[11:16]
 
 
-def usd(bar):
-    return bar[4] * (bar[1] + bar[2] + bar[3]) / 3
-
-
 def move(book, coin, t, hours, last):
     """Open to open over the hours after t; None while they are not closed."""
     if t + hours * HOUR > last:
@@ -68,7 +64,7 @@ def coin_facts(book, coin, t0, t1, ctx):
         return None
     u = K.usual_hour(b, t0)
     mv = span[-1][3] / span[0][0] - 1
-    before = [usd(b[t]) for t in range(t0 - 720 * HOUR, t0, HOUR) if t in b]
+    before = [K.usd(b[t]) for t in range(t0 - 720 * HOUR, t0, HOUR) if t in b]
     norm = sum(before) / len(before) * hours if before else float("nan")
     steps = [(math.log(b[t][3] / b[t][0]), t) for t in range(t0, t1, HOUR) if t in b]
     big = max(steps, key=lambda x: abs(x[0]))
@@ -77,7 +73,7 @@ def coin_facts(book, coin, t0, t1, ctx):
     rates = [book.funding[coin][t] for t in range(t0 + HOUR, t1 + HOUR, HOUR) if t in book.funding[coin]]
     month = [b[t] for t in range(t1 - 720 * HOUR, t1, HOUR) if t in b]
     return {"coin": coin, "month": month[-1][3] / month[0][0] - 1, "month_hours": len(month), "bars": len(span), "move": mv, "units": math.log(1 + mv) / (u * math.sqrt(hours)),
-            "range": max(x[1] for x in span) / min(x[2] for x in span) - 1, "volume": sum(usd(x) for x in span) / norm,
+            "range": max(x[1] for x in span) / min(x[2] for x in span) - 1, "volume": sum(K.usd(x) for x in span) / norm,
             "oi": oi, "funding": sum(rates) if rates else None, "usual_hour": u, "usual_day": u * math.sqrt(24),
             "big": math.exp(big[0]) - 1, "big_units": big[0] / u, "big_at": big[1]}
 

@@ -4384,3 +4384,37 @@ MADE EXACT before any call or pattern was counted (no rule above is changed):
 
 PATTERNS on file: C1 (rule 7 above) and C2, whose words are in the coordinator's sealed turn 0. They, and its count on the
 days before (made after the sealing), are filed when that turn is shown.
+
+## 2026-12-24 (coordinator) KP-044, addendum 2: turn 0 of both sides is filed; four patterns are coded; what they did on the days before
+
+The human pasted the line at 20:52 local time; the second assistant's turn 0 was finished at 12:57:54 UTC, blind to the
+coordinator's, which had been sealed at 11:47:24 and is shown now unchanged (`notes/watch/claude_0.md`). Its log was
+checked: it read the call, the KP-044 entry, sheet 0, the seals and the report of generation 13, searched the web twice for
+the days' news, and wrote its one file.
+
+CALLS, on paper, 24 hours each: the coordinator WLD long and SOL short, from 12:00 UTC on 2026-12-24; the second assistant
+BTC short, from 14:00 UTC.
+
+PATTERNS, each coded word for word with checks on made-up rows before it was counted (`studies/kp044/w_patterns.py`):
+
+- C2, the big hour comes back (coordinator): a coin's closed hour of 4 usual hours or more while BTC's is under 2 of its
+  own; the opposite side at the next open; 4 hours. Its one-day version was closed in generation 12, so it cannot go to DEV.
+- G1, parabolic climax fade (second assistant): an hour of 2.5 usual hours or more that goes on from the three hours before
+  it, the four together 5 or more; the opposite side; 4 hours.
+- G2, quiet base breakout (second assistant): after 24 hours no wilder than usual, an hour of 3 usual hours or more on 2.5
+  times their mean volume, closed in the outer 30 percent of its range; with the move, half the money in the coin and half
+  against it in BTC; 8 hours.
+- Read by the coordinator where the words of G1 and G2 leave room, before any count: the usual hour comes from the 30 days
+  before the UTC day of the hour, as in the sheet; volume is counted in USD, as in the sheet; the two halves of G2 pay 0.20
+  percent together, as its author says. Another meaning is a new pattern.
+
+THE DAYS BEFORE (2026-12-04 to 2026-12-24, after costs; cases as in addendum 1; they may have inspired the patterns):
+
+| pattern | cases | above zero | average | one standard error | median | without INIT: cases, average |
+|---|---|---|---|---|---|---|
+| C2 | 35 | 16 | +0.80% | 2.61% | -0.13% | 22, -3.42% |
+| G1 | 55 | 32 | +0.72% | 1.56% | +1.37% | 40, -0.63% |
+| G2 | 26 | 9 | -1.20% | 0.71% | -0.81% | 22, -0.90% |
+
+None of them shows anything (rule 8), before the week has begun. C1 has no days before: it needs the groups' positions. From
+2026-12-25 00:00 UTC all four are counted as they stand.

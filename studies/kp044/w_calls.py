@@ -139,6 +139,11 @@ def score_all(book, sides=("gemini", "claude"), hide=()):
     return rows, problems
 
 
+def usd(bar):
+    """Volume as the sheet counts it: in USD, the bar's volume times the mean of its high, low and close."""
+    return bar[4] * (bar[1] + bar[2] + bar[3]) / 3
+
+
 def by_hour(pairs):
     """[(start hour, net)] -> [(start hour, average, how many)]: what starts in the same hour is one case (rule 8)."""
     box = {}
