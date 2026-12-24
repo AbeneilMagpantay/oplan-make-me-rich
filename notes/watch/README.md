@@ -42,7 +42,10 @@ covers the seven days before the start, sheets 1 to 7 the days 2026-12-25 to 202
   others; funding as paid. Your file's first version counts; do not change it afterwards.
 - The coordinator writes its own calls without seeing yours, and seals them (their hash is in `notes/watch/seals.md`).
   They are shown after your file of the same turn, or with the next sheet.
-- A pattern is counted unchanged on the days after you wrote it. A changed number is a new pattern.
+- A pattern is counted unchanged on the days after you wrote it. A changed number is a new pattern. Read from an hour's
+  close, it starts at the next open; read from the groups' positions, at the next full hour. Costs as above.
+- What starts in the same hour is ONE case, the average of its calls or coins: coins move together, and three calls in one
+  hour are not three proofs.
 - One week cannot prove anything. Fewer than 14 cases, or an average less than 2.5 standard errors above zero, is called
   luck, for you and for the coordinator alike.
 

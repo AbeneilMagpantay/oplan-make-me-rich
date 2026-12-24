@@ -1,0 +1,66 @@
+{
+ "at": "2026-12-24T11:36:18Z",
+ "coins": [
+  "BTC",
+  "ETH",
+  "ZEC",
+  "HYPE",
+  "SOL",
+  "XRP",
+  "PUMP",
+  "NEAR",
+  "ENA",
+  "XMR",
+  "VVV",
+  "ONDO",
+  "WLD",
+  "LIT",
+  "STRK",
+  "INIT",
+  "UNI",
+  "DOGE",
+  "kPEPE",
+  "AAVE",
+  "MON",
+  "BNB",
+  "SUI",
+  "TAO",
+  "LINK",
+  "XPL",
+  "WLFI",
+  "ADA",
+  "ASTER",
+  "ARB"
+ ],
+ "day_volume_usd_of_the_smallest_coin": 2205460,
+ "board_perps": 235,
+ "leaderboard": {
+  "rows": 48764,
+  "pass_size_and_turnover": 3746,
+  "winners": 100,
+  "losers": 100
+ },
+ "winners": {
+  "n": 100,
+  "equity_sum": 1254658024,
+  "equity_median": 7253148,
+  "month_profit_smallest": 707113,
+  "month_profit_median": 1687410,
+  "month_profit_largest": 24353442
+ },
+ "losers": {
+  "n": 100,
+  "equity_sum": 473394356,
+  "equity_median": 2460671,
+  "month_profit_smallest": -22452014,
+  "month_profit_median": -942152,
+  "month_profit_largest": -450166
+ },
+ "filter": {
+  "min_equity_usd": 100000.0,
+  "month_volume_over_equity": [
+   1.0,
+   60.0
+  ]
+ }
+}

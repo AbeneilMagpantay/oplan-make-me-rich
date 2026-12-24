@@ -4355,3 +4355,32 @@ THE RULES, fixed and pushed before any market row is read:
 
 The second assistant's part: `notes/watch/README.md`, one file a turn (`notes/watch/gemini_<k>.md`), each after the human
 pastes the same one line in its window. A turn it misses costs nothing and is not made up for.
+
+## 2026-12-24 (coordinator) KP-044, addendum 1: connected; the scoring made exact before anything was counted; one breach of the watch's own pace
+
+CONNECTED at 11:36:18 UTC. The thirty coins, the filter and sums on the two groups of traders are in
+`studies/kp044/start_facts.json` (48,764 accounts on the public list, 3,746 pass the filter; the 100 winners made 0.71 to
+24.4 million USD in the month, the 100 losers lost 0.45 to 22.5 million). Hourly bars and funding since 2026-11-25 00:00
+UTC are stored; the hourly program runs inside the coordinator's session since 11:44 UTC and has made every reading so far
+without a hole. The leaderboard was read once of the two times allowed.
+
+A BREACH of rule 1, the watch's own pace: in the minute ending 11:37:38 UTC the requests sent had a documented weight of
+703, above the 600 this entry allows (the venue's own limit is 1200; it answered all of them). Cause: two runs one after the
+other, each counting only its own requests. Mended the same hour: a run now counts what the log shows for the last minute
+and uses 80 percent of its share. Nothing over 600 since.
+
+MADE EXACT before any call or pattern was counted (no rule above is changed):
+
+1. A case. What starts in the same hour is one case, the average of its coins or calls, for patterns and for calls alike:
+   coins move together. So a side's calls, filed once a day, give at most eight cases in this week and cannot reach the
+   fourteen of rule 8: the score between the two assistants is a game and is told as one.
+2. A pattern's start. Read from an hour's close, it starts at the next open (the kernel's convention); read from the
+   groups' positions, which are taken seconds after the hour, at the next full hour.
+3. The groups. The interface shows only the perpetuals part of an account's money, so nothing is told as a share of a
+   trader's money: only USD long and short, and heads. (The first preview, seen by the coordinator alone, did that
+   wrongly.) The sheet says each time that the lists may only mirror the month's direction.
+4. The norm of sheet 0 is 22 days, not 30: the watch reads nothing before 2026-11-25.
+5. A count is shown a second time without the coin that gave it the most events.
+
+PATTERNS on file: C1 (rule 7 above) and C2, whose words are in the coordinator's sealed turn 0. They, and its count on the
+days before (made after the sealing), are filed when that turn is shown.

@@ -1,0 +1,283 @@
+"""KP-044, the market watch: checks on made-up rows whose right answer is known. No network. NOT kernel code.
+
+    python -I studies/kp044/w_tests.py
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import w_alarm as A  # noqa: E402
+import w_calls as K  # noqa: E402
+import w_client as C  # noqa: E402
+import w_patterns as T  # noqa: E402
+import w_pull as P  # noqa: E402
+import w_sheet as S  # noqa: E402
+
+HOUR = C.HOUR_MS
+W0, W1 = C.WEEK0_MS, C.WEEK1_MS
+done = 0
+
+
+def ok(name, cond):
+    global done
+    if not cond:
+        raise SystemExit(f"FAILED: {name}")
+    done += 1
+
+
+def near(a, b, tol=1e-12):
+    return abs(a - b) <= tol
+
+
+def raises(f, kind):
+    try:
+        f()
+    except kind:
+        return True
+    return False
+
+
+# ---- the door ------------------------------------------------------------------------------------------------------
+def candle(start, end):
+    return {"type": "candleSnapshot", "req": {"coin": "BTC", "interval": "1h", "startTime": start, "endTime": end}}
+
+
+C.check(candle(C.FIRST_MS, W1))
+ok("a start before the watch's days is refused", raises(lambda: C.check(candle(C.FIRST_MS - 1, W0)), C.NotAllowed))
+ok("an end after the week is refused", raises(lambda: C.check(candle(W0, W1 + 1)), C.NotAllowed))
+ok("funding obeys the same dates", raises(lambda: C.check({"type": "fundingHistory", "coin": "BTC", "startTime": 0, "endTime": 1}), C.NotAllowed))
+ok("no other kind of request", raises(lambda: C.check({"type": "order"}), C.NotAllowed) and raises(lambda: C.check({"type": "portfolio"}), C.NotAllowed))
+
+
+class Answer:
+    def __init__(self, status, body=b"{}"):
+        self.status_code, self.content = status, body
+
+    def json(self):
+        return json.loads(self.content)
+
+
+class Fake:
+    def __init__(self, statuses):
+        self.statuses, self.headers, self.calls = list(statuses), {}, 0
+
+    def post(self, url, **kw):
+        assert url == C.INFO and kw["allow_redirects"] is False and "verify" not in kw
+        self.calls += 1
+        return Answer(self.statuses.pop(0) if self.statuses else 200)
+
+
+class Clock:
+    def __init__(self):
+        self.t = 0.0
+
+    def now(self):
+        return self.t
+
+    def sleep(self, s):
+        self.t += s
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    clk = Clock()
+    d = C.Door(300, Fake([]), Path(tmp) / "a", clk.now, clk.sleep)
+    marks = []
+    for _ in range(60):
+        d.info({"type": "metaAndAssetCtxs"}, 20, "ctx")
+        marks.append(clk.t)
+    worst = max(sum(1 for m in marks if a <= m < a + 60) for a in marks)
+    ok("never more than the budget in a minute", worst * 20 <= 300)
+    ok("the pace is used, not wasted", marks[-1] < 60 * 4 + 5)
+    log = (Path(tmp) / "a" / "requests_log.jsonl").read_text(encoding="ascii")
+    ok("every request is logged", len(log.splitlines()) == 60)
+    clk2 = Clock()
+    f = Fake([429, 200])
+    d2 = C.Door(300, f, Path(tmp) / "b", clk2.now, clk2.sleep)
+    d2.info({"type": "metaAndAssetCtxs"}, 20, "ctx")
+    ok("one refusal is waited out", f.calls == 2 and clk2.t >= 65)
+    f.statuses = [429]
+    ok("the second refusal ends it", raises(lambda: d2.info({"type": "metaAndAssetCtxs"}, 20, "ctx"), C.Refused))
+    n = f.calls
+    ok("nothing more is sent after it", raises(lambda: d2.info({"type": "metaAndAssetCtxs"}, 20, "ctx"), C.Refused) and f.calls == n)
+    ok("a new process stays shut as well", raises(lambda: C.Door(300, Fake([]), Path(tmp) / "b").info({"type": "metaAndAssetCtxs"}, 20, "x"), C.Refused))
+
+# ---- the choice of coins and traders ----------------------------------------------------------------------------------
+meta = {"universe": [{"name": n} for n in ("ETH", "BTC", "PAXG", "AAA", "BBB", "OLD")]}
+meta["universe"][5]["isDelisted"] = True
+ctxs = [{"dayNtlVlm": v} for v in ("5", "9", "99", "7", "8", "100")]
+ok("coins: BTC, ETH, then by volume; no delisted, no pegged", P.choose_coins(meta, ctxs, 4) == ["BTC", "ETH", "BBB", "AAA"])
+
+
+def account(a, equity, month, volume, whole):
+    return {"ethAddress": a, "accountValue": str(equity),
+            "windowPerformances": [["day", {"pnl": "0", "roi": "0", "vlm": "0"}], ["month", {"pnl": str(month), "roi": "0", "vlm": str(volume)}],
+                                   ["allTime", {"pnl": str(whole), "roi": "0", "vlm": "0"}]]}
+
+
+board = {"leaderboardRows": [account("a", 2e5, 50_000, 4e5, 1), account("b", 2e5, 90_000, 4e5, 1), account("small", 9e4, 9e9, 9e4, 1),
+                             account("maker", 2e5, 9e9, 2e5 * 61, 1), account("idle", 2e5, 9e9, 1e5, 1), account("lucky", 2e5, 8e4, 4e5, -1),
+                             account("x", 2e5, -10, 4e5, 1), account("y", 2e5, -20, 4e5, -1)]}
+w, x, n = P.choose_groups(board, 100)
+ok("winners: by profit, the size, turnover and all-time filters", [r[0] for r in w] == ["b", "a"])
+ok("losers: the largest loss first", [r[0] for r in x] == ["y", "x"] and n["pass_size_and_turnover"] == 5)
+s = P.slim({"marginSummary": {"accountValue": "1000"}, "assetPositions": [
+    {"position": {"coin": "BTC", "szi": "-2", "positionValue": "500"}}, {"position": {"coin": "ZZZ", "szi": "3", "positionValue": "40"}},
+    {"position": {"coin": "QQQ", "szi": "-3", "positionValue": "10"}}]}, {"BTC"})
+ok("positions: signed size, the rest summed", s == [1000.0, {"BTC": [-2.0, 500.0]}, 30.0])
+
+# ---- calls ----------------------------------------------------------------------------------------------------------------
+text = """# Turn 0
+SEEN: nothing
+CALL | btc | Long | 24 | 55% | because
+- CALL | AAA | short | 6 h | 60 | why | more
+CALL | NOPE | long | 24 | 55 | no such coin
+CALL | ETH | long | 25 | 55 | too long
+CALL | ETH | long | 5 | 40 | chance too low
+CALL | ETH | flat | 5 | 55 | no side
+CALL | ETH | long | 1 | 50 | third
+CALL | ETH | long | 1 | 50 | fourth
+END OF TURN"""
+calls, bad = K.parse(text, ["BTC", "ETH", "AAA"])
+ok("three calls read", [(c["coin"], c["side"], c["hours"], c["chance"]) for c in calls] == [("BTC", 1, 24, 0.55), ("AAA", -1, 6, 0.6), ("ETH", 1, 1, 0.5)])
+ok("five lines refused", len(bad) == 5)
+ok("a file finished at 10:54:59 starts at 11:00", K.first_hour(W0 + 10 * HOUR + 54 * 60_000 + 59_000) == W0 + 11 * HOUR)
+ok("a file finished at 10:55:00 starts at 11:00", K.first_hour(W0 + 10 * HOUR + 55 * 60_000) == W0 + 11 * HOUR)
+ok("a file finished at 10:55:01 starts at 12:00", K.first_hour(W0 + 10 * HOUR + 55 * 60_000 + 1000) == W0 + 12 * HOUR)
+
+t0 = W0 - 800 * HOUR
+bars, fund = {}, {}
+for c, drift in (("BTC", 0.0), ("ETH", 0.001), ("AAA", -0.002)):
+    p, b = 100.0, {}
+    for i in range(800 + 48):
+        q = p * math.exp(drift + 0.01 * math.sin(i * (1.3 if c == "BTC" else 1.7)))
+        b[t0 + i * HOUR] = [p, max(p, q) * 1.001, min(p, q) * 0.999, q, 10.0, 5.0]
+        p = q
+    bars[c], fund[c] = b, {t: 0.0001 for t in b}
+book = K.Book(bars, fund)
+e = W0 + 5 * HOUR
+r = book.trade("AAA", -1, e, 6)
+want = -(bars["AAA"][e + 6 * HOUR][0] / bars["AAA"][e][0] - 1) + 6 * 0.0001 - 0.0025
+ok("a short: price, funding received six times, costs", near(r["net"], want))
+r = book.trade("BTC", 1, e, 24)
+ok("a long: pays funding 24 times", near(r["net"], bars["BTC"][e + 24 * HOUR][0] / bars["BTC"][e][0] - 1 - 24 * 0.0001 - 0.0015))
+ok("a call whose end is not closed yet is open", book.trade("BTC", 1, W0 + 40 * HOUR, 24) is None)
+end = max(bars["BTC"])
+r = book.trade("BTC", 1, end - HOUR, 2)
+ok("a call that ends at the last closed bar's close", near(r["hold"], bars["BTC"][end][3] / bars["BTC"][end - HOUR][0] - 1))
+last_day = {W1 - i * HOUR: [100.0 + i, 0, 0, 100.0 + i - 1, 1, 1] for i in range(1, 30)}
+cut = K.Book({"BTC": last_day}, {"BTC": {}}).trade("BTC", 1, W1 - 3 * HOUR, 24)
+ok("no call runs past the week", cut["end"] == W1 and near(cut["hold"], 100.0 / 103.0 - 1) and cut["funding_missing"] == 3)
+ok("nothing starts at the week's end", K.Book({"BTC": last_day}, {"BTC": {}}).trade("BTC", 1, W1, 5) is None)
+z = K.summary([0.01] * 13 + [0.011])
+ok("rule 8: fourteen cases and 2.5 standard errors", z["shows_something"] and not K.summary([0.01] * 12 + [0.011])["shows_something"])
+ok("rule 8: a wide spread shows nothing", not K.summary([0.1, -0.09] * 10)["shows_something"])
+
+# ---- patterns ------------------------------------------------------------------------------------------------------------------
+
+
+def group(up, down):
+    return [[1000.0, {"AAA": [1.0, 50.0]}, 0.0]] * up + [[1000.0, {"AAA": [-1.0, 50.0]}, 0.0]] * down + [None, [500.0, {}, 0.0]]
+
+
+row = {"at": W0 + 15_000, "end": W0 + 90_000, "W": group(9, 3), "L": group(4, 8)}
+ok("heads and lean", T.heads(row["W"], "AAA") == (9, 3) and near(T.difference(row, "AAA"), 0.5 + 1 / 3))
+ok("fewer than ten holders: no reading", T.difference({"W": group(5, 4), "L": group(9, 9)}, "AAA") is None)
+other = dict(row, at=W0 + 7 * HOUR, end=W0 + 7 * HOUR + 1)
+again = dict(row, at=W0 + 30 * 60_000, end=W0 + 31 * 60_000)
+ev = T.follow_winners(book, [row, again, other], C.FIRST_MS)
+ok("one decision a day, at 00:00 only, long where the winners lean more", ev == [(W0 + 90_000, "AAA", 1, 24)])
+cs = T.cases(book, ev + [(W0 + 90_000, "ETH", -1, 24)])
+both = [book.trade("AAA", 1, W0 + HOUR, 24)["net"], book.trade("ETH", -1, W0 + HOUR, 24)["net"]]
+ok("events of one hour are one case", len(cs) == 1 and cs[0][0] == W0 + HOUR and near(cs[0][1], sum(both) / 2) and cs[0][2] == 2)
+cs = T.cases(book, [(W0 + 2 * HOUR, "AAA", 1, 4), (W0 + 2 * HOUR + 1, "AAA", 1, 4)])
+ok("read from a close: the next open; a moment later: an hour later", [x[0] for x in cs] == [W0 + 2 * HOUR, W0 + 3 * HOUR]
+   and near(cs[0][1], book.trade("AAA", 1, W0 + 2 * HOUR, 4)["net"]))
+ok("what starts in the same hour is averaged", K.by_hour([(5, 1.0), (3, 4.0), (5, 2.0)]) == [(3, 4.0, 1), (5, 1.5, 2)])
+
+
+
+def spiked(changes, hours=800 + 24):
+    """Quiet made-up coins (hourly moves of 1 percent up and down in turn), with the changes {(coin, hour after W0): log move}."""
+    out = {}
+    for c in ("BTC", "AAA", "BBB"):
+        p, b = 100.0, {}
+        for i in range(hours):
+            t = W0 - 800 * HOUR + i * HOUR
+            m = changes.get((c, (t - W0) // HOUR), 0.01 if i % 2 else -0.01)
+            b[t] = [p, p * 1.1, p * 0.9, p * math.exp(m), 1.0, 1.0]
+            p *= math.exp(m)
+        out[c] = b
+    return K.Book(out, {c: {} for c in out})
+
+
+usual = K.usual_hour(spiked({}).bars["AAA"], W0)
+ok("the made-up usual hour is one percent", near(usual, 0.01, 1e-4))
+sb = spiked({("AAA", 3): 0.05, ("AAA", 7): -0.045, ("BBB", 3): 0.041, ("BBB", 9): 0.039, ("AAA", 12): 0.06, ("BTC", 12): 0.03, ("BTC", 15): 0.09})
+ev = T.spike_comes_back(sb, [], W0)
+ok("C2: four usual hours, both ways, the other side at the next open, not when BTC moves too",
+   sorted(ev) == [(W0 + 4 * HOUR, "AAA", -1, 4), (W0 + 4 * HOUR, "BBB", -1, 4), (W0 + 8 * HOUR, "AAA", 1, 4)])
+cs = T.cases(sb, ev)
+x = sb.bars["AAA"]
+want = -(x[W0 + 8 * HOUR][0] / x[W0 + 4 * HOUR][0] - 1) - 0.0025
+y = sb.bars["BBB"]
+want = (want - (y[W0 + 8 * HOUR][0] / y[W0 + 4 * HOUR][0] - 1) - 0.0025) / 2
+ok("C2: two coins in one hour are one case, open to open, after costs", len(cs) == 2 and near(cs[0][1], want) and cs[0][2] == 2)
+early = T.spike_comes_back(spiked({("AAA", -650): 0.2}), [], C.FIRST_MS)
+ok("C2: no event without two hundred hours behind it", early == [])
+
+# ---- the sheet's numbers --------------------------------------------------------------------------------------------------------
+f = S.coin_facts(book, "ETH", W0, W0 + 24 * HOUR, [{"at": W0, "ctx": {"ETH": ["1", "200", "0", "0", "0", "1"]}}, {"at": W0 + 24 * HOUR, "ctx": {"ETH": ["1", "210", "0", "0", "0", "1"]}}])
+ok("move, open interest, funding", near(f["move"], bars["ETH"][W0 + 23 * HOUR][3] / bars["ETH"][W0][0] - 1) and near(f["oi"], 0.05) and near(f["funding"], 0.0024))
+logs = [math.log(bars["ETH"][W0 - i * HOUR][3] / bars["ETH"][W0 - (i + 1) * HOUR][3]) for i in range(1, 721)]
+mu = sum(logs) / 720
+ok("usual hour: 720 returns that end before the day", near(f["usual_hour"], math.sqrt(sum((v - mu) ** 2 for v in logs) / 719), 1e-10))
+changed = {t: (list(v) if t < W0 else [v[0], v[1], v[2], v[3] * 5, v[4], v[5]]) for t, v in bars["ETH"].items()}
+ok("the usual hour does not see the day itself", near(K.usual_hour(changed, W0), f["usual_hour"]))
+got = S.group_money({"W": [[1000.0, {"AAA": [1.0, 300.0]}, -100.0], [1000.0, {"AAA": [-1.0, 100.0]}, 0.0], [5.0, {}, 0.0], None]}, "W")
+ok("the groups' money and heads", got == (300.0, 200.0, 1, 1))
+ok("median", S.median([3, None, 1, 2]) == 2 and S.median([4, 1, 2, 3]) == 2.5 and S.median([]) is None)
+
+
+class Half:
+    """A door whose connection dies after thirty accounts."""
+
+    def __init__(self):
+        self.n = 0
+
+    def info(self, body, weight, label):
+        if body["type"] == "metaAndAssetCtxs":
+            return [{"universe": []}, []]
+        self.n += 1
+        if self.n > 30:
+            raise RuntimeError("no answer")
+        return {"marginSummary": {"accountValue": "1"}, "assetPositions": []}
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    kept, P.BUILD = P.BUILD, Path(tmp)
+    P.save("coins.json", {"coins": ["BTC"]})
+    P.save("groups.json", {"W": [["a"]] * 100, "L": [["b"]] * 100})
+    h = Half()
+    ok("a dead connection keeps no reading and stops asking", raises(lambda: P.snap(h, True), RuntimeError) and h.n < 70 and not (Path(tmp) / "pos.jsonl").exists())
+    P.BUILD = kept
+u = {"BTC": 0.01, "a": 0.01, "b": 0.01, "c": 0.01, "d": 0.01, "e": 0.01}
+flat = {c: ["100"] for c in u}
+ok("the alarm: BTC alone", set(P.alarm(flat, dict(flat, BTC=["104.2"]), u)) == {"BTC"})
+ok("the alarm: four others are not enough, five are", not P.alarm(flat, dict(flat, a=["105"], b=["105"], c=["95"], d=["95"]), u)
+   and len(P.alarm(flat, dict(flat, a=["105"], b=["105"], c=["95"], d=["95"], e=["95"]), u)) == 5)
+D = 24 * HOUR
+ok("a missing sheet is noticed an hour after its day closed, once there is a reading of the new day",
+   [A.due(W0 + D + 2 * HOUR, W0 + D + HOUR, set()), A.due(W0 + D + HOUR // 2, W0 + D, set()), A.due(W0 + D + 2 * HOUR, W0 + D - 1, set()),
+    A.due(W0 + D + 2 * HOUR, W0 + D + HOUR, {"sheet_0.md", "sheet_1.md"}), A.due(W0 + 5 * HOUR, W0 + 4 * HOUR, {"sheet_0.md"}),
+    A.due(W1 + 2 * HOUR, W1, {"sheet_6.md"})] == [1, 0, 0, 0, 0, 7])
+text = S.build(1, book, [{"at": W0, "ctx": {c: ["1", "200", "0", "0", "0", "1"] for c in bars}}], [row], W0 + 25 * HOUR)
+ok("a sheet is made of made-up rows and names no address", "# Sheet 1: 2026-12-25" in text and "0x" not in text and text.isascii())
+ok("a day that is not closed gives no sheet", raises(lambda: S.build(3, book, [], [row], W0), SystemExit))
+
+print(f"{done} of {done} checks hold")

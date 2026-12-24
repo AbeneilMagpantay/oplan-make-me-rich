@@ -999,3 +999,14 @@ without G8, lesson 83.)
 178. No size of bets makes a modest rule pay well: the ceiling of a typical year is exp(S^2 / 2) - 1 for a true score S,
      8% at 0.40, 44% at 0.85, 65% at 1.0, and it is reached only with an even chance of the account being halved at some
      time. Below a true score of about 1.2 no leverage doubles the account in a typical year.
+
+## From the first evening of the market watch (KP-044; 2026-12-24)
+
+179. PROCESS: a limit that several runs share is counted from the log on disk, not from a run's own memory. Two runs one
+     after the other, each under its own 600 a minute, put 703 into one minute; the venue's limit was not reached, the
+     project's own was.
+180. PROCESS: before a number from a new source is told to anyone, its meaning is checked on one case by hand. "Positions as
+     a percentage of the group's money" came out at -197 and +175 percent: the interface gives only the perpetuals part
+     of an account's money. Sums in USD and heads replaced it before anything was filed.
+181. A table of a week can be the story of one coin: ten of the 26 big hours of sheet 0 are INIT. PROCESS: every count made
+     from a table is shown a second time without the coin that gave it the most events.
