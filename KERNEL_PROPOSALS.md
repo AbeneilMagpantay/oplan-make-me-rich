@@ -4274,3 +4274,84 @@ date and marks stand as filed. (b) is answered here by arithmetic; no market dat
 DEFINED FOR HIM (STATE decision 37): "other ways" orders one page, by reading only, on what one developer with 1,000 USD
 could build or sell that can bring more than this. "stop", an amount and an idea of his own as before. With no answer
 nothing is started. M stays 6; 108 ideas screened or scored, none passing.
+
+## 2026-12-24 (coordinator, on the human's words) KP-044 The market watch: one week, live, with the second assistant, no money; what is seen is written down every day, and the best of it goes to the old years for a test (OPEN)
+
+His words, at about 19:20 on 2026-12-24: "i think we need to keep watching observe market whats happening in a week,
+connect something figure something watch something etc continue with gemini". Two readings: (a) connect both assistants
+to a live market, watch it for the coming week and find something in what is seen; (b) look at what a week in the market
+has brought. READ AS (a); the first sheet covers the seven days before the watch and so serves (b). He is told both.
+
+His words are also the ones decisions 32 and 36 ask for before anything runs on his machine, for this week and this
+program only: a program inside this session that reads public data once an hour and ends by itself on 2027-01-01. No
+scheduled task of Windows is made; nothing outlives the week.
+
+Reasons against, known before any look: seven days prove nothing. Twenty-one calls held a day each, in coins that move
+4 percent a day, put luck alone at about 0.9 percent a call either way. It is the week of the holidays, thin and not
+typical. 108 ideas came before and none passed. What is new: this source shows what each trader holds, and no reading
+here ever used that. Published evidence that past winners go on winning exists for day traders of one stock market
+(Barber, Lee, Liu and Odean 2014, Journal of Financial Markets 18: the 500 best of a year earn 0.379 percent a day after
+fees in the next, the worst lose 0.289); it says nothing on copying them an hour late.
+
+THE SOURCE. Its terms were read in full by the coordinator in the local browser at 19:26, before any data was asked for:
+
+- Hyperliquid, a perpetuals exchange on a public blockchain. Its Terms of Use ("Last updated on June 15, 2026") cover
+  "this website-hosted user interface". They shut out persons in the United States, in Ontario and in sanctioned
+  territories (1.6), forbid hiding one's location (3.1.5), leave the law of his own place to each user (1.9: "You are
+  solely responsible for determining whether your access to and use of the Interface complies with applicable laws and
+  regulations in your jurisdiction"), and of automation forbid what would "exceed reasonable usage, bypass rate limits,
+  cause denial-of-service conditions" (3.1.8). No clause on market data, on storing it or on trading on it was found.
+- Its interface for programs (api.hyperliquid.xyz, the documented `info` requests) names no key or account for reading
+  and allows a weight of 1200 a minute. It answers this connection with its own certificate, verification on, with no
+  tunnel on (19:24).
+- NOT USED, and why: the kernel's own archive (its clauses 2.4 and 4.2 would follow any signal made from it), its live
+  interface (unclear), Deribit (its clause 27.1 i) names "systematic or automated data collection activities"), Upbit
+  (its article 5), and every venue blocked on this connection.
+- So a signal found here would be the first of this project that its source's terms do not keep from real use. Whether
+  he may trade on that venue from where he lives is his question of law; no advice is given.
+
+THE RULES, fixed and pushed before any market row is read:
+
+1. Requests. Only `info` requests of the kinds metaAndAssetCtxs, candleSnapshot, fundingHistory and clearinghouseState,
+   and the site's public leaderboard file, read at most twice (at the start and at the end). A generic client name; at
+   most 600 of the 1200 weight a minute; no key, wallet, account, sign-up or order. A refusal is waited out once; a
+   second one ends the use of the source and he is told.
+2. Days. The week: 2026-12-25 00:00 to 2027-01-01 00:00 UTC. The norm: the thirty days before it. No row dated before
+   2026-11-25 00:00 UTC is asked for, so nothing of DEV, VAL or the VAULT is read. Every day read here is SPENT: it is
+   never counted as forward evidence for a rule born from the watch. KP-043's days (from 2027-01-01) are not touched.
+3. Coins. BTC, ETH and the 28 others with the largest volume of the day on the venue's main board at the first reading
+   (none pegged to a currency or a metal); the list is fixed for the week.
+4. Traders. From the leaderboard at the first reading, among accounts of at least 100,000 USD that traded between 1 and
+   60 times their money in the month (this leaves out the idle and the market makers): THE WINNERS, the 100 with the
+   largest profit of the month whose profit of all time is above zero too; THE LOSERS, the 100 with the largest loss of
+   the month. Both lists are fixed for the week. Their positions are read once an hour. Only sums and counts enter the
+   repository; no address does.
+5. Sheets. A program writes one sheet a day for the UTC day that closed (sheet 0: the seven days before the start), the
+   same for both assistants: what moved and by how much of its usual day, BTC beside the others, volume, open interest,
+   funding, the big hours and what followed them, what the winners and the losers hold, the calls scored, the patterns
+   counted; the coordinator adds the day's news with its addresses. An alarm wakes the coordinator when BTC, or five of
+   the thirty coins, move four of their usual hours inside one hour; he is told in a line what happened.
+6. Calls, on paper, no money. Each side, blind to the other's of the same turn, writes 0 to 3 calls a turn: coin, long or
+   short, 1 to 24 hours, the chance in percent that it ends above zero after costs. A call starts at the open of the
+   first full hour at least five minutes after its file is written and ends at the open of the hour named, at the latest
+   at the end of the week. Costs as in the kernel's units: 0.15 percent a round trip in BTC and ETH, 0.25 in the others;
+   funding as paid. The coordinator's file is sealed by its hash until the second assistant's is there or the next sheet
+   is made.
+7. Patterns. Each side names at most five in the week, each in numbers (when; long or short what; held how long) and
+   written down before it is counted. The program counts it unchanged on the days after it was written, and, apart from
+   those, on the days before. Changing a number makes a new pattern. REGISTERED NOW by the coordinator as its first,
+   FOLLOW THE WINNERS AGAINST THE LOSERS: at the reading of 00:00 UTC, for every coin of the list held by at least ten of
+   each group: (winners long minus short, over winners in the coin) minus (the same for the losers); long the coins above
+   zero, short those below, equal money in each, held 24 hours.
+8. What the week may claim. A side's calls, or a pattern, "show something" only with at least 14 cases whose average
+   after costs stands 2.5 standard errors above zero. Anything less is told as "not to be told from luck"; the score
+   between the two assistants is told as a game.
+9. After the week. One page for him. Each side may then put ONE pattern of its own to the test on DEV, as generation 14,
+   round 1, under the unchanged screen, if the kernel's store can express it and it is neither closed nor one of the 108.
+   That test is part of this order, because it costs nothing and reads nothing held back; a counted trial needs his word.
+   A pattern on the traders' positions has no past here to be tested on: what following it further would take is told
+   to him.
+10. Not part of it: money, a kernel change, a ledger row, a counted trial. M stays 6. His word "stop" ends it at once.
+
+The second assistant's part: `notes/watch/README.md`, one file a turn (`notes/watch/gemini_<k>.md`), each after the human
+pastes the same one line in its window. A turn it misses costs nothing and is not made up for.
