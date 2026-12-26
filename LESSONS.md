@@ -1015,3 +1015,9 @@ without G8, lesson 83.)
      faded for four hours (C2 and G1). On the three weeks before, it had many small gains and a few large losses (G1: 32 of
      55 cases above zero, median +1.37 percent, average +0.72 with a standard error of 1.56, and -0.63 without INIT). An
      idea that a table suggests to two readers at once is a property of the table and not yet of the market.
+
+## From the week of the market watch (KP-044; 2026-12-25 to 2026-12-31)
+
+183. PROCESS: a program that waits for trouble must tell a lost connection from a dead worker. The waiter ended itself in
+     the night because no reading had come for two hours; the connection was down, the hourly program was alive and went on
+     by itself, and for four hours nobody would have seen an alarm. A failed try now counts as a sign of life.

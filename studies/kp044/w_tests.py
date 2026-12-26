@@ -308,6 +308,9 @@ ok("a missing sheet is noticed an hour after its day closed, once there is a rea
    [A.due(W0 + D + 2 * HOUR, W0 + D + HOUR, set()), A.due(W0 + D + HOUR // 2, W0 + D, set()), A.due(W0 + D + 2 * HOUR, W0 + D - 1, set()),
     A.due(W0 + D + 2 * HOUR, W0 + D + HOUR, {"sheet_0.md", "sheet_1.md"}), A.due(W0 + 5 * HOUR, W0 + 4 * HOUR, {"sheet_0.md"}),
     A.due(W1 + 2 * HOUR, W1, {"sheet_6.md"})] == [1, 0, 0, 0, 0, 7])
+ok("a lost connection is waited out; a loop that neither reads nor tries is reported",
+   [A.dead(W0 + 5 * HOUR, W0, W0 + 5 * HOUR - 300_000), A.dead(W0 + 5 * HOUR, W0, 0), A.dead(W0 + 5 * HOUR, W0, W0 + 2 * HOUR),
+    A.dead(W0 + 2 * HOUR, W0, 0)] == [False, True, True, False])
 text = S.build(1, book, [{"at": W0, "ctx": {c: ["1", "200", "0", "0", "0", "1"] for c in bars}}], [row], W0 + 25 * HOUR)
 ok("a sheet is made of made-up rows and names no address", "# Sheet 1: 2026-12-25" in text and "0x" not in text and text.isascii())
 ok("a day that is not closed gives no sheet", raises(lambda: S.build(3, book, [], [row], W0), SystemExit))

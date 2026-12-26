@@ -186,9 +186,12 @@ def build(k, book, ctx, pos, now, news="", hide=()):
         nx = [(math.copysign(1, r), move(book, c, t + HOUR, 4, last), move(book, c, t + HOUR, 12, last)) for _, c, t, r, _ in big]
         four, twelve = [s * a for s, a, _ in nx if a is not None], [s * b for s, _, b in nx if b is not None]
         names = collections.Counter(b[1] for b in big).most_common(1)[0]
-        out += [f"After all {len(big)} of them ({names[1]} in {names[0]}), before costs: 4 hours later the move had gone on {sum(a > 0 for a in four)} times and come back "
-                f"{sum(a < 0 for a in four)} times (median {pct(median(four), 2)} in its direction); 12 hours later {sum(a > 0 for a in twelve)} and "
-                f"{sum(a < 0 for a in twelve)} (median {pct(median(twelve), 2)}).", ""]
+        if four:
+            out += [f"Of these {len(big)} ({names[1]} in {names[0]}), before costs: 4 hours later the move had gone on {sum(a > 0 for a in four)} times and come back "
+                    f"{sum(a < 0 for a in four)} times (median {pct(median(four), 2)} in its direction); 12 hours later "
+                    + (f"{sum(a > 0 for a in twelve)} and {sum(a < 0 for a in twelve)} (median {pct(median(twelve), 2)})." if twelve else "is not known yet."), ""]
+        else:
+            out += ["What came after is not known yet.", ""]
 
     # 4
     bt = sorted(((abs(math.log(book.bars["BTC"][t][3] / book.bars["BTC"][t][0])), t) for t in range(t0, t1, HOUR) if t in book.bars["BTC"]), reverse=True)
