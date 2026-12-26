@@ -23,6 +23,9 @@ import w_client as C  # noqa: E402
 HOUR, DAY = C.HOUR_MS, 24 * C.HOUR_MS
 SEALED_0_MS = 1_798_112_844_717     # the moment the coordinator's turn 0 was sealed (notes/watch/seals.md)
 GEMINI_0_MS = 1_798_117_074_152     # the moment the second assistant's turn 0 was finished
+SEALED_1_MS = 1_798_245_979_794     # turn 1: sealed 2026-12-26 00:46:19 UTC
+GEMINI_1_MS = 1_798_259_182_436     # turn 1: finished 2026-12-26 04:26:22 UTC
+TINY = 1e-9                         # a lean of exactly 0.40 is not lost to rounding
 
 
 def readings():
@@ -45,6 +48,20 @@ def difference(row, coin):
     """Winners' lean minus losers' lean, or None when fewer than ten of either group hold the coin."""
     w, x = lean(row["W"], coin), lean(row["L"], coin)
     return None if w is None or x is None else w - x
+
+
+def by_the_hour(rows):
+    """{hour: the first reading made in it}: what a pattern calls the reading of that hour, also when it was late."""
+    out = {}
+    for row in rows:
+        out.setdefault(row["at"] // HOUR * HOUR, row)
+    return out
+
+
+def stand(member, coin):
+    """1 long, -1 short, 0 without a position."""
+    size = member[1][coin][0] if coin in member[1] else 0
+    return (size > 0) - (size < 0)
 
 
 def usual_of(book):
@@ -139,6 +156,48 @@ def quiet_breakout(book, rows, first_ms):
     return out
 
 
+def follow_turns(book, rows, first_ms, written=SEALED_1_MS):
+    """C3: at the reading of an hour, for each coin, over the winners read both then and eight hours before: accounts that stepped
+    toward long (short to none, none to long, short to long) minus those that stepped toward short; +2 or more: long, -2 or less:
+    short; 8 hours. Not again in the same coin for eight hours; no event when either reading is missing. That wait runs apart before
+    and after the writing: what the rule would have done earlier takes no event from it."""
+    first, out, last = by_the_hour(rows), [], {}
+    for hour in sorted(first):
+        back, row = first.get(hour - 8 * HOUR), first[hour]
+        if hour < first_ms or back is None:
+            continue
+        both = [(x, y) for x, y in zip(back["W"], row["W"], strict=True) if x is not None and y is not None]
+        for coin in book.bars:
+            steps = [stand(y, coin) - stand(x, coin) for x, y in both]
+            net = sum(s > 0 for s in steps) - sum(s < 0 for s in steps)
+            key = coin, row["end"] >= written
+            if abs(net) >= 2 and hour - last.get(key, -math.inf) >= 8 * HOUR:
+                last[key] = hour
+                out.append((row["end"], coin, 1 if net > 0 else -1, 8))
+    return out
+
+
+def winners_fade_spike(book, rows, first_ms):
+    """G3: at the reading just after hour t closed (none: no event), a coin held by four winners and two losers at least: the winners'
+    lean minus the losers' at -0.40 or less and t's close 1.8 usual hours or more above the close before it: short; at +0.40 or
+    more and 1.8 or more below: long; 4 hours from the next full hour."""
+    out, usual = [], usual_of(book)
+    for hour, row in sorted(by_the_hour(rows).items()):
+        t = hour - HOUR
+        if t < first_ms:
+            continue
+        for coin, b in book.bars.items():
+            w, x = lean(row["W"], coin, 4), lean(row["L"], coin, 2)
+            if w is None or x is None or t not in b or t - HOUR not in b or math.isnan(usual(coin, t)):
+                continue
+            move = math.log(b[t][3] / b[t - HOUR][3]) / usual(coin, t)
+            if w - x <= -0.40 + TINY and move >= 1.8:
+                out.append((row["end"], coin, -1, 4))
+            elif w - x >= 0.40 - TINY and move <= -1.8:
+                out.append((row["end"], coin, 1, 4))
+    return out
+
+
 # id, whose, name, words, written at (ms), function(book, rows, first_ms), counted on days before it was written?
 PATTERNS = [
     ("C1", "claude", "follow the winners against the losers",
@@ -153,6 +212,13 @@ PATTERNS = [
     ("G2", "gemini", "quiet base breakout",
      "after 24 hours no wilder than usual, an hour of 3 usual hours or more on 2.5 times their mean volume, closed in the outer 30% of "
      "its range; with the move, half in the coin and half against it in BTC; 8 h", GEMINI_0_MS, quiet_breakout, True),
+    ("C3", "claude", "follow the winners when they turn",
+     "at an hour's reading, the winners that stepped toward long in eight hours minus those that stepped toward short: long at 2 or "
+     "more, short at -2 or less, from the next full hour; not twice in a coin within eight hours; 8 h", SEALED_1_MS, follow_turns, True),
+    ("G3", "gemini", "winners fade the spike",
+     "a coin's closed hour moves 1.8 usual hours or more against the winners' side (their lean minus the losers' is 0.40 or more the "
+     "other way; at least four winners and two losers hold it); the winners' side from the next full hour; 4 h", GEMINI_1_MS,
+     winners_fade_spike, True),
 ]
 
 

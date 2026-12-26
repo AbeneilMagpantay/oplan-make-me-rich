@@ -4418,3 +4418,44 @@ THE DAYS BEFORE (2026-12-04 to 2026-12-24, after costs; cases as in addendum 1; 
 
 None of them shows anything (rule 8), before the week has begun. C1 has no days before: it needs the groups' positions. From
 2026-12-25 00:00 UTC all four are counted as they stand.
+
+## 2026-12-26 (coordinator) KP-044, addendum 3: turn 1 of both sides is filed; two more patterns are coded, C3 and G3
+
+The human pasted the line at 12:23 local time. The second assistant's turn 1 was finished at 04:26:22 UTC, blind to the
+coordinator's, which had been sealed at 00:46:19 and is shown now unchanged (`notes/watch/claude_1.md`). Its log was checked:
+it read the call, sheet 1, the coordinator's turn 0, the seals and the last addendum here, searched the web once for the
+days' news, and wrote its one file.
+
+CALLS, on paper, 24 hours each from 01:00 UTC on 2026-12-26: the coordinator INIT long, STRK short and XMR long; the second
+assistant none ("NO CALL", which its instructions name a good answer).
+
+PATTERNS, coded word for word with checks on made-up rows before they were counted (`studies/kp044/w_patterns.py`; 76 of 76
+checks hold); a second count, written from the words alone, gives the same events and the same averages:
+
+- C3, follow the winners when they turn (coordinator): at the reading of an hour, for each coin, the winners that stepped
+  toward long in the eight hours before (short to none, none to long, short to long) minus those that stepped toward short;
+  +2 or more: long, -2 or less: short, from the next full hour; 8 hours; not again in the same coin for eight hours.
+- G3, winners fade the spike (second assistant): at the reading just after an hour closed, a coin held by at least four winners
+  and two losers whose close stands 1.8 usual hours or more from the close before it, against the winners' side (the winners'
+  lean minus the losers' at -0.40 or less and the coin up, or at +0.40 or more and the coin down): the winners' side, from the
+  next full hour; 4 hours.
+- Read by the coordinator where the words leave room, before any count: the reading of an hour is the first one made in it,
+  also when it was late (as for C1 from the start); in C3 an account counts once, however far it steps, and the wait of eight
+  hours begins anew with the writing; G3's usual hour is the one of the UTC day of its hour, as for C2 and G1, and a
+  difference of exactly 0.40 counts. Another meaning is a new pattern.
+- Blind to each other, both built on the winners' side this time, as both had built on the fade in turn 0 (lesson 182).
+
+THE HOURS BEFORE (what the groups hold is read since 2026-12-24 11:44 UTC only; the second assistant had seen most of these
+hours in its sheet and names their largest case, MON, as its example):
+
+| pattern | cases | above zero | average | one standard error | median | without its most frequent coin |
+|---|---|---|---|---|---|---|
+| C3 | 3 | 2 | +1.47% | 2.44% | +0.56% | ZEC: 1, -2.22% |
+| G3 | 6 | 5 | +2.46% | 1.22% | +1.70% | LIT: 3, +3.77% |
+
+They show nothing (rule 8). From their writing on both are counted as they stand.
+
+SAID NOW, before any pattern has fourteen cases: cases held 8 or 24 hours overlap, and one move of the market is then counted in
+several of them; the standard error of rule 8 takes them for independent and comes out too small. So a pattern that passes
+rule 8 will be shown a second time with cases that do not overlap (in order of time, the next one starts when the last one
+has ended). No rule is changed by this.

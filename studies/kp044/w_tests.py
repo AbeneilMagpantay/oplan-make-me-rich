@@ -263,6 +263,67 @@ x, y = g.bars["AAA"], g.bars["BTC"]
 want = 0.5 * (x[W0 + 19 * HOUR][0] / x[W0 + 11 * HOUR][0] - 1 - 0.0025) + 0.5 * (-(y[W0 + 19 * HOUR][0] / y[W0 + 11 * HOUR][0] - 1) - 0.0015)
 ok("G2: half in the coin, half against it in BTC, 0.20 percent in all", len(cs) == 1 and near(cs[0][1], want))
 
+
+def holders(sizes, coin="AAA"):
+    """One account for each size; None: it could not be read; 0: it holds nothing."""
+    return [None if s is None else [1000.0, {coin: [float(s), 50.0]} if s else {}, 0.0] for s in sizes]
+
+
+def read(hour, win, lose=(), late=0):
+    at = W0 + hour * HOUR + 15_000 + late * 60_000
+    return {"at": at, "end": at + 45_000, "W": holders(win), "L": holders(lose)}
+
+
+def turned(before, after, **kw):
+    """C3 on two readings eight hours apart: [(side, hours)]."""
+    return [(e[2], e[3]) for e in T.follow_turns(book, [read(0, before), read(8, after)], C.FIRST_MS, **kw)]
+
+
+# C3: accounts that change their side
+ok("C3: three accounts toward long, one toward short: long; a size alone is no step", turned([-1, 0, -1, 1, 5], [0, 1, 1, 0, 7]) == [(1, 8)]
+   and turned([1, 0, 1, -1, -5], [0, -1, -1, 0, -7]) == [(-1, 8)])
+ok("C3: one net account is not enough, and short to long is one account, not two", turned([-1, 3], [1, 3]) == [] and turned([-1, 0, 1], [1, 1, 0]) == [])
+ok("C3: an account missing in either reading is left out", turned([0, None], [1, 1]) == [] and turned([0, 0], [1, None]) == [] and turned([0, 0, None], [1, 1, 1]) == [(1, 8)])
+ok("C3: no event when the reading of eight hours before is missing", T.follow_turns(book, [read(0, [0, 0]), read(9, [1, 1])], C.FIRST_MS) == [])
+ok("C3: the first reading of an hour counts, also when it is late",
+   T.follow_turns(book, [read(0, [0, 0]), read(8, [0, 0], late=20), read(8, [1, 1], late=40)], C.FIRST_MS) == []
+   and T.follow_turns(book, [read(0, [0, 0], late=30), read(8, [1, 1], late=20)], C.FIRST_MS) == [(W0 + 8 * HOUR + 60_000 + 20 * 60_000, "AAA", 1, 8)])
+hours = [read(h, [0, 0]) for h in range(8)] + [read(h, [1, 1]) for h in range(8, 16)] + [read(h, [-1, -1]) for h in range(16, 20)]
+ev = T.follow_turns(book, hours, C.FIRST_MS, written=W0)
+ok("C3: not again in the same coin for eight hours", ev == [(W0 + 8 * HOUR + 60_000, "AAA", 1, 8), (W0 + 16 * HOUR + 60_000, "AAA", -1, 8)])
+ev = T.follow_turns(book, hours, C.FIRST_MS, written=W0 + 10 * HOUR)
+ok("C3: what it would have done before its writing blocks nothing after it", [(e[0] // HOUR * HOUR - W0) // HOUR for e in ev] == [8, 10, 18])
+ok("C3: starts at the next full hour, held eight", [x[0] for x in T.cases(book, ev[:1])] == [W0 + 9 * HOUR]
+   and near(T.cases(book, ev[:1])[0][1], book.trade("AAA", 1, W0 + 9 * HOUR, 8)["net"]))
+
+# G3: a large hour against the winners' side
+
+
+def against(move, win, lose, rows=None):
+    """AAA moves by `move` (log) in hour 3; the reading is the one of hour 4."""
+    return T.winners_fade_spike(spiked({("AAA", 3): move}), rows or [read(4, win, lose)], C.FIRST_MS)
+
+
+down4, up2 = [-1] * 4, [1] * 2
+at4 = W0 + 4 * HOUR + 60_000
+ok("G3: up against short winners: short; down against long winners: long; four hours", against(0.019, down4, up2) == [(at4, "AAA", -1, 4)]
+   and against(-0.019, [1] * 4, [-1] * 2) == [(at4, "AAA", 1, 4)])
+ok("G3: not with the winners, not under 1.8 usual hours", against(-0.019, down4, up2) == [] and against(0.019, [1] * 4, [-1] * 2) == []
+   and against(0.017, down4, up2) == [] and against(-0.017, [1] * 4, [-1] * 2) == [])
+ok("G3: four winners and two losers must hold the coin", against(0.019, [-1] * 3 + [0, None], up2) == [] and against(0.019, down4, [1, 0, None]) == [])
+ok("G3: a difference of exactly 0.40 counts, 0.38 does not", len(against(0.019, [1] * 3 + [-1] * 7, [1] * 5 + [-1] * 5)) == 1
+   and len(against(0.019, [1] * 13 + [-1] * 7, [1] * 17 + [-1] * 3)) == 1 and against(0.019, [1] * 10 + [-1] * 10, [1] * 69 + [-1] * 31) == [])
+ok("G3: no reading in the hour after the close: no event", against(0.019, 0, 0, [read(3, down4, up2), read(5, down4, up2)]) == [])
+ok("G3: the first reading of the hour counts, also when it is late", against(0.019, 0, 0, [read(4, [0] * 4, up2, late=10), read(4, down4, up2, late=30)]) == []
+   and against(0.019, 0, 0, [read(4, down4, up2, late=23)]) == [(at4 + 23 * 60_000, "AAA", -1, 4)])
+sb = spiked({("AAA", 3): 0.019})
+x = sb.bars["AAA"]
+cs = T.cases(sb, T.winners_fade_spike(sb, [read(4, down4, up2)], C.FIRST_MS))
+ok("G3: the hour after the reading is skipped, then four hours", [c[0] for c in cs] == [W0 + 5 * HOUR]
+   and near(cs[0][1], -(x[W0 + 9 * HOUR][0] / x[W0 + 5 * HOUR][0] - 1) - 0.0025))
+ids = [p[0] for p in T.PATTERNS]
+ok("at most five patterns a side, no name twice", len(set(ids)) == len(ids) and all(sum(p[1] == w for p in T.PATTERNS) <= 5 for w in ("claude", "gemini")))
+
 # ---- the sheet's numbers --------------------------------------------------------------------------------------------------------
 f = S.coin_facts(book, "ETH", W0, W0 + 24 * HOUR, [{"at": W0, "ctx": {"ETH": ["1", "200", "0", "0", "0", "1"]}}, {"at": W0 + 24 * HOUR, "ctx": {"ETH": ["1", "210", "0", "0", "0", "1"]}}])
 ok("move, open interest, funding", near(f["move"], bars["ETH"][W0 + 23 * HOUR][3] / bars["ETH"][W0][0] - 1) and near(f["oi"], 0.05) and near(f["funding"], 0.0024))

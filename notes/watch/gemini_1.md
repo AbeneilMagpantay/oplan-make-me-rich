@@ -1,0 +1,10 @@
+# Turn 1, second assistant, 2026-12-26T04:27Z
+SEEN: Deribit's 195k BTC ($9.6B) 08:00 UTC expiry passed quietly (+0.47% on 0.7x volume), and only 1 coin-hour all day hit >=4 usual hours (LIT +6.4% = +4.4 at 20:00 on 6x volume).
+SEEN: Prior-week leaders reversed with OI drops (STRK -5.7% on -12.4% OI; VVV -3.1%; INIT -22.5% OI, -9.574% 1-day funding) while 30d laggard XMR led +6.8% on +7.9% OI (Winners 6/5).
+SEEN: BTC rose +1.4% on +4.0% OI as Losers added longs (28/7 to 30/6, $403M) and Winners added shorts (15/27 to 13/28, gap -1.03), whereas ETH rose +1.8% on -2.4% OI (short covering).
+SEEN: MON pumped +9.6% (07:00-10:00 UTC, +3.0 usual hours at 09:00 into 0/8 Winners vs 4/0 Losers) on its 493M unlock and erased it by 14:00, giving G1 +8.68% net on its first live case.
+SEEN: In the 20-day pre-watch count, removing INIT drops C2 (+0.80% to -3.42%) and G1 mean (+0.72% to -0.63%), while G2 lost 16/22 ex-INIT (-0.90%, SE 0.45%): quiet-base spikes reverted.
+NO CALL
+PATTERN | winners_fade_spike | when: at the hourly reading just after hour t closes (skip if that position reading is missing), coin has W_long+W_short >= 4 and L_long+L_short >= 2, lean_diff = (W_long-W_short)/(W_long+W_short) - (L_long-L_short)/(L_long+L_short), move_u = log(close[t]/close[t-1]) / usual_hour (30d norm as in sheet), and ((lean_diff <= -0.40 and move_u >= 1.8) or (lean_diff >= 0.40 and move_u <= -1.8)) | do: equal money across triggered coins, short if lean_diff <= -0.40, long if lean_diff >= 0.40, starting at the next full hour open | hold: 4 | Spikes against heavy Winner-vs-Loser skew (like MON +3.0 usual hours into 0/8 vs 4/0) exhaust once Winners stay positioned after the close, and starting at the next full hour skips hour +1 continuation.
+READ: notes/watch/README.md, notes/watch/sheet_1.md, notes/watch/claude_0.md, notes/watch/seals.md, KERNEL_PROPOSALS.md (lines 4380-4420); web search summary on 2026-12-26 crypto market and XPL/MON unlocks (no external pages opened directly).
+END OF TURN
