@@ -1021,3 +1021,7 @@ without G8, lesson 83.)
 183. PROCESS: a program that waits for trouble must tell a lost connection from a dead worker. The waiter ended itself in
      the night because no reading had come for two hours; the connection was down, the hourly program was alive and went on
      by itself, and for four hours nobody would have seen an alarm. A failed try now counts as a sign of life.
+
+184. PROCESS: every wait has an end time and names the program that brings what it waits for. The coordinator waited for
+     prices that the hourly program fetches only once a day; the wait could not end, nobody was told, and sheet 2 came out
+     six and a half hours late. No row was lost. A wait now gives up at its limit and says so.
