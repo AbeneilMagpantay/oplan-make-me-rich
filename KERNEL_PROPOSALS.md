@@ -4459,3 +4459,44 @@ SAID NOW, before any pattern has fourteen cases: cases held 8 or 24 hours overla
 several of them; the standard error of rule 8 takes them for independent and comes out too small. So a pattern that passes
 rule 8 will be shown a second time with cases that do not overlap (in order of time, the next one starts when the last one
 has ended). No rule is changed by this.
+
+## 2026-12-27 (coordinator) KP-044, addendum 4: turn 2 of both sides is filed; two more patterns are coded, C4 and G4
+
+The human pasted the line at 15:51 local time. The second assistant's turn 2 was finished at 07:54:02 UTC, blind to the
+coordinator's, which had been sealed at 07:31:31 and is shown now unchanged (`notes/watch/claude_2.md`). Its log was checked:
+it read the watch's README, sheet 2, the coordinator's turn 1, the seals and the last addendum here, asked for two files that
+did not exist (sheet 3 and its own turn), searched the web once for the days' news, and wrote its one file.
+
+CALLS, on paper, 24 hours each from 08:00 UTC on 2026-12-27: the coordinator INIT long (62 percent); the second assistant TAO
+short (54) and ETH long (53), the second meant as a hedge of the first. They are scored as single calls, as rule 6 has it.
+
+PATTERNS, coded word for word with checks on made-up rows before they were counted (`studies/kp044/w_patterns.py`; 92 of 92
+checks hold); a second count, written from the words alone, gives the same events and the same averages:
+
+- C4, with the new bets, against the closed ones (coordinator): at the reading of an hour, for each coin, against the reading
+  four hours before: the price has moved 2.5 usual hours or more, up or down, and the open interest, in coins, has changed by 2
+  percent or more; with the move when it has grown, against it when it has fallen, from the next full hour; 8 hours; not again
+  in the same coin for eight hours. It has no past to test: open interest is not among the kernel's data.
+- G4, sweep wick rejection (second assistant): at an hour's close of any coin but BTC, the hour's high to low is 3 usual hours or
+  more on 2.0 times the mean volume of the 24 hours before it; it went above their highest high and closed in the lower 40
+  percent of its range: short, or under their lowest low and closed in the upper 40 percent: long; half the money in the coin,
+  half the other way in BTC, from the next open; 6 hours.
+- Read by the coordinator where the words leave room, before any count: in C4 the usual hour is the one of the UTC day of the
+  hour that has just closed, the first reading made in an hour is that hour's reading, and the wait of eight hours begins anew
+  with the writing (as for C3); in G4 volume is counted in USD, as for G2, and a close at exactly 40 or 60 percent of the
+  range counts. Another meaning is a new pattern.
+- The first run of the second count had one case of G4 less: PUMP on 24 December closed at exactly two fifths of its range, and
+  the second count had lost that to rounding. In whole numbers both agree. The unit of the volume decides two events (ZEC and
+  VVV on 5 December, one each way).
+
+THE DAYS BEFORE (after costs; C4 only since the first reading of the watch, G4 from 2026-12-04 on; they may have inspired the
+patterns):
+
+| pattern | cases | above zero | average | one standard error | median | without its most frequent coin |
+|---|---|---|---|---|---|---|
+| C4 | 12 | 5 | -1.05% | 0.49% | -1.38% | TAO: 11, -0.97% |
+| G4 | 25 | 11 | -0.34% | 1.16% | -0.09% | INIT: 18, -1.67% |
+
+Both lost on the days before, the coordinator's by more than its noise; C4 had been written without a look at what came after
+such events. Neither is turned round or changed now: a pattern is counted as it was written, and its opposite would be a new
+one, found by looking. The coordinator and the second assistant have one pattern left each.

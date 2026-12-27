@@ -321,6 +321,83 @@ x = sb.bars["AAA"]
 cs = T.cases(sb, T.winners_fade_spike(sb, [read(4, down4, up2)], C.FIRST_MS))
 ok("G3: the hour after the reading is skipped, then four hours", [c[0] for c in cs] == [W0 + 5 * HOUR]
    and near(cs[0][1], -(x[W0 + 9 * HOUR][0] / x[W0 + 5 * HOUR][0] - 1) - 0.0025))
+
+
+# C4: a move with new bets, or on closed ones
+
+
+def bets(hour, price, size, late=0):
+    """One reading of AAA's price and open interest."""
+    return {"at": W0 + hour * HOUR + 15_000 + late * 60_000, "ctx": {"AAA": [str(price), str(size), "0", "0", "0", "1"]}}
+
+
+def money(ctx, **kw):
+    """C4 on made-up readings; the made-up usual hour is one percent."""
+    quiet_book = spiked({})
+    quiet_book.ctx = ctx
+    return T.with_the_money(quiet_book, [], C.FIRST_MS, **kw)
+
+
+def moved(move, grown):
+    return [e[1:] for e in money([bets(0, 100, 1000), bets(4, 100 * math.exp(move), 1000 * (1 + grown))])]
+
+
+ok("C4: new bets: with the move; closed bets: against it; eight hours", moved(0.026, 0.021) == [("AAA", 1, 8)] and moved(-0.026, 0.021) == [("AAA", -1, 8)]
+   and moved(0.026, -0.021) == [("AAA", -1, 8)] and moved(-0.026, -0.021) == [("AAA", 1, 8)])
+ok("C4: not under 2.5 usual hours, not under 2 percent; exactly 2 percent counts", moved(0.0245, 0.05) == [] and moved(0.05, 0.019) == []
+   and moved(0.05, -0.019) == [] and moved(0.03, 0.02) == [("AAA", 1, 8)] and moved(0.03, -0.02) == [("AAA", -1, 8)])
+ok("C4: no event when the reading of four hours before is missing", money([bets(0, 100, 1000), bets(5, 110, 1100)]) == [])
+ok("C4: the first reading of an hour counts, also when it is late", money([bets(0, 100, 1000), bets(4, 100, 1000, late=20), bets(4, 110, 1100, late=40)]) == []
+   and money([bets(0, 100, 1000, late=50), bets(4, 110, 1100, late=20)]) == [(W0 + 4 * HOUR + 15_000 + 20 * 60_000, "AAA", 1, 8)])
+climb = [bets(h, 100 * math.exp(0.01 * h), 1000 * 1.01 ** h) for h in range(20)]
+ok("C4: not again in the same coin for eight hours", [(e[0] - W0) // HOUR for e in money(climb, written=W0)] == [4, 12])
+ok("C4: what it would have done before its writing blocks nothing after it", [(e[0] - W0) // HOUR for e in money(climb, written=W0 + 10 * HOUR)] == [4, 10, 18])
+fast = spiked({})
+fast.ctx = climb
+cs = T.cases(fast, T.with_the_money(fast, [], C.FIRST_MS, written=W0)[:1])
+x = fast.bars["AAA"]
+ok("C4: starts at the next full hour, held eight, after costs", [c[0] for c in cs] == [W0 + 5 * HOUR]
+   and near(cs[0][1], x[W0 + 13 * HOUR][0] / x[W0 + 5 * HOUR][0] - 1 - 0.0025))
+ok("C4: a book without readings of open interest gives no event", T.with_the_money(spiked({}), [], C.FIRST_MS) == [])
+
+
+# G4: a spike beyond the day's high or low that is given back
+
+
+def swept(high, low, close, volume=3.0, coin="AAA", gap=None):
+    """A quiet coin between 99 and 100 for 24 hours; hour 10 gets this high, low, close and volume (theirs is 1)."""
+    book_ = spiked({})
+    b = book_.bars[coin]
+    for i in range(1, 25):
+        x = b[W0 + (10 - i) * HOUR]
+        x[1], x[2] = max(x[0], x[3]), min(x[0], x[3])
+    b[W0 + 10 * HOUR][1:5] = [high, low, close, volume]
+    if gap is not None:
+        del b[W0 + gap * HOUR]
+    return book_
+
+
+def fades(*a, **kw):
+    """The sides of G4's events that are decided at the close of hour 10."""
+    return [e[2] for e in T.sweep_rejected(swept(*a, **kw), [], W0) if e[0] == W0 + 11 * HOUR]
+
+
+ok("G4: over the high and given back: short; under the low and taken back: long; hedged in BTC, six hours",
+   T.sweep_rejected(swept(104, 99.5, 100.5), [], W0) == [(W0 + 11 * HOUR, "AAA", -1, 6, "BTC")]
+   and T.sweep_rejected(swept(99.6, 95, 98.6), [], W0) == [(W0 + 11 * HOUR, "AAA", 1, 6, "BTC")])
+ok("G4: a close at exactly 40 or 60 percent of the range counts, at 42 or 58 it does not", fades(104, 99, 101) == [-1] and fades(104, 99, 101.1) == []
+   and fades(99.9, 94.9, 97.9) == [1] and fades(99.9, 94.9, 97.8) == [])
+ok("G4: not under 3 usual hours from low to high", fades(102, 99.2, 99.9) == [] and fades(103, 99.2, 99.9) == [-1])
+ok("G4: not without a new high or low on the side of the spike", fades(99.9, 95, 96) == [] and fades(104, 99.5, 103) == [] and fades(99.95, 96.5, 97) == [])
+ok("G4: beyond both, the close decides; in the middle nothing", fades(103, 97, 98) == [-1] and fades(103, 97, 102) == [1] and fades(103, 97, 100) == [])
+ok("G4: twice the mean volume, in USD", fades(104, 99.5, 100.5, 1.9) == [] and fades(104, 99.5, 100.5, 1.98) == [-1])
+ok("G4: never BTC, and not with an hour missing in the 24 before", fades(104, 99.5, 100.5, coin="BTC") == [] and fades(104, 99.5, 100.5, gap=-14) == []
+   and fades(104, 99.5, 100.5, gap=-15) == [-1])
+g = swept(104, 99.5, 100.5)
+cs = T.cases(g, T.sweep_rejected(g, [], W0))
+x, y = g.bars["AAA"], g.bars["BTC"]
+want = 0.5 * (-(x[W0 + 17 * HOUR][0] / x[W0 + 11 * HOUR][0] - 1) - 0.0025) + 0.5 * (y[W0 + 17 * HOUR][0] / y[W0 + 11 * HOUR][0] - 1 - 0.0015)
+ok("G4: half in the coin, half the other way in BTC, 0.20 percent in all", len(cs) == 1 and cs[0][0] == W0 + 11 * HOUR and near(cs[0][1], want))
 ids = [p[0] for p in T.PATTERNS]
 ok("at most five patterns a side, no name twice", len(set(ids)) == len(ids) and all(sum(p[1] == w for p in T.PATTERNS) <= 5 for w in ("claude", "gemini")))
 

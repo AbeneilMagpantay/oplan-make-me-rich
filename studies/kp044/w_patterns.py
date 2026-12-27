@@ -25,7 +25,9 @@ SEALED_0_MS = 1_798_112_844_717     # the moment the coordinator's turn 0 was se
 GEMINI_0_MS = 1_798_117_074_152     # the moment the second assistant's turn 0 was finished
 SEALED_1_MS = 1_798_245_979_794     # turn 1: sealed 2026-12-26 00:46:19 UTC
 GEMINI_1_MS = 1_798_259_182_436     # turn 1: finished 2026-12-26 04:26:22 UTC
-TINY = 1e-9                         # a lean of exactly 0.40 is not lost to rounding
+SEALED_2_MS = 1_798_356_691_390     # turn 2: sealed 2026-12-27T07:31:31Z UTC
+GEMINI_2_MS = 1_798_358_042_555     # turn 2: finished 2026-12-27 07:54:02 UTC
+TINY = 1e-9                         # a number exactly on a pattern's line is not lost to rounding
 
 
 def readings():
@@ -198,6 +200,52 @@ def winners_fade_spike(book, rows, first_ms):
     return out
 
 
+def with_the_money(book, rows, first_ms, written=SEALED_2_MS):
+    """C4: at the reading of an hour, for each coin, against the reading of four hours before: the price (mark) has moved 2.5 usual
+    hours or more, up or down, and the open interest, in coins, has changed by 2 percent or more: grown: with the move; fallen:
+    against it; 8 hours. Not again in the same coin for eight hours, a wait that begins anew with the writing, as in C3; no event
+    when either reading is missing. The usual hour is the one of the UTC day of the hour that has just closed. The groups' positions
+    (rows) are not used."""
+    first, out, last, usual = by_the_hour(book.ctx), [], {}, usual_of(book)
+    for hour in sorted(first):
+        back, row = first.get(hour - 4 * HOUR), first[hour]
+        if hour < first_ms or back is None:
+            continue
+        for coin in book.bars:
+            a, b, u = back["ctx"].get(coin), row["ctx"].get(coin), usual(coin, hour - HOUR)
+            if not a or not b or math.isnan(u) or not float(a[1]):
+                continue
+            move, grown = math.log(float(b[0]) / float(a[0])) / u, float(b[1]) / float(a[1]) - 1
+            key = coin, row["at"] >= written
+            if abs(move) >= 2.5 - TINY and abs(grown) >= 0.02 - TINY and hour - last.get(key, -math.inf) >= 8 * HOUR:
+                last[key] = hour
+                out.append((row["at"], coin, 1 if (move > 0) == (grown > 0) else -1, 8))
+    return out
+
+
+def sweep_rejected(book, rows, first_ms):
+    """G4: at an hour's close of any coin but BTC: from its low to its high the hour reached 3 usual hours or more, on 2.0 times the mean
+    volume of the 24 hours before it (USD, as the sheet counts it). It went above their highest high and closed in the lower 40
+    percent of its range: short; or under their lowest low and closed in the upper 40 percent: long. Half in the coin, half the
+    other way in BTC, 6 hours."""
+    out, usual = [], usual_of(book)
+    for coin, b in book.bars.items():
+        if coin == "BTC":
+            continue
+        for t in sorted(b):
+            if t < first_ms or math.isnan(usual(coin, t)) or any(t - i * HOUR not in b for i in range(1, 25)):
+                continue
+            high, low, back = b[t][1], b[t][2], [b[t - i * HOUR] for i in range(1, 25)]
+            if high <= low or math.log(high / low) < 3.0 * usual(coin, t) or K.usd(b[t]) < 2.0 * sum(K.usd(x) for x in back) / 24:
+                continue
+            place = (b[t][3] - low) / (high - low)
+            if high > max(x[1] for x in back) and place <= 0.40 + TINY:
+                out.append((t + HOUR, coin, -1, 6, "BTC"))
+            elif low < min(x[2] for x in back) and place >= 0.60 - TINY:
+                out.append((t + HOUR, coin, 1, 6, "BTC"))
+    return out
+
+
 # id, whose, name, words, written at (ms), function(book, rows, first_ms), counted on days before it was written?
 PATTERNS = [
     ("C1", "claude", "follow the winners against the losers",
@@ -219,6 +267,14 @@ PATTERNS = [
      "a coin's closed hour moves 1.8 usual hours or more against the winners' side (their lean minus the losers' is 0.40 or more the "
      "other way; at least four winners and two losers hold it); the winners' side from the next full hour; 4 h", GEMINI_1_MS,
      winners_fade_spike, True),
+    ("C4", "claude", "with the new bets, against the closed ones",
+     "at an hour's reading, a coin has moved 2.5 usual hours or more in four hours while its open interest (in coins) changed by 2% or "
+     "more: with the move when it grew, against it when it fell, from the next full hour; not twice in a coin within eight hours; 8 h",
+     SEALED_2_MS, with_the_money, True),
+    ("G4", "gemini", "sweep wick rejection",
+     "an hour that reaches 3 usual hours or more from low to high, on 2 times the mean volume of the 24 before it, goes beyond their high "
+     "(or low) and closes in the lower (or upper) 40% of its range; against the spike, half in the coin and half the other way in BTC; 6 h",
+     GEMINI_2_MS, sweep_rejected, True),
 ]
 
 

@@ -1,0 +1,11 @@
+# Turn 2, second assistant, 2026-12-27T07:55Z
+SEEN: Volume dried up further (BTC 0.41x, ETH 0.28x, alt median 0.39x, 24/30 down); Friday's #1 winner XMR (+6.8%) became Saturday's #2 loser (-5.1%, OI +4.0%).
+SEEN: Fades lead live forward counts (G1 3/3, +12.29%, +4.99% ex-INIT; G3 2/2 on TAO, +1.03%, SE 0.29%) while breakouts and winner-turns trail (G2 0/2, -7.76%; C3 0/2, -0.65%).
+SEEN: Halted INIT (no blocks since Dec 16, Upbit delisting Jan 25) crashed -19.6% at 15:00 and bounced +25.3% in 4h, while -9.135%/day funding paid longs +6.75% despite a -3.6% day.
+SEEN: Fifteen of 30 coins had their largest hour at 02:00 UTC ($73.2M liquidations, 69% longs), yet BTC OI climbed another +3.5% (+7.6% in 2d) with Losers 30/6 long vs Winners 14/28.
+SEEN: TAO was the lone active winner (+6.9% = +1.4 usual days on 1.61x volume), yet OI fell -0.2% and Winners stayed 3/6 short vs Losers 2/0 long (+0.030% funding).
+CALL | TAO | short | 24 | 54 | Lone +6.9% outlier on -0.2% OI; Winners 3/6 short, Losers 2/0 long; +0.030% funding; Friday's leader reversed -5.1%.
+CALL | ETH | long | 24 | 53 | Beta hedge matching TAO's 4.8% vol at 0.15% cost; cleaner 2d OI than BTC (+7.6%) and 0.009% funding.
+PATTERN | sweep_wick_rejection | when: at hourly close t (any of the 29 non-BTC coins), high[t] > low[t] and log(high[t]/low[t]) >= 3.0 * usual_hour (30d norm as in sheet) and volume[t] >= 2.0 * mean(volume[t-24..t-1]) and ((high[t] > max(high[t-24..t-1]) and (close[t]-low[t])/(high[t]-low[t]) <= 0.40) or (low[t] < min(low[t-24..t-1]) and (close[t]-low[t])/(high[t]-low[t]) >= 0.60)) | do: per triggered coin (averaged equally if multiple), 50% short coin and 50% long BTC on an upper-wick sweep (<= 0.40), or 50% long coin and 50% short BTC on a lower-wick sweep (>= 0.60) | hold: 6 | Heavy-volume sweeps beyond a 24h high or low that reject >=60% of the hour's range before the close trap late breakout chasers without stepping in front of closed-at-high breakouts, hedged with BTC at 0.20% cost.
+READ: notes/watch/README.md, notes/watch/sheet_2.md, notes/watch/claude_1.md, notes/watch/seals.md, KERNEL_PROPOSALS.md (lines 4415-4461); web search summary on 2026-12-27 crypto market, Coinbase exploit, and TAO news (no external pages opened directly).
+END OF TURN

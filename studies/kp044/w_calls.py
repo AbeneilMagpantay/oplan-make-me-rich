@@ -74,17 +74,19 @@ def usual_hour(bars, t0, hours=720):
 
 
 class Book:
-    """Closed hourly bars and funding of the thirty coins."""
+    """Closed hourly bars and funding of the thirty coins, and the hourly readings that hold their open interest."""
 
-    def __init__(self, bars, funding):
+    def __init__(self, bars, funding, ctx=()):
         self.bars, self.funding = bars, funding         # {coin: {t: [o, h, l, c, v, n]}}, {coin: {t: rate}}
+        self.ctx = ctx                                  # rows of ctx.jsonl: {"at": ms, "ctx": {coin: [mark, open interest, ...]}}
 
     @classmethod
     def stored(cls):
         coins = P.load("coins.json")["coins"]
         bars = {c: {t: [float(x) for x in r] for t, r in P.read_rows(P.BARS / f"{c}.csv").items()} for c in coins}
         fund = {c: {t: float(r[0]) for t, r in P.read_rows(P.FUND / f"{c}.csv").items()} for c in coins}
-        return cls(bars, fund)
+        p = C.BUILD / "ctx.jsonl"
+        return cls(bars, fund, [json.loads(x) for x in p.read_text(encoding="ascii").splitlines()] if p.exists() else ())
 
     def price(self, coin, t):
         """The open of the bar at t; if that bar is not closed yet, the close of the bar before it; None if neither."""
