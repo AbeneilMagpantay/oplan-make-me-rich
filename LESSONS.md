@@ -1025,3 +1025,9 @@ without G8, lesson 83.)
 184. PROCESS: every wait has an end time and names the program that brings what it waits for. The coordinator waited for
      prices that the hourly program fetches only once a day; the wait could not end, nobody was told, and sheet 2 came out
      six and a half hours late. No row was lost. A wait now gives up at its limit and says so.
+
+185. SOURCES: a calendar of coin releases is somebody's model of a schedule and not the project's word. Sheet 2 told two of
+     its entries as facts: LIT's first release on 30 December (a calendar that cites the project's chief has none that day
+     and the first on 29 January), and WLD's 89 million coins of 1 January (by the calendar's own footnote a "linear" row
+     is the total of a month). Before such a date enters a sheet: read the footnote, and look for a page that cites the
+     project itself. Sheet 3 corrects both at its head; no call had used them.
