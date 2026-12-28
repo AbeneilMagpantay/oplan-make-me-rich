@@ -263,7 +263,7 @@ def build(k, book, ctx, pos, now, news="", hide=()):
 
     # 7
     out += ["## 7. The patterns", "", "Events that start in the same hour are one case. Before: days before the pattern was written (they may have "
-            "inspired it); for C3, G3 and C4 only the hours since the watch's first readings (2026-12-24 11:44 UTC).", ""]
+            "inspired it); for C3, G3, C4 and C5 only the hours since the watch's first readings (2026-12-24 11:44 UTC).", ""]
     rows = []
     for p in T.count(book, pos):
         def cell(s):

@@ -4500,3 +4500,41 @@ patterns):
 Both lost on the days before, the coordinator's by more than its noise; C4 had been written without a look at what came after
 such events. Neither is turned round or changed now: a pattern is counted as it was written, and its opposite would be a new
 one, found by looking. The coordinator and the second assistant have one pattern left each.
+
+## 2026-12-28 (coordinator) KP-044, addendum 5: turn 3 of both sides is filed; one more pattern is coded, C5
+
+The human pasted the line at 10:09 local time. The second assistant's turn 3 was finished at 02:12:25 UTC (its first line says
+02:14), blind to the coordinator's, which had been sealed at 00:55:03 and is shown now unchanged (`notes/watch/claude_3.md`). Its
+log was checked: it read the watch's README, sheet 3, the coordinator's turn 2, the seals and the last addendum here, asked for two
+files that did not exist (sheet 4 and its own turn), searched the web once for the days' news, and wrote its one file. Its figures
+were compared with the sheet and the stored prices: they agree.
+
+CALLS, on paper, 24 hours each: the coordinator INIT long (62 percent) and NEAR short (53) from 02:00 UTC on 2026-12-28; the second
+assistant NEAR short (55) and ETH long (53) from 03:00 UTC, the second meant as a hedge. Both sides chose NEAR short without seeing
+each other's file, and for the same reason: the same line of the same sheet (three more of the losers long, open interest up by 10.6
+percent while the price fell). That is one piece of evidence read twice, not two. Each is scored for its side, as rule 6 has it.
+
+PATTERN, coded word for word with checks on made-up rows before it was counted (`studies/kp044/w_patterns.py`; 103 of 103 checks
+hold); a second count, written from the words alone, gives the same events and the same averages:
+
+- C5, against the losers' big steps (coordinator): at the reading of an hour, for each coin but BTC, against the reading one hour
+  before: the accounts of the losers that bought a quarter or more (their position in coins, with its sign, rose by 25 percent or more
+  of the larger of its two sizes) are counted against those that sold as much; more bought: short, more sold: long; half the money in
+  the coin, half the other way in BTC, from the next full hour; 8 hours; not again in the same coin for eight hours; an account not
+  read both times is left out, and there is no event when either reading is missing. It has no past to test: nobody keeps these
+  positions.
+- Read by the coordinator where the words leave room, before any count: the first reading made in an hour is that hour's reading; the
+  wait of eight hours begins anew with the writing (as for C3 and C4); a change of exactly a quarter counts; a position that goes from
+  one side to the other counts by its change with the sign. Another meaning is a new pattern.
+- The second assistant brought no pattern this time. The coordinator has now used its five; the second assistant has one left.
+
+THE DAYS BEFORE (after costs, from the first reading of the watch on 2026-12-24 to 2026-12-28 00:00 UTC; one of the events, NEAR's of
+the 27th, was known when the pattern was written):
+
+| pattern | cases | above zero | average | one standard error | median | without a most frequent coin |
+|---|---|---|---|---|---|---|
+| C5 | 23 | 9 | -0.31% | 0.19% | -0.25% | ENA: 22, -0.32% |
+
+It lost a little more than its costs, which are 0.20 percent a case. Of its 32 events before the writing all but one are the step of a
+single account, so it is mostly a bet against one trader at a time. It is not changed and not turned round: it is counted from its
+writing on, as the others are.

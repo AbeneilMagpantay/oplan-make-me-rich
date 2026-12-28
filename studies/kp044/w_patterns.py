@@ -27,6 +27,7 @@ SEALED_1_MS = 1_798_245_979_794     # turn 1: sealed 2026-12-26 00:46:19 UTC
 GEMINI_1_MS = 1_798_259_182_436     # turn 1: finished 2026-12-26 04:26:22 UTC
 SEALED_2_MS = 1_798_356_691_390     # turn 2: sealed 2026-12-27T07:31:31Z UTC
 GEMINI_2_MS = 1_798_358_042_555     # turn 2: finished 2026-12-27 07:54:02 UTC
+SEALED_3_MS = 1_798_419_303_914     # turn 3: sealed 2026-12-28 00:55:03 UTC
 TINY = 1e-9                         # a number exactly on a pattern's line is not lost to rounding
 
 
@@ -246,6 +247,33 @@ def sweep_rejected(book, rows, first_ms):
     return out
 
 
+def big_step(before, after, coin):
+    """1 when the member bought a quarter or more between two readings, -1 when it sold as much, else 0: the change of its position in
+    coins, with its sign, against the larger of its two sizes."""
+    a, b = (float(m[1][coin][0]) if coin in m[1] else 0.0 for m in (before, after))
+    large = max(abs(a), abs(b))
+    return 0 if not large or abs(b - a) < (0.25 - TINY) * large else 1 if b > a else -1
+
+
+def against_losers(book, rows, first_ms, written=SEALED_3_MS):
+    """C5: at the reading of an hour, for each coin but BTC, over the losers read both then and one hour before: those that bought a
+    quarter or more minus those that sold a quarter or more; above zero: short, below zero: long; half in the coin, half the other way
+    in BTC, from the next full hour, 8 hours. Not again in the same coin for eight hours, a wait that begins anew with the writing, as in
+    C3; no event when either reading is missing."""
+    first, out, last = by_the_hour(rows), [], {}
+    for hour in sorted(first):
+        back, row = first.get(hour - HOUR), first[hour]
+        if hour < first_ms or back is None:
+            continue
+        both = [(x, y) for x, y in zip(back["L"], row["L"], strict=True) if x is not None and y is not None]
+        for coin in book.bars:
+            net, key = sum(big_step(x, y, coin) for x, y in both), (coin, row["end"] >= written)
+            if coin != "BTC" and net and hour - last.get(key, -math.inf) >= 8 * HOUR:
+                last[key] = hour
+                out.append((row["end"], coin, -1 if net > 0 else 1, 8, "BTC"))
+    return out
+
+
 # id, whose, name, words, written at (ms), function(book, rows, first_ms), counted on days before it was written?
 PATTERNS = [
     ("C1", "claude", "follow the winners against the losers",
@@ -275,6 +303,10 @@ PATTERNS = [
      "an hour that reaches 3 usual hours or more from low to high, on 2 times the mean volume of the 24 before it, goes beyond their high "
      "(or low) and closes in the lower (or upper) 40% of its range; against the spike, half in the coin and half the other way in BTC; 6 h",
      GEMINI_2_MS, sweep_rejected, True),
+    ("C5", "claude", "against the losers' big steps",
+     "at an hour's reading, any coin but BTC: the losers that bought a quarter or more (of the larger of the position's two sizes) in the last "
+     "hour minus those that sold as much: above zero short, below zero long, from the next full hour; not twice in a coin within eight hours; "
+     "half in the coin and half the other way in BTC; 8 h", SEALED_3_MS, against_losers, True),
 ]
 
 

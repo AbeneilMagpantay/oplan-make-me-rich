@@ -398,6 +398,39 @@ cs = T.cases(g, T.sweep_rejected(g, [], W0))
 x, y = g.bars["AAA"], g.bars["BTC"]
 want = 0.5 * (-(x[W0 + 17 * HOUR][0] / x[W0 + 11 * HOUR][0] - 1) - 0.0025) + 0.5 * (y[W0 + 17 * HOUR][0] / y[W0 + 11 * HOUR][0] - 1 - 0.0015)
 ok("G4: half in the coin, half the other way in BTC, 0.20 percent in all", len(cs) == 1 and cs[0][0] == W0 + 11 * HOUR and near(cs[0][1], want))
+
+
+# C5: the other side of what the losers do in an hour
+
+
+def lost(before, after, **kw):
+    """C5 on two readings one hour apart: [(coin, side, hours, hedge)]."""
+    return [e[1:] for e in T.against_losers(spiked({}), [read(4, [], before), read(5, [], after)], C.FIRST_MS, **kw)]
+
+
+short_it, long_it = [("AAA", -1, 8, "BTC")], [("AAA", 1, 8, "BTC")]
+ok("C5: they buy: short; they sell: long; hedged in BTC, eight hours", lost([4], [8]) == short_it and lost([8], [4]) == long_it
+   and lost([0], [1]) == short_it and lost([1], [0]) == long_it and lost([-8], [-4]) == short_it and lost([-4], [-8]) == long_it and lost([-1], [1]) == short_it)
+ok("C5: a quarter of the larger size counts, less does not", lost([3], [4]) == short_it and lost([4], [3]) == long_it and lost([-4], [-3]) == short_it
+   and lost([3.01], [4]) == [] and lost([4], [3.01]) == [] and lost([5], [5]) == [] and lost([0], [0]) == [])
+ok("C5: accounts are counted, not sizes; as many on either side: nothing", lost([1, 900], [2, 100]) == [] and lost([1, 1, 900], [2, 2, 100]) == short_it)
+ok("C5: an account missing in either reading is left out", lost([None, 5], [9, 5]) == [] and lost([9, 5], [None, 5]) == [] and lost([None, 1], [9, 0]) == long_it)
+ok("C5: the winners' steps do nothing", T.against_losers(spiked({}), [read(4, [1], [1]), read(5, [9], [1])], C.FIRST_MS) == [])
+in_btc = [dict(read(h, []), L=holders([s], "BTC")) for h, s in ((4, 1), (5, 9))]
+ok("C5: never BTC", T.against_losers(spiked({}), in_btc, C.FIRST_MS) == [])
+ok("C5: no event when the reading of the hour before is missing", T.against_losers(spiked({}), [read(4, [], [1]), read(6, [], [9])], C.FIRST_MS) == [])
+ok("C5: the first reading of an hour counts, also when it is late",
+   T.against_losers(spiked({}), [read(4, [], [1]), read(5, [], [1], late=20), read(5, [], [9], late=40)], C.FIRST_MS) == []
+   and [e[0] for e in T.against_losers(spiked({}), [read(4, [], [1], late=50), read(5, [], [9], late=20)], C.FIRST_MS)] == [W0 + 5 * HOUR + 21 * 60_000])
+grow = [read(h, [], [2.0 ** h]) for h in range(20)]
+ok("C5: not again in the same coin for eight hours", [(e[0] - W0) // HOUR for e in T.against_losers(spiked({}), grow, C.FIRST_MS, written=W0)] == [1, 9, 17])
+ok("C5: what it would have done before its writing blocks nothing after it",
+   [(e[0] - W0) // HOUR for e in T.against_losers(spiked({}), grow, C.FIRST_MS, written=W0 + 3 * HOUR)] == [1, 3, 11, 19])
+l = spiked({("AAA", 7): 0.03, ("BTC", 8): 0.02})
+cs = T.cases(l, T.against_losers(l, [read(4, [], [1]), read(5, [], [2])], C.FIRST_MS))
+x, y = l.bars["AAA"], l.bars["BTC"]
+want = 0.5 * (-(x[W0 + 14 * HOUR][0] / x[W0 + 6 * HOUR][0] - 1) - 0.0025) + 0.5 * (y[W0 + 14 * HOUR][0] / y[W0 + 6 * HOUR][0] - 1 - 0.0015)
+ok("C5: starts at the next full hour, half in the coin, half the other way in BTC, 0.20 percent in all", [c[0] for c in cs] == [W0 + 6 * HOUR] and near(cs[0][1], want))
 ids = [p[0] for p in T.PATTERNS]
 ok("at most five patterns a side, no name twice", len(set(ids)) == len(ids) and all(sum(p[1] == w for p in T.PATTERNS) <= 5 for w in ("claude", "gemini")))
 
