@@ -1031,3 +1031,9 @@ without G8, lesson 83.)
      and the first on 29 January), and WLD's 89 million coins of 1 January (by the calendar's own footnote a "linear" row
      is the total of a month). Before such a date enters a sheet: read the footnote, and look for a page that cites the
      project itself. Sheet 3 corrects both at its head; no call had used them.
+
+186. TELLING: a run of wins since the writing is the loudest thing on a sheet and the weakest. On 2026-12-28 the owner was told
+     that G1 (5 of 5) and G3 (4 of 4) were "the most promising result so far"; one day later G3 stood at 4 of 6 with +0.5
+     percent a case instead of +2.3, and five more of its bets began in one single hour, which is one case and not five. Say
+     first how many cases are still missing and what the days before the writing gave; only then the run, and never as a
+     promise.
