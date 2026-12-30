@@ -28,6 +28,7 @@ GEMINI_1_MS = 1_798_259_182_436     # turn 1: finished 2026-12-26 04:26:22 UTC
 SEALED_2_MS = 1_798_356_691_390     # turn 2: sealed 2026-12-27T07:31:31Z UTC
 GEMINI_2_MS = 1_798_358_042_555     # turn 2: finished 2026-12-27 07:54:02 UTC
 SEALED_3_MS = 1_798_419_303_914     # turn 3: sealed 2026-12-28 00:55:03 UTC
+GEMINI_5_MS = 1_798_642_606_572     # turn 5: finished 2026-12-30 14:56:46 UTC
 TINY = 1e-9                         # a number exactly on a pattern's line is not lost to rounding
 
 
@@ -274,6 +275,26 @@ def against_losers(book, rows, first_ms, written=SEALED_3_MS):
     return out
 
 
+def confirmed_turn(book, rows, first_ms):
+    """G5: at the close of hour t of any coin but BTC: from the close five hours back to the close one hour back the coin moved 4.5 usual
+    hours or more, and hour t itself went 1.0 or more the other way (close to close): with the turn, half in the coin, half the other
+    way in BTC, 6 hours. The words name no wait: each hour that fits is an event."""
+    out, usual = [], usual_of(book)
+    for coin, b in book.bars.items():
+        if coin == "BTC":
+            continue
+        for t in sorted(b):
+            if t < first_ms or t - HOUR not in b or t - 5 * HOUR not in b or math.isnan(usual(coin, t)):
+                continue
+            u, c, c1, c5 = usual(coin, t), b[t][3], b[t - HOUR][3], b[t - 5 * HOUR][3]
+            run, turn = math.log(c1 / c5) / u, math.log(c / c1) / u
+            if run >= 4.5 - TINY and turn <= -1.0 + TINY:
+                out.append((t + HOUR, coin, -1, 6, "BTC"))
+            elif run <= -4.5 + TINY and turn >= 1.0 - TINY:
+                out.append((t + HOUR, coin, 1, 6, "BTC"))
+    return out
+
+
 # id, whose, name, words, written at (ms), function(book, rows, first_ms), counted on days before it was written?
 PATTERNS = [
     ("C1", "claude", "follow the winners against the losers",
@@ -307,6 +328,9 @@ PATTERNS = [
      "at an hour's reading, any coin but BTC: the losers that bought a quarter or more (of the larger of the position's two sizes) in the last "
      "hour minus those that sold as much: above zero short, below zero long, from the next full hour; not twice in a coin within eight hours; "
      "half in the coin and half the other way in BTC; 8 h", SEALED_3_MS, against_losers, True),
+    ("G5", "gemini", "confirmed climax turn",
+     "any coin but BTC: four hours that moved 4.5 usual hours or more in all, then an hour of 1 or more the other way; with the turn, half in "
+     "the coin and half the other way in BTC; 6 h", GEMINI_5_MS, confirmed_turn, True),
 ]
 
 

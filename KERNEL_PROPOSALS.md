@@ -4538,3 +4538,42 @@ the 27th, was known when the pattern was written):
 It lost a little more than its costs, which are 0.20 percent a case. Of its 32 events before the writing all but one are the step of a
 single account, so it is mostly a bet against one trader at a time. It is not changed and not turned round: it is counted from its
 writing on, as the others are.
+
+## 2026-12-30 (coordinator) KP-044, addendum 6: turn 5 of both sides is filed; the tenth and last pattern is coded, G5
+
+The second assistant was not called on the 29th: there is no turn 4 of its own, which costs nothing by the README. The human pasted
+the line at 22:53 local time on the 30th. Its turn 5 was finished at 14:56:46 UTC (its first line says 14:58), fourteen hours after
+sheet 5 and blind to the coordinator's, which had been sealed at 01:02:19 and is shown now unchanged (`notes/watch/claude_5.md`, the
+hash of the seal). Its log was checked: it read the watch's README, sheets 4 and 5, the coordinator's turns 3 and 4, the seals and
+the last addendum here, asked for two files that did not exist (sheet 6 and its own turn), searched the web once for the days' news,
+and wrote its one file. Its figures were compared with sheets 1 to 5: they agree.
+
+CALLS, on paper: the coordinator HYPE long (53 percent) and ZEC long (52), 24 hours each from 02:00 UTC on 2026-12-30; the second
+assistant none, which the README calls a good answer.
+
+PATTERN, coded word for word with checks on made-up rows before it was counted (`studies/kp044/w_patterns.py`; 112 of 112 checks
+hold); a second count, written from the words alone, gives the same cases and the same averages:
+
+- G5, confirmed climax turn (second assistant): at an hour's close, for each coin but BTC: from the close five hours back to the
+  close one hour back the coin moved 4.5 of its usual hours or more, and the last hour went 1.0 or more the other way; then with the
+  turn: short after a rise, long after a fall; half the money in the coin, half the other way in BTC, from the next open; 6 hours.
+- Read by the coordinator where the words leave room, before any count: the usual hour is the one of the UTC day of the last hour, as
+  in the sheet and in the other patterns; a move exactly on a line counts; the words name no wait, so each hour that fits is an
+  event, also right after another one in the same coin. Another meaning is a new pattern.
+- Both sides have now used their five patterns. Ten are counted; no other will be added.
+
+THE DAYS BEFORE (after costs, 0.20 percent a case; the stored hours to 2026-12-30 00:00 UTC, the first case on 2026-12-04):
+
+| pattern | cases | above zero | average | one standard error | median | without a most frequent coin |
+|---|---|---|---|---|---|---|
+| G5 | 68 | 36 | -1.05% | 0.72% | +0.28% | INIT: 50, -0.15% |
+
+It won more often than it lost and lost money all the same: 36 gains of 2.2 percent on average against 32 losses of 4.7, the worst
+of them 23.5, 21.7, 17.6 and 16.3 percent, all in INIT and STRK. Without its three worst cases it stands at -0.13 percent. That is
+the shape G1 and C2 had on the days before (lesson 182): the condition added here, to wait for the first hour that turns, did not
+take the large losses away. Nor does it keep the rule out of a fall on news, which is the reason given for it: five hours after LIT's
+fall on the judge's order it bought LIT, at 22:00 UTC on the 29th. It is not changed and not turned round.
+
+The week has 33 hours left as it is written, and it came 2.6 times a day before: it cannot reach its 14 cases, and its count since the
+writing will say nothing, whatever it shows. Whether it may be named for the test on 2020 to mid-2022 is judged on 1 January against
+the closed classes; the fade of a coin's own hourly shock (generation 12) is its nearest relative there.

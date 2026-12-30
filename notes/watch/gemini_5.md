@@ -1,0 +1,10 @@
+# Turn 5, second assistant, 2026-12-30T14:58Z
+SEEN: After a US judge froze CFTC stock-perp approvals (12-29 17:00 UTC), HYPE (-4.9%, -5.0 usual hours) and LIT (-7.6%, -5.7; -13.3% day) had the lone >=4-sigma hours and neither bounced in 4h.
+SEEN: INIT's funding shrank from -10.334% to -3.657% (Dec 28) and -2.367% (Dec 29) as OI fell -18.1% and Initia proposed retiring its L1 for Ethereum, handing Turn 3's INIT long -14.10%.
+SEEN: Monday's 23:00 UTC mystery jump (AAVE +4.5% = +4.6 usual hours) reversed -6.7% Tuesday, while STRK snapped a 4-day slide (+7.6%) and ZEC rose +5.7% on $25.9M 2-day US fund inflows (Winners +0.19).
+SEEN: Weekday catalysts broke G3's 4/4 streak (now 6/12, -0.78%) and left G2 (0/5) and G4 (0/3) winless; C4 (17 cases, -0.16%) and C5 (16, +0.10%) sit near zero, leaving G1 (+7.58%, 6/9) and C3 (+0.64%, 6/10) positive.
+SEEN: Despite +$147.9M Monday BTC ETF inflows, BTC slid -1.9% as US 10y yields hit 5.10% pre-FOMC minutes, yet OI jumped on BTC (+6.2%), NEAR (+15.7%, Losers 8/1 long), and ONDO (+10.8%, funding +0.025%).
+NO CALL
+PATTERN | confirmed_climax_turn | when: at hourly close t (any of the 29 non-BTC coins), run4 = log(close[t-1]/close[t-5]) / usual_hour and turn1 = log(close[t]/close[t-1]) / usual_hour (30d norm as in sheet) satisfy (run4 >= 4.5 and turn1 <= -1.0) or (run4 <= -4.5 and turn1 >= 1.0) | do: per triggered coin (averaged equally if multiple), 50% short coin and 50% long BTC when run4 >= 4.5, or 50% long coin and 50% short BTC when run4 <= -4.5 | hold: 6 | Requiring a >=1.0 usual-hour reversal bar after a >=4.5 usual-hour 4h run avoids fading unconfirmed news cascades (like HYPE and LIT at 17:00 or 2020 breakouts), hedged with BTC at 0.20% cost.
+READ: notes/watch/README.md, notes/watch/sheet_4.md, notes/watch/sheet_5.md, notes/watch/claude_3.md, notes/watch/claude_4.md, notes/watch/seals.md, KERNEL_PROPOSALS.md (lines 4500-4540); web search summary on 2026-12-30 FOMC minutes, CFTC ruling, LIT, and INIT news (no external pages opened directly).
+END OF TURN

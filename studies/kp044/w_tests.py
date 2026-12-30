@@ -431,6 +431,38 @@ cs = T.cases(l, T.against_losers(l, [read(4, [], [1]), read(5, [], [2])], C.FIRS
 x, y = l.bars["AAA"], l.bars["BTC"]
 want = 0.5 * (-(x[W0 + 14 * HOUR][0] / x[W0 + 6 * HOUR][0] - 1) - 0.0025) + 0.5 * (y[W0 + 14 * HOUR][0] / y[W0 + 6 * HOUR][0] - 1 - 0.0015)
 ok("C5: starts at the next full hour, half in the coin, half the other way in BTC, 0.20 percent in all", [c[0] for c in cs] == [W0 + 6 * HOUR] and near(cs[0][1], want))
+
+
+# G5: a run of four hours, then the first hour that turns
+
+
+def turns(moves, coin="AAA"):
+    """The events of G5 when the coin's hours move as given (log); every other hour is a quiet one, just under one usual hour."""
+    return T.confirmed_turn(spiked({(coin, h): m for h, m in moves.items()}), [], W0)
+
+
+up4 = {5: 0.015, 6: 0.01, 7: 0.01, 8: 0.012}
+ok("G5: four hours up, then the turn: short; four hours down, then the turn: long; hedged in BTC, six hours",
+   turns({**up4, 9: -0.011}) == [(W0 + 10 * HOUR, "AAA", -1, 6, "BTC")]
+   and turns({**{h: -m for h, m in up4.items()}, 9: 0.011}) == [(W0 + 10 * HOUR, "AAA", 1, 6, "BTC")])
+ok("G5: not when the last hour turns by less than one usual hour or goes on", turns({**up4, 9: -0.0099}) == [] and turns({**up4, 9: 0.02}) == [])
+ok("G5: not after a run under 4.5 usual hours", turns({**up4, 8: 0.0095, 9: -0.03}) == [])
+ok("G5: the run is the four hours before the last one: neither the hour before them nor the last", turns({4: 0.056, 9: -0.02}) == []
+   and [e[0] for e in turns({5: 0.056, 9: -0.02})] == [W0 + 10 * HOUR] and turns({**up4, 5: 0.002, 9: -0.03}) == [])
+one = K.usual_hour(spiked({}).bars["AAA"], W0)
+ok("G5: exactly 4.5 and exactly 1.0 count", [e[2] for e in turns({5: 4.5 * one, 6: 0.0, 7: 0.0, 8: 0.0, 9: -one})] == [-1]
+   and [e[2] for e in turns({5: -4.5 * one, 6: 0.0, 7: 0.0, 8: 0.0, 9: one})] == [1] and turns({5: 4.49 * one, 6: 0.0, 7: 0.0, 8: 0.0, 9: -one}) == [])
+ok("G5: no wait: the next hour counts again when it fits again",
+   [(e[0] - W0) // HOUR for e in turns({5: 0.02, 6: 0.03, 7: 0.03, 8: 0.02, 9: -0.015, 10: -0.015})] == [10, 11])
+ok("G5: never BTC", turns({**up4, 9: -0.011}, "BTC") == [])
+holed = spiked({("AAA", h): m for h, m in {**up4, 9: -0.011}.items()})
+del holed.bars["AAA"][W0 + 4 * HOUR]
+ok("G5: no event when a close it needs is missing", T.confirmed_turn(holed, [], W0) == [])
+g = spiked({**{("AAA", h): m for h, m in {**up4, 9: -0.011, 12: -0.04}.items()}, ("BTC", 13): 0.02})
+cs = T.cases(g, T.confirmed_turn(g, [], W0))
+x, y = g.bars["AAA"], g.bars["BTC"]
+want = 0.5 * (-(x[W0 + 16 * HOUR][0] / x[W0 + 10 * HOUR][0] - 1) - 0.0025) + 0.5 * (y[W0 + 16 * HOUR][0] / y[W0 + 10 * HOUR][0] - 1 - 0.0015)
+ok("G5: from the next open, half in the coin, half the other way in BTC, 0.20 percent in all", [c[0] for c in cs] == [W0 + 10 * HOUR] and near(cs[0][1], want))
 ids = [p[0] for p in T.PATTERNS]
 ok("at most five patterns a side, no name twice", len(set(ids)) == len(ids) and all(sum(p[1] == w for p in T.PATTERNS) <= 5 for w in ("claude", "gemini")))
 
