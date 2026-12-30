@@ -1037,3 +1037,14 @@ without G8, lesson 83.)
      percent a case instead of +2.3, and five more of its bets began in one single hour, which is one case and not five. Say
      first how many cases are still missing and what the days before the writing gave; only then the run, and never as a
      promise.
+
+187. TRADING FOR PAYMENTS: a reason that can end within hours needs an exit of its own. The coordinator's three INIT longs of the
+     market watch were bought only because the shorts paid: 9.2 and 7.7 percent in 24 hours carried the first two to +6.75 and
+     +7.23; the third was opened after hours that had paid 0.11 to 0.40 percent, got 3.1 percent, nothing at all in its last three
+     hours, and lost 17.0 percent on the price: -14.1, the worst call of the watch. A holding time fixed in advance cannot carry such
+     a reason. A rule that lives on payments must name the payment at which it leaves and be counted with that exit; without it, it
+     is a bet on the price of the wildest coin of the thirty.
+
+188. NEWS: the date of a page is not the date of the event. Among the headlines of 2026-12-29 stood the failed vote of the US Senate
+     (it was on 15 September) and the theft at Coinbase (25 December); a search for each showed it before it entered sheet 5. Ask of
+     every headline WHEN IT HAPPENED, and write old news down as old, so that the other reader is not misled by it either.
