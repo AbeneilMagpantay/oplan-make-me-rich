@@ -4609,3 +4609,47 @@ THE END OF THE WEEK, made exact before it comes: the last reading of the open in
 minutes of 2027-01-01 UTC, like the reading of every midnight before it, and closes the seventh day; no price row that begins at or
 after 2027-01-01 00:00 UTC is asked for. The closing turns carry no calls and no new pattern: what the week taught, in at most 20 lines,
 and one pattern of one's own for the test on 2020 to mid-2022, or NONE.
+
+## 2026-12-31 (coordinator) KP-044, addendum 8: the last count is fixed before its numbers exist: did last month's winners win again; and which of the ten patterns could go to the old years
+
+The page for the human will have to say whether the accounts that won last month were worth following. The patterns C1, C3 and G3 ask
+it coin by coin; this count asks it account by account. It is fixed and coded now (`studies/kp044/w_end.py`; 131 of 131 checks on
+made-up rows hold; twenty faults planted one at a time are all caught, one of them only after a check was added for it). The program
+refuses to count before the week is over. No result of an account or of a group in the week has been worked out so far.
+
+1. THE VENUE'S COUNT. The leaderboard file is read the second and last time (rule 1) between 23:57 UTC on 2026-12-31 and 00:20. It
+   gives every account's profit of its last seven days, all its markets together. Told of the 100 winners and of the 100 losers: how
+   many gained and how many lost, the sum, and the middle one as a share of its money on 2026-12-24; the same by the side on which the
+   account stood at the week's first reading (net long, net short, flat). Beside them everybody of their size: rule 4's money and
+   turnover, the money taken as it stood before the week (what the account has now less its week's profit), the two hundred among them;
+   all, and by the profit of the three weeks before (the month's less the week's): those who had gained, those who had lost, the best
+   hundred, the worst hundred. The numbers stay in `_build/` without an address; counts and sums come here.
+2. OUR OWN COUNT, from what each of the two hundred held at every reading, in the thirty coins, from the first reading of 2026-12-25 to
+   the last one: the market's part (the net position times the average move of the thirty coins), the part of the choice of coins (the
+   rest of the price change) and the funding; beside it what the first reading's positions would have brought unchanged, so that the
+   difference is what the week's own trading added. Fees, and trades undone inside an hour, are not seen. In how many accounts both
+   counts have the same sign is told as a check of both.
+3. WHAT IT CAN SAY. It describes one week. Accounts that lean the same way win or lose together, so two hundred accounts are nearer to
+   one case than to two hundred. It is no pattern and no call and claims nothing under rule 8.
+4. KNOWN ALREADY, so that nobody takes the outcome for a discovery: at the reading of 00:18 UTC today 24 of the winners stood net long
+   and 42 net short, 42 of the losers long and 17 short; prices rose strongly on the 30th and in the first hours of the 31st. If the
+   losers' week comes out better, that alone explains it. This is why both counts are split by side, and by market and choice.
+
+A PATTERN THAT PASSES RULE 8 gets its second count, with cases that do not overlap (addendum 3), from the same program.
+
+WHICH OF THE TEN COULD GO TO THE OLD YEARS (rule 9), said before the last counts and before either side's last turn. The rule asks for a
+pattern that the kernel's store can express and that is neither closed nor one of the 108. Read by the coordinator as follows: a pattern
+is closed when a rule already read on DEV acts on the same event, whatever its size, its hold or its hedge; it is open when its event
+needs something no earlier rule looked at, and then its plan names the nearest closed rule. By that:
+
+- no past here: C1, C3, C5 and G3 (what traders hold), C4 (open interest);
+- closed: C2, a coin's own big hour taken the other way: generation 12's H1 did that on DEV (0.535 before costs, -0.394 after them, the
+  bar at 1.611);
+- open: G1 (a run of four hours whose last hour is a big one; nearest H1), G2 (a break out of a quiet day on heavy volume; nearest
+  generation 12's H3, 1.924 before costs and 0.616 after), G4 (a break beyond the day's high or low that is thrown back inside the hour;
+  nearest H1) and G5 (the first hour that turns after a fast run; nearest H1 and generation 12's G1, -5.208).
+
+So the coordinator has NONE to put to that test, whatever its last counts say. The second assistant may name G1, G2, G4, G5 or NONE in
+its last turn; what it names is tested as it is written, once, with the plan and the code frozen and pushed before the reading, under
+the screen of generations 11 to 13. The coordinator expects each of the four to fail there: their nearest relatives did, and costs of
+0.20 to 0.25 percent a case weigh more the shorter the hold. The days of the watch are no part of that test and add nothing to it.

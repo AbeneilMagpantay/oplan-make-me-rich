@@ -4,6 +4,8 @@
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import math
 import sys
@@ -15,6 +17,7 @@ sys.path.insert(0, str(HERE))
 import w_alarm as A  # noqa: E402
 import w_calls as K  # noqa: E402
 import w_client as C  # noqa: E402
+import w_end as E  # noqa: E402
 import w_patterns as T  # noqa: E402
 import w_pull as P  # noqa: E402
 import w_sheet as S  # noqa: E402
@@ -517,5 +520,88 @@ ok("a lost connection is waited out; a loop that neither reads nor tries is repo
 text = S.build(1, book, [{"at": W0, "ctx": {c: ["1", "200", "0", "0", "0", "1"] for c in bars}}], [row], W0 + 25 * HOUR)
 ok("a sheet is made of made-up rows and names no address", "# Sheet 1: 2026-12-25" in text and "0x" not in text and text.isascii())
 ok("a day that is not closed gives no sheet", raises(lambda: S.build(3, book, [], [row], W0), SystemExit))
+
+# ---- the end of the week (addendum 8) ----------------------------------------------------------------------------------------------
+def at_end(a, equity, week, month, volume):
+    return {"ethAddress": a, "accountValue": str(equity), "windowPerformances": [
+        ["day", {"pnl": "1", "roi": "0", "vlm": "2"}], ["week", {"pnl": str(week), "roi": "0", "vlm": "3"}],
+        ["month", {"pnl": str(month), "roi": "0", "vlm": str(volume)}], ["allTime", {"pnl": "4", "roi": "0", "vlm": "5"}]]}
+
+
+teams = {"W": [["AbC", 1000.0, 0, 0], ["d", 2000.0, 0, 0], ["gone", 500.0, 0, 0]], "L": [["e", 100.0, 0, 0]]}
+file = {"leaderboardRows": [at_end("aBc", 900.0, -100.0, 50.0, 10.0), at_end("d", 5e5, 100.0, 300.0, 1e6), at_end("e", 2e5, 0.0, -10.0, 4e5),
+                            at_end("fell", 9e4, -2e4, -5e4, 2e5), at_end("rose", 1.2e5, 3e4, 1e5, 2e5), at_end("idle", 2e5, 1.0, 1.0, 1e5),
+                            at_end("busy", 2e5, 1.0, 1.0, 2e7)]}
+kept = E.slim(file, teams)
+ok("kept: the groups whatever their size, others by their money before the week; no address", [r[0] for r in kept] == ["W0", "W1", "L0", ""]
+   and kept[0] == ["W0", 900.0, 1.0, 2.0, -100.0, 3.0, 50.0, 10.0, 4.0, 5.0] and kept[3][1] == 9e4)
+begin = {"W": [[1000.0, {"AAA": [1.0, 300.0]}, -100.0], [2000.0, {"AAA": [-1.0, 100.0]}, 0.0], [500.0, {}, 0.0]], "L": [None]}
+ok("the side counts what is off the list too", [E.side_of(m) for m in ([1.0, {"AAA": [1.0, 300.0]}, -400.0], begin["W"][0], begin["W"][1], begin["W"][2], None)]
+   == [-1, 1, -1, 0, 0])
+v = E.told_by_venue(kept, teams, begin)
+ok("the venue's count: gained, lost, sum, the middle as a share of the money before", (v["W"]["n"], v["W"]["gained"], v["W"]["lost"], v["W"]["sum_usd"],
+   v["W"]["not_on_the_file"]) == (2, 1, 1, 0, 1) and near(v["W"]["middle_share"], -0.025))
+ok("the venue's count by the side at the start", (v["W"]["long"]["lost"], v["W"]["short"]["gained"], v["W"]["flat"]["n"], v["L"]["flat"]["n"]) == (1, 1, 0, 1)
+   and (v["L"]["gained"], v["L"]["lost"]) == (0, 0))
+ok("everybody of their size, by the three weeks before", [v[x]["n"] for x in ("everybody", "gained_before", "lost_before", "best_100_before", "worst_100_before")]
+   == [3, 1, 2, 1, 2] and (v["everybody"]["gained"], v["everybody"]["lost"], v["worst_100_before"]["sum_usd"]) == (1, 1, -20000))
+many = E.told_by_venue([["", 2e5 + i, 0.0, 0.0, float(i), 0.0, float(2 * i - 125), 4e5, 0.0, 0.0] for i in range(250)], {"W": [], "L": []}, {"W": [], "L": []})
+ok("the hundred best and worst of the three weeks before", (many["best_100_before"]["sum_usd"], many["worst_100_before"]["sum_usd"], many["best_100_before"]["n"],
+   many["gained_before"]["n"], many["lost_before"]["n"]) == (19950, 4950, 100, 124, 125))
+moments = [W0 + 15_000, W0 + HOUR + 15_000, W0 + 3 * HOUR + 15_000]
+price = {m: {"AAA": [a], "BBB": [b]} for m, a, b in zip(moments, ("100", "110", "99"), ("50", "50", "60"))}
+paid = {"AAA": {W0: 9.0, W0 + HOUR: 0.01, W0 + 2 * HOUR: 0.02, W0 + 3 * HOUR: 0.03}, "BBB": {}}
+trader = [[1.0, {"AAA": [2.0, 200.0]}, 0.0], [1.0, {"AAA": [-1.0, 110.0], "BBB": [4.0, 200.0]}, 5.0], [1.0, {}, 0.0]]
+sitter = [1.0, {"AAA": [-1.0, 100.0]}, 0.0]
+seen = [{"at": m, "end": m + 1, "W": [trader[i]], "L": [None if i == 1 else sitter, sitter]} for i, m in enumerate(moments)]
+walked = E.walk(seen, price, paid)
+x = walked["W"][0]
+ok("our count: the market, the choice of coins, the funding", near(x["market"], 10 + 4.5, 1e-9) and near(x["choice"], 10 + 46.5, 1e-9) and near(x["paid"], -2 + 5.5, 1e-9))
+ok("together they are the change in price times the size, less funding", near(E.whole(x), 2 * 10 - 2 + 11 + 40 + 5.5, 1e-9))
+ok("the first positions unchanged", near(x["held"], 2 * (99 - 100) - 200 * 0.01 - 220 * 0.05, 1e-9))
+hole, still = walked["L"]
+ok("a hole counts nothing; who never trades adds nothing", near(E.whole(hole), -10 + 1, 1e-9) and near(E.whole(still), still["held"], 1e-9) and near(still["held"], 1 + 1 + 5.5, 1e-9))
+u = E.told_by_us(walked)
+ok("our count, told", (u["W"]["gained"], u["L"]["gained"], u["L"]["lost"], u["W"]["trading_above_zero"], u["L"]["trading_below_zero"], u["L"]["trading_above_zero"]) == (1, 1, 1, 1, 1, 0))
+ok("no first reading of the week, no count", raises(lambda: E.walk(seen[1:], price, paid), SystemExit))
+ok("do the two counts agree", E.agree([["W0", 0, 0, 0, 5.0], ["L0", 0, 0, 0, 5.0], ["L1", 0, 0, 0, 0.0], ["", 0, 0, 0, 5.0]], walked) == [1, 2])
+ok("nothing is told before the week is over", raises(lambda: E.tell(W1 - 1), SystemExit))
+
+
+class Board:
+    """A door whose leaderboard gives these answers, the last one for ever."""
+
+    def __init__(self, *answers):
+        self.answers, self.asked, self.clock = list(answers), [], Clock()
+
+    def now(self):
+        return E.ASK_MS - 2 * HOUR + int(self.clock.t * 1000)
+
+    def board(self):
+        self.asked.append(self.now())
+        a = self.answers.pop(0) if len(self.answers) > 1 else self.answers[0]
+        if isinstance(a, Exception):
+            raise a
+        return a
+
+
+with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+    kept_build, P.BUILD = P.BUILD, Path(tmp)
+    P.save("groups.json", teams)
+    d = Board(RuntimeError("no answer"), file)
+    ok("the last read: not before 23:57, once more after a lost connection, kept without an address", E.wait(d, d.now, d.clock.sleep) and len(d.asked) == 2
+       and E.ASK_MS <= d.asked[0] < E.ASK_MS + 60_000 and P.load("board_end.json")["rows"] == 7 and "fell" not in (P.BUILD / "board_end.csv").read_text(encoding="ascii")
+       and not (P.BUILD / "board_end_raw.json").exists())
+    d = Board({"leaderboardRows": [{"ethAddress": "a"}]})
+    ok("a file that cannot be read as thought is kept as it came: there is no third read", raises(lambda: E.wait(d, d.now, d.clock.sleep), KeyError)
+       and (P.BUILD / "board_end_raw.json").exists())
+    d = Board(RuntimeError("no answer"))
+    ok("the last read: given up at 00:20", not E.wait(d, d.now, d.clock.sleep) and len(d.asked) > 10 and max(d.asked) < E.STOP_MS)
+    d = Board(C.NotAllowed("twice already"))
+    ok("the last read: never a third", not E.wait(d, d.now, d.clock.sleep) and len(d.asked) == 1)
+    P.BUILD = kept_build
+got = E.apart(book, [(W0, "ETH", 1, 4), (W0 + 2 * HOUR, "ETH", 1, 4), (W0 + 4 * HOUR, "ETH", 1, 4), (W0 + 4 * HOUR, "AAA", 1, 4)])
+want = [book.trade("ETH", 1, W0, 4)["net"], (book.trade("ETH", 1, W0 + 4 * HOUR, 4)["net"] + book.trade("AAA", 1, W0 + 4 * HOUR, 4)["net"]) / 2]
+ok("cases that do not overlap", got["n"] == 2 and near(got["mean"], sum(want) / 2))
 
 print(f"{done} of {done} checks hold")
