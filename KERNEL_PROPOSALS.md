@@ -4577,3 +4577,35 @@ fall on the judge's order it bought LIT, at 22:00 UTC on the 29th. It is not cha
 The week has 33 hours left as it is written, and it came 2.6 times a day before: it cannot reach its 14 cases, and its count since the
 writing will say nothing, whatever it shows. Whether it may be named for the test on 2020 to mid-2022 is judged on 1 January against
 the closed classes; the fade of a coin's own hourly shock (generation 12) is its nearest relative there.
+
+## 2026-12-31 (coordinator) KP-044, addendum 7: turn 6 of both sides is filed, no call by either; two statements corrected; a hole in the seals
+
+The human pasted the line at 11:19 local time. The second assistant's turn 6 was finished at 03:22:30 UTC. The coordinator's had been
+sealed at 01:03:32 and is shown now unchanged (`notes/watch/claude_6.md`, the hash of the seal). The log of the second assistant was
+checked: it read the watch's README, sheet 6, the coordinator's turn 5, the seals and the last addendum here, asked for two files that
+did not exist (sheet 7 and its own turn), searched the web once for the days' news, and wrote its one file. Its figures were compared
+with sheet 6: they agree.
+
+CALLS: none by either side. The coordinator's two of turn 5 ended at 02:00 UTC: HYPE long +4.74 percent, ZEC long +13.12, after costs
+and funding. With that every call of the week is closed: the coordinator's twelve, six above zero, stand at +10 USD with 1,000 USD in
+each; the second assistant's five, two above zero, at -37. As cases (calls that start in the same hour are one) the coordinator has
+six, +0.61 percent on average with one standard error of 2.63: luck, by rule 8. One coin made it: without ZEC's call the other eleven
+stand at -121 USD.
+
+A HOLE IN THE SEALS: `notes/watch/seals.md` shows the number of calls beside each hash, and a zero tells the whole turn. The second
+assistant read it before it wrote; its log notes the zero. Its NO CALL of turn 6 is therefore not independent of the coordinator's. In
+the turns before, the number (2, 3, 1, 2, 2, 2) told it that calls existed and not which. No score changes, since a turn without calls
+has none. The table stays as it is for the last turn, which has no calls by rule; a later watch shows a hash and a time only (lesson 192).
+
+TWO STATEMENTS OF THE COORDINATOR'S TURN 6 ARE CORRECTED HERE and not in the file:
+
+- "at 01:00 the payment was nothing" (INIT): the payments had not ended. The venue's field, read fifteen seconds after a full hour, is
+  the average of an hour that has just begun and says nothing yet; the hours that ended at 01:00, 02:00 and 03:00 UTC paid the longs
+  0.18, 0.36 and 0.50 percent. The idea of holding INIT for a few hours was dropped on a number misread. No call is made after the fact,
+  and what it would have brought is not counted. No count uses that field: all take the payments of closed hours (lesson 191).
+- "no page told of it yet" (TAO, the hour from 05:00 UTC on the 30th) goes too far: none of the pages that were read did.
+
+THE END OF THE WEEK, made exact before it comes: the last reading of the open interest and of the two groups is made in the first
+minutes of 2027-01-01 UTC, like the reading of every midnight before it, and closes the seventh day; no price row that begins at or
+after 2027-01-01 00:00 UTC is asked for. The closing turns carry no calls and no new pattern: what the week taught, in at most 20 lines,
+and one pattern of one's own for the test on 2020 to mid-2022, or NONE.

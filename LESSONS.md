@@ -1055,3 +1055,17 @@ without G8, lesson 83.)
      for each coin of a call: votes, launches and test networks, days of courts and regulators, listings and their ends, new coins;
      and write the next date into the call. This is no edge, since a date does not tell the side. It tells that the coin's usual hour
      is no measure for that day, and that the 54 percent written beside the call were not known at all.
+
+190. A LOOK THAT HOLDS FOR ONE NUMBER ONLY is no look. On 2026-12-31 the coordinator was about to bet against a jump of the whole
+     market: after each of the four earlier jumps of 4 percent or more within four hours BTC stood lower eight hours later, four of
+     four. Asked with 3 percent it was four of eight, with 3.5 three of six. Before a look may carry a call, ask it again with the
+     numbers on both sides of the first; if the answer turns, drop it. Four of four is the loudest result that a month of rows can
+     give, and the easiest to find.
+
+191. A NUMBER THAT IS STILL BEING MADE is not the number. The venue's payment field is the average of the hour that has just begun:
+     fifteen seconds after a full hour it stands for nothing. The coordinator read 0.00 percent there at 01:00 UTC on 2026-12-31, took
+     INIT's payments for ended, wrote so and dropped the idea; the hours around it paid 0.18, 0.36 and 0.50 percent. Read such a value
+     from closed hours only, and ask of every field whether it is finished. No count was touched: all of them take closed hours.
+
+192. A SEAL THAT SHOWS HOW MANY shows NONE in full. The table of seals printed the number of calls beside each hash; for turn 6 it said
+     0, and the second assistant read it before it wrote its own NO CALL. A seal shows a hash and a time, and nothing that can be read.
