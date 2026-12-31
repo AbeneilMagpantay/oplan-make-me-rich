@@ -1048,3 +1048,10 @@ without G8, lesson 83.)
 188. NEWS: the date of a page is not the date of the event. Among the headlines of 2026-12-29 stood the failed vote of the US Senate
      (it was on 15 September) and the theft at Coinbase (25 December); a search for each showed it before it entered sheet 5. Ask of
      every headline WHEN IT HAPPENED, and write old news down as old, so that the other reader is not misled by it either.
+
+189. CALENDAR: before a call on a coin read the coin's own dates, not only its releases of new coins. The coordinator's STRK short of
+     2026-12-29 (-9.7 percent) was opened fourteen hours before a vote of its holders closed; a page of 25 December gave the hour, and
+     it was not looked for. STRK had fallen four days in a row into that date and rose 35 percent in the two days from it on. Look up
+     for each coin of a call: votes, launches and test networks, days of courts and regulators, listings and their ends, new coins;
+     and write the next date into the call. This is no edge, since a date does not tell the side. It tells that the coin's usual hour
+     is no measure for that day, and that the 54 percent written beside the call were not known at all.
