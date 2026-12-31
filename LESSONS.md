@@ -1069,3 +1069,15 @@ without G8, lesson 83.)
 
 192. A SEAL THAT SHOWS HOW MANY shows NONE in full. The table of seals printed the number of calls beside each hash; for turn 6 it said
      0, and the second assistant read it before it wrote its own NO CALL. A seal shows a hash and a time, and nothing that can be read.
+
+193. TWO WRITINGS BY THE SAME HAND AGREE ON THE SAME MISTAKE. On 2026-12-31 the plan for the second assistant's pattern had passed 33 of
+     33 checks and was wrong twice. It gave every coin that fires its own sum, while the words share one sum among the coins of an
+     hour; and it let the kernel's weight rule cut the hedge, because that rule cuts a single name at 1 before it looks at the gross
+     and BTC carries all the hedges. Both weigh most in the hours in which many coins fire at once. The second writing of the book had
+     taken the reading and the rule from the first, and agreed. An independent worker, who wrote the rules from the words before it
+     opened the code, found both; a second reading of the words found the first. Before a freeze: (1) read the words once more with
+     one question, "how is the money shared", and quote them all in the plan; (2) let somebody else write the second version, from
+     the words; (3) for every hedged book look at one plain number, the net after all rules in the hour in which most names fire: it
+     is zero; (4) know the engine's smallest trade (0.01 of equity) before a sum is split: with a tenth of the equity a case the
+     biggest hours would not have been traded, and nothing would have said so; (5) for each fault found add the check that fails
+     when the fault is put back, and put it back once: two of nineteen planted faults went unnoticed until their checks were sharpened.

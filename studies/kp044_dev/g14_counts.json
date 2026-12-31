@@ -1,0 +1,102 @@
+{
+ "names_in_the_panel": 75,
+ "rows_after_the_cut": 0,
+ "arena_starts": "2020-05-01",
+ "floor": 1.611,
+ "G1": {
+  "events": 5163,
+  "long": 2853,
+  "short": 2310,
+  "cases": 2011,
+  "cases_of_one_coin": 1383,
+  "most_events_in_one_hour": 30,
+  "events_by_year": {
+   "2020": 1342,
+   "2021": 2220,
+   "2022": 1601
+  },
+  "hours_with_a_position": 5574,
+  "hours": 18984,
+  "hours_at_the_cap": 510,
+  "cases_not_traded": 27,
+  "of_these_nothing_changes": 27,
+  "average_gross": 0.1394,
+  "average_net": -0.0621,
+  "entries_from_flat": 840,
+  "events_of_its_control": 16424,
+  "hours_with_a_position_of_its_control": 11139,
+  "hours_at_the_cap_of_its_control": 1527
+ },
+ "G2": {
+  "events": 1687,
+  "long": 927,
+  "short": 760,
+  "cases": 929,
+  "cases_of_one_coin": 722,
+  "most_events_in_one_hour": 26,
+  "events_by_year": {
+   "2020": 557,
+   "2021": 712,
+   "2022": 418
+  },
+  "hours_with_a_position": 5781,
+  "hours": 18984,
+  "hours_at_the_cap": 185,
+  "cases_not_traded": 0,
+  "of_these_nothing_changes": 0,
+  "average_gross": 0.124,
+  "average_net": -0.0,
+  "entries_from_flat": 553,
+  "events_of_its_control": 3358,
+  "hours_with_a_position_of_its_control": 8600,
+  "hours_at_the_cap_of_its_control": 814
+ },
+ "G4": {
+  "events": 2707,
+  "long": 1575,
+  "short": 1132,
+  "cases": 1111,
+  "cases_of_one_coin": 780,
+  "most_events_in_one_hour": 28,
+  "events_by_year": {
+   "2020": 766,
+   "2021": 1361,
+   "2022": 580
+  },
+  "hours_with_a_position": 5151,
+  "hours": 18984,
+  "hours_at_the_cap": 141,
+  "cases_not_traded": 2,
+  "of_these_nothing_changes": 2,
+  "average_gross": 0.1089,
+  "average_net": -0.0,
+  "entries_from_flat": 641,
+  "events_of_its_control": 12214,
+  "hours_with_a_position_of_its_control": 12508,
+  "hours_at_the_cap_of_its_control": 3243
+ },
+ "G5": {
+  "events": 5787,
+  "long": 3211,
+  "short": 2576,
+  "cases": 2124,
+  "cases_of_one_coin": 1364,
+  "most_events_in_one_hour": 29,
+  "events_by_year": {
+   "2020": 1649,
+   "2021": 2584,
+   "2022": 1554
+  },
+  "hours_with_a_position": 7617,
+  "hours": 18984,
+  "hours_at_the_cap": 687,
+  "cases_not_traded": 27,
+  "of_these_nothing_changes": 25,
+  "average_gross": 0.1931,
+  "average_net": 0.0,
+  "entries_from_flat": 686,
+  "events_of_its_control": 20134,
+  "hours_with_a_position_of_its_control": 11998,
+  "hours_at_the_cap_of_its_control": 5596
+ }
+}

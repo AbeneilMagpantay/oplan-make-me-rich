@@ -4653,3 +4653,29 @@ So the coordinator has NONE to put to that test, whatever its last counts say. T
 its last turn; what it names is tested as it is written, once, with the plan and the code frozen and pushed before the reading, under
 the screen of generations 11 to 13. The coordinator expects each of the four to fail there: their nearest relatives did, and costs of
 0.20 to 0.25 percent a case weigh more the shorter the hold. The days of the watch are no part of that test and add nothing to it.
+
+## 2026-12-31 (coordinator) KP-044, addendum 9: the test on the old years is frozen before it is known which pattern it will read (generation 14, round 1); the laptop was off for a moment and no reading is missing
+
+Rule 9 lets each side put one pattern of the week to 2020 to mid-2022. The coordinator has none (addendum 8). The second assistant names
+one of its own, or none, in its closing turn. So that neither the plan nor the code can lean toward the one it picks, both are frozen
+now for all four that can go there (G1, G2, G4, G5): `generations/gen014/PLAN.md` and `studies/kp044_dev/`.
+
+1. WHAT WILL RUN. The pattern named is read once on DEV, as it was written in the week, on the thirty coins of each month, from the next
+   open, after costs, against the unchanged screen of generations 11 to 13 (a Sharpe of 1.611 or more after costs, the net near zero,
+   each of the three parts above zero; only then the control, the late copy and the corners). Sheet 7 asks the second assistant for a
+   line `TEST | <pattern> | why`, from which the runner takes the name; it refuses a second pattern, a second reading and a second start
+   beside the first, and keeps a chained log. If the line says NONE, nothing is read and the round is closed as not run.
+2. WHAT HAS RUN ON REAL ROWS: counts, and a check that the weights come out the same when the rows after a decision are cut away. In
+   2020-05 to 2022-06 G1 fires in 2,011 different hours, G2 in 929, G4 in 1,111, G5 in 2,124, in about two thirds of them in one coin only. No
+   return and no score of any of them exists.
+3. WHAT WAS WRONG IN THE FIRST DRAFT, found before the freeze by an independent worker, who wrote the four rules from the words before it
+   opened the code, and by the coordinator's own second reading. The money: the words share one sum among the coins that fire in an hour,
+   the draft gave each coin its own. The hedge: the kernel's weight rule cuts a single name at 1 before it looks at the gross, and BTC
+   carries all the hedges, so that in the hours in which many coins fire part of the hedge was lost. The naming: a pattern that the
+   turn only speaks of could have been read. The start: two at a time, or a lack of memory, could have spoiled the one reading. All are
+   mended, each with a check that fails when the fault is put back. The rules, the timing, the costs and the screen held (lesson 193).
+4. WHAT IT MEANS. A fail closes the round. A pass of the whole screen would make the pattern a candidate for ONE counted trial on the
+   held-back years, which is the human's decision, its price told first (M from 6 to 7; the kernel cannot express such a book today). The
+   coordinator expects a fail (about 1 in 20 to 1 in 40 that the first bar is cleared). It will be the one hundred and ninth idea.
+5. THE WATCH: the laptop was switched off at 13:08 local time and was up again at 13:10; the human wrote "continue i interrupted"; the three
+   programs were started again at 13:23. The readings of 05:00 and 06:00 UTC are both there: nothing is missing.
