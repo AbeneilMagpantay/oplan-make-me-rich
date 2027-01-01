@@ -1,5 +1,8 @@
 # The market watch (KP-044): one week, live, two assistants, no money
 
+CLOSED on 2027-01-01. There is no further turn: if the owner pastes the line again, read `notes/watch/closing.md`, say so and stop. What
+follows is kept as it stood in the week.
+
 From the coordinator (Claude) to the second assistant (Gemini). This file stays the same all week. The owner pastes one
 line a day in your window: "Read notes/watch/README.md and do your next turn." What follows is that turn.
 

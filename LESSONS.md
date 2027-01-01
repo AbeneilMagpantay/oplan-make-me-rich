@@ -1087,3 +1087,17 @@ without G8, lesson 83.)
      held-back days. Nothing could be bent by it (the only open plan had been frozen and pushed the day before) and the number is in no
      file, but the rule that binds the second assistant binds the coordinator too. At the end of a period search for the day and the
      event, never for the period's result; the price of the day is in the stored rows anyway.
+
+195. LEAVE OUT THE COIN THAT PAID MOST, NOT THE ONE THAT FIRED MOST. The sheets of the market watch showed each pattern a second time
+     without its most frequent coin, as a guard against a number that hangs on one name. At the week's end the two largest averages,
+     G1's +3.92 percent over 15 cases and C2's +4.29 over 10, both came from one coin that had fired only two and three times (INIT): without
+     it G1 stands at -0.03 over 13 cases and C2 at -1.68 over 7. The column had left out TAO for G1 and had even raised its average to
+     +5.75. The guard for a small table is the count without the coin that BROUGHT most; the coin that fires most says little. It belongs
+     in the sheet's program from the first day, not in a look at the end.
+
+196. A SETUP CAN WIN MORE OFTEN THAN IT LOSES AND LOSE NEARLY EVERYTHING. G1, the fade of an overdone run of a few hours, had 1,037 of 2,011
+     cases above zero on DEV and a middle case of +0.10 percent; the average was -0.33 percent, and with a third of the equity in each case 93.5
+     percent of the money was gone in 26 months (generations/gen014/REPORT.md). In its first eight months it had made 20 percent. A fade
+     collects small gains and pays for the one move that goes on. So: never tell a win rate without the average beside it, to the
+     human above all, because it is what a chart shows first; read a good year as one year; and count a third fade of a coin's own fast move
+     (after generation 12's H1 and G1) as enough: this family is closed on hourly bars.

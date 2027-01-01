@@ -519,6 +519,14 @@ read, before it is filed, dropped or quoted; its sample must end before the held
 what the filer chose are listed apart; a public event that can decide a reading is ruled on from positions alone
 before the reading; the second assistant's log is looked at before saying that it has not begun.
 
+Generation 14, round 1 (KP-044 rule 9; 2027-01-01). One pattern out of a week's live watch, named by the second assistant after the plan and the code
+had been frozen for all four that the old years can test: the fade of an overdone run of a few hours, held 4 hours, a third of the equity
+a case. Closed at the first bar: -1.012 after costs, -0.100 before, against 1.611; 52 percent of 2,011 cases above zero and -0.33 percent on average. After
+generation 12's two fades it closes the fade of a coin's own fast move on hourly bars; it joins the list of section 8c. Additions to the
+form: a table of few cases is shown without the coin that brought most, not the one that fired most; a win rate is never told without the average
+beside it; the words that say how the money is shared are quoted in the plan before the book is coded; where a choice among candidates is
+somebody else's, all of them are frozen before it is made.
+
 ## Never
 
 - Never pass a network block or a certificate failure: no tunnel, relay, other name service, mirror or

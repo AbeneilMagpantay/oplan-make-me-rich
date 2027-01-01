@@ -4723,3 +4723,71 @@ now for all four that can go there (G1, G2, G4, G5): `generations/gen014/PLAN.md
 6. SAID OPENLY: one of the coordinator's news searches of this morning asked for Bitcoin's close of the year, and the answers named its change
    over the whole calendar year, most of which lies in the held-back days. The number is in no file. No rule is being made now, and the plan of
    generation 14 was frozen and pushed the day before, so nothing can have been bent by it (lesson 194).
+
+## 2027-01-01 (coordinator) KP-044, addendum 11: both closing turns; the one test of the order (generation 14, round 1: G1 on DEV) is read and fails; KP-044 is closed
+
+1. THE CLOSING TURNS. The human pasted the line at 12:54 (local time); the second assistant's turn 7 was written at 04:59:53 UTC (sha256
+   0ede91fda9943455..., its first version, kept as it came). Its log: thirteen files read, all of them named in the turn, one file written, its own; no
+   request to any source, nothing of the held-back data, no git. Then the coordinator's turn 7, sealed since 00:15:01 UTC, was shown; its hash is the
+   sealed one.
+2. WHAT BOTH SAY, neither having seen the other's: nothing of the week is an edge; the month's winners had a side and not a skill, and following them did
+   not pay; in TAO and WLD the price moved before the public reason, and on the last day in Bitcoin hours after it. The second assistant adds that how
+   often a setup wins says nothing without the size of its losses (G5 won 36 of 70 cases before it was written and lost 1.06 percent on average).
+   WHERE THEY DIFFER: the coordinator's turn says that G1's average is two trades in INIT (+26.87 and +32.35) and that its other 13 cases average -0.03
+   percent; the second assistant names G1 for the test without that. It could not know it from the sheet, which showed each pattern without the coin that
+   fired most and not without the one that brought most (lesson 195); the coordinator had found it before the sealing, and kept it sealed so as not to
+   steer the choice.
+3. TWO STATEMENTS OF ITS TURN CORRECTED; neither touches the test. "7/17 above zero" is 8 of 17 (six of the coordinator's twelve, two of its own five).
+   The Sharpes -0.90 and -3.04 to -6.37 in its lesson 4 and its line TEST come from made-up worlds without an effect (the plan's section 9), not from DEV.
+4. THE TEST (generations/gen014/REPORT.md). Its line: "TEST | G1 | ...". The runner, started once at 05:00:38 UTC, read G1 as it was written on 2026-12-24:
+
+   | | whole span | 2020 | 2021 | 2022H1 |
+   |---|---|---|---|---|
+   | Sharpe after costs (bar 1.611, each part above zero) | -1.012 | 0.897 | -0.177 | -3.394 |
+   | return after costs | -93.5% | +20.2% | -40.9% | -90.9% |
+
+   Before costs -0.100. 2,011 cases, 1,037 above zero, the middle one +0.10 percent, THE AVERAGE -0.33 PERCENT (standard error 0.15). Fails S2 and S3; no
+   follow-up was due. The gate after the reading holds (the plan, the six files and the kernel as frozen; the chain; 1,215 cuts; the book written twice; the
+   two engines). By the plan the round is closed and nothing follows. G2, G4 and G5 are not read. No counted trial; M stays 6; ONE HUNDRED AND NINE
+   IDEAS, NONE PASSING.
+5. WHAT THE ORDER BROUGHT. Ten setups, seventeen calls, two hundred traders and one test: no edge. What is kept: the lessons 179 to 196, and one open
+   question, no finding, which the coordinator's closing turn names and KP-045 writes down.
+6. KP-044 IS CLOSED. The source is asked nothing more; nothing runs. `notes/watch/closing.md` tells the second assistant.
+
+## 2027-01-01 (coordinator) KP-045, OFFERED AND NOT ORDERED: "paid to hold", counted once in March on the venue's own history; his words would be "count in March"
+
+WHY IT IS WRITTEN DOWN TODAY. He was told of it on 2027-01-01 at 08:20. The rule is fixed here, with today's date, so that January and February count
+even if he answers later. Nothing is built, run, asked or paid before his words. Without them this entry is void on 2027-03-01.
+
+THE IDEA. Where many bet on a coin's fall they pay those who hold it, hour by hour. Does the payment bring more than the coin loses while it lasts? It was
+born from the watch's rows (30 coins, 2026-11-25 to 2026-12-31), which are spent.
+
+THE RULE, unchanged from here on:
+
+1. All coins of the venue's main board by its own list, those delisted since included; hourly candles and hourly payments from the venue's public
+   interface, read once between 2027-03-01 and 2027-03-10 under the limits of KP-044's rule 1. Times are UTC.
+2. IN: the payment stamped at an hour mark T is 0.05 percent of the position or more, from the shorts to the longs; the coin's volume in the 24 closed hours
+   before T (coins times each hour's close) is at least 1 million USD; no position in the coin is open. Bought at the open of the hour that begins at
+   T + 1 hour; a coin without a candle there is not bought. T runs from 2027-01-02 00:00 to 2027-02-28 22:00.
+3. OUT: the first payment after the purchase, at a mark S, that is under 0.05 percent (or goes the other way): sold at the open of the hour that begins at
+   S + 1 hour. Every payment after the purchase up to and with the mark of the sale is counted, on what the position is worth then. What is open on 2027-03-01 00:00 is sold at that open. A coin
+   without a candle at the sale's hour is sold at its next one, or, if there is none, at its last close.
+4. MONEY: five places of 200 USD, no borrowing, one position a coin. When more coins ask in one hour than places are free: the largest payment first, then
+   the alphabet. A coin without a place waits for a new payment at the line.
+5. COSTS: 0.25 percent of the 200 USD for a purchase with its sale; 0.50 when the volume of rule 2 is under 5 million USD.
+6. THE MARK. Trades bought in the same hour are one case. PASS only if all four hold: at least 30 cases; the average case 2.5 standard errors or more above
+   zero; the average above zero without the coin that brought most; January and February, by the hour of the purchase, each above zero. Anything else closes the idea for good: no second
+   period, no changed number.
+7. Two programs, the second written from these words by an independent worker, must give the same trades before a result is told. A row of 2027 is read
+   only after both have agreed on the watch's rows and on made-up ones.
+8. A pass gives no right to trade: it is one result of two months, told to him with what it would mean for 1,000 USD. Whether he may use the venue from
+   where he lives is his question of law.
+9. KP-043's rule was fixed on 2026-12-23 and is not touched by this; for any rule made after the count these days are spent.
+
+WHAT DECEMBER SAYS, with exactly this rule on the watch's 30 coins (37 days, a look at spent rows): 31 trades, 17 above zero, +2.04 percent a case (standard
+error 2.15), +127 USD in all. ONE TRADE MAKES IT: INIT, bought on 2026-12-21 at 22:00 and held for 104 hours, brought 102 of the 127 USD; the other thirty
+together 25. Without INIT 16 trades bring +40 USD, and that is price, not payment: the payments were 0.14 percent a trade, half of the costs. The worst
+trade lost 18.4 percent. This is weaker than what he was told in the morning (95 of 106 USD from INIT, chance 1 in 10), and he is told so.
+
+ODDS. A case spreads by about 12 percent, so 200 cases would show only an average of 2.1 percent or more. The coordinator's estimate that it passes: about 1
+in 30. Best case, if December's rate held for a year: about 1,250 USD on 1,000 USD; without its one big trade about 250.
