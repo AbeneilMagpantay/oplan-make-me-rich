@@ -4679,3 +4679,47 @@ now for all four that can go there (G1, G2, G4, G5): `generations/gen014/PLAN.md
    coordinator expects a fail (about 1 in 20 to 1 in 40 that the first bar is cleared). It will be the one hundred and ninth idea.
 5. THE WATCH: the laptop was switched off at 13:08 local time and was up again at 13:10; the human wrote "continue i interrupted"; the three
    programs were started again at 13:23. The readings of 05:00 and 06:00 UTC are both there: nothing is missing.
+
+## 2027-01-01 (coordinator) KP-044, addendum 10: the week is over: the last sheet, the final counts, and the answer to addendum 8's question
+
+1. THE END. The last reading was made at 00:00:15 UTC; the hourly program fetched the last prices and ended by itself, and so did the
+   waiter. Of the 169 full hours from the first to the last, 166 have a reading of the coins and of the two groups (missing: 19:00 and 20:00 UTC on
+   the 25th, 17:00 on the 26th); no price hour is missing in any coin. No alarm was raised, and the price rows confirm it: in no hour did BTC
+   move four of its usual hours, and never more than two coins at once. 37,713 requests, all of the kinds allowed; after the breach of the first day
+   at most 504 of the 600 a minute. The leaderboard was read twice, on the 24th and at 23:57 UTC on the 31st. The source is asked nothing more.
+2. TWO THINGS ABOUT THE LAST HOURS. The payment for the hour from 23:00 UTC on the 31st is stamped some milliseconds after midnight and so lies
+   behind the last moment the program may ask for: "funding of the day" in sheet 7 is the sum of 23 hours, and what was held to the end lacks
+   one payment. A trade of a pattern whose hold would outlast the week ends at its last price, as rule 6 says for the calls (C4 three cases, C5
+   five, G5 one). Without them C4 has 42 cases and -0.30 percent, C5 37 and +0.16: the same answer.
+3. THE TEN PATTERNS, FINAL, each from its writing on, after costs and funding, percent a case (sheet 7):
+
+   | pattern | cases | above zero | average | standard error |
+   |---|---|---|---|---|
+   | C1 follow the winners against the losers | 7 | 4 | -0.88 | 1.07 |
+   | C2 the big hour comes back | 10 | 4 | +4.29 | 4.31 |
+   | C3 follow the winners when they turn | 18 | 11 | +0.67 | 0.52 |
+   | C4 with the new bets, against the closed ones | 45 | 21 | -0.28 | 0.44 |
+   | C5 against the losers' big steps | 42 | 22 | +0.12 | 0.20 |
+   | G1 parabolic climax fade | 15 | 8 | +3.92 | 2.84 |
+   | G2 quiet base breakout | 10 | 3 | -2.00 | 1.35 |
+   | G3 winners fade the spike | 27 | 15 | -0.06 | 0.52 |
+   | G4 sweep wick rejection | 6 | 0 | -1.97 | 0.42 |
+   | G5 confirmed climax turn | 5 | 2 | -0.26 | 0.29 |
+
+   NONE PASSES RULE 8 (14 cases and 2.5 standard errors above zero). Each was counted a second time by programs written from the words
+   alone: all ten agree with the sheet. The seventeen calls were closed before (addendum 7).
+4. DID LAST MONTH'S WINNERS WIN AGAIN (addendum 8)? They did not (`studies/kp044/end_facts.json`; counted twice). By the venue's ranking, last seven
+   days, all markets: of the 100 winners 42 gained and 54 lost, -21.2 million USD together, the middle one -0.3 percent of its money; of
+   the 100 losers 73 gained and 24 lost, +18.3 million, the middle one +1.8 percent. Everybody of their size, 3,632 accounts: 2,340 gained, 1,070 lost,
+   the middle one +0.6 percent; the hundred best of the three weeks before: 48 gained; the hundred worst: 69. By the side on which
+   they stood when the week began: winners net long 17 of 22 gained, net short 10 of 43; losers net long 31 of 42, net short 8 of 16. From what
+   they held hour by hour in the thirty coins: winners -1.6 million USD (the market's part +7.5, the choice of coins -9.7, payments +0.6), losers
+   +1.1 (-2.6, +4.1, -0.4). Both counts have the same sign in 99 of the 128 accounts of which both tell. In the week BTC moved +0.4 percent, ETH
+   +2.4, the thirty coins -2.0 on average. It describes one week, and accounts that lean the same way are nearer to one case than to two hundred.
+5. THE LAST TURN. The coordinator's closing turn is sealed (00:15:01 UTC) and is shown when the second assistant's is there. After the seal, and
+   before the sheet was filed, two items were added to the news part of sheet 7: the count of item 4 and the week as a whole, so that both sides
+   have the same facts; the sheet's numbers were not touched. The second assistant's closing turn waits for the human's paste; then generation
+   14 reads the one pattern it names, or is closed as not run.
+6. SAID OPENLY: one of the coordinator's news searches of this morning asked for Bitcoin's close of the year, and the answers named its change
+   over the whole calendar year, most of which lies in the held-back days. The number is in no file. No rule is being made now, and the plan of
+   generation 14 was frozen and pushed the day before, so nothing can have been bent by it (lesson 194).

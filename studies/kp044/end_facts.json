@@ -1,0 +1,138 @@
+{
+ "made": "2027-01-01T00:11:02Z",
+ "last_reading": "2027-01-01T00:00:15Z",
+ "from_what_they_held": {
+  "W": {
+   "n": 100,
+   "gained": 34,
+   "lost": 35,
+   "sum_usd": -1559064,
+   "market_usd": 7484640,
+   "choice_usd": -9678217,
+   "paid_usd": 634513,
+   "held_usd": -5189399,
+   "choice_above_zero": 32,
+   "choice_below_zero": 37,
+   "trading_usd": 3630335,
+   "trading_above_zero": 28,
+   "trading_below_zero": 18
+  },
+  "L": {
+   "n": 100,
+   "gained": 39,
+   "lost": 20,
+   "sum_usd": 1130961,
+   "market_usd": -2580755,
+   "choice_usd": 4095101,
+   "paid_usd": -383385,
+   "held_usd": -1312208,
+   "choice_above_zero": 40,
+   "choice_below_zero": 19,
+   "trading_usd": 2443168,
+   "trading_above_zero": 20,
+   "trading_below_zero": 12
+  }
+ },
+ "from_the_venue": {
+  "read": "2026-12-31T23:57:00Z",
+  "rows": 49171,
+  "W": {
+   "n": 100,
+   "gained": 42,
+   "lost": 54,
+   "sum_usd": -21248349,
+   "middle_share": -0.0031108978201740195,
+   "not_on_the_file": 0,
+   "long": {
+    "n": 22,
+    "gained": 17,
+    "lost": 5,
+    "sum_usd": 6020299,
+    "middle_share": 0.028091020711607906
+   },
+   "short": {
+    "n": 43,
+    "gained": 10,
+    "lost": 33,
+    "sum_usd": -25674030,
+    "middle_share": -0.04883627048676357
+   },
+   "flat": {
+    "n": 35,
+    "gained": 15,
+    "lost": 16,
+    "sum_usd": -1594618,
+    "middle_share": 0.0
+   }
+  },
+  "L": {
+   "n": 100,
+   "gained": 73,
+   "lost": 24,
+   "sum_usd": 18339021,
+   "middle_share": 0.017997041831033962,
+   "not_on_the_file": 0,
+   "long": {
+    "n": 42,
+    "gained": 31,
+    "lost": 11,
+    "sum_usd": 6728157,
+    "middle_share": 0.021875461174518496
+   },
+   "short": {
+    "n": 16,
+    "gained": 8,
+    "lost": 8,
+    "sum_usd": 670862,
+    "middle_share": 0.004338617233068352
+   },
+   "flat": {
+    "n": 42,
+    "gained": 34,
+    "lost": 5,
+    "sum_usd": 10940002,
+    "middle_share": 0.019105935418014124
+   }
+  },
+  "everybody": {
+   "n": 3632,
+   "gained": 2340,
+   "lost": 1070,
+   "sum_usd": 19406164,
+   "middle_share": 0.006126752234806867
+  },
+  "gained_before": {
+   "n": 2012,
+   "gained": 1265,
+   "lost": 634,
+   "sum_usd": -9528468,
+   "middle_share": 0.004313425230079878
+  },
+  "lost_before": {
+   "n": 1517,
+   "gained": 1039,
+   "lost": 417,
+   "sum_usd": 28481771,
+   "middle_share": 0.009797724573559685
+  },
+  "best_100_before": {
+   "n": 100,
+   "gained": 48,
+   "lost": 50,
+   "sum_usd": -19330101,
+   "middle_share": -9.294310948784061e-05
+  },
+  "worst_100_before": {
+   "n": 100,
+   "gained": 69,
+   "lost": 28,
+   "sum_usd": 11787801,
+   "middle_share": 0.01801393321122817
+  }
+ },
+ "same_sign_in_both_counts": [
+  99,
+  128
+ ],
+ "patterns_that_pass_rule_8_without_overlap": {}
+}

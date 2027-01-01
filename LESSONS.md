@@ -1081,3 +1081,9 @@ without G8, lesson 83.)
      is zero; (4) know the engine's smallest trade (0.01 of equity) before a sum is split: with a tenth of the equity a case the
      biggest hours would not have been traded, and nothing would have said so; (5) for each fault found add the check that fails
      when the fault is put back, and put it back once: two of nineteen planted faults went unnoticed until their checks were sharpened.
+
+194. A SEARCH FOR A YEAR'S CLOSE ANSWERS WITH THE YEAR. On 2027-01-01 the coordinator looked on the web for Bitcoin's close of 31 December with
+     the words "year end close annual return", and the first answers gave its change over the calendar year, most of which lies in the
+     held-back days. Nothing could be bent by it (the only open plan had been frozen and pushed the day before) and the number is in no
+     file, but the rule that binds the second assistant binds the coordinator too. At the end of a period search for the day and the
+     event, never for the period's result; the price of the day is in the stored rows anyway.
