@@ -1425,8 +1425,9 @@ usual hours or more that goes on from the three before it, the four together 5 o
 Sharpe after costs -1.012 (before costs -0.100) against 1.611; 2020 0.897, 2021 -0.177, 2022H1 -3.394; 2,011 cases, 1,037 above zero, -0.33
 percent on average. Fails S2 and S3; no follow-up was due. G2, G4 and G5 are not read. The setup, and with it the fade of a coin's own run on hourly
 bars, joins the list of RESEARCH_PLAYBOOK 8c. No counted trial, M = 6, one hundred and nine ideas, none passing. Report:
-`generations/gen014/REPORT.md`. The search stays over as set up; nothing is running. The kernel's full test suite is due at this close and waits
-for the laptop's power cable; the kernel is byte for byte the one it passed with on 2026-12-23 (1228 tests).
+`generations/gen014/REPORT.md`. The search stays over as set up; nothing is running.
+The kernel's full test suite, run at this close (2027-01-01, 13:58 to 15:20, at commit 045bc46, in three parts side by side at low priority):
+1228 passed, 0 failed.
 
 ## Open decisions for the human
 
